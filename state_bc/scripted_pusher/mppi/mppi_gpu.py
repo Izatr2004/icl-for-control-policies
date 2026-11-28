@@ -55,6 +55,9 @@ class MPPIConfig:
     w_running: float = 0.0       # weight on the mean pose cost over the rollout (penalises overshooting / slow plans)
     fine_radius: float = 0.0     # metres of pose error below which the fine-alignment stage switches on (0 = off)
     fine_scale: float = 0.3      # fine stage: sigma, vmax and temperature are multiplied by this
+    # pilot 3 addition (default off): a second, finer stage for the last millimetres
+    fine2_radius: float = 0.0    # metres of pose error below which the second fine stage switches on (0 = off)
+    fine2_scale: float = 0.1
 
 
 # ---------------------------------------------------------------- batched math
@@ -196,9 +199,12 @@ class MPPIExpert:
         obs31 = torch.cat([s0["qpos"], s0["qvel"], s0["tcp"], s0["goal"], s0["tee"]], -1)[self.leaders]
         # fine-alignment stage: near the goal, sample smaller and slower pushes and sharpen the weighting
         scale = torch.ones(E, device=self.device)
-        if c.fine_radius > 0:
-            near = self._pose_cost(s0)[self.leaders] < c.fine_radius
-            scale = torch.where(near, torch.full_like(scale, c.fine_scale), scale)
+        if c.fine_radius > 0 or c.fine2_radius > 0:
+            pc = self._pose_cost(s0)[self.leaders]
+            if c.fine_radius > 0:
+                scale = torch.where(pc < c.fine_radius, torch.full_like(scale, c.fine_scale), scale)
+            if c.fine2_radius > 0:
+                scale = torch.where(pc < c.fine2_radius, torch.full_like(scale, c.fine2_scale), scale)
         self.fine_active = scale < 1
         vlim = (c.vmax * scale)[:, None, None, None]
         self.plan = torch.maximum(torch.minimum(self.plan, vlim[:, 0]), -vlim[:, 0])
@@ -281,6 +287,7 @@ def main():
             best_cm = torch.full((E,), 1e9, device=expert.device)
             best_deg = torch.full((E,), 1e9, device=expert.device)
             fine_steps = torch.zeros(E, device=expert.device)
+            first_fine = torch.zeros(E, dtype=torch.long, device=expert.device)   # 0 = never entered the fine stage
             t0 = time.time()
             for t in range(100):
                 obs31, act, success = expert.step()
@@ -290,6 +297,8 @@ def main():
                 e_cm, e_deg = expert.leader_errors()
                 best_cm, best_deg = torch.minimum(best_cm, e_cm), torch.minimum(best_deg, e_deg)
                 fine_steps += expert.fine_active.float()
+                first_fine = torch.where(expert.fine_active & (first_fine == 0), torch.full_like(first_fine, t + 1),
+                                         first_fine)
                 if b == 0:
                     s = expert._snap()
                     L = expert.leaders[:args.frames_episodes]
@@ -304,7 +313,7 @@ def main():
                                  first_success_step=int(np.argmax(succ[e]) + 1) if succ[e].any() else 0,
                                  end_cm=round(float(e_cm[e]), 2), end_deg=round(float(e_deg[e]), 1),
                                  best_cm=round(float(best_cm[e]), 2), best_deg=round(float(best_deg[e]), 1),
-                                 fine_steps=int(fine_steps[e])))
+                                 fine_steps=int(fine_steps[e]), first_fine_step=int(first_fine[e])))
             demo_obs.append(np.stack(obs_l, 1))
             demo_act.append(np.stack(act_l, 1))
             demo_succ.append(succ)
@@ -329,7 +338,13 @@ def main():
                    median_end_cm=float(np.median([x["end_cm"] for x in rows])),
                    median_end_deg=float(np.median([x["end_deg"] for x in rows])),
                    end_within_1cm_10deg=float(np.mean([x["end_cm"] < 1 and x["end_deg"] < 10 for x in rows])),
-                   end_within_3cm_20deg=float(np.mean([x["end_cm"] < 3 and x["end_deg"] < 20 for x in rows])))
+                   end_within_3cm_20deg=float(np.mean([x["end_cm"] < 3 and x["end_deg"] < 20 for x in rows])),
+                   # why episodes fail at the end (fractions of all episodes; needs the fine stage on):
+                   # never got within the fine radius / got there only after step 70 / got there by step 70 but missed
+                   fail_never_close=float(np.mean([not x["success_at_end"] and x["first_fine_step"] == 0 for x in rows])),
+                   fail_close_late=float(np.mean([not x["success_at_end"] and x["first_fine_step"] > 70 for x in rows])),
+                   fail_close_early=float(np.mean([not x["success_at_end"] and 0 < x["first_fine_step"] <= 70
+                                                   for x in rows])))
     (out / "summary.json").write_text(json.dumps(dict(summary=summary, episodes=rows), indent=1))
     np.savez_compressed(out / "demos.npz", obs=np.concatenate(demo_obs), actions=np.concatenate(demo_act),
                         success=np.concatenate(demo_succ))

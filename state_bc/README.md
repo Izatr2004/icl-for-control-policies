@@ -1293,3 +1293,60 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Decision rule:** continue with MPPI only if success-at-end reaches about 50%, or if 256 × 10 becomes good enough to
     halve the cost. Otherwise stop working on hand-built experts and choose between a different RL expert (e.g. SAC with a
     geometric reward) and reframing the demonstration-source comparison.
+- **2026-11-27: MPPI pilot 2 results** (Tesla T4, 32 episodes per budget, same seeds as pilot 1):
+
+  | config | success once | at end | median end error | ended < 1 cm & 10° | ended < 3 cm & 20° | s / episode |
+  |---|---|---|---|---|---|---|
+  | 256 × 10 + fixes | 25% | 22% | 2.0 cm, 2° | 38% | 56% | 11.3 |
+  | 512 × 12 + fixes | 50% | 47% | 0.5 cm, 1° | 62% | 72% | 21.1 |
+
+  - **Reading:** passes the decision rule (about 50% at end). Rotation is solved; the remaining miss is position, because
+    success needs about 3 mm and the median ends about 5 mm off.
+  - **At-end success by quadrant (512 × 12):** Q1 62%, Q2 38%, Q3 62%, Q4 25%.
+  - **Decision:** MPPI 512 × 12 with the fixes is the non-RL expert for v2's BC teacher. The report's demonstration-source
+    comparison becomes learned policy (PPO) vs planner (sampling-based MPC). Human teleoperation was judged not worth it:
+    too costly, and humans would rarely reach the 3 mm / 3° bar in 5 s. It goes to future work.
+- **2026-11-27: MPPI demo generation built** (`scripted_pusher/mppi/generate_demos.py`,
+  `notebooks/Generate_PushT_MPPI_Demos.ipynb` from `build_notebook_mppi_demos.py`).
+  - **Plan:** 4 shards × (1,024 training + 64 validation episodes) = 4,096 training and 256 validation episodes. One shard
+    per teammate's Colab account; about 6–7 h per shard on a T4, from pilot 2's measured 21 s per episode.
+  - **Same recipe as run 4:** training batches cycle action noise 0 / 0.1 / 0.2 / 0.3, executing the noisy action and labelling
+    the clean one. Validation is noise-free. Goals cover all four quadrants.
+    - Differences from run 4: 4,096 training episodes instead of 16,384 (MPPI cost), and 256 validation episodes instead
+      of 1,024.
+  - **Resumable:** each batch of 8 episodes is saved to Drive as it finishes and skipped on restart.
+  - **Seeds:** depend only on split, shard and batch (training 20,000+, validation 90,000+), so they never overlap with each
+    other or with the evaluation seeds.
+  - **Merge** writes `mppi_train.npz`, `mppi_train_near.npz` and `mppi_val.npz` in `pusht_state_bc.py`'s transition format,
+    with per-episode goal, quadrant, noise, success and final error in the `.json` sidecar. `mppi_train_near.npz` keeps only
+    episodes that ended within 1 cm and 10°. Training on all episodes or only near ones is decided at BC time.
+  - **Checked on CPU** (1 sample, 10 steps):
+    - two shards generate with distinct seeds and the noise cycle
+    - a rerun skips every finished batch
+    - merge output loads with `pusht_state_bc.load_transitions`
+    - the goal columns match the sidecar
+    - every notebook cell parses
+  - **Not checked:** the GPU run itself, which uses the same expert code as pilot 2, and whether the shared Drive folder
+    works across teammates' accounts.
+- **2026-11-28: MPPI pilot 3 built** (`notebooks/Pilot_PushT_MPPI_Expert_v3.ipynb`, from
+  `build_notebook_mppi_pilot.py --pilot 3`). Goal: raise strict success before generating demos, by attacking the remaining
+  position miss (median 5 mm; success needs about 3 mm).
+  - **New in `mppi_gpu.py`** (defaults off, so pilots 1–2 and the demo generator behave as before):
+    - a second fine stage (`fine2_radius`, `fine2_scale`): below 1 cm of pose error, sampled pushes, speed limit and
+      temperature shrink to 0.1×
+    - per-episode `first_fine_step`
+    - a failure breakdown in the summary: never got within 4 cm, got close only after step 70 (time), or got close by step
+      70 but missed (precision)
+  - **Settings, 64 episodes each:**
+    - pilot 2's best, rerun as the baseline
+    - with the second fine stage
+    - second fine stage plus speed limit 0.5 → 0.7 m/s
+    - second fine stage with 1,024 samples (4 episodes per batch; about 2× the cost; different goals)
+
+    The first three share seeds, and their first 32 episodes are pilot 2's. About 2 h on a T4.
+  - **Checked on CPU:**
+    - the two-stage scale runs
+    - `first_fine_step` and the failure breakdown are recorded
+    - the copies stay in sync
+    - all three pilot notebooks rebuild and every pilot 3 cell parses
+  - The demo generator notebook was rebuilt with the updated expert. Its settings are unchanged until pilot 3 picks a winner.

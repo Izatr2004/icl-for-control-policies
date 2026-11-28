@@ -5,6 +5,7 @@ extrapolates the cost of generating BC demonstrations and renders videos. Rerun 
 scripted_pusher/mppi/mppi_gpu.py or the cells below:
     python state_bc/build_notebook_mppi_pilot.py            # pilot 1 -> Pilot_PushT_MPPI_Expert.ipynb
     python state_bc/build_notebook_mppi_pilot.py --pilot 2  # pilot 2 -> Pilot_PushT_MPPI_Expert_v2.ipynb
+    python state_bc/build_notebook_mppi_pilot.py --pilot 3  # pilot 3 -> Pilot_PushT_MPPI_Expert_v3.ipynb
 """
 
 import argparse
@@ -20,16 +21,29 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 _ap = argparse.ArgumentParser()
-_ap.add_argument("--pilot", type=int, default=1, choices=[1, 2])
+_ap.add_argument("--pilot", type=int, default=1, choices=[1, 2, 3])
 PILOT = _ap.parse_args().pilot
-OUT = REPO / "notebooks" / ("Pilot_PushT_MPPI_Expert.ipynb" if PILOT == 1 else "Pilot_PushT_MPPI_Expert_v2.ipynb")
+OUT = REPO / "notebooks" / ("Pilot_PushT_MPPI_Expert.ipynb" if PILOT == 1 else f"Pilot_PushT_MPPI_Expert_v{PILOT}.ipynb")
 # Pilot 2 fixes, from pilot 1's near-miss analysis (median end 2.1 cm / 17 deg at 512 x 12): weigh rotation 3x more,
 # add a running pose cost, and a fine-alignment stage with slower, smaller pushes near the goal.
 FIX = {"rho": 0.18, "w_running": 0.5, "fine_radius": 0.04, "fine_scale": 0.3}
 if PILOT == 1:
     CONFIGS = [dict(name=f"N{n}_H{h}", samples=n, horizon=h, config={}) for n, h in [(128, 8), (256, 10), (512, 12)]]
-else:
+elif PILOT == 2:
     CONFIGS = [dict(name=f"N{n}_H{h}_fix", samples=n, horizon=h, config=FIX) for n, h in [(256, 10), (512, 12)]]
+else:
+    # Pilot 3: aim at the remaining position miss (median 5 mm; success needs about 3 mm). 64 episodes per config.
+    FINE2 = dict(FIX, fine2_radius=0.01, fine2_scale=0.1)
+    CONFIGS = [
+        dict(name="N512_H12_fix", samples=512, horizon=12, config=FIX, episodes_per_batch=8, batches_per_quadrant=2),
+        dict(name="N512_H12_fine2", samples=512, horizon=12, config=FINE2, episodes_per_batch=8, batches_per_quadrant=2),
+        dict(name="N512_H12_fine2_fast", samples=512, horizon=12, config=dict(FINE2, vmax=0.7), episodes_per_batch=8,
+             batches_per_quadrant=2),
+        dict(name="N1024_H12_fine2", samples=1024, horizon=12, config=FINE2, episodes_per_batch=4, batches_per_quadrant=4),
+    ]
+for _c in CONFIGS:
+    _c.setdefault("episodes_per_batch", 8)
+    _c.setdefault("batches_per_quadrant", 1)
 JIMMY_COMMIT = "c87d8ae3669c10894d765df2d0dd4b61c010e272"
 MPPI = HERE / "scripted_pusher" / "mppi" / "mppi_gpu.py"
 
@@ -61,7 +75,33 @@ Select **Runtime → Change runtime type → L4 GPU** (a T4 also works, just slo
 Decision rule: continue with MPPI only if success-at-end reaches about 50%, or if 256 × 10 becomes good enough to halve the
 cost; otherwise stop working on hand-built experts.
 """
-if PILOT == 2:
+PILOT3_INTRO = """
+# Pilot 3: MPPI precision (the last few millimetres)
+
+Pilot 2 (T4, 32 episodes, 512 × 12 with the fixes) held the goal at the end of 47% of episodes; the median episode ended
+0.5 cm and 1° off. Rotation is solved. Success needs the T within about 3 mm, so the remaining miss is position.
+
+Four settings, **64 episodes each** (16 per quadrant, twice pilot 2's count so differences of about 15 points are visible):
+
+| config | change from pilot 2 | what it tests |
+|---|---|---|
+| `N512_H12_fix` | none (pilot 2's best, rerun) | baseline, with the new failure breakdown |
+| `N512_H12_fine2` | second fine stage: below 1 cm of pose error, sampled pushes, speed limit and weighting temperature shrink to 0.1× | is precision the limit? |
+| `N512_H12_fine2_fast` | as fine2, plus speed limit 0.5 → 0.7 m/s | is time the limit (getting close too late)? |
+| `N1024_H12_fine2` | as fine2, with 1,024 samples (4 episodes per batch, about 2× the cost) | does a bigger search buy precision? |
+
+The first three use the same seeds and goals (their first 32 episodes are pilot 2's). The 1,024-sample run uses 4 episodes
+per batch to fit GPU memory, so its goals differ.
+
+**Failure breakdown** (new, from when each episode first got within 4 cm of pose error): failed without ever getting close /
+got close only after step 70 (ran out of time) / got close by step 70 but still missed (precision).
+
+Select **Runtime → Change runtime type → L4 GPU** (T4 works, slower). Expected time on a T4: about 2 hours; settings run in
+order and each saves to Drive when done, so a partial run is still useful.
+"""
+if PILOT == 3:
+    md(PILOT3_INTRO)
+elif PILOT == 2:
     md(PILOT2_INTRO)
 else:
   md("""
@@ -91,11 +131,11 @@ MS_ROOT = Path("/content/ManiSkill")
 WORK_ROOT = Path("/content/pusht_state_bc")
 WORK_ROOT.mkdir(parents=True, exist_ok=True)
 DRIVE_BASE = Path("/content/drive/MyDrive/182_final_project/state_bc")
-RUN_LABEL = "{"mppi_pilot" if PILOT == 1 else "mppi_pilot2"}"
+RUN_LABEL = "{"mppi_pilot" if PILOT == 1 else f"mppi_pilot{PILOT}"}"
 JIMMY_COMMIT = "{JIMMY_COMMIT}"
 
 EPISODES_PER_BATCH = 8           # episodes run in lockstep; each gets N simulator copies
-CONFIGS = {json.dumps(CONFIGS)}   # samples N, horizon H, MPPIConfig overrides
+CONFIGS = {json.dumps(CONFIGS)}   # samples N, horizon H, MPPIConfig overrides, batching
 QUADRANTS = [1, 2, 3, 4]
 
 SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + RUN_LABEL
@@ -222,22 +262,28 @@ code("""
 results = {}
 for c in CONFIGS:
     out = OUTPUT_ROOT / c["name"]
-    run([TRAIN_PY, MPPI_PY, "--episodes-per-batch", EPISODES_PER_BATCH, "--samples", c["samples"], "--horizon", c["horizon"],
+    run([TRAIN_PY, MPPI_PY, "--episodes-per-batch", c["episodes_per_batch"], "--batches-per-quadrant",
+         c["batches_per_quadrant"], "--samples", c["samples"], "--horizon", c["horizon"],
          "--config", json.dumps(c["config"]), "--quadrants", *QUADRANTS, "--out", out], show=r"^Q\\d", cwd=WORK_ROOT)
     results[c["name"]] = json.loads((out / "summary.json").read_text())["summary"]
 """)
 
 md("## 6. Summary and cost extrapolation")
 code("""
-print(f"{'config':>14} | {'once':>5} {'end':>5} | {'median end':>13} | {'<1cm&10deg':>10} {'<3cm&20deg':>10} | "
+print(f"{'config':>19} | {'once':>5} {'end':>5} | {'median end':>13} | {'<1cm&10deg':>10} {'<3cm&20deg':>10} | "
       f"{'s/episode':>9} | {'4,096 demos':>11} | per quadrant (once/end)")
 for name, s in results.items():
     per_ep = s["seconds_per_episode"]
     quads = "  ".join(f"Q{q[1]} {v['success_once']:.0%}/{v['success_at_end']:.0%}" for q, v in s["results"].items())
-    print(f"{name:>14} | {s['mean_success_once']:>5.0%} {s['mean_success_at_end']:>5.0%} | "
+    print(f"{name:>19} | {s['mean_success_once']:>5.0%} {s['mean_success_at_end']:>5.0%} | "
           f"{s['median_end_cm']:>5.1f} cm {s['median_end_deg']:>3.0f} deg | {s['end_within_1cm_10deg']:>10.0%} "
           f"{s['end_within_3cm_20deg']:>10.0%} | {per_ep:>9.1f} | {per_ep * 4096 / 3600:>9.1f} h | {quads}")
-print("\\nGPU:", next(iter(results.values()))["gpu"], "| episodes run in lockstep:", EPISODES_PER_BATCH,
+if all("fail_never_close" in s for s in results.values()):
+    print("\\nWhy episodes fail at the end (share of all episodes):")
+    print(f"{'config':>19} | {'never got close':>15} | {'close after step 70':>19} | {'close by step 70, missed':>24}")
+    for name, s in results.items():
+        print(f"{name:>19} | {s['fail_never_close']:>15.0%} | {s['fail_close_late']:>19.0%} | {s['fail_close_early']:>24.0%}")
+print("\\nGPU:", next(iter(results.values()))["gpu"],
       "| cost scales roughly with N x H and improves with more episodes per batch if GPU memory allows.")
 (OUTPUT_ROOT / "pilot_summary.json").write_text(json.dumps(results, indent=1))
 """)

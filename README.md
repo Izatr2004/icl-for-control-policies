@@ -14,3 +14,9 @@ The saved course proposal still describes Gym-PushT.
 
 See [CODEX_CONTEXT.md](CODEX_CONTEXT.md) for the research handoff and a
 starter prompt for new Codex sessions.
+
+## MuJoCo Push-T
+
+See [OCBench MuJoCo Push-T](experiments/mujoco_push_t/README.md) for the
+variable-goal environment, scripted demonstration collection, and state
+and camera BC and PPO training commands.

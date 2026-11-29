@@ -46,12 +46,14 @@ the shard and batch, so shards never overlap with each other or with the evaluat
 1. Set `SHARDS` in the next cell: e.g. `[0]` if each teammate takes one shard, or `[0, 1]` / `[0, 1, 2, 3]` to run several
    shards one after another on one runtime. Two runtimes must never run the same shard at the same time.
 2. **Runtime → Change runtime type → GPU**: A100 is fastest, then L4, then T4. Then **Run all**.
-3. **Speed test (section 5):** before a shard's first batch, the notebook times 8, 16, 32 and 64 episodes per batch for 10 steps
-   and picks the fastest per episode that fits in GPU memory. A bigger GPU can run more episodes at once, which is where most
-   of an A100's speed-up comes from. The choice is saved with the shard, and a resumed shard always reuses it.
-4. Measured on a T4 with 8 episodes per batch: about 26 s per episode, so about 8 hours per shard. L4 and A100 are faster but
-   not yet measured; the speed test prints the estimate for your GPU. Keep the tab open. If the runtime disconnects, just
-   **Run all** again: finished batches are on Drive and are skipped, so at most one batch is lost.
+3. **8 episodes per batch (4,096 simulator copies), always.** That is the size every working pilot used. The first real run
+   used 16 (8,192 copies) and every episode failed (0% success, as if the T was barely pushed), so larger sizes are refused.
+4. **Health check:** once a shard has 16 noise-free episodes (the first two validation batches, about 4 minutes on an L4), it
+   stops with an error if fewer than 10% of them ever reached the goal (pilot 3: 48%). Watch the first lines anyway: at-end
+   success should be roughly 30–60% per batch, and median end around 1 cm, not 10+ cm.
+5. Measured per episode with 8 per batch: about 26 s on a T4 (about 8 h per shard) and about 15.6 s on an L4 (about 4.7 h per
+   shard). Keep the tab open. If the runtime disconnects, just **Run all** again: finished batches are on Drive and are
+   skipped, so at most one batch is lost.
 
 **Drive:** everything goes to `MyDrive/182_final_project/state_bc/mppi_demos/`. For teammates' shards to land in the same
 place, `182_final_project` must be the shared team folder (added to each person's Drive as a shortcut). Otherwise, send your
@@ -68,8 +70,8 @@ MODE = "generate"                # "generate" (GPU) or "merge" (after all shards
 
 TRAIN_EPISODES = 1024            # per shard
 VAL_EPISODES = 64                # per shard, noise-free
-EPISODES_PER_BATCH = "auto"      # episodes run in lockstep (each gets 512 simulator copies); "auto" = speed test, or 8/16/32
-PROBE_SIZES = [8, 16, 32, 64]    # batch sizes the speed test tries, smallest first; stops at the first that fails
+EPISODES_PER_BATCH = 8           # episodes run in lockstep, 512 simulator copies each; 8 is the validated size (see above)
+PROBE_SIZES = [8]                # only used if EPISODES_PER_BATCH = "auto"; sizes above 8 are refused by the generator
 N_SHARDS = 4
 
 from pathlib import Path
@@ -207,12 +209,12 @@ if MODE == "generate":
 """)
 
 md("""
-## 5. Speed test, then generate the shards (resumable)
+## 5. Generate the shards (resumable)
 
-A shard that already started reuses its saved batch size. Otherwise, with `EPISODES_PER_BATCH = "auto"`, each candidate batch
-size runs 10 steps in a scratch folder (not on Drive); a size that runs out of GPU memory ends the test. Then validation batches
-run first, then training batches; each printed line is one finished batch. If the runtime dies, Run all again: it continues
-from the first unfinished batch.
+Validation batches run first (noise-free), then training batches; each printed line is one finished batch of 8 episodes. The
+health check runs after the first 16 noise-free episodes and stops the run if the expert is not working. If the runtime dies,
+Run all again: it continues from the first unfinished batch. If a shard folder is left over from the failed 16-per-batch run,
+the generator refuses to resume it: delete `mppi_demos/shard{k}` on Drive first.
 """)
 code("""
 def saved_batch_size(k):

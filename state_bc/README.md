@@ -1392,3 +1392,26 @@ examples many w fit the data, and the best predictor averages over them. For pol
       size, ran the test once for two shards, and skipped it for an already-started shard
     - every notebook cell parses
   - **Not checked:** real L4 / A100 timings, which are measured by the speed test on first use.
+- **2026-11-29: First MPPI generation run failed; generator fixed.**
+  - **What happened:** shard 0 on an L4. The speed test chose 16 episodes per batch (13.6 s per episode against 15.6 s at 8;
+    32 was the same speed; 64 was killed). The runtime died after 4 validation and 36 training batches (640 episodes, about
+    2.5 L4-hours).
+  - **Every batch checked had 0% success**, including the first noise-free validation batch. Episodes ended 9–27 cm from the
+    goal at random angles, as if the T was barely pushed. Pilot 3, with the same expert settings, had a median of 0.6 cm and
+    47% at end.
+  - **Likely cause (unconfirmed):** 16 × 512 = 8,192 simulator copies. Every working run used 4,096 (pilots 1–3). A plausible
+    mechanism is the GPU physics dropping contacts at that scale. The log stopped before the real run, so it shows no warning.
+    The speed test measured only speed, not whether the expert still worked. A bug in `generate_demos.py` that the 1-sample
+    CPU tests could not catch is the alternative; the next run's first validation batch distinguishes the two.
+  - **Fixes:**
+    - **Batch-size cap:** `generate_demos.py` refuses more than 4,096 simulator copies, unless `--allow-unvalidated-batch` is
+      passed. The notebook now uses 8 episodes per batch by default; the speed test is effectively off.
+    - **Health check:** once a shard has 16 noise-free episodes, generation stops with an error if fewer than 10% of them ever
+      reached the goal (pilot 3: 48%). It also runs on resume, so a bad shard cannot be extended. It is skipped for short
+      `--steps` smoke tests, or with `--no-health-check`.
+  - **Checked on CPU:**
+    - 16 × 512 is refused before anything is created
+    - a deliberately broken expert (1 sample) stops right after the 16th noise-free episode
+    - resuming that shard stops immediately
+  - **To do:** delete `mppi_demos/shard0` on Drive (bad data, with 16 per batch locked in), then rerun. Expect about 4.7 h per
+    shard on an L4.

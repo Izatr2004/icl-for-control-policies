@@ -38,6 +38,13 @@ NOISE_CYCLE = [0.0, 0.1, 0.2, 0.3]
 SEED_BASE = {"train": 20_000, "val": 90_000}
 QUAD_ORIGIN = (-0.156, 0.0)
 NEAR_CM, NEAR_DEG = 1.0, 10.0
+# Validated batch size: every working run (pilots 1-3) used 4,096 simulator copies (8 episodes x 512 samples, or
+# 4 x 1,024). The first real generation run used 16 x 512 = 8,192 copies and every episode failed (0% success, T ends
+# 9-27 cm off, as if barely pushed); more copies than this are refused unless explicitly allowed.
+MAX_VALIDATED_COPIES = 4096
+# Health check: once this many noise-free episodes exist in the shard, stop if fewer than this share ever succeeded.
+# Pilot 3 reached success 48% of the time; below 10% over 16 episodes means the expert is broken, not unlucky.
+HEALTH_MIN_EPISODES, HEALTH_MIN_SUCCESS = 16, 0.10
 
 
 def quadrant(goal_xy):
@@ -57,6 +64,10 @@ def run(args):
 
     cfg = MPPIConfig(samples=args.samples, horizon=args.horizon, **{**DEFAULT_CONFIG, **json.loads(args.config)})
     E = args.episodes_per_batch
+    if E * cfg.samples > MAX_VALIDATED_COPIES and not args.allow_unvalidated_batch:
+        sys.exit(f"{E} episodes x {cfg.samples} samples = {E * cfg.samples} simulator copies, more than the "
+                 f"{MAX_VALIDATED_COPIES} validated; at 8,192 every episode failed. Use --episodes-per-batch "
+                 f"{MAX_VALIDATED_COPIES // cfg.samples}, or pass --allow-unvalidated-batch to test a larger size.")
     shard_dir = Path(args.out) / f"shard{args.shard}"
     # A shard's batch size and expert settings are fixed at its first run: batch files are indexed by batch number, so
     # resuming with a different batch size would skip or duplicate episodes.
@@ -75,6 +86,26 @@ def run(args):
     if not settings_path.exists():
         shard_dir.mkdir(parents=True, exist_ok=True)
         settings_path.write_text(json.dumps(settings, indent=1))
+    def noise_free_episodes():
+        eps = []
+        for m in sorted(shard_dir.glob("*/batch*.json")):
+            eps += [e for e in json.loads(m.read_text())["episodes"] if e["noise_std"] == 0.0]
+        return eps
+
+    def health_check():
+        if args.steps < 100 or args.no_health_check:
+            return
+        eps = noise_free_episodes()
+        if len(eps) < HEALTH_MIN_EPISODES:
+            return
+        rate = float(np.mean([e["success_once"] for e in eps]))
+        if rate < HEALTH_MIN_SUCCESS:
+            env.close()
+            sys.exit(f"HEALTH CHECK FAILED: only {rate:.0%} of {len(eps)} noise-free episodes ever reached the goal "
+                     f"(pilot 3: 48%); median final error {np.median([e['end_cm'] for e in eps]):.1f} cm. The expert is "
+                     f"not working in this setup, so generation stopped. Delete {shard_dir} before rerunning.")
+
+    health_check()                                              # also catches a bad shard on resume
     for split, n_eps in [("val", args.val_episodes), ("train", args.train_episodes)]:
         n_batches = -(-n_eps // E)
         (shard_dir / split).mkdir(parents=True, exist_ok=True)
@@ -110,6 +141,8 @@ def run(args):
             print(f"shard {args.shard} {split} batch {b + 1}/{n_batches}  noise {noise:.1f}  "
                   f"at-end {succ[:, -1].mean():.0%}  median end {np.median(e_cm):.1f} cm  {meta['seconds']:.0f} s",
                   flush=True)
+            if noise == 0.0:
+                health_check()
     env.close()
 
 
@@ -174,8 +207,11 @@ def main():
     r.add_argument("--samples", type=int, default=512)
     r.add_argument("--horizon", type=int, default=12)
     r.add_argument("--steps", type=int, default=100)
-    r.add_argument("--config", default="{}", help="JSON overrides on top of the pilot 2 settings")
+    r.add_argument("--config", default="{}", help="JSON overrides on top of the default settings")
     r.add_argument("--sim-backend", default="physx_cuda")
+    r.add_argument("--allow-unvalidated-batch", action="store_true",
+                   help=f"allow more than {MAX_VALIDATED_COPIES} simulator copies (not validated)")
+    r.add_argument("--no-health-check", action="store_true", help="for CPU smoke tests only")
     r.add_argument("--out", required=True)
     m = sub.add_parser("merge")
     m.add_argument("--demos", required=True)

@@ -1,6 +1,6 @@
 """Build notebooks/Generate_PushT_MPPI_Demos.ipynb: sharded, resumable generation of MPPI demonstrations for the BC teacher.
 
-Each teammate runs one shard (set SHARD in the first cell) on their own Colab account; batches are saved to Drive as they
+Each teammate runs one or more shards (set SHARDS in the first cell) on their own Colab account; batches are saved to Drive as they
 finish and skipped on restart. When all shards are done, anyone runs the notebook with MODE = "merge" to produce the
 training files. Rerun after changing scripted_pusher/mppi/*.py or the cells below:
     python state_bc/build_notebook_mppi_demos.py
@@ -33,19 +33,25 @@ code = lambda s: cells.append(new_code_cell(s.strip()))  # noqa: E731
 md("""
 # Generate MPPI demonstrations for the BC teacher (v2)
 
-The non-RL expert is sampling-based MPC (MPPI, 512 samples × 12-step horizon) with pilot 2's fixes. In pilot 2 (T4, 32
-episodes) it held the goal at the end of 47% of episodes, with a median final error of 0.5 cm and 1°.
+The non-RL expert is sampling-based MPC (MPPI, 512 samples × 12-step horizon) with pilot 2's fixes and pilot 3's second
+fine-alignment stage. In pilot 3 (T4, 64 episodes) it held the goal at the end of 47% of episodes (48% reached it at some
+point), with a median final error of 0.6 cm and 1°.
 
 **Plan:** 4 shards × (1,024 training + 64 validation episodes) = 4,096 training and 256 validation episodes, 100 steps each.
 Training episodes cycle action noise 0 / 0.1 / 0.2 / 0.3 per batch, as in run 4 (the noisy action is executed, the
 expert's clean action is the label). Validation episodes are noise-free. Goals cover all four quadrants. Seeds depend only on
 the shard and batch, so shards never overlap with each other or with the evaluation seeds.
 
-**How to run a shard**
-1. Set `SHARD` (0, 1, 2 or 3) in the next cell. Each teammate takes a different shard.
-2. **Runtime → Change runtime type → GPU** (L4 if available, else T4). Then **Run all**.
-3. On a T4 a shard takes about **6–7 hours** (about 21 s per episode). Keep the tab open. If the runtime disconnects, just
-   **Run all** again: finished batches are on Drive and are skipped, so at most one batch (about 3 minutes) is lost.
+**How to run**
+1. Set `SHARDS` in the next cell: e.g. `[0]` if each teammate takes one shard, or `[0, 1]` / `[0, 1, 2, 3]` to run several
+   shards one after another on one runtime. Two runtimes must never run the same shard at the same time.
+2. **Runtime → Change runtime type → GPU**: A100 is fastest, then L4, then T4. Then **Run all**.
+3. **Speed test (section 5):** before a shard's first batch, the notebook times 8, 16, 32 and 64 episodes per batch for 10 steps
+   and picks the fastest per episode that fits in GPU memory. A bigger GPU can run more episodes at once, which is where most
+   of an A100's speed-up comes from. The choice is saved with the shard, and a resumed shard always reuses it.
+4. Measured on a T4 with 8 episodes per batch: about 26 s per episode, so about 8 hours per shard. L4 and A100 are faster but
+   not yet measured; the speed test prints the estimate for your GPU. Keep the tab open. If the runtime disconnects, just
+   **Run all** again: finished batches are on Drive and are skipped, so at most one batch is lost.
 
 **Drive:** everything goes to `MyDrive/182_final_project/state_bc/mppi_demos/`. For teammates' shards to land in the same
 place, `182_final_project` must be the shared team folder (added to each person's Drive as a shortcut). Otherwise, send your
@@ -57,24 +63,25 @@ place, `182_final_project` must be the shared team folder (added to each person'
 """)
 
 code(f"""
-SHARD = 0                        # 0, 1, 2 or 3: each teammate runs a different one
+SHARDS = [0]                     # shards this runtime generates, in order; never run one shard on two runtimes at once
 MODE = "generate"                # "generate" (GPU) or "merge" (after all shards are done; CPU is fine)
 
 TRAIN_EPISODES = 1024            # per shard
 VAL_EPISODES = 64                # per shard, noise-free
-EPISODES_PER_BATCH = 8           # episodes run in lockstep (measured in the pilots); each gets 512 simulator copies
+EPISODES_PER_BATCH = "auto"      # episodes run in lockstep (each gets 512 simulator copies); "auto" = speed test, or 8/16/32
+PROBE_SIZES = [8, 16, 32, 64]    # batch sizes the speed test tries, smallest first; stops at the first that fails
 N_SHARDS = 4
 
 from pathlib import Path
 import os, sys, json, re, subprocess, datetime, shlex, shutil, base64, hashlib
-assert MODE in ("generate", "merge") and SHARD in range(N_SHARDS)
+assert MODE in ("generate", "merge") and SHARDS and all(k in range(N_SHARDS) for k in SHARDS)
 MANISKILL_COMMIT = "a4a4f9272ad64b1564035874b605ceb687b63ed8"  # v3.0.1, same as the teacher notebooks
 MS_ROOT = Path("/content/ManiSkill")
 WORK_ROOT = Path("/content/pusht_state_bc")
 WORK_ROOT.mkdir(parents=True, exist_ok=True)
 DRIVE_BASE = Path("/content/drive/MyDrive/182_final_project/state_bc")
 JIMMY_COMMIT = "{JIMMY_COMMIT}"
-SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + (f"_shard{{SHARD}}" if MODE == "generate" else "_merge")
+SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ("_shards" + "-".join(map(str, SHARDS)) if MODE == "generate" else "_merge")
 if MODE == "generate":
     subprocess.run(["nvidia-smi"], check=True)
 """)
@@ -200,19 +207,58 @@ if MODE == "generate":
 """)
 
 md("""
-## 5. Generate this shard (resumable)
+## 5. Speed test, then generate the shards (resumable)
 
-Validation batches first (8), then training batches (128). Each line is one batch of 8 episodes. If the runtime dies,
-Run all again: it continues from the first unfinished batch.
+A shard that already started reuses its saved batch size. Otherwise, with `EPISODES_PER_BATCH = "auto"`, each candidate batch
+size runs 10 steps in a scratch folder (not on Drive); a size that runs out of GPU memory ends the test. Then validation batches
+run first, then training batches; each printed line is one finished batch. If the runtime dies, Run all again: it continues
+from the first unfinished batch.
 """)
 code("""
+def saved_batch_size(k):
+    path = DEMOS / f"shard{k}" / "settings.json"
+    return json.loads(path.read_text())["episodes_per_batch"] if path.exists() else None
+
+def speed_test():
+    best, timings = None, {}
+    for e in PROBE_SIZES:
+        probe = WORK_ROOT / f"probe_E{e}"
+        shutil.rmtree(probe, ignore_errors=True)
+        try:
+            run([TRAIN_PY, GEN_PY, "run", "--shard", 0, "--train-episodes", e, "--val-episodes", 0, "--episodes-per-batch", e,
+                 "--steps", 10, "--out", probe], show=r"^shard", cwd=WORK_ROOT)
+        except RuntimeError as err:
+            print(f"{e} episodes per batch failed (likely GPU memory); stopping the speed test.\\n{str(err)[-300:]}")
+            break
+        meta = json.loads(next(probe.glob("shard0/train/batch*.json")).read_text())
+        timings[e] = meta["seconds"] * 10 / e                    # seconds per 100-step episode
+        print(f"{e:>3} episodes per batch: about {timings[e]:.1f} s per episode")
+        if best is None or timings[e] < timings[best]:
+            best = e
+    if best is None:
+        raise RuntimeError("the speed test could not run any batch size")
+    per_shard = timings[best] * (TRAIN_EPISODES + VAL_EPISODES) / 3600
+    print(f"\\nusing {best} episodes per batch: about {timings[best]:.1f} s per episode, about {per_shard:.1f} h per shard "
+          f"({torch_gpu})")
+    return best
+
 if MODE == "generate":
-    shard_dir = DEMOS / f"shard{SHARD}"
-    done = len(list(shard_dir.glob("*/batch*.json")))
-    total = -(-TRAIN_EPISODES // EPISODES_PER_BATCH) + -(-VAL_EPISODES // EPISODES_PER_BATCH)
-    print(f"shard {SHARD}: {done}/{total} batches already on Drive")
-    run([TRAIN_PY, GEN_PY, "run", "--shard", SHARD, "--train-episodes", TRAIN_EPISODES, "--val-episodes", VAL_EPISODES,
-         "--episodes-per-batch", EPISODES_PER_BATCH, "--out", DEMOS], show=r"^shard", cwd=WORK_ROOT)
+    torch_gpu = subprocess.check_output(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], text=True).strip()
+    for k in SHARDS:
+        E = saved_batch_size(k)
+        if E is not None:
+            print(f"shard {k}: resuming with its saved batch size, {E} episodes per batch")
+        elif EPISODES_PER_BATCH == "auto":
+            E = speed_test() if "E_AUTO" not in globals() else E_AUTO
+            E_AUTO = E
+        else:
+            E = int(EPISODES_PER_BATCH)
+        shard_dir = DEMOS / f"shard{k}"
+        done = len(list(shard_dir.glob("*/batch*.json")))
+        total = -(-TRAIN_EPISODES // E) + -(-VAL_EPISODES // E)
+        print(f"shard {k}: {done}/{total} batches already on Drive")
+        run([TRAIN_PY, GEN_PY, "run", "--shard", k, "--train-episodes", TRAIN_EPISODES, "--val-episodes", VAL_EPISODES,
+             "--episodes-per-batch", E, "--out", DEMOS], show=r"^shard", cwd=WORK_ROOT)
 """)
 
 md("## 6. Shard summary")

@@ -1350,3 +1350,45 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - the copies stay in sync
     - all three pilot notebooks rebuild and every pilot 3 cell parses
   - The demo generator notebook was rebuilt with the updated expert. Its settings are unchanged until pilot 3 picks a winner.
+- **2026-11-28: MPPI pilot 3 results** (Tesla T4, 64 episodes per setting, 16 per quadrant):
+
+  | setting | success once | at end | median end | < 1 cm & 10° | s / episode | failed, never close | failed, close after step 70 | failed, close by step 70 |
+  |---|---|---|---|---|---|---|---|---|
+  | 512 × 12, pilot 2 fixes (baseline) | 50% | 33% | 0.6 cm, 1° | 64% | 26.2 | 16% | 6% | 45% |
+  | + second fine stage | 48% | **47%** | 0.6 cm, 1° | 66% | 26.0 | 14% | 6% | 33% |
+  | + second fine stage, speed 0.7 m/s | 56% | 45% | 0.5 cm, 1° | 69% | 26.6 | 22% | 2% | 31% |
+  | 1,024 × 12 + second fine stage (different goals) | 50% | 47% | 0.6 cm, 1° | 55% | 52.2 | 33% | 2% | 19% |
+
+  - **Baseline:** rerun on 64 episodes, it scored 33% at end against pilot 2's 47% on 32 episodes. Pilot 2's number was
+    partly luck; with 64 episodes the standard error is about 6 points. The baseline also often *lost* success after
+    reaching it (50% once, 33% at end).
+  - **Second fine stage:** +14 points at end on the same seeds, at the same cost, and it keeps the T in place once there
+    (48% once, 47% at end). Its precision failures fell from 45% to 33%.
+  - **Faster speed limit:** no gain at end (within noise). It reached success more often but held it less.
+  - **Twice the samples:** no gain at twice the cost.
+  - **Time is not the bottleneck:** only 2–6% of episodes fail by getting close too late.
+  - **Decision:** use 512 × 12 with the second fine stage. Stop tuning; the remaining levers gave nothing measurable.
+    `generate_demos.py` defaults and the generation notebook were updated. The measured 26 s per episode on a T4 means about
+    8 h per shard (about 30 T4-hours in total). At 47% at end, about 1,900 strict successes and about 2,700 episodes within
+    1 cm and 10° are expected from 4,096.
+- **2026-11-28: Demo generator: automatic batch size, several shards per runtime.**
+  - **Speed test** (generation notebook, section 5): before a shard's first batch, it runs 10 steps each at 8, 16, 32 and 64
+    episodes per batch in a scratch folder.
+    - It stops at the first size that fails (out of GPU memory).
+    - It uses the size with the lowest seconds per episode, which is not always the largest that fits.
+    - It prints the measured per-episode time and the per-shard estimate for the GPU in use.
+    - Why: bigger GPUs (L4 24 GB, A100 40–80 GB) can run more episodes at once. Colab bills by runtime hours, so a faster
+      batch size means fewer hours for the same data.
+  - **Batch size locked per shard:** `generate_demos.py` saves `settings.json` (batch size, steps, expert settings) in the shard
+    folder, and refuses to resume a shard with different settings. Batch files are numbered, so a changed size would skip or
+    duplicate episodes.
+    - The environment is created before the settings are saved, so a size that does not fit is never locked in.
+    - A resumed shard skips the speed test.
+  - **`SHARDS` list:** one runtime can generate several shards back to back, e.g. `[0, 1, 2, 3]` on one A100.
+  - **Checked on CPU:**
+    - the refusal on a changed batch size; the resume with the same size skips every finished batch
+    - a failed start leaves no `settings.json`
+    - the speed-test and resume logic, dry-run with a simulated GPU: it picked the fastest size, stopped at the out-of-memory
+      size, ran the test once for two shards, and skipped it for an already-started shard
+    - every notebook cell parses
+  - **Not checked:** real L4 / A100 timings, which are measured by the speed test on first use.

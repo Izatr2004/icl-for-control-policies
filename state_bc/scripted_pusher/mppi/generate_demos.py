@@ -30,8 +30,10 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# MPPI 512 x 12 with pilot 2's fixes: 47% success-at-end, median end error 0.5 cm / 1 deg (T4, 32 episodes).
-DEFAULT_CONFIG = {"rho": 0.18, "w_running": 0.5, "fine_radius": 0.04, "fine_scale": 0.3}
+# MPPI 512 x 12 with pilot 2's fixes plus pilot 3's second fine stage: 47% success-at-end (48% once), median end error
+# 0.6 cm / 1 deg (T4, 64 episodes; the same seeds without the second stage gave 33% at end).
+DEFAULT_CONFIG = {"rho": 0.18, "w_running": 0.5, "fine_radius": 0.04, "fine_scale": 0.3,
+                  "fine2_radius": 0.01, "fine2_scale": 0.1}
 NOISE_CYCLE = [0.0, 0.1, 0.2, 0.3]
 SEED_BASE = {"train": 20_000, "val": 90_000}
 QUAD_ORIGIN = (-0.156, 0.0)
@@ -55,10 +57,24 @@ def run(args):
 
     cfg = MPPIConfig(samples=args.samples, horizon=args.horizon, **{**DEFAULT_CONFIG, **json.loads(args.config)})
     E = args.episodes_per_batch
+    shard_dir = Path(args.out) / f"shard{args.shard}"
+    # A shard's batch size and expert settings are fixed at its first run: batch files are indexed by batch number, so
+    # resuming with a different batch size would skip or duplicate episodes.
+    settings = dict(episodes_per_batch=E, steps=args.steps, config=asdict(cfg))
+    settings_path = shard_dir / "settings.json"
+    if settings_path.exists():
+        saved = json.loads(settings_path.read_text())
+        if saved != settings:
+            sys.exit(f"shard {args.shard} was started with different settings:\n  saved {saved}\n  now   {settings}\n"
+                     f"Use the saved episodes_per_batch, or delete {shard_dir} to start the shard over.")
+    # the environment is created after the check (a refused resume fails fast) and the settings are saved only once it
+    # exists (a batch size that does not fit in GPU memory is never locked in)
     env = gym.make("PushTVarGoal-v1", obs_mode="state_dict", control_mode="pd_joint_delta_pos",
                    sim_backend=args.sim_backend, num_envs=E * cfg.samples, max_episode_steps=10 ** 9)
     expert = MPPIExpert(env, E, cfg, seed=args.shard)
-    shard_dir = Path(args.out) / f"shard{args.shard}"
+    if not settings_path.exists():
+        shard_dir.mkdir(parents=True, exist_ok=True)
+        settings_path.write_text(json.dumps(settings, indent=1))
     for split, n_eps in [("val", args.val_episodes), ("train", args.train_episodes)]:
         n_batches = -(-n_eps // E)
         (shard_dir / split).mkdir(parents=True, exist_ok=True)

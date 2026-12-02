@@ -1,0 +1,90 @@
+{
+  "feedback": {
+    "overall": {
+      "n": 200,
+      "reached": 153,
+      "finished": 139
+    },
+    "quadrants": {
+      "1": {
+        "n": 50,
+        "reached": 39,
+        "finished": 38
+      },
+      "2": {
+        "n": 50,
+        "reached": 33,
+        "finished": 27
+      },
+      "3": {
+        "n": 50,
+        "reached": 40,
+        "finished": 36
+      },
+      "4": {
+        "n": 50,
+        "reached": 41,
+        "finished": 38
+      }
+    },
+    "batches": [
+      {
+        "n": 100,
+        "reached": 76,
+        "finished": 69
+      },
+      {
+        "n": 100,
+        "reached": 77,
+        "finished": 70
+      }
+    ]
+  },
+  "waypoint": {
+    "overall": {
+      "n": 200,
+      "reached": 28,
+      "finished": 26
+    },
+    "quadrants": {
+      "1": {
+        "n": 50,
+        "reached": 8,
+        "finished": 7
+      },
+      "2": {
+        "n": 50,
+        "reached": 7,
+        "finished": 6
+      },
+      "3": {
+        "n": 50,
+        "reached": 6,
+        "finished": 6
+      },
+      "4": {
+        "n": 50,
+        "reached": 7,
+        "finished": 7
+      }
+    },
+    "batches": [
+      {
+        "n": 100,
+        "reached": 15,
+        "finished": 14
+      },
+      {
+        "n": 100,
+        "reached": 13,
+        "finished": 12
+      }
+    ]
+  },
+  "paired_finishes": {
+    "both": 23,
+    "feedback_only": 116,
+    "waypoint_only": 3,
+    "neither": 58
+  }
+}

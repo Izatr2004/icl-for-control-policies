@@ -1,0 +1,421 @@
+{
+  "checkpoint": "runs/ppo-only-icl/seed-0/best.pt",
+  "stride": 4,
+  "starts_per_goal": 4,
+  "splits": {
+    "test_in": {
+      "goals": 128,
+      "episodes": 512,
+      "seed": 7300000,
+      "results": {
+        "teacher_ppo": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.921875,
+          "success_at_end": 0.529296875,
+          "mean_steps_to_first_success": 45.41101837158203,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.96875,
+              "success_at_end": 0.6000000238418579
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.9539473652839661,
+              "success_at_end": 0.625
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.85999995470047,
+              "success_at_end": 0.3999999761581421
+            }
+          }
+        },
+        "ppo_k0_none": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.015625,
+          "success_at_end": 0.001953125,
+          "mean_steps_to_first_success": 45.25,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.02500000037252903,
+              "success_at_end": 0.0062500000931322575
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.01315789483487606,
+              "success_at_end": 0.0
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.009999999776482582,
+              "success_at_end": 0.0
+            }
+          }
+        },
+        "ppo_k1_correct": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.927734375,
+          "success_at_end": 0.54296875,
+          "mean_steps_to_first_success": 46.04631423950195,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.9625000357627869,
+              "success_at_end": 0.65625
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.9473684430122375,
+              "success_at_end": 0.5657894611358643
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.8849999904632568,
+              "success_at_end": 0.4350000023841858
+            }
+          }
+        },
+        "ppo_k1_wrong": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.029296875,
+          "success_at_end": 0.01171875,
+          "mean_steps_to_first_success": 42.20000076293945,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.03125,
+              "success_at_end": 0.01875000074505806
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.06578947603702545,
+              "success_at_end": 0.019736841320991516
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.0,
+              "success_at_end": 0.0
+            }
+          }
+        },
+        "ppo_k2_correct": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.904296875,
+          "success_at_end": 0.505859375,
+          "mean_steps_to_first_success": 45.494598388671875,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.9625000357627869,
+              "success_at_end": 0.6000000238418579
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.9342105388641357,
+              "success_at_end": 0.5657894611358643
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.8349999785423279,
+              "success_at_end": 0.38499999046325684
+            }
+          }
+        },
+        "ppo_k2_wrong": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.0234375,
+          "success_at_end": 0.01171875,
+          "mean_steps_to_first_success": 42.333335876464844,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.02500000037252903,
+              "success_at_end": 0.012500000186264515
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.05263157933950424,
+              "success_at_end": 0.02631578966975212
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.0,
+              "success_at_end": 0.0
+            }
+          }
+        },
+        "ppo_k4_correct": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.9296875,
+          "success_at_end": 0.54296875,
+          "mean_steps_to_first_success": 46.016807556152344,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.981249988079071,
+              "success_at_end": 0.6000000238418579
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.9539473652839661,
+              "success_at_end": 0.6118420958518982
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.8700000047683716,
+              "success_at_end": 0.4449999928474426
+            }
+          }
+        },
+        "ppo_k4_wrong": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.0234375,
+          "success_at_end": 0.005859375,
+          "mean_steps_to_first_success": 43.833335876464844,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.012500000186264515,
+              "success_at_end": 0.0
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.06578947603702545,
+              "success_at_end": 0.019736841320991516
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.0,
+              "success_at_end": 0.0
+            }
+          }
+        },
+        "ppo_k8_correct": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.91796875,
+          "success_at_end": 0.556640625,
+          "mean_steps_to_first_success": 45.808509826660156,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.949999988079071,
+              "success_at_end": 0.6000000238418579
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.9671052694320679,
+              "success_at_end": 0.6381579041481018
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.8549999594688416,
+              "success_at_end": 0.4599999785423279
+            }
+          }
+        },
+        "ppo_k8_wrong": {
+          "episodes": 512,
+          "seed": 7300000,
+          "noise_std": 0.0,
+          "success_once": 0.01171875,
+          "success_at_end": 0.00390625,
+          "mean_steps_to_first_success": 38.16666793823242,
+          "by_goal_quadrant": {
+            "Q1": {
+              "episodes": 160,
+              "success_once": 0.012500000186264515,
+              "success_at_end": 0.0
+            },
+            "Q2": {
+              "episodes": 152,
+              "success_once": 0.02631578966975212,
+              "success_at_end": 0.01315789483487606
+            },
+            "Q3": {
+              "episodes": 200,
+              "success_once": 0.0,
+              "success_at_end": 0.0
+            }
+          }
+        }
+      }
+    },
+    "test_q4": {
+      "goals": 128,
+      "episodes": 512,
+      "seed": 7400000,
+      "results": {
+        "teacher_ppo": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.9296875,
+          "success_at_end": 0.33203125,
+          "mean_steps_to_first_success": 46.12185287475586,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.9296875,
+              "success_at_end": 0.33203125
+            }
+          }
+        },
+        "ppo_k0_none": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.001953125,
+          "success_at_end": 0.0,
+          "mean_steps_to_first_success": 39.0,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.001953125,
+              "success_at_end": 0.0
+            }
+          }
+        },
+        "ppo_k1_correct": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.794921875,
+          "success_at_end": 0.2421875,
+          "mean_steps_to_first_success": 45.42014694213867,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.794921875,
+              "success_at_end": 0.2421875
+            }
+          }
+        },
+        "ppo_k1_wrong": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.033203125,
+          "success_at_end": 0.001953125,
+          "mean_steps_to_first_success": 44.94117736816406,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.033203125,
+              "success_at_end": 0.001953125
+            }
+          }
+        },
+        "ppo_k2_correct": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.806640625,
+          "success_at_end": 0.248046875,
+          "mean_steps_to_first_success": 45.15980911254883,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.806640625,
+              "success_at_end": 0.248046875
+            }
+          }
+        },
+        "ppo_k2_wrong": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.041015625,
+          "success_at_end": 0.001953125,
+          "mean_steps_to_first_success": 46.476192474365234,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.041015625,
+              "success_at_end": 0.001953125
+            }
+          }
+        },
+        "ppo_k4_correct": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.83203125,
+          "success_at_end": 0.27734375,
+          "mean_steps_to_first_success": 45.530517578125,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.83203125,
+              "success_at_end": 0.27734375
+            }
+          }
+        },
+        "ppo_k4_wrong": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.033203125,
+          "success_at_end": 0.005859375,
+          "mean_steps_to_first_success": 44.411766052246094,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.033203125,
+              "success_at_end": 0.005859375
+            }
+          }
+        },
+        "ppo_k8_correct": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.8359375,
+          "success_at_end": 0.21875,
+          "mean_steps_to_first_success": 45.408878326416016,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.8359375,
+              "success_at_end": 0.21875
+            }
+          }
+        },
+        "ppo_k8_wrong": {
+          "episodes": 512,
+          "seed": 7400000,
+          "noise_std": 0.0,
+          "success_once": 0.037109375,
+          "success_at_end": 0.0078125,
+          "mean_steps_to_first_success": 41.842105865478516,
+          "by_goal_quadrant": {
+            "Q4": {
+              "episodes": 512,
+              "success_once": 0.037109375,
+              "success_at_end": 0.0078125
+            }
+          }
+        }
+      }
+    }
+  }
+}

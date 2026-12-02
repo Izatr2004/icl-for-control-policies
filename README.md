@@ -15,8 +15,165 @@ The saved course proposal still describes Gym-PushT.
 See [CODEX_CONTEXT.md](CODEX_CONTEXT.md) for the research handoff and a
 starter prompt for new Codex sessions.
 
-## MuJoCo Push-T
+## Izat’s current experiments
 
-See [OCBench MuJoCo Push-T](experiments/mujoco_push_t/README.md) for the
-variable-goal environment, scripted demonstration collection, and state
-and camera BC and PPO training commands.
+The [15-second ManiSkill experiment](experiments/maniskill_15s/README.md) trains
+separate sim-state and RGB-camera PPO teachers on matched variable-goal Push-T
+resets. On a fresh GPU checkout, install the pinned environment with
+`bash teachers/setup.sh cu124` before running the paired launcher.
+
+The [MuJoCo experiment](experiments/mujoco_push_t/README.md) includes the
+OCBench-inspired scripted controller and its [paired 5-second and 15-second
+evaluation](results/mujoco-pusht/scripted-15s/comparison.json).
+The [experiment results](results/) also include the earlier camera BC
+evaluations, variable-goal reports, and PPO-only transformer scores.
+
+## Local teacher pilots
+
+Both tracks use ManiSkill `PushT-v1`, the Panda stick, the original task
+reward and success rule, the 100-step horizon, and Neil's
+`pd_joint_delta_pos` controller. The setup pins Neil's ManiSkill revision
+and uses Python 3.11. Run these commands from the repository root.
+
+### Camera behavioral cloning
+
+The policy sees one 128×128 RGB frame, joint positions and velocities,
+and the stick-tip pose. It predicts the seven normalized joint commands
+with an MSE loss. The initial data comes from the released joint-controller
+PPO demonstrations. Replay pairs rendered observations with recorded
+actions, and training holds out whole episodes for validation. This setup
+uses PPO demonstrations as action labels for a supervised policy.
+
+```bash
+bash teachers/setup.sh cu124            # requires uv on PATH
+bash teachers/replay_rgb.sh 20
+.venv/bin/python teachers/camera_bc.py train \
+  data/pusht-joint-physx_cuda-20/trajectory.rgb.pd_joint_delta_pos.physx_cuda.h5 \
+  runs/camera-bc-seed1/best.pt
+.venv/bin/python teachers/camera_bc.py evaluate runs/camera-bc-seed1/best.pt
+```
+
+RGB replay and closed-loop evaluation use CUDA PhysX and require working
+NVIDIA Vulkan rendering. The 20-episode replay is an initial pipeline check.
+Use `bash teachers/setup.sh cpu` to train locally from already rendered data.
+
+### Full-state PPO
+
+This track uses the upstream state PPO runner. A registered Push-T
+subclass adds ManiSkill's serialized simulator state to the normal
+privileged task observations, which already include the block and goal
+poses. The larger input requires a fresh checkpoint. The default pilot
+uses the upstream Push-T recipe of 25 million requested steps, 1,024
+environments and 100 rollout steps per environment. Both tracks log
+success-once and success-at-end.
+
+```bash
+bash teachers/setup.sh cu124
+# GPU smoke run
+.venv/bin/python teachers/state_ppo.py --exp-name state-ppo-smoke \
+  --num-envs 8 --num-eval-envs 2 --num-minibatches 2 --update-epochs 1 \
+  --total-timesteps 1600
+# Full pilot
+.venv/bin/python teachers/state_ppo.py --exp-name full-state-ppo-seed1
+```
+
+The PPO runner uses CUDA PhysX. Compare teachers on the same task,
+controller and evaluation protocol. Camera BC and state PPO differ in
+both training method and observations, so this comparison measures the
+combined effect.
+
+### Camera repair and numerical ICL
+
+The initial camera policy used replayed release data. The repair collects
+new demonstrations from a stable full-state PPO checkpoint, supervises
+the actual bounded actions, and fine-tunes on learner-visited states with
+expert labels. Only RGB and proprioception enter the camera policy. The improved teacher computes the red block's shape
+moments from RGB and uses the current frame plus two recent frames.
+Object pose from the simulator is an auxiliary training target. At
+inference the policy receives RGB and robot proprioception.
+
+The mixed-teacher pilot uses five independent PPO seeds, with a camera BC
+policy distilled from each seed. Related policies stay in the same
+teacher-level split. The numerical learner receives the same privileged
+state vector for both teacher families. Each replication trains one
+12-layer GPT-2 learner with single-action MSE, using balanced BC and PPO
+queries. Evaluation compares 0, 1, 2, 4 and 8 eight-step support snippets
+with same-type wrong context and the same query observations or rollout
+starts. The pilot uses two lineages for training, one for validation and
+two held-out lineages for testing. Camera-teacher competence and
+between-teacher behavior differences determine how to interpret the
+results.
+
+`experiments/run_mixed_pilot.sh` runs the local experiment after the
+seed-1 geometry BC repair and the original PPO run are available. Run artifacts
+and per-seed evaluation JSON go under `runs/mixed-icl/`.
+
+## Variable-goal experiment
+
+The current experiment follows [CODEX_CONTEXT.md](CODEX_CONTEXT.md).
+It uses Jimmy's shared `PushTVarGoal-v1` reset, with variable arm and
+block starts and fixed target orientation. The 31-dimensional teacher
+input includes the goal. The 28-dimensional transformer input omits it,
+and Q4 targets appear only at OOD evaluation.
+
+The local checkout uses `state_rl/{pusht_vargoal.py,run_ppo.py,pusht_state_ppo.py,assets/tip_start_qpos.npz}`
+from Jimmy's commit `c87d8ae` under `.local/vargoal/state_rl/`, and
+Nathan's `state_bc/pusht_state_bc.py` from `ccd37e4` under
+`.local/vargoal/state_bc/`. Both use the pinned ManiSkill setup above.
+
+Run `experiments/run_variable_goal.sh` to train and evaluate a new PPO
+teacher and its distilled BC teacher. Afterward,
+`experiments/run_variable_goal_icl.sh` collects paired teacher rollouts
+and runs three learner seeds. The experiment compares correct, wrong,
+and empty context, with a goal-conditioned BC baseline that estimates
+the goal from the final demonstrated block pose. Logs and results go
+under `runs/variable-goal/`.
+
+### PPO-only numerical ICL
+
+`experiments/run_ppo_only_icl.sh` uses the selected local variable-goal
+PPO checkpoint as the only demonstration source. It uses the numerical
+`PushTVarGoal-v1` observations with the goal hidden. The learner uses
+Nathan's v1 architecture and optimization recipe. The local copy of
+`v1:state_bc/pusht_icl.py` in `.local/ppo-only/` configures PPO as its
+sole teacher for data collection, training, and evaluation.
+
+The full run uses 2,048 Q1–Q3 training goals, 10 PPO rollouts per goal,
+and 100,000 optimizer updates. It evaluates correct, wrong, and empty
+PPO context on distinct Q1–Q3 goals and on Q4. Artifacts are under
+`runs/ppo-only-icl/`.
+
+### Scripted Push-T demonstrations
+
+`experiments/scripted_push_t.py` is an independent, OCBench-inspired
+demonstrator for the shared `PushTVarGoal-v1` task. It plans a contact
+using the T's geometry and goal, lifts and approaches the block, pushes,
+and replans. The default `--motion hermite` uses OCBench-style C1 Hermite
+interpolation over randomized phase waypoints. It caps Catmull–Rom
+tangents, gates descent and contact on measured tip position, and
+replans on stalls. Push-T contact scoring and joint-space IK use the
+Panda stick and the original control rate. The `ocbench` mode preserves
+the earlier Bézier approach and Bowling speed ramp for comparison.
+The `direct` mode follows straight-line waypoints.
+The upstream revision and MIT notice are recorded in
+`experiments/ocbench_motion.py` and `experiments/OCBENCH_LICENSE.txt`. The collector records the executed `pd_joint_delta_pos` commands,
+the 31-field goal-conditioned state, and episode success. Optional RGB
+capture hides the target marker and records proprioception alongside
+images. Describe this data as scripted.
+
+From the repo root, set `PYTHONPATH=.local/vargoal/state_rl:teachers`.
+Run the collector with `--out DATA_DIR`, then use
+`experiments/pack_scripted_bc.py DATA_DIR DATA.npz` to export successful
+episodes in the numerical BC format. Use different collection seeds
+for training and validation. See `runs/scripted-push-t/` for pilot metrics.
+
+For contact-planning diagnostics, `experiments/push_t_lookahead.py`
+restores the robot and block state in a separate CPU-physics simulator,
+tests candidate Hermite pushes, and executes the selected plan in the
+main simulator. It accepts a saved CPU pilot to reproduce the starts and
+keeps the same 100-step execution budget. Add `--distinct-edges` to sample
+at most one candidate per T edge. Use `--recover` to test longer settling
+and resume planning if alignment is lost. The recorded rollouts and per-candidate
+scores are intended for evaluating the planner before scaling collection.
+
+See [OCBench MuJoCo Push-T](experiments/mujoco_push_t/README.md) for the separate MuJoCo teacher setup.

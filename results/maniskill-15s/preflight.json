@@ -1,0 +1,23 @@
+{
+  "state": {
+    "observation": [
+      31
+    ],
+    "horizon_steps": 300,
+    "control_hz": 20
+  },
+  "rgb": {
+    "observation": {
+      "state": [
+        23
+      ],
+      "rgb": [
+        64,
+        64,
+        3
+      ]
+    },
+    "horizon_steps": 300,
+    "control_hz": 20
+  }
+}

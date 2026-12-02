@@ -1,0 +1,78 @@
+"""Select PPO weights on validation goals, then score paired starts at 5s and 15s."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import gymnasium as gym
+import torch
+from mani_skill.utils.wrappers.flatten import FlattenRGBDObservationWrapper
+from pusht_state_ppo import load_actor
+
+from task import ENV_ID, STEPS
+
+
+@torch.inference_mode()
+def evaluate(mode, paths, count, base_seed):
+    env = gym.make(ENV_ID, obs_mode="state" if mode == "state" else "rgb", num_envs=count,
+                   sim_backend="physx_cuda", control_mode="pd_joint_delta_pos")
+    try:
+        if mode == "camera":
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".local/ManiSkill/examples/baselines/ppo"))
+            from ppo_rgb import Agent
+            env = FlattenRGBDObservationWrapper(env, rgb=True, depth=False, state=True)
+            sample, _ = env.reset(seed=base_seed)
+            agent = Agent(env, sample).to(env.unwrapped.device).eval()
+        results = []
+        for path in paths:
+            if mode == "state":
+                policy = load_actor(path, device=env.unwrapped.device).act
+            else:
+                agent.load_state_dict(torch.load(path, map_location=env.unwrapped.device, weights_only=True))
+                policy = agent.get_action
+            quadrants = []
+            for q in range(1, 5):
+                env.unwrapped.goal_quadrants = (q,)
+                obs, _ = env.reset(seed=base_seed + 1000 * q)
+                reached = torch.zeros(count, dtype=torch.bool, device=env.unwrapped.device)
+                row = {"quadrant": q, "episodes": count}
+                for step in range(1, STEPS + 1):
+                    action = policy(obs) if mode == "state" else policy(obs, deterministic=True)
+                    obs, _, _, truncated, info = env.step(action.clamp(-1, 1))
+                    reached |= info["success"]
+                    if step in (100, STEPS):
+                        seconds = step // 20
+                        row[f"reached_{seconds}s"] = int(reached.sum().item())
+                        row[f"finished_{seconds}s"] = int(info["success"].sum().item())
+                assert truncated.all()
+                quadrants.append(row)
+            overall = {k: sum(row[k] for row in quadrants) for k in quadrants[0] if k != "quadrant"}
+            results.append(dict(checkpoint=str(path), overall=overall, quadrants=quadrants))
+            print(path, overall, flush=True)
+        return results
+    finally:
+        env.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("state", "camera"))
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    last = max((p for p in args.directory.glob("block-*") if (p / "complete").exists()),
+               key=lambda path: int(path.name.split("-")[-1]))
+    candidates = sorted(last.glob("ckpt_*.pt"), key=lambda p: int(p.stem.split("_")[-1]))
+    candidates.append(last / "final_ckpt.pt")
+    validation = evaluate(args.mode, candidates, 50, 1001)
+    best = max(reversed(validation), key=lambda result: (result["overall"]["finished_15s"], result["overall"]["reached_15s"]))
+    test, = evaluate(args.mode, [Path(best["checkpoint"])], 100, 5001)
+    report = dict(mode=args.mode, horizon_steps=STEPS, control_hz=20, validation_seed=1001,
+                  test_seed=5001, selected=best["checkpoint"], validation=validation, test=test)
+    target = args.directory / "evaluation.json"
+    pending = target.with_suffix(".tmp")
+    pending.write_text(json.dumps(report, indent=2) + "\n")
+    pending.replace(target)
+
+
+if __name__ == "__main__":
+    main()

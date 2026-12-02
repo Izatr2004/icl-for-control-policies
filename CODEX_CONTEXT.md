@@ -6,7 +6,7 @@
 
 Can a frozen transformer infer an unfamiliar Push-T goal from demonstrations and successfully control the robot, without explicit goal coordinates or test-time weight updates?
 
-Modify ManiSkill `PushT-v1` to vary the target position. Keep target orientation fixed for the initial numerical-observation experiment. Starting positions refer to the robot's pushing tip and the movable T-block within a reachable, valid workspace. The robot base stays fixed.
+Use Jimmy's shared ManiSkill `PushTVarGoal-v1` environment and its existing reset sampler for the numerical experiment. Nathan's Run 4 BC setup targets the same environment. Target orientation and robot base pose stay fixed. Each episode samples a reachable arm pose from the tip-start library and adds joint noise. The movable T starts with a sampled position and yaw.
 
 | Stage | Starting positions | Target positions | Explicit target coordinates |
 |---|---|---|---|
@@ -17,7 +17,9 @@ Modify ManiSkill `PushT-v1` to vary the target position. Keep target orientation
 | In-distribution test | Q1–Q4 | Separate unseen goals in Q1–Q3 | Hidden |
 | Out-of-distribution test | Q1–Q4 | Q4 | Hidden. Demonstrations convey the goal. |
 
-Q4 starts and trajectories that pass through Q4 are allowed during transformer training. The holdout applies to target positions so the experiment isolates generalization to unfamiliar goals. Define the quadrant origin and reachable sampling region in the implementation before collecting data.
+Q4 starts and trajectories that pass through Q4 are allowed during transformer training. The holdout applies to target positions so the experiment isolates generalization to unfamiliar goals. Use the shared environment's quadrant origin and sampling bounds. Match the reset sampler across splits and use the same evaluation seeds across context conditions. The block starts 8–30 cm from the goal, so start observations can carry some information about the goal even when goal coordinates are hidden. Retain the no-context control to measure what the learner can infer from the observation alone.
+
+Shared environment source: `state_rl/pusht_vargoal.py` on `jimmy-state-rl` at commit `c87d8ae3669c10894d765df2d0dd4b61c010e272`.
 
 ## Goal-conditioned teachers
 

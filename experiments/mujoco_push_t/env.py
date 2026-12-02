@@ -9,7 +9,7 @@ from shapely.affinity import rotate, translate
 CENTER = np.array([.44, 0.])
 SIGNS = np.array([[1, 1], [-1, 1], [-1, -1], [1, -1]])
 TARGET_YAW = -np.pi / 3
-HORIZON = 250
+HORIZON = 750  # 15 simulated seconds at 50 Hz.
 T_PARTS = (((0, -.0375), (.10, .025)), ((0, .0625), (.025, .075)))
 SHAPE = box(-.10, -.0625, .10, -.0125).union(box(-.025, -.0125, .025, .1375))
 

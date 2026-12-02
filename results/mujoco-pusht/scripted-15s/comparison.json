@@ -1,0 +1,45 @@
+{
+  "control_hz": 50,
+  "steps": 750,
+  "threshold": 0.9,
+  "matched_prefix_steps": 250,
+  "overall": {
+    "episodes": 200,
+    "reached_5": 153,
+    "finished_5": 139,
+    "reached_15": 191,
+    "finished_15": 191
+  },
+  "quadrants": {
+    "1": {
+      "episodes": 50,
+      "reached_5": 39,
+      "finished_5": 38,
+      "reached_15": 49,
+      "finished_15": 49
+    },
+    "2": {
+      "episodes": 50,
+      "reached_5": 33,
+      "finished_5": 27,
+      "reached_15": 47,
+      "finished_15": 47
+    },
+    "3": {
+      "episodes": 50,
+      "reached_5": 40,
+      "finished_5": 36,
+      "reached_15": 48,
+      "finished_15": 48
+    },
+    "4": {
+      "episodes": 50,
+      "reached_5": 41,
+      "finished_5": 38,
+      "reached_15": 47,
+      "finished_15": 47
+    }
+  },
+  "new_finishes": 52,
+  "lost_finishes": 0
+}

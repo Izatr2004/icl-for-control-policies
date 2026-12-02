@@ -1,0 +1,32 @@
+"""Goal-conditioned ManiSkill Push-T for the 15-second teacher experiments."""
+import sapien
+from mani_skill.utils.registration import register_env
+from pusht_vargoal import PushTVarGoalEnv
+
+ENV_ID = "PushTVarGoal15s-v1"
+STEPS = 300
+
+
+@register_env(ENV_ID, max_episode_steps=STEPS)
+class PushTVarGoal15s(PushTVarGoalEnv):
+    def _load_scene(self, options):
+        super()._load_scene(options)
+        if self.obs_mode == "rgb":
+            # Keep the kinematic target pose for rewards and the teacher's goal input.
+            # Remove only its display geometry before the cameras are initialized.
+            for entity in self.goal_tee._objs:
+                body = entity.find_component_by_type(sapien.render.RenderBodyComponent)
+                entity.remove_component(body)
+
+    def _get_obs_extra(self, info):
+        extra = super()._get_obs_extra(info)
+        if self.obs_mode == "rgb":
+            extra["goal_xy"] = self.goal_tee.pose.p[:, :2]
+        return extra
+
+    @property
+    def _default_sensor_configs(self):
+        cameras = super()._default_sensor_configs
+        for camera in cameras:
+            camera.width = camera.height = 64
+        return cameras

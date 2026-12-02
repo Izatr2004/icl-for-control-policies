@@ -1,0 +1,75 @@
+{
+  "selected": "runs/variable-goal-ppo-seed21/ckpt_1751.pt",
+  "val": {
+    "checkpoint": "runs/variable-goal-ppo-seed21/ckpt_1751.pt",
+    "Q1": {
+      "episodes": 100,
+      "seed": 2001,
+      "success_once": 0.9799999594688416,
+      "success_at_end": 0.5699999928474426,
+      "mean_steps_to_first_success": 46.6020393371582
+    },
+    "Q2": {
+      "episodes": 100,
+      "seed": 3001,
+      "success_once": 0.9399999976158142,
+      "success_at_end": 0.5799999833106995,
+      "mean_steps_to_first_success": 45.24467849731445
+    },
+    "Q3": {
+      "episodes": 100,
+      "seed": 4001,
+      "success_once": 0.8899999856948853,
+      "success_at_end": 0.4099999964237213,
+      "mean_steps_to_first_success": 44.808990478515625
+    },
+    "Q4": {
+      "episodes": 100,
+      "seed": 5001,
+      "success_once": 0.9599999785423279,
+      "success_at_end": 0.35999998450279236,
+      "mean_steps_to_first_success": 46.052085876464844
+    },
+    "worst_success_once": 0.8899999856948853,
+    "mean_success_once": 0.9424999803304672,
+    "mean_success_at_end": 0.47999998927116394
+  },
+  "freeze_bar": 0.8,
+  "val_seed": 1001,
+  "episodes_per_quadrant": 100,
+  "test": {
+    "Q1": {
+      "episodes": 100,
+      "seed": 6001,
+      "success_once": 0.9099999666213989,
+      "success_at_end": 0.5199999809265137,
+      "mean_steps_to_first_success": 43.758243560791016
+    },
+    "Q2": {
+      "episodes": 100,
+      "seed": 7001,
+      "success_once": 0.9199999570846558,
+      "success_at_end": 0.699999988079071,
+      "mean_steps_to_first_success": 43.44565200805664
+    },
+    "Q3": {
+      "episodes": 100,
+      "seed": 8001,
+      "success_once": 0.8899999856948853,
+      "success_at_end": 0.4099999964237213,
+      "mean_steps_to_first_success": 45.921348571777344
+    },
+    "Q4": {
+      "episodes": 100,
+      "seed": 9001,
+      "success_once": 0.9099999666213989,
+      "success_at_end": 0.25999999046325684,
+      "mean_steps_to_first_success": 46.901100158691406
+    },
+    "worst_success_once": 0.8899999856948853,
+    "mean_success_once": 0.9074999690055847,
+    "mean_success_at_end": 0.4724999889731407
+  },
+  "test_seed": 5001,
+  "passes_bar": true
+}

@@ -1,0 +1,43 @@
+{
+  "checkpoint": "runs/variable-goal/bc/best.pt",
+  "env_id": "PushTVarGoal-v1",
+  "episodes_per_quadrant": 100,
+  "base_seed": 5001,
+  "Q1": {
+    "episodes": 100,
+    "seed": 6001,
+    "noise_std": 0.0,
+    "success_once": 0.9199999570846558,
+    "success_at_end": 0.4899999797344208,
+    "mean_steps_to_first_success": 47.2717399597168
+  },
+  "Q2": {
+    "episodes": 100,
+    "seed": 7001,
+    "noise_std": 0.0,
+    "success_once": 0.949999988079071,
+    "success_at_end": 0.5899999737739563,
+    "mean_steps_to_first_success": 47.178951263427734
+  },
+  "Q3": {
+    "episodes": 100,
+    "seed": 8001,
+    "noise_std": 0.0,
+    "success_once": 0.9099999666213989,
+    "success_at_end": 0.5799999833106995,
+    "mean_steps_to_first_success": 50.758243560791016
+  },
+  "Q4": {
+    "episodes": 100,
+    "seed": 9001,
+    "noise_std": 0.0,
+    "success_once": 0.9300000071525574,
+    "success_at_end": 0.550000011920929,
+    "mean_steps_to_first_success": 47.35483932495117
+  },
+  "worst_success_once": 0.9099999666213989,
+  "mean_success_once": 0.9274999797344208,
+  "mean_success_at_end": 0.5524999871850014,
+  "freeze_bar": 0.8,
+  "passes_bar": true
+}

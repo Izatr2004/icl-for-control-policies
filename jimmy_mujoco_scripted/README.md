@@ -32,3 +32,21 @@ Tried and not kept: faster approach, harder pushes, starting pushes before the a
 
 `feval.py MODULE:CLASS HORIZON SEED...` evaluates 25 episodes per quadrant per seed with the same seeds as `collect.py`
 (needs Izat's `experiments/mujoco_push_t` on the path).
+
+## Recommended setting: the two switches that generalize
+
+```python
+class LowStall(FeedbackPushT):
+    LOW_ROUTE, STALL_STEPS = True, 9
+```
+
+Izat's reserved seeds 116401, 198701 (200 episodes, never used for tuning), success-once / at-end:
+
+| | Izat's controller | LowStall | Fast (all four switches) | Fast for 5 s, then Izat's |
+|---|---|---|---|---|
+| 5 s | 76.5% / 69.5% | 81.5% / **75.5%** | 82.5% / 75% | same as Fast |
+| 15 s | 95.5% / **95.5%** | 95% / 94.5% | 94% / 93% | 94% / 93% |
+
+At 15 s, LowStall vs Izat's on the same episodes: Izat's controller alone succeeds on 3, LowStall alone on 1, so the
+two are equal within noise. LowStall keeps the 5 s gain without giving up 15 s. The coast and NEAR switches help only
+on the tuning seeds and cost a little at 15 s, so they are off in the recommended setting.

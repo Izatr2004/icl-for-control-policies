@@ -130,6 +130,8 @@ class FeedbackPushT(Primitive):
     LOW_ROUTE, CLEAR, LIFT_Z, TRAVEL_Z = False, .012, .087, .064
     MIN_DUR, APPROACH_V, PUSH_GAIN, PUSH_MAX = .065, 1.6, .65, .041
     TRAVEL_TOL, LOWER_TOL, STALL_STEPS = .019, .007, 12
+    COAST_GATE, COAST_THRESH, COAST_LEAD = .65, .925, 2.7
+    NEAR = .024
     def __init__(self, env, seed):
         super().__init__(env)
         rng = np.random.default_rng(seed)
@@ -167,7 +169,7 @@ class FeedbackPushT(Primitive):
 
     def _choose_plan(self, xy, yaw, frame, tip):
         model, goal = self.model, self._env.goal_xy
-        if np.hypot(np.linalg.norm(goal - xy), model.yaw_scale * wrap(TARGET_YAW - yaw)) < .024:
+        if np.hypot(np.linalg.norm(goal - xy), model.yaw_scale * wrap(TARGET_YAW - yaw)) < self.NEAR:
             self.subgoal, self.subyaw = goal, TARGET_YAW
             _, score, _ = self._contact_scores(xy, yaw, frame, tip)
             self.contact = score.argmin()
@@ -198,14 +200,14 @@ class FeedbackPushT(Primitive):
         return self._env.joint_position_action(target if self._done else waypoint, self.wrist_yaw, .8)
 
     def _coasting_into_goal(self, xy, yaw):
-        if self.previous_pose is None or self.stage != "push" or self._env.overlap <= .65:
+        if self.previous_pose is None or self.stage != "push" or self._env.overlap <= self.COAST_GATE:
             return False
         delta = xy - self.previous_pose[:2]
         turn = wrap(yaw - self.previous_pose[2])
         if np.hypot(np.linalg.norm(delta), .08 * turn) <= .0004:
             return False
-        projected = footprint(xy + 2.7 * delta, yaw + 2.7 * turn)
-        return projected.intersection(self._env.goal_shape).area / SHAPE.area > .925
+        projected = footprint(xy + self.COAST_LEAD * delta, yaw + self.COAST_LEAD * turn)
+        return projected.intersection(self._env.goal_shape).area / SHAPE.area > self.COAST_THRESH
 
     def _push(self, xy, yaw, frame, tip, point, direction, length):
         if self.phase_steps == 0 or self.previous_push_pose is None:

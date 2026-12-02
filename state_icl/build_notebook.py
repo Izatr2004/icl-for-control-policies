@@ -13,13 +13,21 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 ROOT = Path(__file__).resolve().parents[1]
 import argparse
 ap = argparse.ArgumentParser()
-ap.add_argument("--bc", default=None, help="Nathan's bc_teacher.pt to embed (adds BC demos and prompts)")
+ap.add_argument("--bc", default=None, help="Nathan's BC teacher (adds BC demos and prompts); read from the Kaggle input")
+ap.add_argument("--steps", type=int, default=50_000)
+ap.add_argument("--warmup", type=int, default=0, help="Nathan's recipe: 1000")
+ap.add_argument("--lr-min-frac", type=float, default=1.0, help="cosine floor as a fraction of lr; 1.0 = constant; Nathan's: 0.1")
+ap.add_argument("--name", default="Train_PushT_ICL_TwoSeed", help="notebook file name (without .ipynb)")
+ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1], help="learner seeds, one per GPU")
+ap.add_argument("--extras", action="store_true",
+                help="use the last GPU for the goal-estimate baseline, then the goal-seeing ceiling (100k steps)")
 CLI = ap.parse_args()
-OUT = ROOT / "notebooks" / "Train_PushT_ICL_TwoSeed.ipynb"
+OUT = ROOT / "notebooks" / f"{CLI.name}.ipynb"
 FILES = {"state_rl/pusht_vargoal.py": ROOT / "state_rl/pusht_vargoal.py",
          "state_rl/pusht_state_ppo.py": ROOT / "state_rl/pusht_state_ppo.py",
          "state_icl/pusht_icl.py": ROOT / "state_icl/pusht_icl.py",
-         "state_icl/bc_teacher.py": ROOT / "state_icl/bc_teacher.py"}
+         "state_icl/bc_teacher.py": ROOT / "state_icl/bc_teacher.py",
+         "state_icl/goal_baseline.py": ROOT / "state_icl/goal_baseline.py"}
 TEACHER = ROOT / "state_rl/teachers/ppo_vargoal_seed1_50M.pt"
 
 
@@ -33,16 +41,22 @@ def actor_only_bytes(path):
     return buf.getvalue()
 
 
-BLOBS = {"state_rl/assets/tip_start_qpos.npz": (ROOT / "state_rl/assets/tip_start_qpos.npz").read_bytes(),
-         "state_rl/teachers/ppo_vargoal_seed1_50M_actor.pt": actor_only_bytes(TEACHER)}
+# Teachers come from a Kaggle dataset attached as input (embedding both exceeds Kaggle's 1 MB import cap);
+# the notebook finds them by file name and checks their SHA-256.
+BLOBS = {"state_rl/assets/tip_start_qpos.npz": (ROOT / "state_rl/assets/tip_start_qpos.npz").read_bytes()}
 TEACHER_SHA = hashlib.sha256(TEACHER.read_bytes()).hexdigest()
+TEACHER_FILES = {"ppo": (TEACHER.name, TEACHER_SHA)}
 if CLI.bc:
-    BLOBS["state_icl/teachers/bc_teacher.pt"] = Path(CLI.bc).read_bytes()
-TEACHER_NAMES = ["ppo"] + (["bc"] if CLI.bc else [])
+    TEACHER_FILES["bc"] = (Path(CLI.bc).name, hashlib.sha256(Path(CLI.bc).read_bytes()).hexdigest())
+TEACHER_NAMES = list(TEACHER_FILES)
 
 cells = []
 md = lambda s: cells.append(new_markdown_cell(s.strip().replace("__TSHA__", TEACHER_SHA[:16])))  # noqa: E731
-code = lambda s: cells.append(new_code_cell(s.strip().replace("{TEACHER_NAMES_LITERAL}", repr(TEACHER_NAMES))))  # noqa: E731
+code = lambda s: cells.append(new_code_cell(s.strip().replace("{TEACHER_NAMES_LITERAL}", repr(TEACHER_NAMES))
+                                                  .replace("{TEACHER_FILES_LITERAL}", repr(TEACHER_FILES))
+                                                  .replace("{STEPS}", f"{CLI.steps:_}").replace("{WARMUP}", str(CLI.warmup))
+                                                  .replace("{LRMIN}", str(CLI.lr_min_frac)).replace("{NAME}", CLI.name)
+                                                  .replace("{SEEDS}", repr(CLI.seeds)).replace("{EXTRAS}", str(CLI.extras))))  # noqa: E731
 
 md("""
 # Push-T in-context goal inference: two learner seeds in parallel (Jimmy)
@@ -61,9 +75,11 @@ and on Q4 goals (`CODEX_CONTEXT.md`). Teachers in this notebook: **__TEACHERS__*
 | Selection | lowest val action MSE with correct demos (k = 1–8, averaged over teachers) |
 | Evaluation | per teacher: correct-goal / wrong-goal / no demos and the teacher itself (true goal); 4 starts per goal, identical across conditions |
 
-The PPO teacher is embedded as its actor (`state_rl/teachers/ppo_vargoal_seed1_50M.pt`, sha256 __TSHA__): Kaggle caps imports at 1 MB.
+**Teachers** come from an attached Kaggle dataset holding `ppo_vargoal_seed1_50M.pt` (sha256 __TSHA__) and, if used,
+Nathan's `bc_vargoal_run4.pt`; the notebook checks the hashes.
 
-**Kaggle:** Settings → Accelerator → **GPU T4 x2**, Internet on. Save Version → **Save & Run All (Commit)**.
+**Kaggle:** Add Input → the teachers dataset; Settings → Accelerator → **GPU T4 x2**, Internet on.
+Save Version → **Save & Run All (Commit)**.
 """.replace("__TEACHERS__", " + ".join(TEACHER_NAMES)))
 
 code("""
@@ -74,15 +90,16 @@ MANISKILL_COMMIT = "a4a4f9272ad64b1564035874b605ceb687b63ed8"
 BASE = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("/content")
 MS_ROOT = Path("/tmp/ManiSkill")
 WORK = Path("/tmp/pusht_icl"); WORK.mkdir(parents=True, exist_ok=True)
-SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_icl_two_seed"
+SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + "{NAME}".lower()
 OUTPUT_ROOT = BASE / "state_icl" / SESSION
 OUTPUT_ROOT.mkdir(parents=True, exist_ok=False)
 LOG = OUTPUT_ROOT / "notebook.log"
 
 TEACHERS = {TEACHER_NAMES_LITERAL}
-SEEDS = [0, 1]             # one per GPU
-TRAIN_STEPS = 50_000
-WARMUP, LR_MIN_FRAC = 0, 1.0   # constant lr; Nathan's schedule is WARMUP=1000, LR_MIN_FRAC=0.1
+SEEDS = {SEEDS}             # one per GPU
+EXTRAS = {EXTRAS}          # last GPU: goal-estimate baseline, then the goal-seeing ceiling
+TRAIN_STEPS = {STEPS}
+WARMUP, LR_MIN_FRAC = {WARMUP}, {LRMIN}   # WARMUP=1000, LR_MIN_FRAC=0.1 is Nathan's schedule; 0, 1.0 is constant lr
 MAX_MINUTES = 600          # stop training early if it is slower than expected (Kaggle limit: 12 h)
 EVAL_EVERY = 2000
 subprocess.run(["nvidia-smi"], check=True)
@@ -179,9 +196,14 @@ for rel, sha, b64 in BLOBS:
     (SRC / rel).write_bytes(data)
 shutil.copytree(SRC, OUTPUT_ROOT / "code", dirs_exist_ok=True)
 ICL = SRC / "state_icl/pusht_icl.py"
-SPECS = {"ppo": f"ppo=ppo:{SRC / 'state_rl/teachers/ppo_vargoal_seed1_50M_actor.pt'}",
-         "bc": f"bc=bc:{SRC / 'state_icl/teachers/bc_teacher.pt'}"}
-TEACHER_SPECS = [SPECS[t] for t in TEACHERS]
+TEACHER_FILES = {TEACHER_FILES_LITERAL}       # name -> (file name, sha256)
+TEACHER_SPECS = []
+for t, (fname, sha) in TEACHER_FILES.items():
+    found = sorted(Path("/kaggle/input").glob(f"**/{fname}"))
+    assert found, f"{fname} not found: attach the teachers dataset (Add Input)"
+    assert hashlib.sha256(found[0].read_bytes()).hexdigest() == sha, f"{fname}: wrong file (hash)"
+    TEACHER_SPECS.append(f"{t}={t}:{found[0]}")
+print(TEACHER_SPECS)
 run([PY, ICL, "--help"])
 """)
 
@@ -219,10 +241,25 @@ for f in sorted(DATA.glob("*.json")):
 md("## 5. Train two seeds at once (one per T4)")
 code("""
 RUNS = {seed: OUTPUT_ROOT / f"run_seed{seed}" for seed in SEEDS}
-run_parallel({f"train_seed{seed}": ([PY, ICL, "train", "--data", DATA, "--teachers", *TEACHERS, "--out", RUNS[seed],
-                                     "--steps", TRAIN_STEPS, "--eval-every", EVAL_EVERY, "--warmup", WARMUP,
-                                     "--lr-min-frac", LR_MIN_FRAC, "--max-minutes", MAX_MINUTES, "--seed", seed], gpu)
-              for gpu, seed in enumerate(SEEDS)})
+jobs = {f"train_seed{seed}": ([PY, ICL, "train", "--data", DATA, "--teachers", *TEACHERS, "--out", RUNS[seed],
+                               "--steps", TRAIN_STEPS, "--eval-every", EVAL_EVERY, "--warmup", WARMUP,
+                               "--lr-min-frac", LR_MIN_FRAC, "--max-minutes", MAX_MINUTES, "--seed", seed], gpu)
+        for gpu, seed in enumerate(SEEDS)}
+if EXTRAS:
+    # Goal-estimate baseline: goal = mean final T position of the k context demos, fed to the teacher.
+    # Goal-seeing ceiling: the same transformer with the goal in its input, no demos (k = 0), same schedule;
+    # tests whether the Q4 holding gap comes from in-context inference or from imitation itself.
+    CEIL = OUTPUT_ROOT / "ceiling_goal_seeing"
+    BASE_OUT = OUTPUT_ROOT / "goal_baseline"
+    steps = [[PY, SRC / "state_icl/goal_baseline.py", "--teacher", TEACHER_SPECS[0], "--data", DATA, "--out", BASE_OUT],
+             ["env", "PUSHT_ICL_KEEP_GOAL=1", PY, ICL, "train", "--data", DATA, "--teachers", TEACHERS[0], "--out", CEIL,
+              "--steps", TRAIN_STEPS, "--eval-every", EVAL_EVERY, "--warmup", WARMUP, "--lr-min-frac", LR_MIN_FRAC,
+              "--ks", 0, "--select-ks", 0, "--max-minutes", MAX_MINUTES, "--seed", 0],
+             ["env", "PUSHT_ICL_KEEP_GOAL=1", PY, ICL, "eval", "--learner", CEIL / "best.pt", "--teachers",
+              TEACHER_SPECS[0], "--data", DATA, "--out", CEIL / "eval", "--ks", 0]]
+    chain = " && ".join(shlex.join(map(str, c)) for c in steps)
+    jobs["extras"] = (["bash", "-c", chain], len(SEEDS))
+run_parallel(jobs)
 """)
 
 md("## 6. Frozen evaluation of both seeds (one per T4)")

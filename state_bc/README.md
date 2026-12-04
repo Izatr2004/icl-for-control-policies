@@ -1415,3 +1415,137 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - resuming that shard stops immediately
   - **To do:** delete `mppi_demos/shard0` on Drive (bad data, with 16 per batch locked in), then rerun. Expect about 4.7 h per
     shard on an L4.
+- **2026-11-30: MPPI shard 0 finished** (L4, 8 episodes per batch, 1,088 episodes in about 4.9 h; 16.2 s per episode).
+  The fix worked: the health check never tripped, and the noise-free results match pilot 3.
+
+  | episodes | action noise | success at end | median of batch-median final error |
+  |---|---|---|---|
+  | 64 validation | 0 | 55% | 0.4 cm |
+  | 256 training | 0 | 39% | 0.8 cm |
+  | 256 training | 0.1 | 20% | 1.9 cm |
+  | 256 training | 0.2 | 10% | 2.8 cm |
+  | 256 training | 0.3 | 4% | 4.2 cm |
+  | all 1,088 | | 20% (about 220 episodes) | |
+
+  - **Noise-free success:** 42% over 320 episodes, against pilot 3's 47% (within noise).
+  - **The 16-per-batch run's failure was the batch size:** the same code at 8 per batch works.
+  - **Action noise costs a lot of success:** 0.3 drops it to 4%. That is expected: noisy episodes exist for state
+    coverage (DART), and their labels are still the expert's clean action.
+  - **Consequence for filtering:** `mppi_train_near.npz` (within 1 cm and 10°) will keep mostly noise-free episodes and
+    discard most of the off-course states the noise was meant to add. Default to training on all episodes, as run 4 did,
+    and use the near-only set as the comparison.
+  - **Remaining:** shards 1–3, then the merge.
+- **2026-12-02: OCBench task check for a hidden-goal ICL setup** (read from `seohongpark/ocbench`, commit ab6a2c2;
+  nothing run yet). Shard 1 is done; shards 2 and 3 are running.
+  - **Recommended task:** `block-lite-single-task1` (move one block), with a hidden target spot that changes per episode.
+  - **What the code shows:**
+    - The target is a mocap body. Its default is fixed at (0.425, 0, cube size). Success means the block is within
+      4 cm of it, with no orientation check.
+    - The state observation (joints, effector, gripper, block pose) **does not include the target**, so it is already
+      hidden from the policy. In pixel observations the target marker is invisible unless `visualize_info` is set.
+    - The scripted expert, on both CPU and GPU, **reads its goal from each world's mocap position**. Writing a random
+      target there per episode is enough for it to go to that target.
+    - The GPU reset kernel writes one shared `goal_xyzs` to every world. Per-world goals need either a small kernel change
+      (a per-world goal array) or overwriting `mocap_pos` per world after reset, before the controller plans. Resample if
+      the block already starts within 4 cm of its target.
+    - **lite:** 10 Hz control, action scale 5×, 200-step limit (the full version is 50 Hz and 1,250 steps). That fits the
+      transformer's limit of about 252 steps per episode at stride 4.
+    - The expert makes deliberate "mistakes" (`p_mistake=0.1`: it moves the block to a random spot, then recovers).
+      Decide whether context demos should keep them.
+    - Target sampling bounds: x 0.20–0.62, y −0.55 to 0.55. The four quadrants can sit around (0.425, 0).
+  - **Still to check:** the expert's success rate and episode lengths per quadrant with random targets, and whether
+    Izat's PPO learns the task with the target visible to it.
+- **2026-12-02: Review of Izat's `izat/mujoco-push-t` branch** (commits 4ebf6f7 and 68a9e2b; Jimmy's last commit is
+  still c87d8ae / 5f988cb from 11-23/24).
+  - **Izat's scripted Push-T teacher, OCBench-based, in MuJoCo** (UR5e with a stick, 50 Hz, 90% overlap, goals in four
+    quadrants), on 200 fresh starts:
+    - **5 s (250 steps): finishes 139/200 (70%).** By quadrant: 76%, 54%, 72%, 76%.
+    - **15 s (750 steps): finishes 191/200 (96%),** at least 94% in every quadrant.
+    - The waypoint controller it replaced: 13%.
+    - The hidden goal is supported with `PushT(goal_visible=False)`.
+  - **Compared with MPPI:** MPPI gets 42% noise-free at 5 s in ManiSkill; Izat's scripted teacher gets 70% at 5 s. They
+    are in different simulators, but the scripted one is both stronger and cheaper.
+  - **Open issues:**
+    - **No working MuJoCo PPO teacher is committed yet.** The GPU continuation's handoff evaluation scored 0/16.
+    - **At 50 Hz the episodes are too long** for the transformer (about 252 steps maximum): 5 s is 250 steps and 15 s is
+      750. This needs subsampling or a lower control rate.
+  - **Also on the branch:**
+    - ManiSkill 15 s (300-step) state and camera PPO teachers: training, no results yet. 300 steps also exceeds the
+      transformer limit.
+    - PPO-only ICL, seed 0: the PPO teacher finishes 53% (succeeds at some point 92%); the learner with no context
+      succeeds 1.6% of the time.
+- **2026-12-04: Review of Izat's commit 10139d7** (`izat/mujoco-push-t`). The team convention is now **15 s episodes**:
+  300 steps at 20 Hz in ManiSkill, 750 at 50 Hz in MuJoCo.
+
+  | Teacher (15 s unless noted) | Sim | Finished |
+  |---|---|---|
+  | Jimmy's PPO (`ppo_vargoal_seed1_50M`) | ManiSkill | **363/400 (91%)**, also 361/400 at 5 s |
+  | Izat's "branch" PPO continuation | ManiSkill | 209/400 (52%) |
+  | Izat's state PPO from scratch | ManiSkill | 41/400 (10%) |
+  | Izat's camera PPO from scratch | ManiSkill | 0/400 |
+  | Izat's scripted teacher | MuJoCo | 35/40 |
+  | "Contact-selection" PPO (state / camera) | MuJoCo | 36/40 / 32/40 |
+  | Direct-action state PPO | MuJoCo | 0/40 and 0/100 |
+  | BC on scripted demos, state / camera | MuJoCo | **1/100 / 0/100** |
+
+  - **The contact-selection PPO is not an independent RL teacher.** PPO only chooses which face of the T to push; the
+    scripted planner and controller produce the motor commands, and the PPO picked the planner's top face in 123 of 136
+    decisions. Izat's README says to treat it as a separate model-assisted baseline.
+  - **In MuJoCo, nothing that outputs raw joint actions works yet.** Direct PPO gets 0%, and BC distilled from the
+    script gets 1%. That BC used only 100 successful demos per quadrant (400 in total) at 50 Hz over 750 steps.
+  - **Consequence:** ManiSkill still has the only strong direct-action RL teacher (Jimmy's, 91% at 15 s). The MPPI → BC
+    teacher in ManiSkill is untested, and it uses about 10× more demos (4,096 episodes) than Izat's MuJoCo BC.
+  - **Transformer at 15 s in ManiSkill:** 300 steps at stride 4 gives 1,201 tokens for k = 8, over the limit. Stride 5
+    gives 961, which fits.
+- **2026-12-04: Timed Izat's scripted MuJoCo Push-T teacher** (`FeedbackPushT`, branch commit 10139d7; 15 s =
+  750 steps at 50 Hz; state observations only, no RGB, no trace). Measured on this laptop (16 logical CPUs, Windows, CPU
+  MuJoCo 4.0.1), with the same loop as `collect.py`.
+  - **One process:** 1.66 s per episode (8 episodes, 1.3–2.2 s). The script itself takes about 37% of that; the rest is
+    simulation and observation.
+  - **8 processes in parallel:** 2.4–3.1 s per episode each, about **3 episodes/s in total**.
+  - **Success at end in these runs:** 34/40 (85%). Izat's 200-episode benchmark got 96%, so assume about 90% when
+    planning.
+  - **Estimate for about 4,000 training + 250 validation successes (about 4,700 runs):** about 25 min with 8 parallel
+    processes here, about 2.2 h in one process, about 1.3 h on a 2-core Colab CPU runtime (assumes about 2 s per episode
+    per core there).
+- **2026-12-04: Generated scripted MuJoCo Push-T BC data (15 s).**
+  - **Code and settings:** Izat's `experiments/mujoco_push_t/collect.py` (feedback controller, branch commit 10139d7),
+    750 steps at 50 Hz, state observations only. 8 parallel workers on this laptop, about 35 min in total
+    (12:50–13:26 PST).
+  - **Location:** `data/mujoco-pusht/scripted-15s/{train,val}/p0..p7/`, one `.npz` per episode, plus each worker's
+    `manifest.json`, `logs/`, and the launcher `run_collect.sh`. It is not in git (`data/` is in `.git/info/exclude`).
+  - **Contents of each `.npz`:** state [750, 41], proprio [750, 16], action [750, 7], overlap [750], goal [2],
+    success_end, success_once.
+  - **Seeds** (collect.py uses seed + 10000·quadrant + index): train worker k uses 2,000,000 + 100,000·k with 147
+    episodes per quadrant; val worker k uses 3,000,000 + 100,000·k with 9 per quadrant. None overlap Izat's
+    evaluation seeds.
+
+  | split | runs | success at end | Q1 | Q2 | Q3 | Q4 |
+  |---|---|---|---|---|---|---|
+  | train | 4,704 | **4,364 (92.8%)** | 92% | 89% | 95% | 95% |
+  | val | 288 | **275 (95.5%)** | 94% | 93% | 99% | 96% |
+
+  - **Next:** train the BC teacher on the successful episodes, about 11× Izat's 400-demo BC. Izat's `train.py bc`
+    reads collect.py folders. Evaluate at 15 s per quadrant.
+- **2026-12-04: Built the BC notebook for the scripted MuJoCo data.**
+  - **Code:** `state_bc/mujoco_scripted/scripted_bc.py` with three subcommands:
+    - `pack` merges collect.py folders into one file per split.
+    - `train` uses the run 4 recipe: MLP 43 → 256 → 256 → 7, tanh, MSE, Adam 3e-4 cosine, batch 1,024, 200k
+      iterations. It trains on successful episodes only.
+    - `eval` runs Izat's `PushT` at 15 s per quadrant in parallel CPU workers, optionally with Izat's script as a
+      reference on the same starts.
+  - **Notebook:** `notebooks/Train_PushT_MuJoCo_Scripted_BC.ipynb`, built by `state_bc/build_notebook_mujoco_bc.py`. It
+    embeds `scripted_bc.py` and Izat's `env.py` and `scripted.py` (from 10139d7, checked by SHA-256).
+  - **Evaluation:** Izat's four-teacher test starts (seed base 1111000, 25 per quadrant). These are directly comparable
+    to his BC (1/100) and PPO (0/100).
+  - **Packed data:** `data/mujoco-pusht/scripted-15s/packed/scripted15_train.npz` (4,704 episodes, 3.53M
+    transitions, 419 MB) and `scripted15_val.npz` (288 episodes, 25 MB). Upload both to
+    `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`.
+  - **Local checks (CPU):**
+    - Pack, train (2k iterations), BC eval and script eval all run.
+    - The script went 8/8 on 2 starts per quadrant.
+    - Training takes about 10 ms per iteration on this CPU (200k iterations is about 35 min); a GPU should be faster.
+    - All notebook cells parse, and the SHA-256 check passes.
+  - **Risk:** the scripted data has no action noise (run 4 used DART noise, which run 2 found does what DAgger would).
+    If BC drifts off the demonstrated states, collect noisy-execution data next. collect.py would need a noise
+    option, and the labels stay the clean script actions.

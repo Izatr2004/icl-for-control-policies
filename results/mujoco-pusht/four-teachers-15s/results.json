@@ -1,0 +1,55 @@
+{
+  "ppo-state": {
+    "complete": true,
+    "evaluated": [
+      "ppo"
+    ],
+    "selected": {
+      "family": "ppo",
+      "checkpoint": "runs/mujoco-pusht/four-teachers-15s/ppo-state/step-524288.zip",
+      "validation_episodes": 16,
+      "validation_finishes": 0,
+      "test_episodes": 100,
+      "test_reached": 0,
+      "test_finished": 0
+    }
+  },
+  "bc-state": {
+    "complete": true,
+    "evaluated": [
+      "bc",
+      "bc-chunk"
+    ],
+    "selected": {
+      "family": "bc-chunk",
+      "checkpoint": "runs/mujoco-pusht/four-teachers-15s/bc-chunk-state/epoch-10.pt",
+      "validation_episodes": 16,
+      "validation_finishes": 1,
+      "test_episodes": 100,
+      "test_reached": 2,
+      "test_finished": 1
+    }
+  },
+  "ppo-camera": {
+    "complete": false,
+    "evaluated": [],
+    "selected": null,
+    "status": "stopped"
+  },
+  "bc-camera": {
+    "complete": true,
+    "evaluated": [
+      "bc",
+      "bc-chunk"
+    ],
+    "selected": {
+      "family": "bc-chunk",
+      "checkpoint": "runs/mujoco-pusht/four-teachers-15s/bc-chunk-camera/epoch-10.pt",
+      "validation_episodes": 16,
+      "validation_finishes": 0,
+      "test_episodes": 100,
+      "test_reached": 0,
+      "test_finished": 0
+    }
+  }
+}

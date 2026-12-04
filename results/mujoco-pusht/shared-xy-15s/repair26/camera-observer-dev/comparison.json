@@ -1,0 +1,21 @@
+{
+  "base": 98000000,
+  "renderer": "Multisampling, reflections, shadows disabled; RGB camera geometry and 15-second task unchanged.",
+  "selector": "state-metric/selected.pt",
+  "rank_seed": 21,
+  "paired_episodes": 16,
+  "FixedSeedTracker": {
+    "reached": 7,
+    "finished": 6,
+    "median_episode_p90_center_error_mm": 22.620145046305797,
+    "median_episode_p90_yaw_error_deg": 13.971329099741482
+  },
+  "PoseObserverActor": {
+    "reached": 12,
+    "finished": 11,
+    "median_episode_p90_center_error_mm": 3.17903573566184,
+    "median_episode_p90_yaw_error_deg": 1.3962094639082987
+  },
+  "observer_only_finishes": 8,
+  "tracker_only_finishes": 3
+}

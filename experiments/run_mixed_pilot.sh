@@ -6,8 +6,8 @@ export PYTHONPATH=teachers OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THRE
 export PYTHONUNBUFFERED=1 CUDA_DEVICE_ORDER=PCI_BUS_ID
 exec 9>.local/teacher-training.lock
 flock 9
-run=runs/mixed-icl
-data=data/mixed-icl
+run=runs/mixed-icl-15s
+data=data/mixed-icl-15s
 mkdir -p "$run" "$data"
 python=.venv/bin/python
 
@@ -83,25 +83,16 @@ pick_ppo_checkpoint() {
 
 for seed in 1 2 3 4 5; do
     echo "$(date -Is) Teacher lineage $seed"
-    if ((seed == 1)); then
-        expert=runs/icl-full-state-seed1/ckpt_776.pt
-        camera=runs/camera-geometry/best.pt
-        if [[ ! -s "$camera" ]]; then
-            echo "Camera repair did not produce its final checkpoint." >&2
-            exit 1
-        fi
-    else
-        run_name="mixed-ppo-seed$seed"
-        if [[ ! -s "runs/$run_name/final_ckpt.pt" ]]; then
-            idle_gpu "full-state PPO seed $seed"
-            timeout 4h "$python" teachers/state_ppo.py --exp-name "$run_name" --seed "$seed" \
-                --num-envs 256 > "$run/ppo-$seed.log" 2>&1
-        fi
-        iteration=$(pick_ppo_checkpoint "$run/ppo-$seed.log")
-        expert="runs/$run_name/ckpt_$iteration.pt"
-        fit_camera "$seed" "$expert"
-        camera=$(cat "$run/camera-$seed/selected.txt")
+    run_name="mixed-ppo-15s-seed$seed"
+    if [[ ! -s "runs/$run_name/final_ckpt.pt" ]]; then
+        idle_gpu "full-state PPO seed $seed"
+        timeout 4h "$python" teachers/state_ppo.py --exp-name "$run_name" --seed "$seed" \
+            --num-envs 256 > "$run/ppo-$seed.log" 2>&1
     fi
+    iteration=$(pick_ppo_checkpoint "$run/ppo-$seed.log")
+    expert="runs/$run_name/ckpt_$iteration.pt"
+    fit_camera "$seed" "$expert"
+    camera=$(cat "$run/camera-$seed/selected.txt")
     if ((seed <= 2)); then rollout_seed=56001
     elif ((seed == 3)); then rollout_seed=56002
     else rollout_seed=56003

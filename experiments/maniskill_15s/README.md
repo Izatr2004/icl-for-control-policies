@@ -31,7 +31,32 @@ Training seeds start at 21 and advance by one at each block.
 Logs and checkpoints are under `runs/maniskill-15s/{state,camera}/block-*`.
 The paired launcher writes stage transitions to `pipeline.log` when redirected
 there. At completion, each teacher's `evaluation.json` records its selected
-checkpoint and 5-second and 15-second metrics. Selection ranks the last
+checkpoint and 15-second reach and finish metrics. Selection ranks the last
 block's candidates by 15-second finish rate, then reach rate, on 50 validation
 starts per quadrant. The selected weights are scored on 100 separate starts
 per quadrant, with the same reset seeds for both observation modalities.
+
+## Branch comparison
+
+Run `bash experiments/maniskill_15s/run_branch_ppo.sh` from the ICL checkout.
+This separate workflow writes to `runs/maniskill-branch-ppo/` and acquires the
+shared ManiSkill GPU slot for each stage. A restart of the launcher can resume
+training from paired weight and Adam checkpoints.
+
+Both teachers train on Jimmy's randomized 100-step task, with 1,024 parallel
+environments, 100-step rollouts, 32 minibatches, eight epochs and discount 0.99.
+The state policy uses seed 1 and a constant learning rate of 0.0003 for 488
+updates. The camera policy uses seed 2, the original 128×128 image with the
+goal visible, and 24 numerical inputs including the explicit goal position.
+Its schedule approximates Neil's variable-goal continuations: 1,723 updates
+at 0.0001 with resets on success, 130 more at 0.00003, then 175 at 0.00003
+with resets on success disabled. The first camera checkpoint milestone is
+488 updates. Each update represents 102,400 transitions.
+
+The launcher first evaluates Jimmy's frozen GitHub weights as a reference.
+Each new teacher is selected on five-second validation episodes. State
+selection prioritizes the worst quadrant's reach rate; camera selection
+prioritizes overall finish rate. Held-out testing uses 100 fresh starts per
+quadrant and records both reach and finish at steps 100 and 300 of each
+trajectory. The 15-second score therefore measures how well a branch-trained
+teacher keeps working beyond its training horizon.

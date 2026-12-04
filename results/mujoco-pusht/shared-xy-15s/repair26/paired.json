@@ -1,0 +1,220 @@
+{
+  "base_seed": 1801000,
+  "episodes": 100,
+  "decisions_per_episode": 150,
+  "decision_hz": 10,
+  "policies": {
+    "direct": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/direct/test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 0,
+        "finished": 0
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        }
+      }
+    },
+    "uniform": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state/uniform-test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 4,
+        "finished": 3
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 2,
+          "finished": 2
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 2,
+          "finished": 1
+        }
+      }
+    },
+    "learned": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state/test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 76,
+        "finished": 65
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 18,
+          "finished": 17
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 19,
+          "finished": 17
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 22,
+          "finished": 16
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 17,
+          "finished": 15
+        }
+      }
+    },
+    "without_residual": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state/without-pose-residual.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 40,
+        "finished": 35
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 11,
+          "finished": 10
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 8,
+          "finished": 7
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 12,
+          "finished": 9
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 9,
+          "finished": 9
+        }
+      }
+    },
+    "scripted": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/script-test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 97,
+        "finished": 97
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 25,
+          "finished": 25
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 25,
+          "finished": 25
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 23,
+          "finished": 23
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 24
+        }
+      }
+    }
+  },
+  "paired_finishes": {
+    "direct vs uniform": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 3,
+      "neither": 97
+    },
+    "direct vs learned": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 65,
+      "neither": 35
+    },
+    "direct vs without_residual": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 35,
+      "neither": 65
+    },
+    "direct vs scripted": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 97,
+      "neither": 3
+    },
+    "uniform vs learned": {
+      "both": 1,
+      "first_only": 2,
+      "second_only": 64,
+      "neither": 33
+    },
+    "uniform vs without_residual": {
+      "both": 2,
+      "first_only": 1,
+      "second_only": 33,
+      "neither": 64
+    },
+    "uniform vs scripted": {
+      "both": 3,
+      "first_only": 0,
+      "second_only": 94,
+      "neither": 3
+    },
+    "learned vs without_residual": {
+      "both": 25,
+      "first_only": 40,
+      "second_only": 10,
+      "neither": 25
+    },
+    "learned vs scripted": {
+      "both": 64,
+      "first_only": 1,
+      "second_only": 33,
+      "neither": 2
+    },
+    "without_residual vs scripted": {
+      "both": 33,
+      "first_only": 2,
+      "second_only": 64,
+      "neither": 1
+    }
+  }
+}

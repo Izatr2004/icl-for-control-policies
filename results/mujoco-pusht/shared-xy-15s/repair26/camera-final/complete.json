@@ -1,0 +1,9 @@
+{
+  "episodes": 40,
+  "selected": "camera-metric-observer",
+  "actor_class": "PoseObserverActor",
+  "source": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-metric/selected.pt",
+  "source_sha256": "159e750808335294831ff9ee1106e047523647d1cf6c79a67b5042917a07f9e8",
+  "test_base": 101300000,
+  "test_count": 40
+}

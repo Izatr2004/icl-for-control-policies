@@ -1,10 +1,22 @@
 """Goal-conditioned ManiSkill Push-T for the 15-second teacher experiments."""
 import sapien
 from mani_skill.utils.registration import register_env
-from pusht_vargoal import PushTVarGoalEnv
+from pusht_vargoal import EPISODE_STEPS, PushTVarGoalEnv
 
 ENV_ID = "PushTVarGoal15s-v1"
-STEPS = 300
+STEPS = EPISODE_STEPS
+BRANCH_ENV_ID = "PushTVarGoalBranch5s-v1"
+
+
+@register_env(BRANCH_ENV_ID, max_episode_steps=100)
+class PushTBranchGoal(PushTVarGoalEnv):
+    """Jimmy's resets and state, with Neil's RGB camera and explicit goal position."""
+
+    def _get_obs_extra(self, info):
+        extra = super()._get_obs_extra(info)
+        if self.obs_mode == "rgb":
+            extra["goal_pos"] = self.goal_tee.pose.p
+        return extra
 
 
 @register_env(ENV_ID, max_episode_steps=STEPS)

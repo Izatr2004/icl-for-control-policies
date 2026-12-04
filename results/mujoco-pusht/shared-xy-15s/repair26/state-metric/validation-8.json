@@ -1,0 +1,368 @@
+{
+  "episodes": 40,
+  "reached": 37,
+  "finished": 36,
+  "peak": 0.8769731949561781,
+  "rows": [
+    {
+      "seed": 2210000,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9243806196997635,
+      "final": 0.9240881063040047,
+      "decisions": 11
+    },
+    {
+      "seed": 2220000,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9196114875568998,
+      "final": 0.9195979762077352,
+      "decisions": 6
+    },
+    {
+      "seed": 2230000,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9104892171472272,
+      "final": 0.9104892148875942,
+      "decisions": 8
+    },
+    {
+      "seed": 2240000,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9107388729015355,
+      "final": 0.9107388631393821,
+      "decisions": 5
+    },
+    {
+      "seed": 2210001,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.844981690403162,
+      "final": 0.8217392913014263,
+      "decisions": 12
+    },
+    {
+      "seed": 2220001,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9067084233841493,
+      "final": 0.9059253473702851,
+      "decisions": 6
+    },
+    {
+      "seed": 2230001,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9109130486817174,
+      "final": 0.908559997305357,
+      "decisions": 6
+    },
+    {
+      "seed": 2240001,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9183859228337394,
+      "final": 0.9183141488343926,
+      "decisions": 10
+    },
+    {
+      "seed": 2210002,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9053716639867998,
+      "final": 0.9053716603532772,
+      "decisions": 13
+    },
+    {
+      "seed": 2220002,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9108322944621622,
+      "final": 0.9108322868572093,
+      "decisions": 8
+    },
+    {
+      "seed": 2230002,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9070415157985275,
+      "final": 0.9070295074315955,
+      "decisions": 12
+    },
+    {
+      "seed": 2240002,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9077223326004049,
+      "final": 0.9077223293745439,
+      "decisions": 4
+    },
+    {
+      "seed": 2210003,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9150233530913605,
+      "final": 0.9150233530913605,
+      "decisions": 5
+    },
+    {
+      "seed": 2220003,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9423756516373502,
+      "final": 0.9423587467412992,
+      "decisions": 7
+    },
+    {
+      "seed": 2230003,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9020077179945658,
+      "final": 0.9019370657961912,
+      "decisions": 4
+    },
+    {
+      "seed": 2240003,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.925535848730723,
+      "final": 0.9255358374331435,
+      "decisions": 2
+    },
+    {
+      "seed": 2210004,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9300826242514264,
+      "final": 0.9146677523233341,
+      "decisions": 6
+    },
+    {
+      "seed": 2220004,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9044459895202105,
+      "final": 0.904445987483471,
+      "decisions": 9
+    },
+    {
+      "seed": 2230004,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9267938511120454,
+      "final": 0.9266980003315585,
+      "decisions": 6
+    },
+    {
+      "seed": 2240004,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.923701577042037,
+      "final": 0.923551190377367,
+      "decisions": 5
+    },
+    {
+      "seed": 2210005,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9569674450728908,
+      "final": 0.9331653771571959,
+      "decisions": 4
+    },
+    {
+      "seed": 2220005,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9152186166566094,
+      "final": 0.9030095249607362,
+      "decisions": 7
+    },
+    {
+      "seed": 2230005,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9173124890049467,
+      "final": 0.9138131949724017,
+      "decisions": 7
+    },
+    {
+      "seed": 2240005,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9099698912979652,
+      "final": 0.9099698815228418,
+      "decisions": 7
+    },
+    {
+      "seed": 2210006,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9234081501533377,
+      "final": 0.9073674691590847,
+      "decisions": 6
+    },
+    {
+      "seed": 2220006,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9008251083741656,
+      "final": 0.9007130583990662,
+      "decisions": 2
+    },
+    {
+      "seed": 2230006,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9333940433032656,
+      "final": 0.9333940433032656,
+      "decisions": 9
+    },
+    {
+      "seed": 2240006,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0219739236047155,
+      "final": 0.0219739236047155,
+      "decisions": 1
+    },
+    {
+      "seed": 2210007,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9566612235362707,
+      "final": 0.9105661773682407,
+      "decisions": 6
+    },
+    {
+      "seed": 2220007,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9438672923921089,
+      "final": 0.9077337918625176,
+      "decisions": 8
+    },
+    {
+      "seed": 2230007,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9062559420096363,
+      "final": 0.9062559420096363,
+      "decisions": 13
+    },
+    {
+      "seed": 2240007,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9054257011504995,
+      "final": 0.905342066507582,
+      "decisions": 12
+    },
+    {
+      "seed": 2210008,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9224455148927652,
+      "final": 0.9072679708636411,
+      "decisions": 9
+    },
+    {
+      "seed": 2220008,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9624598628667792,
+      "final": 0.9621838685972304,
+      "decisions": 5
+    },
+    {
+      "seed": 2230008,
+      "quadrant": 3,
+      "reached": true,
+      "finished": false,
+      "peak": 0.9111099837969276,
+      "final": 0.0,
+      "decisions": 16
+    },
+    {
+      "seed": 2240008,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9154518424084117,
+      "final": 0.91514048209991,
+      "decisions": 8
+    },
+    {
+      "seed": 2210009,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.918516552142602,
+      "final": 0.9174768361618786,
+      "decisions": 5
+    },
+    {
+      "seed": 2220009,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9471689357869976,
+      "final": 0.9051390887602485,
+      "decisions": 10
+    },
+    {
+      "seed": 2230009,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.149267008528652,
+      "final": 0.14922367878180237,
+      "decisions": 22
+    },
+    {
+      "seed": 2240009,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9140845684317654,
+      "final": 0.9042052277108057,
+      "decisions": 2
+    }
+  ]
+}

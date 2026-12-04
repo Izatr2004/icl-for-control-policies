@@ -1,0 +1,391 @@
+{
+  "validation_seed": 1001,
+  "test_seed": 5001,
+  "selected": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/final_ckpt.pt",
+  "validation": [
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_401.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 371,
+        "finished_5s": 172
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 96,
+          "finished_5s": 42
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 81,
+          "finished_5s": 41
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 96,
+          "finished_5s": 53
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 36
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_411.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 387,
+        "finished_5s": 239
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 58
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 88
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 94,
+          "finished_5s": 61
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 32
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_421.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 388,
+        "finished_5s": 288
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 62
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 86
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 94,
+          "finished_5s": 84
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 56
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_431.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 397,
+        "finished_5s": 265
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 47
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 72
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 79
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 67
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_441.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 393,
+        "finished_5s": 227
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 44
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 56
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 71
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 56
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_451.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 393,
+        "finished_5s": 185
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 40
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 50
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 95,
+          "finished_5s": 60
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 35
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_461.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 397,
+        "finished_5s": 249
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 51
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 56
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 82
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 60
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_471.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 393,
+        "finished_5s": 210
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 48
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 56
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 62
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 44
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/ckpt_481.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 395,
+        "finished_5s": 251
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 49
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 64
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 97,
+          "finished_5s": 78
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 60
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/final_ckpt.pt",
+      "overall": {
+        "episodes": 400,
+        "reached_5s": 397,
+        "finished_5s": 212
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 37
+        },
+        {
+          "quadrant": 2,
+          "episodes": 100,
+          "reached_5s": 100,
+          "finished_5s": 69
+        },
+        {
+          "quadrant": 3,
+          "episodes": 100,
+          "reached_5s": 98,
+          "finished_5s": 54
+        },
+        {
+          "quadrant": 4,
+          "episodes": 100,
+          "reached_5s": 99,
+          "finished_5s": 52
+        }
+      ]
+    }
+  ],
+  "test": {
+    "checkpoint": "runs/maniskill-branch-ppo/state/stage-0/from-0000-try-000/final_ckpt.pt",
+    "overall": {
+      "episodes": 400,
+      "reached_5s": 393,
+      "finished_5s": 208,
+      "reached_15s": 395,
+      "finished_15s": 209
+    },
+    "quadrants": [
+      {
+        "quadrant": 1,
+        "episodes": 100,
+        "reached_5s": 98,
+        "finished_5s": 43,
+        "reached_15s": 99,
+        "finished_15s": 44
+      },
+      {
+        "quadrant": 2,
+        "episodes": 100,
+        "reached_5s": 99,
+        "finished_5s": 59,
+        "reached_15s": 99,
+        "finished_15s": 58
+      },
+      {
+        "quadrant": 3,
+        "episodes": 100,
+        "reached_5s": 100,
+        "finished_5s": 60,
+        "reached_15s": 100,
+        "finished_15s": 59
+      },
+      {
+        "quadrant": 4,
+        "episodes": 100,
+        "reached_5s": 96,
+        "finished_5s": 46,
+        "reached_15s": 97,
+        "finished_15s": 48
+      }
+    ]
+  }
+}

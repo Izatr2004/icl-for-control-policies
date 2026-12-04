@@ -1,4 +1,4 @@
-"""Select PPO weights on validation goals, then score paired starts at 5s and 15s."""
+"""Select PPO weights on validation goals, then score paired starts at the 15-second deadline."""
 import argparse
 import json
 import sys
@@ -13,9 +13,10 @@ from task import ENV_ID, STEPS
 
 
 @torch.inference_mode()
-def evaluate(mode, paths, count, base_seed):
-    env = gym.make(ENV_ID, obs_mode="state" if mode == "state" else "rgb", num_envs=count,
-                   sim_backend="physx_cuda", control_mode="pd_joint_delta_pos")
+def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, score_steps=None):
+    score_steps = score_steps or (horizon,)
+    env = gym.make(env_id, obs_mode="state" if mode == "state" else "rgb", num_envs=count,
+                   max_episode_steps=horizon, sim_backend="physx_cuda", control_mode="pd_joint_delta_pos")
     try:
         if mode == "camera":
             sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".local/ManiSkill/examples/baselines/ppo"))
@@ -36,14 +37,15 @@ def evaluate(mode, paths, count, base_seed):
                 obs, _ = env.reset(seed=base_seed + 1000 * q)
                 reached = torch.zeros(count, dtype=torch.bool, device=env.unwrapped.device)
                 row = {"quadrant": q, "episodes": count}
-                for step in range(1, STEPS + 1):
+                for step in range(1, horizon + 1):
                     action = policy(obs) if mode == "state" else policy(obs, deterministic=True)
                     obs, _, _, truncated, info = env.step(action.clamp(-1, 1))
                     reached |= info["success"]
-                    if step in (100, STEPS):
-                        seconds = step // 20
-                        row[f"reached_{seconds}s"] = int(reached.sum().item())
-                        row[f"finished_{seconds}s"] = int(info["success"].sum().item())
+                    if step in score_steps:
+                        row[f"reached_{step // 20}s"] = int(reached.sum().item())
+                        row[f"finished_{step // 20}s"] = int(info["success"].sum().item())
+                    if step < horizon and truncated.any():
+                        raise RuntimeError(f"Episode timed out early at step {step}")
                 assert truncated.all()
                 quadrants.append(row)
             overall = {k: sum(row[k] for row in quadrants) for k in quadrants[0] if k != "quadrant"}

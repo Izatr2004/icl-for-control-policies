@@ -9,7 +9,9 @@ from shapely.affinity import rotate, translate
 CENTER = np.array([.44, 0.])
 SIGNS = np.array([[1, 1], [-1, 1], [-1, -1], [1, -1]])
 TARGET_YAW = -np.pi / 3
-HORIZON = 750  # 15 simulated seconds at 50 Hz.
+EPISODE_SECONDS = 15
+CONTROL_HZ = 50
+HORIZON = EPISODE_SECONDS * CONTROL_HZ
 T_PARTS = (((0, -.0375), (.10, .025)), ((0, .0625), (.025, .075)))
 SHAPE = box(-.10, -.0625, .10, -.0125).union(box(-.025, -.0125, .025, .1375))
 
@@ -34,7 +36,7 @@ class PushT(ManipulationEnv):
         self._camera_option = mujoco.MjvOption()
         self._camera_option.geomgroup[3] = 0
         self.image_size = image_size
-        super().__init__(control_timestep=.02, physics_timestep=.002, terminate_at_success=False,
+        super().__init__(control_timestep=1 / CONTROL_HZ, physics_timestep=.002, terminate_at_success=False,
                          visualize_info=False, width=image_size, height=image_size)
         self._arm_sampling_bounds = np.array([[.28, -.23, .065], [.59, .23, .13]])
         self._workspace_bounds[0, 2] = .009
@@ -143,9 +145,12 @@ class PushT(ManipulationEnv):
         return self.render(camera="overhead", scene_option=self._camera_option)
 
     def compute_observation(self):
-        state = self.state()
         if self.modality == "state":
+            state = self.state()
             return np.concatenate((state, self.goal_obs())) if self.goal_visible else state
+        return self.camera_observation()
+
+    def camera_observation(self):
         obs = {"rgb": self.camera(), "proprio": self.proprio()}
         if self.goal_visible:
             obs["goal"] = self.goal_obs()
@@ -157,6 +162,11 @@ class PushT(ManipulationEnv):
             self.reset()
         if self.modality == "state":
             return gym.spaces.Box(-np.inf, np.inf, (self.state().size + 2 * self.goal_visible,), np.float32)
+        return self.camera_observation_space()
+
+    def camera_observation_space(self):
+        if self._model is None:
+            self.reset()
         spaces = {"rgb": gym.spaces.Box(0, 255, (self.image_size, self.image_size, 3), np.uint8),
                   "proprio": gym.spaces.Box(-np.inf, np.inf, (self.proprio().size,), np.float32)}
         if self.goal_visible:

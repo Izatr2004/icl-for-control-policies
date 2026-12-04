@@ -21,7 +21,19 @@ Q4 starts and trajectories that pass through Q4 are allowed during transformer t
 
 Shared environment source: `state_rl/pusht_vargoal.py` on `jimmy-state-rl` at commit `c87d8ae3669c10894d765df2d0dd4b61c010e272`.
 
+## Episode duration
+
+Allow 15 simulated seconds for training episodes, scripted demonstrations, and closed-loop policy and transformer evaluations. This is 300 steps at 20 Hz or 750 steps at 50 Hz. Report success reached during the episode and success at the deadline. Historical five-second scores retain their original horizon.
+
 ## Goal-conditioned teachers
+
+On Izat's MuJoCo branch, the released state and camera PPO controllers that
+select among planned pushing strokes are model-assisted baselines. PPO
+learns contact selection. A shared geometric planner and feedback controller
+generate the motor commands. The camera controller also uses a separate
+physics model for pose tracking. Use matched actions and observation processing
+for the primary direct-action PPO and scripted-data BC experiment.
+[MuJoCo teacher contracts and results](experiments/mujoco_push_t/repair26/README.md).
 
 Train PPO with randomized starts and targets across Q1–Q4, using numerical robot state, movable block pose, and explicit target coordinates. Collect demonstrations across that workspace and train a numerical BC teacher with the same goal-conditioned input. If BC learns from PPO demonstrations, describe the comparison as PPO and distilled BC. Validate both teachers across all quadrants and freeze them before collecting transformer supervision.
 

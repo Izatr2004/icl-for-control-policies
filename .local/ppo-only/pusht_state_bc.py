@@ -437,6 +437,7 @@ def make_env(num_envs, obs_mode=OBS_MODE, **kwargs):
             raise ImportError("variable_goal_env could not import ManiSkill; the environment is not registered")
     elif ENV_ID == SHARED_ENV_ID:
         import pusht_vargoal  # noqa: F401  (registers PushTVarGoal-v1; Jimmy's state_rl/pusht_vargoal.py)
+    kwargs.setdefault("max_episode_steps", 300)  # 15 simulated seconds at 20 Hz.
     return gym.make(ENV_ID, num_envs=num_envs, obs_mode=obs_mode, control_mode=CONTROL_MODE,
                     sim_backend=SIM_BACKEND, render_mode="rgb_array", **ENV_KWARGS, **kwargs)
 
@@ -457,11 +458,11 @@ def run_ppo(argv):
 
 def episode_length(env):
     """Max episode steps. Vectorized GPU envs leave env.spec.max_episode_steps as None,
-    so use ManiSkill's own lookup (as its PPO baseline does), with PushT-v1's registered 100 as fallback."""
+    so use ManiSkill's own lookup (as its PPO baseline does), with the local 15-second deadline as fallback."""
     from mani_skill.utils import gym_utils
 
     steps = gym_utils.find_max_episode_steps_value(env)
-    return int(steps) if steps is not None else 100
+    return int(steps) if steps is not None else 300
 
 
 def make_vector_env(num_envs, video_dir=None, **kwargs):

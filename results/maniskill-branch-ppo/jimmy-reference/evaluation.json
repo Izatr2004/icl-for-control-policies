@@ -1,0 +1,47 @@
+{
+  "source_commit": "5f988cb20f32dade537cb8f476d727ed19085f05",
+  "test": {
+    "checkpoint": "runs/maniskill-branch-ppo/jimmy-reference/reference.pt",
+    "overall": {
+      "episodes": 400,
+      "reached_5s": 376,
+      "finished_5s": 361,
+      "reached_15s": 378,
+      "finished_15s": 363
+    },
+    "quadrants": [
+      {
+        "quadrant": 1,
+        "episodes": 100,
+        "reached_5s": 96,
+        "finished_5s": 87,
+        "reached_15s": 96,
+        "finished_15s": 85
+      },
+      {
+        "quadrant": 2,
+        "episodes": 100,
+        "reached_5s": 94,
+        "finished_5s": 94,
+        "reached_15s": 95,
+        "finished_15s": 95
+      },
+      {
+        "quadrant": 3,
+        "episodes": 100,
+        "reached_5s": 94,
+        "finished_5s": 89,
+        "reached_15s": 94,
+        "finished_15s": 91
+      },
+      {
+        "quadrant": 4,
+        "episodes": 100,
+        "reached_5s": 92,
+        "finished_5s": 91,
+        "reached_15s": 93,
+        "finished_15s": 92
+      }
+    ]
+  }
+}

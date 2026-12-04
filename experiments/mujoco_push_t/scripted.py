@@ -70,7 +70,7 @@ class PlanarPushModel:
         self.lengths = np.broadcast_to(lengths, x.shape).ravel()
         self.cosine, self.sine = np.cos(turn.ravel()), np.sin(turn.ravel())
 
-    def plan(self, xy, yaw, frame, tip, goal, penalty):
+    def plan(self, xy, yaw, frame, tip, goal, penalty, select_face=None):
         """Choose a first contact and subgoal from one- and two-stroke solutions."""
         angle = wrap(TARGET_YAW - yaw)
         displacement = (goal - xy) @ frame + rotation(angle) @ self.com - self.com
@@ -89,7 +89,19 @@ class PlanarPushModel:
         centers = (self.strokes[:, :2] + self.com) @ frame.T + xy
         cost = np.minimum(one, two) + .035 * penalty[self.contacts]
         cost += 3 * (np.maximum(centers[:, 0] - .67, 0) + np.maximum(.19 - centers[:, 0], 0))
-        index = np.argmin(cost)
+        if select_face is None:
+            index = np.argmin(cost)
+        else:
+            faces = self.face[self.contacts]
+            indices = np.array([np.argmin(np.where(faces == i, cost, np.inf)) for i in range(len(EDGES))])
+            direct = one[indices] <= two[indices]
+            mismatch = np.where(direct, np.linalg.norm(remaining[indices], axis=1), gap[indices])
+            travel = np.where(direct, self.lengths[indices], self.lengths[indices]+self.lengths[second[indices]])
+            transit = np.where(direct, approach[indices], approach[indices]+transfer[indices])
+            features = np.column_stack([mismatch, travel, transit, penalty[self.contacts[indices]],
+                                        ~direct, np.maximum(centers[indices, 0]-.67, 0)
+                                        + np.maximum(.19-centers[indices, 0], 0)])
+            index = indices[select_face(features, cost[indices])]
         contact = self.contacts[index]
         if one[index] <= cost[index] + .001:
             return contact, goal, TARGET_YAW
@@ -190,7 +202,7 @@ class FeedbackPushT(Primitive):
             self._gates = []
             self._plan_time = .10  # Lead compensates arm tracking lag.
         waypoint = self.current_plan_action(info)[:3]
-        return self._env.joint_position_action(target if self._done else waypoint, self.wrist_yaw, .8)
+        return target if self._done else waypoint
 
     def _coasting_into_goal(self, xy, yaw):
         if self.previous_pose is None or self.stage != "push" or self._env.overlap <= .65:
@@ -223,9 +235,12 @@ class FeedbackPushT(Primitive):
                 self.side_bias = np.clip(.76 * self.side_bias + .24 * correction, -.014, .014)
             target += self.side_bias * tangent - 2 * (delta - along * push)
         target += self.tracking_bias - 1.5 * (delta + turn * perpendicular(point - xy))
-        return self._env.joint_position_action(np.r_[target, self.height], self.wrist_yaw, .8)
+        return np.r_[target, self.height]
 
     def act(self, obs, info):
+        return self._env.joint_position_action(self.waypoint(info), self.wrist_yaw, .8)
+
+    def waypoint(self, info):
         env, model = self._env, self.model
         xy, yaw = env.block_pose
         frame, tip = rotation(yaw), env.tip
@@ -239,7 +254,7 @@ class FeedbackPushT(Primitive):
                 self.withdraw_position = np.r_[tip[:2] - .012 * self.push_direction, .075]
             self.stage = "withdraw"
             self.settle_steps = max(0, self.settle_steps - 1)
-            return env.joint_position_action(self.withdraw_position, self.wrist_yaw, .8)
+            return self.withdraw_position
         if self.stage == "withdraw":
             self.stage = "pick"
             self.withdraw_position = None

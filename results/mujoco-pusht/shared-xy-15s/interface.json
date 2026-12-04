@@ -1,0 +1,9 @@
+{
+  "selected": "lift",
+  "decision_hz": 10,
+  "horizon": 150,
+  "calibration": {
+    "fixed": 1,
+    "lift": 20
+  }
+}

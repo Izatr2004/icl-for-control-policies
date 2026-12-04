@@ -124,7 +124,7 @@ The observation concatenates six joint positions, six velocities, TCP
 position and quaternion, goal XYZ, and T position and quaternion (29
 floats). Six normalized actions command relative joint targets over
 ±0.1 rad. The gripper holds a fixed setpoint. Control runs at 20 Hz and
-MuJoCo physics at 100 Hz. The 100-step episode lasts five seconds.
+MuJoCo physics at 100 Hz. An episode lasts 300 control steps (15 seconds).
 
 The workspace translates the ManiSkill x coordinates by 0.596 m. A
 600-pose UR5e IK library supplies table-height starts. As in the reference,
@@ -139,12 +139,11 @@ The SB3 trainer batches 256 independent simulation states in one CPU
 process. It collects 100 steps per state, uses 32 minibatches and eight
 epochs, and trains separate three-layer, 256-unit tanh actor and critic
 networks. The 1,953 updates yield 49,996,800 transitions, matching the
-reference runner's integer update budget. Success resets individual
-training slots with value bootstrapping. Evaluation runs all 100 steps.
+reference runner's integer update budget. Training and evaluation both run to the 300-step deadline after a successful push.
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MUJOCO_GL=egl
-out=runs/mujoco-pusht/maniskill-port-seed21
+out=runs/mujoco-pusht/maniskill-port-15s-seed21
 nice -n 15 "$py" "$src/maniskill_port.py" train "$out"
 nice -n 15 "$py" "$src/maniskill_port.py" select "$out"
 ```
@@ -169,9 +168,9 @@ On Clifford the isolated setup uses mujoco-warp 4.0.1, NVIDIA Warp
 and a single idle GPU selected, run:
 
 ```bash
-out=runs/mujoco-pusht/warp-port
+out=runs/mujoco-pusht/warp-port-15s
 "$py" "$src/warp_ppo.py" probe "$out"
-"$py" "$src/warp_ppo.py" train "$out" --checkpoint runs/mujoco-pusht/maniskill-port-seed21/latest.zip
+"$py" "$src/warp_ppo.py" train "$out" --checkpoint runs/mujoco-pusht/maniskill-port-15s-seed21/latest.zip
 "$py" "$src/warp_ppo.py" select "$out"
 ```
 
@@ -179,3 +178,99 @@ The probe compares a seeded GPU reset and a zero-action step with CPU
 MuJoCo. The final validation and test rollouts use the CPU evaluator
 for comparability with the baseline. The training log reports throughput
 including PPO updates after each checkpoint.
+
+## Shared Cartesian control and script-only ICL
+
+The matched script and PPO comparison lives in `shared_xy/`. One decision
+sets an absolute planar tip target for five 50 Hz control ticks. The gripper
+and wrist yaw are fixed. Calibration compares a fixed 18 mm push height with
+an additional 80 mm lift selectable by either policy. Each test runs 150
+decisions (15 s). Selection uses 20 paired calibration starts. The independent
+100-start test has 25 starts per quadrant and uses identical seeds for script,
+state PPO and camera PPO. Reports count stick contact, movement over 2 cm,
+90% overlap reached, and 90% overlap at the deadline.
+
+Run from the ICL checkout:
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export MUJOCO_GL=glfw PYTHONPATH=experiments/mujoco_push_t:experiments/mujoco_push_t/paired15
+py=.local/mujoco-oc/venv/bin/python
+src=experiments/mujoco_push_t/shared_xy
+nice -n 15 "$py" "$src/benchmark.py" select
+nice -n 15 "$py" "$src/benchmark.py" test
+bash "$src/run_ppo.sh"
+```
+
+PPO uses only rewards and resets on training success. Its starting settings
+are learning rate 0.0003, 32 minibatches and eight epochs. Discount is
+0.9801 per 10 Hz decision, equivalent to 0.99 at 20 Hz. State training uses
+16 serially batched worlds on one low-priority CPU worker. Every evaluation
+runs to the deadline. Camera PPO runs independently with four worlds, rendering one RGB frame
+per 10 Hz decision. It uses an idle reserved GPU for rendering when available
+and one low-priority CPU worker with software rendering otherwise. Each teacher
+qualifies for early held-out evaluation at 28/40 validation finishes and
+at least 32/40 starts each with contact and movement. Each modality has a ceiling of 50M decisions and saves resumable
+checkpoints under `runs/mujoco-pusht/shared-xy-15s/`.
+
+The progress-reward PPO comparison starts with
+`bash experiments/mujoco_push_t/shared_xy/run_progress.sh`. It trains a fresh
+state policy with the same seed, actions and PPO settings as the baseline. Each
+decision earns the change in `-6 * distance_m + 0.5 * cos(yaw_error) + 2 * overlap`.
+A decision ending at 90% overlap earns another 0.25, with an extra 5 at the
+15-second deadline. The deadline ends the episode even if success occurred earlier.
+The reward check scores parking, a frozen baseline PPO and the script on eight
+paired starts. Only PPO rollouts enter training. Matched-step validation comparisons
+and checkpoints live under `shared-xy-15s/progress-reward/`. Camera training with
+this reward starts after state meets the existing finish, contact and movement
+thresholds on two disjoint sets of 40 validation starts. Both camera variants
+share the same renderer reservation and scheduler lock.
+
+The state-only approach pilot adds 0.08 reward for each new centimeter of
+clearance the stick closes before first contact with the T. Re-approaching
+the same distance earns no extra credit. At contact, the remaining clearance
+counts as closed, and approach credit ends for that episode. The placement
+and deadline rewards continue throughout all 150 decisions. Run from the
+same checkout and Python environment with
+`nice -n 15 "$py" "$src/ppo.py" state --reward approach` using the CPU
+thread limits above. The pilot stops after 80,000 decisions and writes the
+matched comparison with both prior rewards under
+`runs/mujoco-pusht/shared-xy-15s/approach-reward/state/`.
+
+The state PPO one-push curriculum starts with the T aligned at the target yaw,
+4–5 cm from its randomized goal, and the pusher behind it. Run
+`nice -n 15 "$py" "$src/one_push.py"` with the same one-thread CPU environment.
+The straight-push controller is evaluated separately and supplies no training
+data. PPO uses the progress and deadline reward throughout. Each 80,000 decisions
+the same checkpoint plays 40 stage starts and 40 standard randomized starts.
+Advancement requires 32 finishes on the stage set and another 32 on a fresh
+40-start set. Subsequent stages vary the pusher start, T yaw, displacement
+direction, and finally the ordinary full-distance reset. Each stage gets up
+to five training blocks by default. Results and resumable policies live under
+`shared-xy-15s/one-push-ppo/`.
+
+The independent transformer uses the original seven-command, 50 Hz feedback
+script. One CPU collector takes saved successful demonstrations from
+`four-teachers-15s/data` and generates two new successful episodes from
+different starts at the same goal. It writes three-episode groups to
+`runs/mujoco-pusht/script-icl-15s/data/`. Launch the collector and learner
+in separate shells:
+
+```bash
+# With py, src and environment variables from above
+nice -n 15 "$py" "$src/icl_data.py"
+# From the repo root in the other shell
+bash experiments/mujoco_push_t/shared_xy/run_icl.sh
+```
+
+The learner samples distinct support and query trajectories. Its 41-number
+input excludes the goal coordinates. Two support demonstrations sampled every
+fourth tick plus the current query use 753 tokens. Full training uses 240
+Q1–Q3 goals, with 24 separate validation goals. Checkpoint selection uses
+correct-context validation action error. Closed-loop tests run four fresh
+starts per goal on 12 unseen Q1–Q3 goals and then 12 Q4 goals. Each uses
+correct, same-quadrant wrong, and empty context on the same starts.
+
+## Repaired state and camera teachers
+
+The [contact-selection PPO experiments](repair26/README.md) include frozen weights, paired evaluation procedures, original direct-action baselines and the camera observation contract. All closed-loop comparisons run to the 15-second deadline.

@@ -15,6 +15,8 @@ The saved course proposal still describes Gym-PushT.
 See [CODEX_CONTEXT.md](CODEX_CONTEXT.md) for the research handoff and a
 starter prompt for new Codex sessions.
 
+New training, demonstration collection, and closed-loop evaluation use a 15-second episode deadline. ManiSkill runs at 20 Hz (300 steps); the native MuJoCo task runs at 50 Hz (750 steps). Results from the original five-second runs are historical.
+
 ## Izat’s current experiments
 
 The [15-second ManiSkill experiment](experiments/maniskill_15s/README.md) trains
@@ -28,10 +30,18 @@ evaluation](results/mujoco-pusht/scripted-15s/comparison.json).
 The [experiment results](results/) also include the earlier camera BC
 evaluations, variable-goal reports, and PPO-only transformer scores.
 
+On 40 matched, randomized MuJoCo starts, the state and camera model-assisted
+PPO teachers finished 36 and 32 episodes, respectively. The fixed script
+finished 35 and the direct-action state PPO finished zero. The model-assisted
+teachers learn which face to push. They share the script's stroke planner
+and execution controller. Treat them as a separate baseline in the
+PPO-versus-BC experiment. [Paired results](results/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired.json)
+and [checkpoint replay instructions](experiments/mujoco_push_t/repair26/README.md).
+
 ## Local teacher pilots
 
 Both tracks use ManiSkill `PushT-v1`, the Panda stick, the original task
-reward and success rule, the 100-step horizon, and Neil's
+reward and success rule, the 300-step horizon, and Neil's
 `pd_joint_delta_pos` controller. The setup pins Neil's ManiSkill revision
 and uses Python 3.11. Run these commands from the repository root.
 
@@ -104,9 +114,8 @@ two held-out lineages for testing. Camera-teacher competence and
 between-teacher behavior differences determine how to interpret the
 results.
 
-`experiments/run_mixed_pilot.sh` runs the local experiment after the
-seed-1 geometry BC repair and the original PPO run are available. Run artifacts
-and per-seed evaluation JSON go under `runs/mixed-icl/`.
+`experiments/run_mixed_pilot.sh` trains the five teacher lineages for the 15-second local experiment. Run artifacts
+and per-seed evaluation JSON go under `runs/mixed-icl-15s/`.
 
 ## Variable-goal experiment
 
@@ -127,7 +136,7 @@ teacher and its distilled BC teacher. Afterward,
 and runs three learner seeds. The experiment compares correct, wrong,
 and empty context, with a goal-conditioned BC baseline that estimates
 the goal from the final demonstrated block pose. Logs and results go
-under `runs/variable-goal/`.
+under `runs/variable-goal-15s/`.
 
 ### PPO-only numerical ICL
 
@@ -141,7 +150,7 @@ sole teacher for data collection, training, and evaluation.
 The full run uses 2,048 Q1–Q3 training goals, 10 PPO rollouts per goal,
 and 100,000 optimizer updates. It evaluates correct, wrong, and empty
 PPO context on distinct Q1–Q3 goals and on Q4. Artifacts are under
-`runs/ppo-only-icl/`.
+`runs/ppo-only-icl-15s/`.
 
 ### Scripted Push-T demonstrations
 
@@ -171,7 +180,7 @@ For contact-planning diagnostics, `experiments/push_t_lookahead.py`
 restores the robot and block state in a separate CPU-physics simulator,
 tests candidate Hermite pushes, and executes the selected plan in the
 main simulator. It accepts a saved CPU pilot to reproduce the starts and
-keeps the same 100-step execution budget. Add `--distinct-edges` to sample
+keeps the same 300-step execution budget. Add `--distinct-edges` to sample
 at most one candidate per T edge. Use `--recover` to test longer settling
 and resume planning if alignment is lost. The recorded rollouts and per-candidate
 scores are intended for evaluating the planner before scaling collection.

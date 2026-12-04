@@ -1,0 +1,49 @@
+{
+  "checkpoint": "one-push-ppo/aligned/latest.zip",
+  "training_steps": 400000,
+  "seed_base": 3860000,
+  "per_quadrant": 2,
+  "episodes": 8,
+  "exploration_std_xy_cm": [
+    11.3226368,
+    15.25312347
+  ],
+  "rows": [
+    {
+      "policy": "learned XYZ",
+      "finishes": 0,
+      "contact": 2,
+      "mean_final_overlap": 0.536
+    },
+    {
+      "policy": "straight XY push height",
+      "finishes": 8,
+      "contact": 8,
+      "mean_final_overlap": 0.977
+    },
+    {
+      "policy": "straight XY learned height",
+      "finishes": 8,
+      "contact": 8,
+      "mean_final_overlap": 0.977
+    },
+    {
+      "policy": "learned XY push height",
+      "finishes": 0,
+      "contact": 2,
+      "mean_final_overlap": 0.536
+    },
+    {
+      "policy": "straight XY with policy-scale noise, push height",
+      "finishes": 0,
+      "contact": 8,
+      "mean_final_overlap": 0.03
+    },
+    {
+      "policy": "straight XY with 0.1 policy-scale noise, push height",
+      "finishes": 0,
+      "contact": 8,
+      "mean_final_overlap": 0.712
+    }
+  ]
+}

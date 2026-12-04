@@ -1,0 +1,118 @@
+{
+  "base_seed": 22200000,
+  "episodes": 100,
+  "decisions_per_episode": 150,
+  "decision_hz": 10,
+  "policies": {
+    "uniform": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state-metric/uniform-test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 6,
+        "finished": 2
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 0,
+          "finished": 0
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 1,
+          "finished": 0
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 2,
+          "finished": 0
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 3,
+          "finished": 2
+        }
+      }
+    },
+    "learned": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state-metric/test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 98,
+        "finished": 98
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 25,
+          "finished": 25
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 24
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 24
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 25,
+          "finished": 25
+        }
+      }
+    },
+    "scripted": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/state-metric/script-test.json",
+      "overall": {
+        "episodes": 100,
+        "reached": 97,
+        "finished": 95
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 25,
+          "reached": 25,
+          "finished": 25
+        },
+        "2": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 24
+        },
+        "3": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 23
+        },
+        "4": {
+          "episodes": 25,
+          "reached": 24,
+          "finished": 23
+        }
+      }
+    }
+  },
+  "paired_finishes": {
+    "uniform vs learned": {
+      "both": 2,
+      "first_only": 0,
+      "second_only": 96,
+      "neither": 2
+    },
+    "uniform vs scripted": {
+      "both": 2,
+      "first_only": 0,
+      "second_only": 93,
+      "neither": 5
+    },
+    "learned vs scripted": {
+      "both": 95,
+      "first_only": 3,
+      "second_only": 0,
+      "neither": 2
+    }
+  }
+}

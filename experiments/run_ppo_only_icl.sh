@@ -3,11 +3,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONUNBUFFERED=1 CUDA_DEVICE_ORDER=PCI_BUS_ID
 export PYTHONPATH=.local/vargoal/state_rl:.local/vargoal/state_bc:teachers
-run=runs/ppo-only-icl
-data=data/ppo-only-icl
+run=runs/ppo-only-icl-15s
+data=data/ppo-only-icl-15s
 python=.venv/bin/python
 trainer=.local/ppo-only/pusht_icl.py
-teacher=$("$python" -c 'import json; print(json.load(open("runs/variable-goal/ppo-selection/selection.json"))["selected"])')
+teacher=$("$python" -c 'import json; print(json.load(open("runs/variable-goal-15s/ppo-selection/selection.json"))["selected"])')
 mkdir -p "$run"
 exec 9>.local/teacher-training.lock
 flock 9

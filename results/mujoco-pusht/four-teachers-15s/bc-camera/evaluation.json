@@ -1,0 +1,1372 @@
+{
+  "selected": "full-best.pt",
+  "validation": [
+    {
+      "checkpoint": "epoch-10.pt",
+      "horizon_steps": 750,
+      "deadline_seconds": 15.0,
+      "episodes": 16,
+      "reached": 0,
+      "finished": 0,
+      "mean_end_overlap": 0.020721046895677164,
+      "rows": [
+        {
+          "seed": 1021000,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.022318167623802638
+        },
+        {
+          "seed": 1021001,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021002,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.008580988228391699
+        },
+        {
+          "seed": 1021003,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031000,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031001,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.044651136319633
+        },
+        {
+          "seed": 1031002,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031003,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.14528460597815238
+        },
+        {
+          "seed": 1041000,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041001,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041002,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041003,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.012965768003650608
+        },
+        {
+          "seed": 1051000,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.09773608417720434
+        },
+        {
+          "seed": 1051001,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051002,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051003,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        }
+      ]
+    },
+    {
+      "checkpoint": "epoch-20.pt",
+      "horizon_steps": 750,
+      "deadline_seconds": 15.0,
+      "episodes": 16,
+      "reached": 0,
+      "finished": 0,
+      "mean_end_overlap": 0.05095463198669735,
+      "rows": [
+        {
+          "seed": 1021000,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021001,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021002,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021003,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031000,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031001,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.29846833586590293
+        },
+        {
+          "seed": 1031002,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031003,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041000,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041001,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041002,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.21311317565155716
+        },
+        {
+          "seed": 1041003,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.002877478416203468
+        },
+        {
+          "seed": 1051000,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.20521722554920993
+        },
+        {
+          "seed": 1051001,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051002,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.09559789630428407
+        },
+        {
+          "seed": 1051003,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        }
+      ]
+    },
+    {
+      "checkpoint": "epoch-30.pt",
+      "horizon_steps": 750,
+      "deadline_seconds": 15.0,
+      "episodes": 16,
+      "reached": 0,
+      "finished": 0,
+      "mean_end_overlap": 0.03435767543512505,
+      "rows": [
+        {
+          "seed": 1021000,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.02231816766108886
+        },
+        {
+          "seed": 1021001,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021002,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021003,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.025220059608919515
+        },
+        {
+          "seed": 1031000,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031001,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0017645297828840084
+        },
+        {
+          "seed": 1031002,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031003,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.11969219850076754
+        },
+        {
+          "seed": 1041000,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.2144224109598727
+        },
+        {
+          "seed": 1041001,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041002,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 5.5564558868122806e-05
+        },
+        {
+          "seed": 1041003,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051000,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.007296332901786923
+        },
+        {
+          "seed": 1051001,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051002,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.15895354298781322
+        },
+        {
+          "seed": 1051003,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        }
+      ]
+    },
+    {
+      "checkpoint": "full-best.pt",
+      "horizon_steps": 750,
+      "deadline_seconds": 15.0,
+      "episodes": 16,
+      "reached": 0,
+      "finished": 0,
+      "mean_end_overlap": 0.09914527540612025,
+      "rows": [
+        {
+          "seed": 1021000,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0005130233193009581
+        },
+        {
+          "seed": 1021001,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1021002,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0968017510482114
+        },
+        {
+          "seed": 1021003,
+          "quadrant": 1,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.028426982067147756
+        },
+        {
+          "seed": 1031000,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1031001,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.23969795369370828
+        },
+        {
+          "seed": 1031002,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.4653406783220791
+        },
+        {
+          "seed": 1031003,
+          "quadrant": 2,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041000,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.14580814734948552
+        },
+        {
+          "seed": 1041001,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041002,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1041003,
+          "quadrant": 3,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.005637243549892401
+        },
+        {
+          "seed": 1051000,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.5862440511633296
+        },
+        {
+          "seed": 1051001,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051002,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.0
+        },
+        {
+          "seed": 1051003,
+          "quadrant": 4,
+          "steps": 750,
+          "reached": false,
+          "finished": false,
+          "overlap": 0.01785457598476905
+        }
+      ]
+    }
+  ],
+  "test": {
+    "checkpoint": "full-best.pt",
+    "horizon_steps": 750,
+    "deadline_seconds": 15.0,
+    "episodes": 100,
+    "reached": 0,
+    "finished": 0,
+    "mean_end_overlap": 0.10303844946411607,
+    "rows": [
+      {
+        "seed": 1121000,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121001,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.03144178092795157
+      },
+      {
+        "seed": 1121002,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.09590212489041132
+      },
+      {
+        "seed": 1121003,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.14637896840684367
+      },
+      {
+        "seed": 1121004,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121005,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.007161824630910269
+      },
+      {
+        "seed": 1121006,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.13152928453767151
+      },
+      {
+        "seed": 1121007,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0014993066138683268
+      },
+      {
+        "seed": 1121008,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.6088577329543374
+      },
+      {
+        "seed": 1121009,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121010,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.035695957976941535
+      },
+      {
+        "seed": 1121011,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.5217316057365223
+      },
+      {
+        "seed": 1121012,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121013,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.3618919423186006
+      },
+      {
+        "seed": 1121014,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121015,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.03190592823535491
+      },
+      {
+        "seed": 1121016,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121017,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.006766806628318973
+      },
+      {
+        "seed": 1121018,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.13943595497280292
+      },
+      {
+        "seed": 1121019,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.052260028872414835
+      },
+      {
+        "seed": 1121020,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121021,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.12408623146310843
+      },
+      {
+        "seed": 1121022,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121023,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1121024,
+        "quadrant": 1,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.21587100994449435
+      },
+      {
+        "seed": 1131000,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131001,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.2048049345305631
+      },
+      {
+        "seed": 1131002,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.21758179298788882
+      },
+      {
+        "seed": 1131003,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.16572911423657483
+      },
+      {
+        "seed": 1131004,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.3486747722736671
+      },
+      {
+        "seed": 1131005,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131006,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131007,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0017562243257911697
+      },
+      {
+        "seed": 1131008,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.20729506089770572
+      },
+      {
+        "seed": 1131009,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131010,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131011,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0062113080961135
+      },
+      {
+        "seed": 1131012,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.4523898261306861
+      },
+      {
+        "seed": 1131013,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.3242833039584137
+      },
+      {
+        "seed": 1131014,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131015,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131016,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.20452093711643016
+      },
+      {
+        "seed": 1131017,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.219287599399543
+      },
+      {
+        "seed": 1131018,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.10899320525161811
+      },
+      {
+        "seed": 1131019,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131020,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.4480480362429138
+      },
+      {
+        "seed": 1131021,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.16491309541525714
+      },
+      {
+        "seed": 1131022,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131023,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1131024,
+        "quadrant": 2,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141000,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141001,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141002,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141003,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141004,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.13032941473895743
+      },
+      {
+        "seed": 1141005,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141006,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.14985152846018052
+      },
+      {
+        "seed": 1141007,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.006717316618116542
+      },
+      {
+        "seed": 1141008,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141009,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141010,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.00678559955366084
+      },
+      {
+        "seed": 1141011,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141012,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.18423502507959694
+      },
+      {
+        "seed": 1141013,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.012300045499128335
+      },
+      {
+        "seed": 1141014,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.011518424012566931
+      },
+      {
+        "seed": 1141015,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141016,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141017,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141018,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.08959060497221598
+      },
+      {
+        "seed": 1141019,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141020,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.1761152730668014
+      },
+      {
+        "seed": 1141021,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.15120112750841233
+      },
+      {
+        "seed": 1141022,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1141023,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0943591391887272
+      },
+      {
+        "seed": 1141024,
+        "quadrant": 3,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.03091103980126086
+      },
+      {
+        "seed": 1151000,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151001,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.37553128655867707
+      },
+      {
+        "seed": 1151002,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151003,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151004,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.2613314437537789
+      },
+      {
+        "seed": 1151005,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.43239016521352047
+      },
+      {
+        "seed": 1151006,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 2.765031423125562e-05
+      },
+      {
+        "seed": 1151007,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.18121979654253426
+      },
+      {
+        "seed": 1151008,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151009,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.2179250790688731
+      },
+      {
+        "seed": 1151010,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.3675753902019926
+      },
+      {
+        "seed": 1151011,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151012,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.20028539546158156
+      },
+      {
+        "seed": 1151013,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.34404864034623295
+      },
+      {
+        "seed": 1151014,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151015,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.07697076974380525
+      },
+      {
+        "seed": 1151016,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151017,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.17368197529722723
+      },
+      {
+        "seed": 1151018,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.15740904287424576
+      },
+      {
+        "seed": 1151019,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151020,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.34816536799381653
+      },
+      {
+        "seed": 1151021,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      },
+      {
+        "seed": 1151022,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.3889734540978378
+      },
+      {
+        "seed": 1151023,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.14748925046990569
+      },
+      {
+        "seed": 1151024,
+        "quadrant": 4,
+        "steps": 750,
+        "reached": false,
+        "finished": false,
+        "overlap": 0.0
+      }
+    ]
+  }
+}

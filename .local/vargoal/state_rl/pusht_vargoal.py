@@ -15,8 +15,10 @@ What changes relative to PushT-v1 (ManiSkill 3.0.1, commit a4a4f92):
     at least ``TIP_TEE_MIN`` from the block.
 
 What does NOT change: observation (31 numbers, same order; ``extra/goal_pos`` now
-varies), action space and controller, 100-step episodes, the dense reward (it already
+varies), action space and controller, the dense reward (it already
 reads the goal T's live pose), and the success rule (overlap >= 0.90).
+
+Episodes run for 300 steps (15 simulated seconds).
 
 Quadrants, with dx = x - QUAD_ORIGIN[0] (positive = away from the robot base) and y:
   Q1: dx > 0, y > 0    Q2: dx < 0, y > 0    Q3: dx < 0, y < 0    Q4: dx > 0, y < 0
@@ -89,7 +91,10 @@ def _first_valid(valid: torch.Tensor) -> torch.Tensor:
     return valid.float().argmax(dim=1)
 
 
-@register_env("PushTVarGoal-v1", max_episode_steps=100)
+EPISODE_STEPS = 15 * 20
+
+
+@register_env("PushTVarGoal-v1", max_episode_steps=EPISODE_STEPS)
 class PushTVarGoalEnv(PushTEnv):
     def __init__(self, *args, goal_quadrants=(1, 2, 3, 4), tip_start_file=None, **kwargs):
         assert set(goal_quadrants) <= {1, 2, 3, 4} and len(goal_quadrants) > 0

@@ -25,6 +25,6 @@ if __name__ == "__main__":
         "--env-id", "PushTFullState-v1", "--control-mode", CONTROLLER,
         "--num-envs", "1024", "--num-steps", "100", "--num-eval-steps", str(HORIZON),
         "--num-minibatches", "32", "--update-epochs", "8", "--num-eval-envs", "16",
-        "--gamma", "0.99", "--total-timesteps", "25000000", "--no-capture-video",
+        "--gamma", "0.99", "--total-timesteps", "25000000", "--no-capture-video", "--no-partial-reset",
     ]
     runpy.run_path(str(script), run_name="__main__")

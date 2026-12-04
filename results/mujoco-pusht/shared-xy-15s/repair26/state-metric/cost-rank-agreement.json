@@ -1,0 +1,103 @@
+{
+  "episodes": 16,
+  "decisions": 136,
+  "lowest": 123,
+  "rows": [
+    {
+      "seed": 90810000,
+      "decisions": 6,
+      "lowest": 6,
+      "finished": true
+    },
+    {
+      "seed": 90820000,
+      "decisions": 14,
+      "lowest": 14,
+      "finished": false
+    },
+    {
+      "seed": 90830000,
+      "decisions": 7,
+      "lowest": 6,
+      "finished": true
+    },
+    {
+      "seed": 90840000,
+      "decisions": 10,
+      "lowest": 7,
+      "finished": true
+    },
+    {
+      "seed": 90810001,
+      "decisions": 8,
+      "lowest": 8,
+      "finished": true
+    },
+    {
+      "seed": 90820001,
+      "decisions": 8,
+      "lowest": 7,
+      "finished": true
+    },
+    {
+      "seed": 90830001,
+      "decisions": 6,
+      "lowest": 6,
+      "finished": true
+    },
+    {
+      "seed": 90840001,
+      "decisions": 9,
+      "lowest": 8,
+      "finished": true
+    },
+    {
+      "seed": 90810002,
+      "decisions": 5,
+      "lowest": 4,
+      "finished": true
+    },
+    {
+      "seed": 90820002,
+      "decisions": 5,
+      "lowest": 5,
+      "finished": true
+    },
+    {
+      "seed": 90830002,
+      "decisions": 19,
+      "lowest": 18,
+      "finished": false
+    },
+    {
+      "seed": 90840002,
+      "decisions": 7,
+      "lowest": 6,
+      "finished": true
+    },
+    {
+      "seed": 90810003,
+      "decisions": 5,
+      "lowest": 5,
+      "finished": true
+    },
+    {
+      "seed": 90820003,
+      "decisions": 8,
+      "lowest": 8,
+      "finished": true
+    },
+    {
+      "seed": 90830003,
+      "decisions": 10,
+      "lowest": 9,
+      "finished": true
+    },
+    {
+      "seed": 90840003,
+      "decisions": 9,
+      "lowest": 6,
+      "finished": true
+    }
+  ]
+}

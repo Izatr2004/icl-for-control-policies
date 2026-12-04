@@ -125,7 +125,7 @@ def evaluate(args, model, device):
     model.load_state_dict(torch.load(args.checkpoint, map_location=device)["model"])
     model.eval()
     env = gym.make(
-        ENV_ID, obs_mode="rgb", control_mode=CONTROLLER, sim_backend=args.sim_backend,
+        ENV_ID, max_episode_steps=HORIZON, obs_mode="rgb", control_mode=CONTROLLER, sim_backend=args.sim_backend,
     )
     successes_once = successes_at_end = 0
     total_return = 0.0

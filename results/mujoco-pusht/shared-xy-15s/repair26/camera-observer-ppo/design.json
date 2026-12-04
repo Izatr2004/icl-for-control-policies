@@ -1,0 +1,12 @@
+{
+  "initial_checkpoint": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-metric/selected.pt",
+  "state_weights": false,
+  "observer_sha256": "f0869355c2a666de0ed376fc35e3cab54e3bf101bc2e638f49541075a814052d",
+  "batches": 4,
+  "batch_size": 8,
+  "development_episodes": 16,
+  "development_base": 103400000,
+  "promotion": "at least two more 15-second finishes than initializer",
+  "test_base": 104600000,
+  "test_episodes": 40
+}

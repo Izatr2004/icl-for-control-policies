@@ -113,7 +113,7 @@ class WarpPushT(VecEnv):
                   + np.sqrt(1-np.tanh(5*reach))/20)/3
         reward[success] = 1
         self.t += 1
-        done = (self.t >= 100) | success
+        done = self.t >= self.cpu.horizon
         infos = [dict(success=bool(s), overlap=float(o)) for s,o in zip(success,overlap)]
         if done.any():
             for i in np.flatnonzero(done):

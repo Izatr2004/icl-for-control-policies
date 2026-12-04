@@ -1,0 +1,166 @@
+{
+  "base_seed": 101300000,
+  "episodes": 40,
+  "decisions_per_episode": 150,
+  "decision_hz": 10,
+  "policies": {
+    "direct_state": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired-direct-state.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 0,
+        "finished": 0
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 0,
+          "finished": 0
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 0,
+          "finished": 0
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 0,
+          "finished": 0
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 0,
+          "finished": 0
+        }
+      }
+    },
+    "script": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired-script.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 36,
+        "finished": 35
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 8
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 7,
+          "finished": 7
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    },
+    "state": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired-state.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 36,
+        "finished": 36
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 9
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 7,
+          "finished": 7
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    },
+    "camera": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/test.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 33,
+        "finished": 32
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 7,
+          "finished": 7
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 8,
+          "finished": 8
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 8,
+          "finished": 7
+        }
+      }
+    }
+  },
+  "paired_finishes": {
+    "direct_state vs script": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 35,
+      "neither": 5
+    },
+    "direct_state vs state": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 36,
+      "neither": 4
+    },
+    "direct_state vs camera": {
+      "both": 0,
+      "first_only": 0,
+      "second_only": 32,
+      "neither": 8
+    },
+    "script vs state": {
+      "both": 35,
+      "first_only": 0,
+      "second_only": 1,
+      "neither": 4
+    },
+    "script vs camera": {
+      "both": 29,
+      "first_only": 6,
+      "second_only": 3,
+      "neither": 2
+    },
+    "state vs camera": {
+      "both": 30,
+      "first_only": 6,
+      "second_only": 2,
+      "neither": 2
+    }
+  }
+}

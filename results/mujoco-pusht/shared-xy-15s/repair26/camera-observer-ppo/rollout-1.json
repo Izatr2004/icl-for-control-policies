@@ -1,0 +1,70 @@
+{
+  "episodes": 8,
+  "face_decisions": 104,
+  "rows": [
+    {
+      "seed": 102500000,
+      "quadrant": 1,
+      "first_selector_tick": 0,
+      "decisions": 17,
+      "reached": false,
+      "finished": false
+    },
+    {
+      "seed": 102500001,
+      "quadrant": 2,
+      "first_selector_tick": 0,
+      "decisions": 12,
+      "reached": true,
+      "finished": true
+    },
+    {
+      "seed": 102500002,
+      "quadrant": 3,
+      "first_selector_tick": 0,
+      "decisions": 13,
+      "reached": false,
+      "finished": false
+    },
+    {
+      "seed": 102500003,
+      "quadrant": 4,
+      "first_selector_tick": 0,
+      "decisions": 12,
+      "reached": false,
+      "finished": false
+    },
+    {
+      "seed": 102500004,
+      "quadrant": 1,
+      "first_selector_tick": 0,
+      "decisions": 14,
+      "reached": false,
+      "finished": false
+    },
+    {
+      "seed": 102500005,
+      "quadrant": 2,
+      "first_selector_tick": 0,
+      "decisions": 11,
+      "reached": true,
+      "finished": true
+    },
+    {
+      "seed": 102500006,
+      "quadrant": 3,
+      "first_selector_tick": 0,
+      "decisions": 11,
+      "reached": false,
+      "finished": false
+    },
+    {
+      "seed": 102500007,
+      "quadrant": 4,
+      "first_selector_tick": 0,
+      "decisions": 14,
+      "reached": false,
+      "finished": false
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "checkpoint": "runs/mujoco-pusht/four-teachers-15s/ppo-state/step-524288.zip",
+  "rows": [
+    {
+      "policy": "ppo",
+      "seed": 1121000,
+      "quadrant": 1,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.362180901771718e-06,
+      "peak_overlap": 0.0,
+      "end_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1121000,
+      "quadrant": 1,
+      "steps": 750,
+      "stick_contact_frames": 37,
+      "max_translation_m": 0.26732594602769877,
+      "peak_overlap": 0.9015657896148808,
+      "end_overlap": 0.9014096467821314,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1121001,
+      "quadrant": 1,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.441583731250241e-06,
+      "peak_overlap": 0.0,
+      "end_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1121001,
+      "quadrant": 1,
+      "steps": 750,
+      "stick_contact_frames": 51,
+      "max_translation_m": 0.27927149407332513,
+      "peak_overlap": 0.9102941422623335,
+      "end_overlap": 0.9102378185774306,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1131000,
+      "quadrant": 2,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.4415837322227766e-06,
+      "peak_overlap": 0.0,
+      "end_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1131000,
+      "quadrant": 2,
+      "steps": 750,
+      "stick_contact_frames": 49,
+      "max_translation_m": 0.2945278400506562,
+      "peak_overlap": 0.9048258750638506,
+      "end_overlap": 0.9046489331980407,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1131001,
+      "quadrant": 2,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.4415837314487371e-06,
+      "peak_overlap": 0.34930119450849595,
+      "end_overlap": 0.3492951122228863,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1131001,
+      "quadrant": 2,
+      "steps": 750,
+      "stick_contact_frames": 44,
+      "max_translation_m": 0.14293556687400166,
+      "peak_overlap": 0.9185919672959828,
+      "end_overlap": 0.9183383440224766,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1141000,
+      "quadrant": 3,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.441583731540272e-06,
+      "peak_overlap": 0.0,
+      "end_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1141000,
+      "quadrant": 3,
+      "steps": 750,
+      "stick_contact_frames": 49,
+      "max_translation_m": 0.23033272106419242,
+      "peak_overlap": 0.9559098052150571,
+      "end_overlap": 0.9481136527494152,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1141001,
+      "quadrant": 3,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.441583731508319e-06,
+      "peak_overlap": 0.0,
+      "end_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1141001,
+      "quadrant": 3,
+      "steps": 750,
+      "stick_contact_frames": 65,
+      "max_translation_m": 0.28190644511000273,
+      "peak_overlap": 0.9369162128711789,
+      "end_overlap": 0.9176246947452955,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1151000,
+      "quadrant": 4,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.4415837311105453e-06,
+      "peak_overlap": 0.0001311280651736232,
+      "end_overlap": 0.0001311280651736232,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1151000,
+      "quadrant": 4,
+      "steps": 750,
+      "stick_contact_frames": 72,
+      "max_translation_m": 0.2151078387949446,
+      "peak_overlap": 0.9192595238480966,
+      "end_overlap": 0.9190723887453071,
+      "finished": true
+    },
+    {
+      "policy": "ppo",
+      "seed": 1151001,
+      "quadrant": 4,
+      "steps": 750,
+      "stick_contact_frames": 0,
+      "max_translation_m": 1.441583730869351e-06,
+      "peak_overlap": 0.05136229621504403,
+      "end_overlap": 0.05136013128624035,
+      "finished": false
+    },
+    {
+      "policy": "script",
+      "seed": 1151001,
+      "quadrant": 4,
+      "steps": 750,
+      "stick_contact_frames": 29,
+      "max_translation_m": 0.20003785015941367,
+      "peak_overlap": 0.9162225145884455,
+      "end_overlap": 0.9161398236079785,
+      "finished": true
+    }
+  ],
+  "script_to_first_contact_then_ppo": [
+    {
+      "seed": 1121000,
+      "quadrant": 1,
+      "handoff_step": 39,
+      "initial_overlap": 0.0,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.16006254538390613,
+      "ppo_peak_overlap": 0.06276977057592655,
+      "finished": false
+    },
+    {
+      "seed": 1121001,
+      "quadrant": 1,
+      "handoff_step": 22,
+      "initial_overlap": 0.0,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.029974503304038076,
+      "ppo_peak_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1131000,
+      "quadrant": 2,
+      "handoff_step": 8,
+      "initial_overlap": 0.0,
+      "ppo_contact_frames": 1,
+      "max_translation_after_contact_m": 0.007893088267251202,
+      "ppo_peak_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1131001,
+      "quadrant": 2,
+      "handoff_step": 29,
+      "initial_overlap": 0.34542946072157427,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.009015807750338129,
+      "ppo_peak_overlap": 0.3215531843460915,
+      "finished": false
+    },
+    {
+      "seed": 1141000,
+      "quadrant": 3,
+      "handoff_step": 26,
+      "initial_overlap": 0.0,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.020945386217751234,
+      "ppo_peak_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1141001,
+      "quadrant": 3,
+      "handoff_step": 19,
+      "initial_overlap": 0.0,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.01790523356622863,
+      "ppo_peak_overlap": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1151000,
+      "quadrant": 4,
+      "handoff_step": 28,
+      "initial_overlap": 0.00022764562499679724,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.0021798563218142675,
+      "ppo_peak_overlap": 0.0006271486880303658,
+      "finished": false
+    },
+    {
+      "seed": 1151001,
+      "quadrant": 4,
+      "handoff_step": 27,
+      "initial_overlap": 0.07275334320528894,
+      "ppo_contact_frames": 0,
+      "max_translation_after_contact_m": 0.026065774600543296,
+      "ppo_peak_overlap": 0.11760011296474635,
+      "finished": false
+    }
+  ]
+}

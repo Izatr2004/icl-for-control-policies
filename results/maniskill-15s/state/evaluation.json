@@ -1,0 +1,350 @@
+{
+  "mode": "state",
+  "horizon_steps": 300,
+  "control_hz": 20,
+  "validation_seed": 1001,
+  "test_seed": 5001,
+  "selected": "runs/maniskill-15s/state/block-10/ckpt_1.pt",
+  "validation": [
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_1.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 34,
+        "finished_15s": 28
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 9,
+          "finished_15s": 8
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 4,
+          "finished_15s": 3
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 9,
+          "finished_15s": 8
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 12,
+          "finished_15s": 9
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_26.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 11,
+        "finished_15s": 7
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 3,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 1
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 7,
+          "finished_15s": 6
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_51.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 19,
+        "finished_15s": 11
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 14,
+          "finished_15s": 8
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 2,
+          "finished_15s": 2
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 1
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 2,
+          "finished_15s": 0
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_76.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 29,
+        "finished_15s": 16
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 3,
+          "finished_15s": 2
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 17,
+          "finished_15s": 12
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 9,
+          "finished_15s": 2
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_101.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 3,
+        "finished_15s": 1
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 2,
+          "finished_15s": 1
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_126.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 1,
+        "finished_15s": 1
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 1
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_151.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 2,
+        "finished_15s": 2
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 2,
+          "finished_15s": 2
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_176.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 11,
+        "finished_15s": 8
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 4,
+          "finished_15s": 1
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 2,
+          "finished_15s": 2
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 4,
+          "finished_15s": 4
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 1
+        }
+      ]
+    },
+    {
+      "checkpoint": "runs/maniskill-15s/state/block-10/final_ckpt.pt",
+      "overall": {
+        "episodes": 200,
+        "reached_15s": 5,
+        "finished_15s": 1
+      },
+      "quadrants": [
+        {
+          "quadrant": 1,
+          "episodes": 50,
+          "reached_15s": 3,
+          "finished_15s": 1
+        },
+        {
+          "quadrant": 2,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 3,
+          "episodes": 50,
+          "reached_15s": 0,
+          "finished_15s": 0
+        },
+        {
+          "quadrant": 4,
+          "episodes": 50,
+          "reached_15s": 1,
+          "finished_15s": 0
+        }
+      ]
+    }
+  ],
+  "test": {
+    "checkpoint": "runs/maniskill-15s/state/block-10/ckpt_1.pt",
+    "overall": {
+      "episodes": 400,
+      "reached_15s": 61,
+      "finished_15s": 41
+    },
+    "quadrants": [
+      {
+        "quadrant": 1,
+        "episodes": 100,
+        "reached_15s": 10,
+        "finished_15s": 6
+      },
+      {
+        "quadrant": 2,
+        "episodes": 100,
+        "reached_15s": 6,
+        "finished_15s": 5
+      },
+      {
+        "quadrant": 3,
+        "episodes": 100,
+        "reached_15s": 19,
+        "finished_15s": 13
+      },
+      {
+        "quadrant": 4,
+        "episodes": 100,
+        "reached_15s": 26,
+        "finished_15s": 17
+      }
+    ]
+  }
+}

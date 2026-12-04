@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from pusht_vargoal import EPISODE_STEPS
 import torch
 
 from collect_variable_goals import hide_goal
@@ -98,7 +99,7 @@ def compare(args, population, model, oracle, baseline, mean, scale, checkpoints)
                     torch.testing.assert_close(obs, first, atol=1e-5, rtol=1e-5)
                 ever = torch.zeros(args.envs, dtype=torch.bool, device=device)
                 peak = torch.zeros(args.envs, device=device)
-                for _ in range(100):
+                for _ in range(EPISODE_STEPS):
                     state = hide_goal(obs)
                     normalized = (state - mean) / scale
                     if name == "teacher":

@@ -11,7 +11,7 @@ This module holds everything around it:
              reports whether it clears the freeze bar in every quadrant
 
 Metrics follow state_bc: success_once (reached the goal at some step) and success_at_end
-(at the goal at step 100); episodes run the full 100 steps with no early reset.
+(at the goal at step 300); episodes run the full 300 steps with no early reset.
 Evaluation seeds: episodes for quadrant q use seed (base_seed + 1000 * q).
 """
 import argparse
@@ -68,7 +68,7 @@ def load_actor(path, state_dim=31, action_dim=7, device="cpu"):
 # --------------------------------------------------------------------------------------
 
 @torch.no_grad()
-def rollout(env, actor, seed, max_steps=100):
+def rollout(env, actor, seed, max_steps=pv.EPISODE_STEPS):
     """One batch of episodes (one per env) for max_steps with no resets."""
     obs, _ = env.reset(seed=seed)
     n = obs.shape[0]
@@ -88,7 +88,7 @@ def rollout(env, actor, seed, max_steps=100):
             "mean_steps_to_first_success": steps.mean().item() if len(steps) else None}
 
 
-def eval_per_quadrant(env, actor, base_seed, quadrants=(1, 2, 3, 4), max_steps=100):
+def eval_per_quadrant(env, actor, base_seed, quadrants=(1, 2, 3, 4), max_steps=pv.EPISODE_STEPS):
     u = env.unwrapped
     out = {}
     for q in quadrants:
@@ -173,7 +173,7 @@ def preflight(num_envs=8, sim_backend="physx_cuda", out=None):
     parts = [raw["qpos"], raw["qvel"], extra["tcp_pose"], extra["goal_pos"], extra["obj_pose"]]
     checks["obs_layout"] = bool(torch.allclose(torch.cat(parts, -1).float(), obs.float(), atol=1e-5))
     checks["dims"] = tuple(obs.shape[1:]) == (31,) and tuple(u.single_action_space.shape) == (7,)
-    checks["max_episode_steps_100"] = gym_utils.find_max_episode_steps_value(env) == 100
+    checks["max_episode_steps_300"] = gym_utils.find_max_episode_steps_value(env) == pv.EPISODE_STEPS
 
     # 2. every env scores success against its own goal
     goals = u.goal_tee.pose.p[:, :2].clone()
@@ -209,7 +209,7 @@ def preflight(num_envs=8, sim_backend="physx_cuda", out=None):
 
     contract = {
         "env_id": ENV_ID, "base_env": "PushT-v1", "obs_mode": "state", "control_mode": CONTROL_MODE,
-        "state_dim": 31, "action_dim": 7, "max_episode_steps": 100,
+        "state_dim": 31, "action_dim": 7, "max_episode_steps": pv.EPISODE_STEPS,
         "control_freq": u.control_freq, "sim_freq": u.sim_freq, "sim_backend": sim_backend,
         "state_fields": [{"name": n, "start": s, "stop": s + k}
                          for (n, k), s in zip(OBS_FIELDS, np.cumsum([0] + [k for _, k in OBS_FIELDS[:-1]]).tolist())],

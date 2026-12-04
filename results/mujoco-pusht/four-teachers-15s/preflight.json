@@ -1,0 +1,24 @@
+{
+  "target_marker_hidden": true,
+  "control_hz": 50,
+  "horizon": 750,
+  "simulated_seconds": 15.0,
+  "state_shape": [
+    41
+  ],
+  "proprio_shape": [
+    16
+  ],
+  "rgb_shape": [
+    96,
+    96,
+    3
+  ],
+  "replay_mean_abs_rgb_errors_uint8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

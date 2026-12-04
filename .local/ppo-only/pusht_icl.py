@@ -255,7 +255,8 @@ def train(args):
     pick = torch.randperm(len(flat), device=device)[:1_000_000]
     mean, _, scale = bc.compute_state_stats(flat[pick].cpu().numpy())
     model = ICLTransformer(flat.shape[-1], train_data.actions.shape[-1], mean, scale,
-                           n_layer=args.n_layer, n_embd=args.n_embd, n_head=args.n_head).to(device)
+                           n_layer=args.n_layer, n_embd=args.n_embd, n_head=args.n_head,
+                           n_positions=max(1024, 2 * max(ks) * pairs + 1)).to(device)
     print(f"parameters: {sum(p.numel() for p in model.parameters()) / 1e6:.2f}M", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     gen = torch.Generator(device=device).manual_seed(args.seed)

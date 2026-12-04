@@ -120,7 +120,7 @@ def evaluate(args):
 
     model = GeometryPolicy().cuda().eval()
     model.load_state_dict(torch.load(args.checkpoint, weights_only=True)["model"])
-    env = gym.make(ENV_ID, num_envs=args.envs, obs_mode="rgb", control_mode=CONTROLLER,
+    env = gym.make(ENV_ID, max_episode_steps=HORIZON, num_envs=args.envs, obs_mode="rgb", control_mode=CONTROLLER,
                    sim_backend="physx_cuda")
     once, end = [], []
     try:

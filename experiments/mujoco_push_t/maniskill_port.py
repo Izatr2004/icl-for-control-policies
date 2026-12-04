@@ -11,16 +11,18 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv
 
-from env import CENTER, SIGNS, TARGET_YAW, PushT, footprint
+from env import CENTER, EPISODE_SECONDS, SIGNS, TARGET_YAW, PushT, footprint
 
+CONTROL_HZ = 20
+EPISODE_STEPS = EPISODE_SECONDS * CONTROL_HZ
 BATCH = 256 * 100
 UPDATES = 50_000_000 // BATCH
 
 
 class StatePushT(PushT):
     def __init__(self, training=False):
-        super().__init__(horizon=100)
-        self.set_timesteps(physics_timestep=.01, control_timestep=.05)
+        super().__init__(horizon=EPISODE_STEPS)
+        self.set_timesteps(physics_timestep=.01, control_timestep=1 / CONTROL_HZ)
         self.training = training
         self.arm_library = None
 
@@ -108,10 +110,6 @@ class StatePushT(PushT):
         translation = .5 * (1-np.tanh(5*distance))**2
         return (rotation + translation + np.sqrt(1-np.tanh(5*reach))/20) / 3
 
-    def truncate_episode(self):
-        # SB3 bootstraps at truncation, as the ManiSkill runner does at partial resets.
-        return super().truncate_episode() or (self.training and self._success)
-
 
 def vector_env(n, training):
     # All slots use the same immutable robot model and independent MuJoCo state.
@@ -132,7 +130,7 @@ def evaluate(model, env, seed):
         env.seed(seed + 1000*q)
         obs = env.reset()
         reached = np.zeros(env.num_envs, dtype=bool)
-        for _ in range(100):
+        for _ in range(EPISODE_STEPS):
             obs, _, _, info = env.step(model.predict(obs, deterministic=True)[0])
             end = np.array([x["success"] for x in info])
             reached |= end

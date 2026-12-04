@@ -45,7 +45,7 @@ def collect(args):
                             obs, _ = env.reset(seed=seed_group, options={"goal_xy": goal})
                             assert torch.allclose(obs[:, 21:23], torch.as_tensor(goal, dtype=obs.dtype, device=device))
                             state, action, success = [], [], []
-                            for _ in range(100):
+                            for _ in range(task.EPISODE_STEPS):
                                 command = actor.act(obs).clamp(-1, 1)
                                 state.append(hide_goal(obs).cpu().numpy().copy())
                                 action.append(command.cpu().numpy())

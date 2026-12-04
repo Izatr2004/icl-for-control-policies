@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "seed": 87000064,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.2262635224272691,
+      "final": 0.0,
+      "decisions": 14
+    },
+    {
+      "seed": 87000065,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.3896239312032414,
+      "final": 0.3779258136014925,
+      "decisions": 16
+    },
+    {
+      "seed": 87000066,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.49649990230125257,
+      "final": 0.1520605052595314,
+      "decisions": 17
+    },
+    {
+      "seed": 87000067,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.16656046663789018,
+      "final": 0.1346894460699332,
+      "decisions": 13
+    },
+    {
+      "seed": 87000068,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9177301132306217,
+      "final": 0.9176767777663447,
+      "decisions": 8
+    },
+    {
+      "seed": 87000069,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.03672113417776943,
+      "final": 0.03672113417776943,
+      "decisions": 11
+    },
+    {
+      "seed": 87000070,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.05417234124823613,
+      "final": 0.0,
+      "decisions": 12
+    },
+    {
+      "seed": 87000071,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.003689914365813211,
+      "final": 0.0,
+      "decisions": 10
+    },
+    {
+      "seed": 87000072,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.7425261504749766,
+      "final": 0.17356436678710757,
+      "decisions": 20
+    },
+    {
+      "seed": 87000073,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.5246402392678623,
+      "final": 0.35839282819035856,
+      "decisions": 13
+    },
+    {
+      "seed": 87000074,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.3924566869892863,
+      "final": 0.36650843080279727,
+      "decisions": 17
+    },
+    {
+      "seed": 87000075,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.1976525940900857,
+      "final": 0.0,
+      "decisions": 9
+    },
+    {
+      "seed": 87000076,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.16695110588304712,
+      "final": 0.16695047441055333,
+      "decisions": 4
+    },
+    {
+      "seed": 87000077,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.5369407369779158,
+      "final": 0.21552396757262895,
+      "decisions": 13
+    },
+    {
+      "seed": 87000078,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.6024248783210581,
+      "final": 0.45174513571165914,
+      "decisions": 11
+    },
+    {
+      "seed": 87000079,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.2575561230664408,
+      "final": 0.19015367945207715,
+      "decisions": 15
+    }
+  ],
+  "decisions": 203
+}

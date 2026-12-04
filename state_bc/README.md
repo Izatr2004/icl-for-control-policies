@@ -1554,3 +1554,52 @@ examples many w fit the data, and the best predictor averages over them. For pol
     84a1573, `.gitattributes`). Run `git lfs install` before cloning or pulling to get the real files.
   - **Drive:** the same two files are in `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`, where the BC
     notebook reads them. Copied through Google Drive for desktop; SHA-256 matches.
+- **2026-12-04: MuJoCo scripted BC, run 1 results: 0/100.** Colab T4; 200k iterations; final val MSE 0.00226,
+  R² 0.94 against the action variance. Evaluated on Izat's test starts, seed 1111000, 25 per quadrant, 15 s.
+
+  | policy | success at end | reached | mean final overlap |
+  |---|---|---|---|
+  | Izat's script (reference) | **95/100** (Q1–Q4: 24, 23, 24, 24) | 96 | 0.88 |
+  | BC `best.pt` | **0/100** | 0 | 0.12 |
+  | BC `last.pt` | 0/100 | 0 | 0.11 |
+
+  This is the same result as Izat's 400-demo BC (1/100), so 11× more data did not help. Diagnosis: local rollouts of
+  `best.pt` and the script from the same 4 starts, plus the validation data.
+  - **BC drifts from the very start.** The tip is 1–8 cm from the script's path by step 10 (0.2 s) and 4–17 cm by
+    step 25.
+  - **The error is concentrated where it matters.** On the script's own states, BC's error is 0.006–0.009 over steps
+    0–150, the approach and pushing. It is about 0 after step 300.
+  - **75% of the training transitions come after first success.** Median first success is step 166 (p10 101, p90
+    275). The low validation MSE is mostly the easy post-success part.
+  - **BC's behaviour looks like averaging:**
+    - Its actions are 2–5× larger than the script's (mean |action| 0.08–0.24 vs 0.04–0.09).
+    - It drags the tip low: median height 1–4 cm, against the script's 7 cm.
+    - In 2 of 4 starts it never gets within 3 cm of the block.
+  - **Likely cause: the script is non-Markovian.** Its action depends on internal state the 43-number observation does
+    not contain: the current plan, the time along a seeded Hermite spline, and the stroke phase. The same state can
+    therefore have different actions, so single-step BC averages them. This is the central point of the OCBench paper.
+    With no noise in the data, BC has no recovery examples either.
+  - **Candidate fixes, cheapest first:**
+    1. Train only up to first success plus a short margin.
+    2. Give the policy history (previous actions or states) or action chunks (predict H actions and execute several).
+    3. Recollect with DART noise (about 35 min locally).
+    4. Control at 10 Hz so there are fewer steps to compound over.
+- **2026-12-04: Built MuJoCo scripted BC run 2: trimming and history/chunking** (the user chose fixes 1 and 2 first).
+  - **`scripted_bc.py train` gains three options:**
+    - `--trim-margin M` keeps steps up to first success + M.
+    - `--history K` adds the K previously executed actions as input, most recent first, zeros before the start.
+    - `--chunk H --execute E` predicts H actions and executes E before predicting again.
+
+    The defaults reproduce run 1. Validation MSE and checkpoint selection use the next action.
+  - **`pack` now stores** per-step `overlap` (needed for trimming), `executed` actions and per-episode `noise_std`. The
+    clean data was repacked to 472 MB (train) and 29 MB (val). The Drive copies were replaced (SHA-256 matches). **The
+    Git LFS copies (84a1573) are the old pack without overlap.**
+  - **Trim margin 50** keeps 1,023,374 of 3,273,000 training steps (31%).
+  - **Local checks:** a unit check of the history, chunk and trim indexing on real validation data passed. A 1k-iteration
+    train with trim, history 8 and chunk 8/4 ran, and its eval ran. The script went 4/4.
+  - **Notebook (`bc_run2`):** three variants, `trim`, `trim_hist8` and `trim_hist8_chunk8x4`. Each gets 200k
+    iterations, and best and last are evaluated on the same 100 test starts, with the script as a reference.
+  - **DART collection** (`collect_noisy.py`, noise 0/0.1/0.2/0.3, clean labels) was started by mistake and stopped after
+    a few minutes at the user's request. Its partial output in `data/mujoco-pusht/scripted-15s-dart/` is unused. A
+    16-episode check at noise up to 0.2 succeeded 13/16.
+  - Update: the repacked data (which includes overlap) was pushed via Git LFS in the run 2 setup commit, so GitHub and Drive now match.

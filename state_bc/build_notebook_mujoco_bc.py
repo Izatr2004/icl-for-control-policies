@@ -40,26 +40,42 @@ quadrants, success = 90% footprint overlap. **Teacher input:** the 41-number sim
 (2026-12-04). Training: 4,704 runs, **4,364 successful** (92.8%); validation: 288 runs, 275 successful. Training uses only
 episodes that end in success. That is about 11× the 400 demonstrations of Izat's earlier BC (1/100 at 15 s).
 
-**Recipe (run 4):** MLP 43 → 256 → 256 → 7, ReLU, tanh output, MSE, Adam 3e-4 with cosine decay, batch 1,024,
+**Base recipe (run 4):** MLP 43 → 256 → 256 → 7, ReLU, tanh output, MSE, Adam 3e-4 with cosine decay, batch 1,024,
 200k iterations. Inputs normalized by the training mean and std.
+
+**Run 1 (`bc_run1`): 0/100**, while the script scored 95/100 on the same starts. BC drifted off the script's path within
+10–25 steps. 75% of the training steps came after first success, and the script's actions depend on its internal plan
+(which push, where along its spline), which the state does not show.
+
+**Run 2 (`bc_run2`) trains three variants, each a fix for run 1:**
+- `trim`: train only on steps up to first success + 50 (1 s), which keeps about 31% of the steps.
+- `trim_hist8`: also input the 8 previously executed actions (0.16 s), so the policy can tell where it is in a push.
+- `trim_hist8_chunk8x4`: also predict the next 8 actions and execute 4 before predicting again.
 
 **Evaluation:** Izat's four-teacher test starts (seed base 1111000, 25 per quadrant, 100 episodes), so the result is
 directly comparable to his BC (1/100) and PPO (0/100). The script itself is also run on the same starts as a reference.
-Both the best-validation and the last checkpoint are evaluated.
+Both the best-validation and the last checkpoint of each variant are evaluated.
 
 **How to run**
-1. **Put the data on Drive** (once): upload `scripted15_train.npz` (419 MB) and `scripted15_val.npz` (25 MB) from
-   `data/mujoco-pusht/scripted-15s/packed/` to `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`.
+1. **Data on Drive:** `scripted15_train.npz` (472 MB) and `scripted15_val.npz` (29 MB) in
+   `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`. They were repacked on 2026-12-04 with the per-step
+   overlap that trimming needs; the earlier 419 MB / 25 MB files don't have it.
 2. **Runtime → Change runtime type → GPU** (T4 is enough; the network is small). Then **Run all**.
-3. Expect a few minutes of setup, about 10–20 min of training on a GPU, and a few minutes per 100-episode evaluation
-   (MuJoCo runs on the CPU, one worker per core; about 1.7 s per episode per core).
+3. Expect a few minutes of setup, about 10 min of training per variant on a GPU, and a few minutes per 100-episode
+   evaluation (MuJoCo runs on the CPU, one worker per core; about 1.7 s per episode per core). About 1 h in total.
 
 Everything (checkpoints, training history, evaluations, log, code) is saved to
-`MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/<RUN_NAME>/`.
+`MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/<RUN_NAME>/<variant>/`.
 """)
 
 code(f"""
-RUN_NAME = "bc_run1"            # a new name per training run; an existing run folder is reused for evaluation only
+RUN_NAME = "bc_run2"            # a new name per run; an existing variant folder is reused (training skipped)
+VARIANTS = {{                    # variant name -> extra training arguments
+    "trim": ["--trim-margin", 50],
+    "trim_hist8": ["--trim-margin", 50, "--history", 8],
+    "trim_hist8_chunk8x4": ["--trim-margin", 50, "--history", 8, "--chunk", 8, "--execute", 4],
+}}
+EVAL_LAST = True                # also evaluate last.pt (not only the best-validation checkpoint)
 ITERATIONS = 200_000
 HIDDEN = "256,256"              # MLP hidden sizes
 SELECTION = "success_end"       # training episodes: "success_end", "success_once" or "all"
@@ -178,24 +194,30 @@ for name in ("scripted15_train.npz", "scripted15_val.npz"):
         shutil.copy2(src, local / name)
     print(name, f"{(local / name).stat().st_size / 1e6:.0f} MB")
 TRAIN_NPZ, VAL_NPZ = local / "scripted15_train.npz", local / "scripted15_val.npz"
-run([PY, "-c", f"import numpy as np; d = np.load('{TRAIN_NPZ}'); print('train episodes', len(d['ep_success_end']), "
+run([PY, "-c", f"import numpy as np; d = np.load('{TRAIN_NPZ}'); assert 'overlap' in d.files, "
+     "'old pack without per-step overlap: upload the repacked files'; print('train episodes', len(d['ep_success_end']), "
      "'successful', int(d['ep_success_end'].sum()), 'transitions', len(d['actions']))"])
 """)
 
 md("""
-## 5. Train (GPU)
+## 5. Train each variant (GPU)
 
-Prints validation MSE every 5,000 iterations and saves `best.pt` (lowest validation MSE) and `last.pt`. If `best.pt`
-already exists in the run folder, training is skipped; use a new `RUN_NAME` to train again.
+Prints validation MSE (next action) every 5,000 iterations and saves `best.pt` (lowest validation MSE) and `last.pt`.
+A variant whose `best.pt` and `last.pt` are already in its run folder is skipped.
 """)
 code("""
-if (RUN / "best.pt").exists() and (RUN / "last.pt").exists():
-    print("checkpoints already in", RUN, "- skipping training")
-else:
-    run([PY, BC_PY, "train", "--train", TRAIN_NPZ, "--val", VAL_NPZ, "--out", WORK / "run", "--iters", ITERATIONS,
-         "--hidden", HIDDEN, "--selection", SELECTION])
+for variant, extra in VARIANTS.items():
+    vdir = RUN / variant
+    vdir.mkdir(exist_ok=True)
+    if (vdir / "best.pt").exists() and (vdir / "last.pt").exists():
+        print(variant, ": checkpoints already in", vdir, "- skipping training")
+        continue
+    print(f"\\n=== training {variant}: {extra}")
+    run([PY, BC_PY, "train", "--train", TRAIN_NPZ, "--val", VAL_NPZ, "--out", WORK / "run" / variant,
+         "--iters", ITERATIONS, "--hidden", HIDDEN, "--selection", SELECTION, *extra],
+        show=r"^(train:|iter +\\d*0000 )")
     for name in ("best.pt", "last.pt", "history.json", "config.json"):
-        shutil.copy2(WORK / "run" / name, RUN / name)
+        shutil.copy2(WORK / "run" / variant / name, vdir / name)
 """)
 
 md("""
@@ -204,10 +226,9 @@ md("""
 Same starts for every policy: seed base `EVAL_SEED`, `EVAL_PER_QUADRANT` per quadrant.
 """)
 code("""
-def evaluate(name, *extra):
-    out = RUN / f"eval_{name}.json"
+def evaluate(out, *extra):
     if out.exists():
-        print(name, "already evaluated:", out)
+        print("already evaluated:", out)
     else:
         run([PY, BC_PY, "eval", "--env-dir", WORK, "--out", out, "--seed", EVAL_SEED,
              "--per-quadrant", EVAL_PER_QUADRANT, *extra], show=r"^(bc|script|  Q)")
@@ -215,22 +236,28 @@ def evaluate(name, *extra):
 
 results = {}
 if EVAL_SCRIPT_REFERENCE:
-    results["script (reference)"] = evaluate("script", "--policy", "script")
-results["BC best.pt"] = evaluate("best", "--checkpoint", RUN / "best.pt")
-results["BC last.pt"] = evaluate("last", "--checkpoint", RUN / "last.pt")
+    results["script (reference)"] = evaluate(RUN / "eval_script.json", "--policy", "script")
+for variant in VARIANTS:
+    for ckpt in ("best", "last") if EVAL_LAST else ("best",):
+        print(f"\\n=== {variant} {ckpt}.pt")
+        results[f"{variant} {ckpt}"] = evaluate(RUN / variant / f"eval_{ckpt}.json",
+                                                "--checkpoint", RUN / variant / f"{ckpt}.pt")
 """)
 
 md("## 7. Summary")
 code("""
-history = json.loads((RUN / "history.json").read_text())
-print(f"final val MSE {history[-1]['val_mse']:.5f}, best {min(h['val_mse'] for h in history):.5f}\\n")
-print(f"{'policy':<20} {'end':>8} {'reached':>8}   Q1   Q2   Q3   Q4  (success at end per quadrant)")
+print(f"{'policy':<28} {'val MSE':>8} {'end':>8} {'reached':>8}   Q1   Q2   Q3   Q4  final overlap")
 for name, s in results.items():
+    variant = name.split()[0]
+    mse = ""
+    if (RUN / variant / "history.json").exists():
+        mse = f"{min(h['val_mse'] for h in json.loads((RUN / variant / 'history.json').read_text())):.5f}"
     o = s["overall"]
     per_q = "  ".join(f"{s['quadrants'][str(q)]['success_end']:>3}" for q in (1, 2, 3, 4))
-    print(f"{name:<20} {o['success_end']:>4}/{o['episodes']:<3} {o['success_once']:>4}/{o['episodes']:<3} {per_q}")
+    print(f"{name:<28} {mse:>8} {o['success_end']:>4}/{o['episodes']:<3} {o['success_once']:>4}/{o['episodes']:<3} "
+          f"{per_q}  {o['mean_final_overlap']:.3f}")
 (RUN / "summary.json").write_text(json.dumps(results, indent=2))
-print("\\nsaved", RUN / "summary.json")
+print("\\nrun 1 for comparison: 0/100 (best and last). Saved", RUN / "summary.json")
 """)
 
 nb = new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3"},

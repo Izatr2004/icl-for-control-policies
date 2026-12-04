@@ -1549,3 +1549,8 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Risk:** the scripted data has no action noise (run 4 used DART noise, which run 2 found does what DAgger would).
     If BC drifts off the demonstrated states, collect noisy-execution data next. collect.py would need a noise
     option, and the labels stay the clean script actions.
+- **2026-12-04: Scripted MuJoCo BC data published.**
+  - **GitHub:** `data/mujoco-pusht/scripted-15s/packed/scripted15_{train,val}.npz` are tracked with **Git LFS** (commit
+    84a1573, `.gitattributes`). Run `git lfs install` before cloning or pulling to get the real files.
+  - **Drive:** the same two files are in `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`, where the BC
+    notebook reads them. Copied through Google Drive for desktop; SHA-256 matches.

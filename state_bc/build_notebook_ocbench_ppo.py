@@ -46,21 +46,35 @@ reported overall and per quadrant.
 
 **How to run**
 1. **Runtime → Change runtime type → GPU** (A100 or L4 is faster; T4 works). Then **Run all**.
-2. Training writes `last.pt` every `SAVE_EVERY` updates to Drive. If Colab disconnects, **Run all** again with the same
-   `RUN_NAME` and it resumes from `last.pt`.
+2. **Overnight: automatic retries.** `ATTEMPTS` is a list of configurations, tried in order. Each attempt except the last
+   stops itself if deterministic eval success is still below `GATE_SUCCESS` (2%) at the first evaluation past
+   `GATE_STEPS` (25M); it writes `early_stop.txt` and the next attempt starts from scratch with the changed settings.
+   The first attempt that passes the gate trains to `TOTAL_STEPS`; the last attempt has no gate and always runs to the
+   end.
+3. Training writes `last.pt` every `SAVE_EVERY` updates to Drive. If Colab disconnects, **Run all** again: attempts
+   with `early_stop.txt` or `done.txt` are skipped, and the current one resumes from its `last.pt`.
 
-Everything (config, `history.jsonl`, checkpoints, log, code) goes to
-`MyDrive/182_final_project/state_bc/ocbench_block/runs/<RUN_NAME>/`.
+Each attempt (config, `history.jsonl`, checkpoints, code) goes to
+`MyDrive/182_final_project/state_bc/ocbench_block/runs/<RUN_NAME>_<attempt>/`; logs go to `.../logs/`.
 """)
 
 code(f"""
 RUN_NAME = "ppo_run1"
+# Tried in order; an attempt that fails the gate hands over to the next. The last attempt runs ungated.
+ATTEMPTS = [
+    ("a_base", []),                                           # defaults: shaping weights reach 1 / goal 2, init std 0.61
+    ("b_calm_reach", ["--seed", 1, "--init-log-std", -1.0,    # smaller initial noise (std 0.37): fewer cubes knocked off
+                      "--w-reach", 3.0, "--ent-coef", 0.001]),  # stronger pull toward the cube
+    ("c_big_long", ["--seed", 2, "--init-log-std", -1.0, "--w-reach", 3.0,
+                    "--hidden", 512, "--num-steps", 64, "--gamma", 0.995]),  # bigger net, longer rollouts / horizon
+]
 TOTAL_STEPS = 200_000_000     # environment steps (all worlds); resumable, so stopping early is fine
 NWORLD = 1024
 NUM_STEPS = 32                # rollout length per world per update
 EVAL_EVERY = 25               # updates between evaluations (1 update = NWORLD * NUM_STEPS steps)
 SAVE_EVERY = 25
-EXTRA_ARGS = []               # e.g. ["--ent-coef", 0.001, "--hidden", 512]
+GATE_STEPS = 25_000_000       # at the first eval past this, stop if eval success < GATE_SUCCESS (0 = never stop early)
+GATE_SUCCESS = 0.02
 
 from pathlib import Path
 import os, sys, json, re, subprocess, datetime, shlex, shutil
@@ -79,12 +93,12 @@ md("## 1. Drive and logging")
 code("""
 from google.colab import drive
 drive.mount("/content/drive")
-RUN = DRIVE_ROOT / "runs" / RUN_NAME
+RUNS = DRIVE_ROOT / "runs"
 LOG_DIR = DRIVE_ROOT / "logs"
-for d in (RUN, LOG_DIR):
+for d in (RUNS, LOG_DIR):
     d.mkdir(parents=True, exist_ok=True)
 LOG = LOG_DIR / f"{SESSION}.log"
-print("run folder:", RUN, "| log:", LOG)
+print("runs folder:", RUNS, "| log:", LOG)
 
 
 def run(command, show=None, **kwargs):
@@ -138,44 +152,64 @@ run([PY, "-c", "import torch, mujoco, mujoco_warp, warp as wp, ocbench; wp.init(
 md("## 3. Write the code (`state_bc/ocbench_block/ppo.py`)")
 ppo_text = (HERE / "ocbench_block" / "ppo.py").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip() + "\n"
 cells.append(new_code_cell(f"%%writefile /content/ocbench_ppo/ppo.py\n{ppo_text}"))
-code("""
-(RUN / "code").mkdir(exist_ok=True)
-shutil.copy2(WORK / "ppo.py", RUN / "code" / "ppo.py")
-print("code saved to", RUN / "code")
-""")
 
 md("""
-## 4. Train
+## 4. Train (attempts in order)
 
 Prints one JSON line per update: `train_success` is the fraction of episodes that finished in that update with success
 (stochastic policy); `eval` appears every `EVAL_EVERY` updates (deterministic policy, 1,024 fixed starts and goals).
 `sps` is environment steps per second.
 """)
 code("""
-args = [PY, WORK / "ppo.py", "--out", RUN, "--nworld", NWORLD, "--num-steps", NUM_STEPS,
-        "--total-steps", TOTAL_STEPS, "--eval-every", EVAL_EVERY, "--save-every", SAVE_EVERY, *EXTRA_ARGS]
-if (RUN / "last.pt").exists():
-    args += ["--resume", RUN / "last.pt"]
-    print("resuming from", RUN / "last.pt")
-run(args, show=r'^\\{|Error|error|Traceback')
+FINAL = None
+for i, (name, extra) in enumerate(ATTEMPTS):
+    RUN = RUNS / f"{RUN_NAME}_{name}"
+    if (RUN / "early_stop.txt").exists():
+        print(f"[{name}] skipped: failed the gate earlier:", (RUN / "early_stop.txt").read_text().strip()); continue
+    if (RUN / "done.txt").exists():
+        print(f"[{name}] already finished"); FINAL = RUN; break
+    RUN.mkdir(parents=True, exist_ok=True)
+    (RUN / "code").mkdir(exist_ok=True)
+    shutil.copy2(WORK / "ppo.py", RUN / "code" / "ppo.py")
+    last = i == len(ATTEMPTS) - 1
+    gate = 0 if last else GATE_STEPS
+    print(f"\\n===== attempt {i + 1}/{len(ATTEMPTS)}: {name} {extra} | gate {gate:,} steps =====", flush=True)
+    args = [PY, WORK / "ppo.py", "--out", RUN, "--nworld", NWORLD, "--num-steps", NUM_STEPS,
+            "--total-steps", TOTAL_STEPS, "--eval-every", EVAL_EVERY, "--save-every", SAVE_EVERY,
+            "--gate-steps", gate, "--gate-success", GATE_SUCCESS, *extra]  # later flags override defaults
+    if (RUN / "last.pt").exists():
+        args += ["--resume", RUN / "last.pt"]
+        print("resuming from", RUN / "last.pt")
+    run(args, show=r'^\\{|EARLY STOP|Error|error|Traceback')
+    if (RUN / "early_stop.txt").exists():
+        print(f"[{name}] failed the gate; moving to the next attempt", flush=True); continue
+    FINAL = RUN
+    break
+print("final run:", FINAL)
 """)
 
 md("## 5. Learning curve")
 code("""
 import matplotlib.pyplot as plt
-rows = [json.loads(l) for l in (RUN / "history.jsonl").read_text().splitlines() if l.strip()]
-ev = [r for r in rows if "eval" in r]
-fig, ax = plt.subplots(1, 2, figsize=(12, 4))
-ax[0].plot([r["steps"] / 1e6 for r in rows], [r["train_success"] or 0 for r in rows], lw=0.8, label="train (stochastic)")
-ax[0].plot([r["steps"] / 1e6 for r in ev], [r["eval"]["success"] for r in ev], "o-", label="eval (deterministic)")
-ax[0].set_xlabel("env steps (M)"); ax[0].set_ylabel("success"); ax[0].legend(); ax[0].grid(alpha=.3)
-for q in "1234":
-    ax[1].plot([r["steps"] / 1e6 for r in ev], [r["eval"]["per_quadrant"][q] for r in ev], label=f"Q{q}")
-ax[1].set_xlabel("env steps (M)"); ax[1].set_ylabel("eval success"); ax[1].legend(); ax[1].grid(alpha=.3)
-plt.tight_layout(); plt.savefig(RUN / "learning_curve.png", dpi=120); plt.show()
-if ev:
-    best = max(ev, key=lambda r: r["eval"]["success"])
-    print("best eval:", best["update"], best["eval"], "| last:", ev[-1]["eval"])
+for name, _ in ATTEMPTS:
+    RUN = RUNS / f"{RUN_NAME}_{name}"
+    if not (RUN / "history.jsonl").exists():
+        continue
+    rows = [json.loads(l) for l in (RUN / "history.jsonl").read_text().splitlines() if l.strip()]
+    ev = [r for r in rows if "eval" in r]
+    status = "early stop" if (RUN / "early_stop.txt").exists() else "done" if (RUN / "done.txt").exists() else "in progress"
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+    fig.suptitle(f"{RUN.name} ({status})")
+    ax[0].plot([r["steps"] / 1e6 for r in rows], [r["train_success"] or 0 for r in rows], lw=0.8, label="train (stochastic)")
+    ax[0].plot([r["steps"] / 1e6 for r in ev], [r["eval"]["success"] for r in ev], "o-", label="eval (deterministic)")
+    ax[0].set_xlabel("env steps (M)"); ax[0].set_ylabel("success"); ax[0].legend(); ax[0].grid(alpha=.3)
+    for q in "1234":
+        ax[1].plot([r["steps"] / 1e6 for r in ev], [r["eval"]["per_quadrant"][q] for r in ev], label=f"Q{q}")
+    ax[1].set_xlabel("env steps (M)"); ax[1].set_ylabel("eval success"); ax[1].legend(); ax[1].grid(alpha=.3)
+    plt.tight_layout(); plt.savefig(RUN / "learning_curve.png", dpi=120); plt.show()
+    if ev:
+        best = max(ev, key=lambda r: r["eval"]["success"])
+        print(RUN.name, status, "| best eval:", best["update"], best["eval"], "| last:", ev[-1]["eval"])
 """)
 
 nb = new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3"},

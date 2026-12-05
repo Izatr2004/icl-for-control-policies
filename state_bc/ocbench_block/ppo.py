@@ -38,11 +38,12 @@ def quadrant(xy):
 class GoalBlockEnv:
     """Batched block env with random per-world goals, step limit and auto-reset."""
 
-    def __init__(self, nworld, seed, success_bonus=10.0, shaping=10.0):
+    def __init__(self, nworld, seed, success_bonus=10.0, shaping=10.0, w_reach=1.0, w_goal=2.0):
         self.env = ocbench.make(ENV_ID, nworld=nworld)
         self.n = nworld
         self.rng = np.random.default_rng(seed)
         self.success_bonus, self.shaping = success_bonus, shaping
+        self.w_reach, self.w_goal = w_reach, w_goal
         self.goal = np.zeros((nworld, 2))
         self.t = np.zeros(nworld, int)
         self._mid = None
@@ -76,7 +77,7 @@ class GoalBlockEnv:
     def _phi(self, info):
         b = info['privileged/block_0_pos']
         tip = info['proprio/effector_pos']
-        return -(np.linalg.norm(tip - b, axis=1) + 2 * np.linalg.norm(b[:, :2] - self.goal, axis=1))
+        return -(self.w_reach * np.linalg.norm(tip - b, axis=1) + self.w_goal * np.linalg.norm(b[:, :2] - self.goal, axis=1))
 
     def reset(self, seeds=None, goals=None):
         seeds = self.rng.integers(0, 2**31, self.n) if seeds is None else seeds
@@ -152,12 +153,12 @@ def mlp(i, o, h, n, out_std):
 
 
 class Agent(nn.Module):
-    def __init__(self, obs_dim, act_dim, hidden=256, layers=3):
+    def __init__(self, obs_dim, act_dim, hidden=256, layers=3, init_log_std=-0.5):
         super().__init__()
         self.norm = RunningNorm(obs_dim)
         self.critic = mlp(obs_dim, 1, hidden, layers, 1.0)
         self.actor = mlp(obs_dim, act_dim, hidden, layers, 0.01)
-        self.log_std = nn.Parameter(torch.full((act_dim,), -0.5))
+        self.log_std = nn.Parameter(torch.full((act_dim,), float(init_log_std)))
 
     def value(self, x):
         return self.critic(self.norm(x)).squeeze(-1)
@@ -216,21 +217,27 @@ def main():
     p.add_argument('--layers', type=int, default=3)
     p.add_argument('--success-bonus', type=float, default=10.0)
     p.add_argument('--shaping', type=float, default=10.0)
+    p.add_argument('--w-reach', type=float, default=1.0, help='potential weight on |gripper - cube|')
+    p.add_argument('--w-goal', type=float, default=2.0, help='potential weight on |cube_xy - goal|')
+    p.add_argument('--init-log-std', type=float, default=-0.5, help='initial policy log std (-0.5 = std 0.61)')
     p.add_argument('--eval-every', type=int, default=50, help='updates between evaluations')
     p.add_argument('--save-every', type=int, default=200)
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--resume', default=None)
+    p.add_argument('--gate-steps', type=int, default=25_000_000,
+                   help='at the first evaluation at or past this many steps, stop if eval success < --gate-success (0 = off)')
+    p.add_argument('--gate-success', type=float, default=0.02)
     a = p.parse_args()
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'config.json').write_text(json.dumps(vars(a), indent=2))
     torch.manual_seed(a.seed)
     dev = torch.device(a.device)
-    env = GoalBlockEnv(a.nworld, a.seed, a.success_bonus, a.shaping)
+    env = GoalBlockEnv(a.nworld, a.seed, a.success_bonus, a.shaping, a.w_reach, a.w_goal)
     obs, _ = env.reset()
     obs_dim, act_dim = obs.shape[1], 7
-    agent = Agent(obs_dim, act_dim, a.hidden, a.layers).to(dev)
+    agent = Agent(obs_dim, act_dim, a.hidden, a.layers, a.init_log_std).to(dev)
     opt = torch.optim.Adam(agent.parameters(), lr=a.lr, eps=1e-5)
     start_update = 0
     if a.resume:
@@ -317,12 +324,22 @@ def main():
         with hist_path.open('a') as f:
             f.write(json.dumps(row) + '\n')
         print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}), flush=True)
-        if (upd + 1) % a.save_every == 0 or upd + 1 == updates:
+        stop = ('eval' in row and a.gate_steps > 0 and steps >= a.gate_steps
+                and steps - batch * a.eval_every < a.gate_steps and row['eval']['success'] < a.gate_success)
+        if (upd + 1) % a.save_every == 0 or upd + 1 == updates or stop:
             ck = dict(agent=agent.state_dict(), opt=opt.state_dict(), update=upd + 1, obs_dim=obs_dim, act_dim=act_dim,
                       hidden=a.hidden, layers=a.layers, env=ENV_ID)
             torch.save(ck, out / 'last.pt')
             if 'eval' in row:
                 torch.save(ck, out / f'ckpt_{upd + 1:06d}.pt')
+        if stop:
+            msg = (f'EARLY STOP: eval success {row["eval"]["success"]:.3f} < {a.gate_success} at {steps:,} steps '
+                   f'(gate {a.gate_steps:,}). Not learning; change reward/hyperparameters instead of training longer.')
+            (out / 'early_stop.txt').write_text(msg + '\n')
+            print(msg, flush=True)
+            return
+
+    (out / 'done.txt').write_text(f'finished {updates * batch:,} steps\n')
 
 
 if __name__ == '__main__':

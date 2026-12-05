@@ -1922,3 +1922,33 @@ examples many w fit the data, and the best predictor averages over them. For pol
     3.5.0 does not import against mujoco 4.0.1.
   - **Next:** run the PPO notebook on a Colab GPU; then BC (goal-conditioned) and ICL transformers (goal inferred from
     support demos) on the scripted data, evaluated on the same random-goal starts.
+
+- **2026-12-05: PPO early-stop gate for overnight runs.**
+  - `ppo.py --gate-steps 25_000_000 --gate-success 0.02` (the notebook defaults, `GATE_STEPS` / `GATE_SUCCESS`):
+    - At the first evaluation at or past 25M steps, if deterministic eval success is below 2%, the run saves
+      `last.pt` and a checkpoint, writes `early_stop.txt` and exits.
+    - The idea: a run that hasn't started succeeding by 25M needs a reward or hyperparameter change, not more steps.
+  - Set `GATE_STEPS = 0` to always run to `TOTAL_STEPS`.
+  - The gate is checked only once, so resuming past 25M won't stop again.
+  - Tested on CPU Warp with a 64-step gate: it stopped as expected.
+
+- **2026-12-05: Automatic retries for the overnight PPO run.**
+  - **Notebook:** `ATTEMPTS` lists configurations that are tried in order. Each runs in
+    `runs/<RUN_NAME>_<attempt>/`.
+    - Every attempt except the last stops itself at the first evaluation past 25M steps if deterministic eval
+      success is below 2%. The next attempt then starts from scratch.
+    - The first attempt that passes the check trains to `TOTAL_STEPS`. The last attempt has no check and always
+      runs to the end.
+    - On a rerun after a disconnect, attempts with `early_stop.txt` or `done.txt` are skipped, and the current one
+      resumes from its `last.pt`.
+
+    | attempt | changes from the defaults |
+    |---|---|
+    | `a_base` | none: reach weight 1, goal weight 2, initial std 0.61 |
+    | `b_calm_reach` | seed 1; initial std 0.37 (fewer cubes knocked off the table early); reach weight 3; entropy 0.001 |
+    | `c_big_long` | seed 2; initial std 0.37; reach weight 3; 512-wide MLP; 64-step rollouts; γ 0.995 |
+
+  - **`ppo.py`:**
+    - new flags `--w-reach`, `--w-goal`, `--init-log-std`
+    - writes `done.txt` when it finishes
+  - Smoke-tested on CPU Warp with attempt c's flags: the overrides take effect and `done.txt` is written.

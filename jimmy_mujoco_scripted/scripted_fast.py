@@ -39,6 +39,7 @@ class PlanarPushModel:
     com = np.array([0., .00536])
     friction_radius = .078
     yaw_scale = .085  # Converts angular errors to a linear distance for ranking.
+    W_LEN, W_APP, W_TWO = 1.0, 1.0, .004   # multipliers on stroke-length / approach costs; two-stroke bias
 
     def __init__(self):
         points, face_ids = [], []
@@ -86,8 +87,8 @@ class PlanarPushModel:
         gap, second = self.index.query(remaining)
         approach = np.linalg.norm((tip[:2] - xy) @ frame - self.points, axis=1)[self.contacts]
         transfer = np.linalg.norm(self.points[self.contacts[second]] - self.points[self.contacts], axis=1)
-        two = gap + .033 * (self.lengths + self.lengths[second]) + .027 * (approach + transfer) + .004
-        one = np.linalg.norm(remaining, axis=1) + .031 * self.lengths + .025 * approach
+        two = gap + self.W_LEN * .033 * (self.lengths + self.lengths[second]) + self.W_APP * .027 * (approach + transfer) + self.W_TWO
+        one = np.linalg.norm(remaining, axis=1) + self.W_LEN * .031 * self.lengths + self.W_APP * .025 * approach
         centers = (self.strokes[:, :2] + self.com) @ frame.T + xy
         cost = np.minimum(one, two) + .035 * penalty[self.contacts]
         cost += 3 * (np.maximum(centers[:, 0] - .67, 0) + np.maximum(.19 - centers[:, 0], 0))
@@ -132,6 +133,9 @@ class FeedbackPushT(Primitive):
     TRAVEL_TOL, LOWER_TOL, STALL_STEPS = .019, .007, 12
     COAST_GATE, COAST_THRESH, COAST_LEAD = .65, .925, 2.7
     NEAR = .024
+    SKIP_NEAR = 0.
+    ENTRY_OFF, SAFE_OV = .012, 2.0
+    PENALIZE_UNREACH = False
     def __init__(self, env, seed):
         super().__init__(env)
         rng = np.random.default_rng(seed)
@@ -176,6 +180,10 @@ class FeedbackPushT(Primitive):
         else:
             self.contact, self.subgoal, self.subyaw = model.plan(xy, yaw, frame, tip, goal, self.penalty)
         self.stage = "lift"
+        if self.SKIP_NEAR:
+            point = xy + model.points[self.contact] @ frame.T
+            if np.linalg.norm(tip[:2] - point) < self.SKIP_NEAR and tip[2] < self.height + .01:
+                self.stage = "push"
         self.plans += 1
         self.phase_steps = 0
         self.transit_stage = None
@@ -264,7 +272,7 @@ class FeedbackPushT(Primitive):
             index = np.argmin(np.where(nearby, score + 7 * loss * distance, np.inf))
             stalled = self.phase_steps > self.STALL_STEPS and min(self.losses[-6:]) >= self.losses[-self.STALL_STEPS] - .0007
             if stalled or not nearby.any() or (self.phase_steps >= 7 and score[index] > score.min() + .32 * loss):
-                if stalled:
+                if stalled or (self.PENALIZE_UNREACH and not nearby.any()):
                     self.penalty[np.linalg.norm(model.points - model.points[self.contact], axis=1) < .060] += .4
                 self.stage = "pick"
                 self._choose_plan(xy, yaw, frame, tip)
@@ -278,7 +286,7 @@ class FeedbackPushT(Primitive):
         move = (self.shift[i] + self.turn[i] * model.arm_perp[i]) @ frame.T
         length = np.linalg.norm(move)
         self.push_direction = move / max(length, 1e-8)
-        entry = point - .012 * (model.normal[i] @ frame.T)
+        entry = point - self.ENTRY_OFF * (model.normal[i] @ frame.T)
         self.stroke_waypoints = np.array([entry, point, point + move])
         if new_plan:
             # Traces store the displacement of the T frame origin, not its COM.
@@ -290,7 +298,7 @@ class FeedbackPushT(Primitive):
         if self.stage == "lift":
             if self.LOW_ROUTE and self.phase_steps == 1:
                 path = LineString([tuple(tip[:2]), tuple(entry)])
-                self.low = path.distance(_fp(xy, yaw)) > self.CLEAR
+                self.low = path.distance(_fp(xy, yaw)) > self.CLEAR and self._env.overlap < self.SAFE_OV
             else:
                 self.low = getattr(self, "low", False) if self.phase_steps > 1 else False
             if not self.low and tip[2] <= self.LIFT_Z - .032 and (np.linalg.norm(point - tip[:2]) >= .024 or tip[2] >= .043):
@@ -307,3 +315,26 @@ class FeedbackPushT(Primitive):
             self.stage = "push"
             self.phase_steps = 0
         return self._push(xy, yaw, frame, tip, point, self.push_direction, length)
+
+
+# ---- Recommended settings (Jimmy, 2026-12-02); defaults above reproduce Izat's controller exactly ----
+class LowStall(FeedbackPushT):
+    """Travel at push height when the path clears the T; replan after 9 stalled steps (Izat: 12)."""
+    LOW_ROUTE, STALL_STEPS = True, 9
+
+
+class Robust(LowStall):
+    """LowStall + two fixes for 15 s failures:
+    - penalize a contact the stick cannot reach (Izat's controller only penalizes stalled pushes, so an unreachable
+      contact at the edge of the arm's workspace can be re-chosen ~30 times in a row, a livelock);
+    - after the first success, reposition carefully (always lift, travel at 8.5 cm, finish the sideways move before
+      lowering, half speed), because repositioning near the goal can clip the 4 cm tall T and knock it off."""
+    PENALIZE_UNREACH = True
+    CAREFUL = dict(LOW_ROUTE=False, TRAVEL_Z=.085, LIFT_Z=.10, TRAVEL_TOL=.008, APPROACH_V=.8)
+
+    def act(self, obs, info):
+        if info["success"] and not getattr(self, "_careful", False):
+            self._careful = True
+            for k, v in self.CAREFUL.items():
+                setattr(self, k, v)
+        return super().act(obs, info)

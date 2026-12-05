@@ -1,0 +1,12 @@
+{
+  "checkpoint": "context-motor-chunks-1360",
+  "sha256": "76b55ee809ef85c6ce1bab0c60504b1ab03c2e0abde598853df8a5be85289e82",
+  "seed": 520200205,
+  "quadrant": 2,
+  "split": "validation slots 4-5; first finished seed in numeric order",
+  "actions": 150,
+  "final_overlap": 0.9344935207181302,
+  "maximum_scored_overlap": 0.9521651746636549,
+  "physics_sha256": "1fc0ca24e2b255ba821c64a667e25ac790973de1ed92a29edc961b3174f705cc",
+  "recorded_actions_reproduce_every_state_and_overlap": true
+}

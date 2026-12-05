@@ -1,0 +1,11 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-motor-chunks/step-6000.pt",
+  "sha256": "647f8873195ae119093e740fba5ff1ed89d87f1b3b67daa711d2a95a617f1985",
+  "validation_rank": [
+    4,
+    5,
+    0.8010403217058039,
+    12,
+    -6000
+  ]
+}

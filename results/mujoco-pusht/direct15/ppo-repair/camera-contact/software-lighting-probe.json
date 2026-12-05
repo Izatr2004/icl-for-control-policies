@@ -1,0 +1,997 @@
+{
+  "checkpoint": "candidate-48000.zip",
+  "summary": {
+    "stock": {
+      "seconds": 0.3826715541116654,
+      "red_iou": 1.0,
+      "same_lift": 1.0,
+      "xy_delta_cm": 0.0
+    },
+    "light_stock_msaa": {
+      "seconds": 0.11379238877998432,
+      "red_iou": 0.9933229344036482,
+      "same_lift": 1.0,
+      "xy_delta_cm": 0.03726586883163287
+    },
+    "light_no_msaa": {
+      "seconds": 0.05993065477863032,
+      "red_iou": 0.9263143535270955,
+      "same_lift": 1.0,
+      "xy_delta_cm": 0.03253718151892018
+    }
+  },
+  "rows": [
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 0,
+      "seconds": 0.4307035310048377,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 0,
+      "seconds": 0.1202485469984822,
+      "red_iou": 0.9777070063694268,
+      "same_lift": true,
+      "xy_delta_cm": 0.012182704173028469
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 0,
+      "seconds": 0.05736593299661763,
+      "red_iou": 0.9381107491856677,
+      "same_lift": true,
+      "xy_delta_cm": 0.002323249587789178
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 1,
+      "seconds": 0.4531446900073206,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 1,
+      "seconds": 0.12669986000400968,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.01345366332679987
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 1,
+      "seconds": 0.07205104699824005,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.01510112639516592
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 2,
+      "seconds": 0.3807133249938488,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 2,
+      "seconds": 0.12399858199933078,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.013502123765647411
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 2,
+      "seconds": 0.055055050004739314,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.020110003650188446
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 3,
+      "seconds": 0.4067328699893551,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 3,
+      "seconds": 0.11689966499397997,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.012241643853485584
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 3,
+      "seconds": 0.05622242399840616,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.011644817888736725
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 4,
+      "seconds": 0.3761965159937972,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 4,
+      "seconds": 0.12882699799956754,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.010411546565592289
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 4,
+      "seconds": 0.06315855101274792,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.0038306894712150097
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 5,
+      "seconds": 0.430666170999757,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 5,
+      "seconds": 0.10910574800800532,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.02532167173922062
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 5,
+      "seconds": 0.05440885399002582,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.022978192195296288
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 6,
+      "seconds": 0.3960261230095057,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 6,
+      "seconds": 0.10542875400278717,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.04066382721066475
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 6,
+      "seconds": 0.050247634993866086,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.032783716917037964
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 7,
+      "seconds": 0.37056004599435255,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 7,
+      "seconds": 0.1031521539989626,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.025815322995185852
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 7,
+      "seconds": 0.048629538010573015,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.02119777910411358
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 8,
+      "seconds": 0.3778682529955404,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 8,
+      "seconds": 0.095597519990406,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.03184507414698601
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 8,
+      "seconds": 0.05160120599612128,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.027586180716753006
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 9,
+      "seconds": 0.41810362100659404,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 9,
+      "seconds": 0.11440755899820942,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.032606955617666245
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 9,
+      "seconds": 0.05617886800609995,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.028661230579018593
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 10,
+      "seconds": 0.37002411800494883,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 10,
+      "seconds": 0.19300959700194653,
+      "red_iou": 0.9808306709265175,
+      "same_lift": true,
+      "xy_delta_cm": 0.03617570176720619
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 10,
+      "seconds": 0.07739896200655494,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.03583994135260582
+    },
+    {
+      "config": "stock",
+      "seed": 1326050001,
+      "tick": 11,
+      "seconds": 0.34912785699998494,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050001,
+      "tick": 11,
+      "seconds": 0.08198530600930098,
+      "red_iou": 0.9871382636655949,
+      "same_lift": true,
+      "xy_delta_cm": 0.012452242895960808
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050001,
+      "tick": 11,
+      "seconds": 0.04290192399639636,
+      "red_iou": 0.9413680781758957,
+      "same_lift": true,
+      "xy_delta_cm": 0.011620095930993557
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 0,
+      "seconds": 0.3601468769920757,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 0,
+      "seconds": 0.11676804099988658,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.05724262818694115
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 0,
+      "seconds": 0.09670814999844879,
+      "red_iou": 0.9003115264797508,
+      "same_lift": true,
+      "xy_delta_cm": 0.04017098248004913
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 1,
+      "seconds": 0.40413794000050984,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 1,
+      "seconds": 0.1252099949924741,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.04493905231356621
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 1,
+      "seconds": 0.05957064899848774,
+      "red_iou": 0.9041533546325878,
+      "same_lift": true,
+      "xy_delta_cm": 0.04188201576471329
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 2,
+      "seconds": 0.3829351230087923,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 2,
+      "seconds": 0.1279857480112696,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.05558627098798752
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 2,
+      "seconds": 0.05756457099050749,
+      "red_iou": 0.9130434782608695,
+      "same_lift": true,
+      "xy_delta_cm": 0.06442516297101974
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 3,
+      "seconds": 0.3590032510110177,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 3,
+      "seconds": 0.1000335810094839,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.03798298165202141
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 3,
+      "seconds": 0.05502504300966393,
+      "red_iou": 0.9090909090909091,
+      "same_lift": true,
+      "xy_delta_cm": 0.01322817150503397
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 4,
+      "seconds": 0.391634964995319,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 4,
+      "seconds": 0.11058327800128609,
+      "red_iou": 0.9966777408637874,
+      "same_lift": true,
+      "xy_delta_cm": 0.06528530269861221
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 4,
+      "seconds": 0.0662670470046578,
+      "red_iou": 0.9072847682119205,
+      "same_lift": true,
+      "xy_delta_cm": 0.05788802728056908
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 5,
+      "seconds": 0.39336325200565625,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 5,
+      "seconds": 0.10495501699915621,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.053393810987472534
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 5,
+      "seconds": 0.04747267901257146,
+      "red_iou": 0.9158576051779935,
+      "same_lift": true,
+      "xy_delta_cm": 0.036446064710617065
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 6,
+      "seconds": 0.35730226199666504,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 6,
+      "seconds": 0.11017029400682077,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.048176947981119156
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 6,
+      "seconds": 0.04947010499017779,
+      "red_iou": 0.9166666666666666,
+      "same_lift": true,
+      "xy_delta_cm": 0.03506667912006378
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 7,
+      "seconds": 0.361784926004475,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 7,
+      "seconds": 0.11536926400731318,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.025318317115306854
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 7,
+      "seconds": 0.059035783997387625,
+      "red_iou": 0.9133574007220217,
+      "same_lift": true,
+      "xy_delta_cm": 0.014719375409185886
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 8,
+      "seconds": 0.4342293319932651,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 8,
+      "seconds": 0.11304081500566099,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.03556213155388832
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 8,
+      "seconds": 0.05156345599971246,
+      "red_iou": 0.9069767441860465,
+      "same_lift": true,
+      "xy_delta_cm": 0.028319869190454483
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 9,
+      "seconds": 0.38015474200074095,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 9,
+      "seconds": 0.10290812300809193,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.023657964542508125
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 9,
+      "seconds": 0.05274908799037803,
+      "red_iou": 0.902834008097166,
+      "same_lift": true,
+      "xy_delta_cm": 0.020816735923290253
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 10,
+      "seconds": 0.3691228969983058,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 10,
+      "seconds": 0.10213568600011058,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.024549219757318497
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 10,
+      "seconds": 0.06726156699005514,
+      "red_iou": 0.9142857142857143,
+      "same_lift": true,
+      "xy_delta_cm": 0.011862254701554775
+    },
+    {
+      "config": "stock",
+      "seed": 1326050002,
+      "tick": 11,
+      "seconds": 0.43529184299404733,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050002,
+      "tick": 11,
+      "seconds": 0.1269238300010329,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.04323434457182884
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050002,
+      "tick": 11,
+      "seconds": 0.06032448000041768,
+      "red_iou": 0.9133858267716536,
+      "same_lift": true,
+      "xy_delta_cm": 0.03754613175988197
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 0,
+      "seconds": 0.46888312400551513,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 0,
+      "seconds": 0.11275030400429387,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.13829626142978668
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 0,
+      "seconds": 0.09540287699201144,
+      "red_iou": 0.9432989690721649,
+      "same_lift": true,
+      "xy_delta_cm": 0.12999768555164337
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 1,
+      "seconds": 0.34536782700160984,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 1,
+      "seconds": 0.0969922049989691,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.11634271591901779
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 1,
+      "seconds": 0.0612980010046158,
+      "red_iou": 0.9296482412060302,
+      "same_lift": true,
+      "xy_delta_cm": 0.07794973254203796
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 2,
+      "seconds": 0.3300222649995703,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 2,
+      "seconds": 0.10067715900368057,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.05122707411646843
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 2,
+      "seconds": 0.0640639640041627,
+      "red_iou": 0.9217877094972067,
+      "same_lift": true,
+      "xy_delta_cm": 0.03271031379699707
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 3,
+      "seconds": 0.40743818299961276,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 3,
+      "seconds": 0.10806699200475123,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.045373450964689255
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 3,
+      "seconds": 0.07339921899256296,
+      "red_iou": 0.9281045751633987,
+      "same_lift": true,
+      "xy_delta_cm": 0.04330490157008171
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 4,
+      "seconds": 0.3922530940035358,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 4,
+      "seconds": 0.15282573401054833,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0388680100440979
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 4,
+      "seconds": 0.0646544590126723,
+      "red_iou": 0.9402985074626866,
+      "same_lift": true,
+      "xy_delta_cm": 0.052699800580739975
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 5,
+      "seconds": 0.4083521799911978,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 5,
+      "seconds": 0.1018657219974557,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0274110846221447
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 5,
+      "seconds": 0.049101258002338,
+      "red_iou": 0.9426229508196722,
+      "same_lift": true,
+      "xy_delta_cm": 0.02306879311800003
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 6,
+      "seconds": 0.3252486739947926,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 6,
+      "seconds": 0.09735185099998489,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.040965836495161057
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 6,
+      "seconds": 0.05490408600599039,
+      "red_iou": 0.9203539823008849,
+      "same_lift": true,
+      "xy_delta_cm": 0.05202418565750122
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 7,
+      "seconds": 0.30023376501048915,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 7,
+      "seconds": 0.09131526199053042,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.010641251690685749
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 7,
+      "seconds": 0.060800881998147815,
+      "red_iou": 0.9215686274509803,
+      "same_lift": true,
+      "xy_delta_cm": 0.03292936459183693
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 8,
+      "seconds": 0.39543489999778103,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 8,
+      "seconds": 0.14166850900801364,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.011257619597017765
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 8,
+      "seconds": 0.060740836008335464,
+      "red_iou": 0.925531914893617,
+      "same_lift": true,
+      "xy_delta_cm": 0.021036392077803612
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 9,
+      "seconds": 0.366816308000125,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 9,
+      "seconds": 0.09493770300468896,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.020160557702183723
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 9,
+      "seconds": 0.060775650999858044,
+      "red_iou": 0.9166666666666666,
+      "same_lift": true,
+      "xy_delta_cm": 0.02678677625954151
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 10,
+      "seconds": 0.3292766630038386,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 10,
+      "seconds": 0.10386098000162747,
+      "red_iou": 0.9897959183673469,
+      "same_lift": true,
+      "xy_delta_cm": 0.030731968581676483
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 10,
+      "seconds": 0.05059845800860785,
+      "red_iou": 0.9278350515463918,
+      "same_lift": true,
+      "xy_delta_cm": 0.023714279755949974
+    },
+    {
+      "config": "stock",
+      "seed": 1326050003,
+      "tick": 11,
+      "seconds": 0.31787443401117343,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.0
+    },
+    {
+      "config": "light_stock_msaa",
+      "seed": 1326050003,
+      "tick": 11,
+      "seconds": 0.11876961300731637,
+      "red_iou": 1.0,
+      "same_lift": true,
+      "xy_delta_cm": 0.028693996369838715
+    },
+    {
+      "config": "light_no_msaa",
+      "seed": 1326050003,
+      "tick": 11,
+      "seconds": 0.05353127000853419,
+      "red_iou": 0.9191919191919192,
+      "same_lift": true,
+      "xy_delta_cm": 0.019067814573645592
+    }
+  ]
+}

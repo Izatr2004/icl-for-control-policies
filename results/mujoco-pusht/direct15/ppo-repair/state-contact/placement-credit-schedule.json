@@ -1,0 +1,6 @@
+{
+  "start_at_decisions": 504000,
+  "placement": "pay the discounted value of each measured placement gain or loss on its tick",
+  "preserved": "full-episode discounted objective, success bonuses, native resets and actions",
+  "optimizer": "preserve current PPO policy, value function, rollout settings and Adam"
+}

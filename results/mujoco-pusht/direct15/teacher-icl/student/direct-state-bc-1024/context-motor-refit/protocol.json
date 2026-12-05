@@ -1,0 +1,17 @@
+{
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "parent": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "frozen": "Demonstration transformer from the first 600-update checkpoint. Cached exclusively for training.",
+  "trained": "Neural motor transformer, matching heads and park classifier on all 1080 clean teacher episodes.",
+  "objective": "Weight horizon components 4:2:1:1:1:1 and add first-action XY loss. Keep the learned multimodal command, contact-intent and parking heads.",
+  "stages": [
+    500,
+    1500,
+    3200
+  ],
+  "seed": 87211,
+  "learning_rate": 0.00035,
+  "commit": 1,
+  "deployment": "Online demo encoder and one directly predicted motor command per tick.",
+  "comparison": "Report separately. Select by validation finishes, reaches, mean peak, contacts, then earliest. Paired standard tests and the 48 predeclared fresh goals."
+}

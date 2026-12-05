@@ -1,0 +1,36 @@
+{
+  "state": {
+    "evaluated_steps": 3974400,
+    "checkpoint": "candidate-3974400.zip",
+    "checkpoint_sha256": "ec78670d38841660777f3e749432c3727bf4f73bfb784df9c6cc4f3d54ed9ff0",
+    "training_checkpoint": "latest.zip",
+    "saved_training_steps": 3974400,
+    "training_checkpoint_sha256": "72e96bf8e8484b87405f7725a4d33d20ce2bbc4d844638626c44190ad2cda91b",
+    "evaluated_at_utc": "2026-12-04T19:54:53+00:00",
+    "finished": 0,
+    "reached": 0,
+    "contact": 11,
+    "episodes": 12,
+    "mean_final_overlap": 0.4450925970152448,
+    "best_development_finishes": 1,
+    "completed_development_checks": 52,
+    "phase": "complete"
+  },
+  "camera": {
+    "evaluated_steps": 2028000,
+    "checkpoint": "candidate-2028000.zip",
+    "checkpoint_sha256": "f3546dfb5827e81a3e84daf2fe9b0d56d556ed89b1eb80a170db5ab0d06a4446",
+    "training_checkpoint": "latest.zip",
+    "saved_training_steps": 2042400,
+    "training_checkpoint_sha256": "9ec250162b54dd097a1ebefcda8a78894a1183f6a29a8f50ff691be910191216",
+    "evaluated_at_utc": "2026-12-05T04:52:46+00:00",
+    "finished": 0,
+    "reached": 0,
+    "contact": 4,
+    "episodes": 12,
+    "mean_final_overlap": 0.11877838232513989,
+    "best_development_finishes": 0,
+    "completed_development_checks": 42,
+    "phase": "training"
+  }
+}

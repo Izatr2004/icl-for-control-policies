@@ -1,0 +1,107 @@
+{
+  "checkpoint_sha256": "382fb24b83b99c3454fbdf2ad236b6847544d8514333a0ffdc087d6c3c549253",
+  "rows": [
+    {
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.5197861143946647,
+        0.06035735458135605
+      ],
+      "goal_error_mm": 3.9123504188873537,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8791404520404507,
+      "final": 0.878883091472418,
+      "contact_decisions": 10,
+      "renderer": "stock software EGL"
+    },
+    {
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.3491598466038704,
+        0.11727417260408401
+      ],
+      "goal_error_mm": 4.646155405367514,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8318497895641261,
+      "final": 0.8307284250462837,
+      "contact_decisions": 5,
+      "renderer": "stock software EGL"
+    },
+    {
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.39039094239473343,
+        -0.057225774973630905
+      ],
+      "goal_error_mm": 5.180838221177258,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9056795468493868,
+      "final": 0.9056795468493868,
+      "contact_decisions": 8,
+      "renderer": "stock software EGL"
+    },
+    {
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.4838985675573349,
+        0.11285629868507385
+      ],
+      "goal_error_mm": 1.6345325706689808,
+      "reached": true,
+      "finished": false,
+      "peak": 0.9236313261183905,
+      "final": 0.8836316257513828,
+      "contact_decisions": 5,
+      "renderer": "stock software EGL"
+    },
+    {
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.35655075550079346,
+        0.13334546983242035
+      ],
+      "goal_error_mm": 0.7523236725546698,
+      "reached": true,
+      "finished": true,
+      "peak": 0.935529874199489,
+      "final": 0.9355298698416431,
+      "contact_decisions": 13,
+      "renderer": "stock software EGL"
+    },
+    {
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "condition": "correct",
+      "inferred_goal_xy": [
+        0.4041869477927685,
+        -0.10737587511539459
+      ],
+      "goal_error_mm": 3.82157391466105,
+      "reached": true,
+      "finished": false,
+      "peak": 0.9250334033240007,
+      "final": 0.8778805458589346,
+      "contact_decisions": 7,
+      "renderer": "stock software EGL"
+    }
+  ]
+}

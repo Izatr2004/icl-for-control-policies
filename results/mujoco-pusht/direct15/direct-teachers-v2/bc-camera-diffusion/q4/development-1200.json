@@ -1,0 +1,141 @@
+{
+  "sha256": "9fef8c26d8201df7e6eeedd8971acb8b8e4c16cadb983cc4e66463a0539dbc0b",
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.03598817333219877
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.19859859631314006,
+      "final": 0.19787788179431473,
+      "touched": true,
+      "moved": 0.011484619917128184
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.08057305936781645,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.016731224327898312
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.2937151194272673,
+      "final": 0.28896055985035185,
+      "touched": true,
+      "moved": 0.06746220587368916
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.10191038270984915,
+      "final": 0.029927871594673704,
+      "touched": true,
+      "moved": 0.10780977085058666
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.13241295727132416
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.40836623902536123,
+      "final": 0.4075939325436062,
+      "touched": true,
+      "moved": 0.16513336201288187
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.13815332414596365,
+      "final": 0.13814943634008897,
+      "touched": false,
+      "moved": 1.4415837317146369e-06
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.01983025375017616
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.7150363124606111,
+      "final": 0.6911715075000814,
+      "touched": true,
+      "moved": 0.08077569005197194
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.23432389367320003,
+      "final": 0.009992242825116892,
+      "touched": true,
+      "moved": 0.03637250516820431
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "renderer": "Mesa software EGL",
+      "reached": false,
+      "finished": false,
+      "peak": 0.035264935899249956,
+      "final": 0.03526493460452865,
+      "touched": false,
+      "moved": 1.4415837322510353e-06
+    }
+  ],
+  "n": 12,
+  "reached": 0,
+  "finished": 0,
+  "mean_peak": 0.18382848858520492
+}

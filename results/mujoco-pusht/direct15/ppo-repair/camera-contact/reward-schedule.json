@@ -1,0 +1,7 @@
+{
+  "start_at_decisions": 96000,
+  "gamma": 0.995,
+  "native_resets": "unchanged",
+  "objective": "signed achieved landmark/overlap quality and center distance, on-goal and deadline finish",
+  "shaping": "temporary surface approach, useful first contact and combined placement records are a discounted potential difference; the potential is zero at reset and at the deadline"
+}

@@ -1,0 +1,7 @@
+{
+  "steps": 9600,
+  "continuation": "relative",
+  "parent": "candidate-9600.zip",
+  "parent_sha256": "a3067659d1d413b4e28985ac6ed79fa391186e5e627c80f056075d9124403553",
+  "qualification_opened": false
+}

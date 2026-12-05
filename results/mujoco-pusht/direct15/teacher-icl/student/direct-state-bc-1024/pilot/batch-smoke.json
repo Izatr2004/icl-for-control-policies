@@ -1,0 +1,9 @@
+{
+  "training_groups": 72,
+  "k_to_untrained_batch_loss": {
+    "0": 0.4546939730644226,
+    "1": 0.5993272662162781,
+    "2": 0.4518088400363922
+  },
+  "optimizer_steps": 0
+}

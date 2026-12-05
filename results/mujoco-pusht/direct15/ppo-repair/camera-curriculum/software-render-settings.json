@@ -1,0 +1,7 @@
+{
+  "from_decisions": 156000,
+  "stock_fraction": 0.25,
+  "other_episodes": "3 mm robot display mesh clustering, shadows and reflections disabled",
+  "physics": "native unmodified mesh model",
+  "evaluation": "original stock camera graphics"
+}

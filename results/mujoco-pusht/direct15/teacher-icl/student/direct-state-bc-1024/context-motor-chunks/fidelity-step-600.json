@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "episodes": 36,
+  "ticks": 5400,
+  "demonstration_goal": "Two different validation rollouts of the same goal. History consists of recorded teacher states and issued actions.",
+  "lift_sign_accuracy": 0.6466666666666666,
+  "teacher_descents": 239,
+  "predicted_low_on_true_descent": 0.7740585774058577,
+  "teacher_active_push_ticks": 2141,
+  "mean_push_direction_cosine": 0.5231565743308838,
+  "mean_xy_absolute_error": 0.3108549644558057
+}

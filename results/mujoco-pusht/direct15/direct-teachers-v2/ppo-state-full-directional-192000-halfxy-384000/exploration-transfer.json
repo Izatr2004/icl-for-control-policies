@@ -1,0 +1,14 @@
+{
+  "parent_sha256": "866e3e209189694c3e9a10043146137127174346ab7bd526da3afabe95ad006a",
+  "initial_sha256": "1af8411248e83d0f10365de74fb0d9af6216200ed6ec540bd338ca35cf155e6e",
+  "probes": 32,
+  "target_xy_factor": 0.5,
+  "observed_std_ratios_xyz": [
+    0.5000003576278687,
+    0.5000003576278687,
+    1.0
+  ],
+  "action_mean_identical": true,
+  "lift_std_identical": true,
+  "optimizer_state_preserved": true
+}

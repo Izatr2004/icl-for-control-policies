@@ -1,0 +1,12 @@
+{
+  "original_frontend_sha256": "ac01aa43d17ec851592606291888dd7162f7ea5cdb08fb3a1074392f66c96e2a",
+  "corrected_frontend_sha256": "340c2a91e2ae62d978bce3d566ab4c1a45cbfa2d435358971b217fee96ae8c9d",
+  "observed_initial_failure_seed": 319010000,
+  "test_base": 319000000,
+  "episodes": 40,
+  "test_seeds_dropped": 0,
+  "weight_changes": false,
+  "selection": false,
+  "original": "First negative crop ends original rollout as a failure. With zero guard hits, every action is identical.",
+  "corrected": "A fully off-image optimizer result has negative-infinite image evidence. Revert to best coarse pixel if all fits are invalid."
+}

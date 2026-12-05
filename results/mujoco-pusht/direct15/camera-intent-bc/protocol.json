@@ -1,0 +1,27 @@
+{
+  "pilot_successes_per_quadrant": 64,
+  "final_successes_per_quadrant": 256,
+  "development_cut": 9,
+  "replication_cut": 14,
+  "strong_finishes": 32,
+  "seeds": {
+    "dev": [
+      1320000000,
+      3
+    ],
+    "replication": [
+      1325000000,
+      5
+    ],
+    "test": [
+      1349000000,
+      10
+    ]
+  },
+  "steps": 150,
+  "decision_hz": 10,
+  "action": "physical 2 cm/tick XY and learned binary lift",
+  "observations": "original 96x96 overhead RGB, robot proprio and visible teacher goal",
+  "representation": "fit published outline to foreground RGB, then demonstration lift-cycle intent BC",
+  "source": "only observed images, proprio, goals and executed motor commands from the same clean demoes"
+}

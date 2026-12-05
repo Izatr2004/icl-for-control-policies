@@ -1,0 +1,23 @@
+{
+  "stage": "full",
+  "seeds": {
+    "training": 311100000,
+    "development": 314000000,
+    "test": 315000000
+  },
+  "candidate_episodes": [
+    16,
+    32,
+    64
+  ],
+  "development_per_quadrant": 3,
+  "test_per_quadrant": 10,
+  "minimum_dev_finishes_for_test": 6,
+  "maximum_episode_decisions": 150,
+  "decision_hz": 10,
+  "delta_xy_per_axis_meters": 0.02,
+  "observation": "shared-xy state (50 values)",
+  "reward": "ProgressXY, including the 15-second finish bonus",
+  "policy": "64-64 tanh Gaussian PPO with gSDE resampled every 12 decisions",
+  "initialization": "random; independently initialized for each reset condition"
+}

@@ -1,0 +1,32 @@
+{
+  "train_base": 317000000,
+  "dev_base": 318000000,
+  "test_base": 319000000,
+  "train_episodes": 64,
+  "dev_episodes": 16,
+  "test_episodes": 40,
+  "seed_formula": "base+quadrant*10000+index_in_quadrant",
+  "source": "Unmodified SharedXY state Script, all attempted episodes including failures",
+  "labels": "Executed face only at simultaneous script, state and observed-camera choice ticks",
+  "filtering": "Identical training and development ticks, faces and trajectories for state and camera BC",
+  "selection": "Smallest mean held-out categorical log loss, then larger ridge on an exact tie",
+  "ridge_candidates": [
+    0.0001,
+    0.01,
+    0.1
+  ],
+  "policies": [
+    "state-ppo",
+    "state-bc",
+    "camera-ppo",
+    "camera-bc"
+  ],
+  "test_selection": false,
+  "success": "90% area overlap at 15 seconds, 150 shared XY/lift commands, 10 starts per quadrant",
+  "camera_training": "Fast training renderer as used for camera PPO; use stock renderer for testing",
+  "ppo": {
+    "runs/mujoco-pusht/shared-xy-15s/repair26/state-metric/selected.pt": "bda95d43f7f649263b88144e3943b3cbb24d06b23225e2e495a5dd1c7bbef187",
+    "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/selected.pt": "159e750808335294831ff9ee1106e047523647d1cf6c79a67b5042917a07f9e8",
+    "runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/selection.json": "66b2d9b085fabf4fdb3b0a91b143058c78f523781df381a0841c783ab28b235f"
+  }
+}

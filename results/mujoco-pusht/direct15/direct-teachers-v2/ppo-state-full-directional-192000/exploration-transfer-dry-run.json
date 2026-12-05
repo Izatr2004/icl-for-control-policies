@@ -1,0 +1,15 @@
+{
+  "probe_checkpoint": "candidate-216000.zip",
+  "simulation_steps": 0,
+  "trained_model_unmodified": true,
+  "probes": 32,
+  "target_xy_factor": 0.5,
+  "observed_std_ratios_xyz": [
+    0.5000002384185791,
+    0.5000002384185791,
+    1.0
+  ],
+  "action_mean_identical": true,
+  "lift_std_identical": true,
+  "optimizer_state_preserved": true
+}

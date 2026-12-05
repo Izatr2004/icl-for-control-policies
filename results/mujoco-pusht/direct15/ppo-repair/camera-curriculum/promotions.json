@@ -1,0 +1,10 @@
+[
+  {
+    "steps": 396000,
+    "from_level": 0,
+    "to": 5,
+    "previous": "candidate-396000.zip",
+    "checkpoint_sha256": "c3f3f27a2c64a3e588bc226fcf1b40b59f08956550b8ec4fcd76ff51207c49e6",
+    "reason": "three 0/12 native checks during a prolonged lesson; train on full resets"
+  }
+]

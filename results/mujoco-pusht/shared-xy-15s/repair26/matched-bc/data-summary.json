@@ -1,0 +1,182 @@
+{
+  "train": {
+    "1": {
+      "episodes": 16,
+      "finishes": 16,
+      "expert_events": 92,
+      "matched_events": 50,
+      "omitted_expert_events": 42,
+      "camera_events": 85,
+      "demonstrated_minimum_rank": {
+        "state": 50,
+        "camera": 46
+      },
+      "matched_faces": [
+        8,
+        3,
+        3,
+        8,
+        0,
+        19,
+        5,
+        4
+      ]
+    },
+    "2": {
+      "episodes": 16,
+      "finishes": 16,
+      "expert_events": 120,
+      "matched_events": 60,
+      "omitted_expert_events": 60,
+      "camera_events": 100,
+      "demonstrated_minimum_rank": {
+        "state": 60,
+        "camera": 53
+      },
+      "matched_faces": [
+        14,
+        1,
+        8,
+        8,
+        3,
+        11,
+        8,
+        7
+      ]
+    },
+    "3": {
+      "episodes": 16,
+      "finishes": 14,
+      "expert_events": 112,
+      "matched_events": 65,
+      "omitted_expert_events": 47,
+      "camera_events": 106,
+      "demonstrated_minimum_rank": {
+        "state": 65,
+        "camera": 58
+      },
+      "matched_faces": [
+        28,
+        6,
+        6,
+        4,
+        2,
+        11,
+        6,
+        2
+      ]
+    },
+    "4": {
+      "episodes": 16,
+      "finishes": 16,
+      "expert_events": 127,
+      "matched_events": 55,
+      "omitted_expert_events": 72,
+      "camera_events": 107,
+      "demonstrated_minimum_rank": {
+        "state": 55,
+        "camera": 47
+      },
+      "matched_faces": [
+        30,
+        2,
+        7,
+        4,
+        0,
+        6,
+        2,
+        4
+      ]
+    }
+  },
+  "development": {
+    "1": {
+      "episodes": 4,
+      "finishes": 4,
+      "expert_events": 27,
+      "matched_events": 11,
+      "omitted_expert_events": 16,
+      "camera_events": 22,
+      "demonstrated_minimum_rank": {
+        "state": 11,
+        "camera": 10
+      },
+      "matched_faces": [
+        5,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0
+      ]
+    },
+    "2": {
+      "episodes": 4,
+      "finishes": 4,
+      "expert_events": 21,
+      "matched_events": 10,
+      "omitted_expert_events": 11,
+      "camera_events": 22,
+      "demonstrated_minimum_rank": {
+        "state": 10,
+        "camera": 9
+      },
+      "matched_faces": [
+        3,
+        0,
+        0,
+        2,
+        0,
+        4,
+        1,
+        0
+      ]
+    },
+    "3": {
+      "episodes": 4,
+      "finishes": 3,
+      "expert_events": 46,
+      "matched_events": 20,
+      "omitted_expert_events": 26,
+      "camera_events": 32,
+      "demonstrated_minimum_rank": {
+        "state": 20,
+        "camera": 16
+      },
+      "matched_faces": [
+        5,
+        1,
+        5,
+        0,
+        0,
+        3,
+        2,
+        4
+      ]
+    },
+    "4": {
+      "episodes": 4,
+      "finishes": 4,
+      "expert_events": 19,
+      "matched_events": 12,
+      "omitted_expert_events": 7,
+      "camera_events": 25,
+      "demonstrated_minimum_rank": {
+        "state": 12,
+        "camera": 11
+      },
+      "matched_faces": [
+        2,
+        0,
+        2,
+        4,
+        0,
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}

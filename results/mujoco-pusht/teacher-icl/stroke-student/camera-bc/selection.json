@@ -1,0 +1,9 @@
+{
+  "checkpoint": "step-400.pt",
+  "rank": [
+    3,
+    5,
+    0.928956618094977
+  ],
+  "selection": "six development starts, correct context"
+}

@@ -1,0 +1,8 @@
+{
+  "goals": 72,
+  "episodes": 216,
+  "bitwise_identical_action_episodes": 152,
+  "median_shared_action_prefix_ticks": 150.0,
+  "action_rmse": 0.29424647239259255,
+  "max_ticks": 150
+}

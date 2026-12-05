@@ -1,0 +1,18 @@
+[
+  {
+    "steps": 1622400,
+    "to": 1,
+    "from_level": 0,
+    "finished": 6,
+    "episodes": 8,
+    "checkpoint_sha256": "9f0ecd33594a5a99c491c0b102166cc55f8d90380c646f44c32326c8bb9e62af"
+  },
+  {
+    "steps": 2054400,
+    "from_level": 1,
+    "to": 5,
+    "previous": "candidate-2054400.zip",
+    "checkpoint_sha256": "61ee95b76da8f703d5d55c4f960709ca95e29439e92b0e957b3d20929a85ddfd",
+    "reason": "three 0/12 native checks during a prolonged lesson; train on full resets"
+  }
+]

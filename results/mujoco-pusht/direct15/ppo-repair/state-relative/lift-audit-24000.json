@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "seed": 1320010000,
+      "lower_ticks": 150,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.4413112313548724
+    },
+    {
+      "seed": 1320010001,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.7334156934420267
+    },
+    {
+      "seed": 1320010002,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 142,
+      "mean_probability_of_lift": 0.7535224997997284
+    },
+    {
+      "seed": 1320020000,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 6,
+      "mean_probability_of_lift": 0.8449795953432719
+    },
+    {
+      "seed": 1320020001,
+      "lower_ticks": 150,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.45888278663158416
+    },
+    {
+      "seed": 1320020002,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 2,
+      "mean_probability_of_lift": 0.8464916960398357
+    },
+    {
+      "seed": 1320030000,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.7990440384546915
+    },
+    {
+      "seed": 1320030001,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.8268798621495564
+    },
+    {
+      "seed": 1320030002,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 35,
+      "mean_probability_of_lift": 0.8471444543202719
+    },
+    {
+      "seed": 1320040000,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.7645894940694173
+    },
+    {
+      "seed": 1320040001,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.8277972384293875
+    },
+    {
+      "seed": 1320040002,
+      "lower_ticks": 0,
+      "flips": 0,
+      "reversing_last_lift_flips_mode_ticks": 149,
+      "mean_probability_of_lift": 0.8279129505157471
+    }
+  ],
+  "checkpoint": "candidate-24000.zip"
+}

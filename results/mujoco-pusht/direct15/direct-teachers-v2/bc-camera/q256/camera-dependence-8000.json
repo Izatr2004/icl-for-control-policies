@@ -1,0 +1,35 @@
+{
+  "protocol": "frozen supervised camera dependence on 16 separate recorded validation demos",
+  "training_per_quadrant": 256,
+  "checkpoint": "runs/mujoco-pusht/direct15/direct-teachers-v2/bc-camera/q256/step-8000.pt",
+  "estimated_direct_xy_limit_m": 0.02,
+  "conditions": {
+    "correct_rgb": {
+      "samples": 2400,
+      "active_samples": 745,
+      "lift_accuracy": 0.9141666666666667,
+      "xy_error_action_units": 0.25980448722839355,
+      "active_xy_error": 0.49580323696136475,
+      "active_cosine": 0.8007993698120117,
+      "active_predicted_norm": 0.8105263710021973
+    },
+    "other_episode_rgb": {
+      "samples": 2400,
+      "active_samples": 745,
+      "lift_accuracy": 0.8020833333333334,
+      "xy_error_action_units": 0.504453718662262,
+      "active_xy_error": 0.6498550176620483,
+      "active_cosine": 0.7001710534095764,
+      "active_predicted_norm": 0.6179306507110596
+    },
+    "repeat_previous_recorded_action": {
+      "samples": 2400,
+      "active_samples": 745,
+      "lift_accuracy": 0.9233333333333333,
+      "xy_error_action_units": 0.37735432386398315,
+      "active_xy_error": 0.7706867456436157,
+      "active_cosine": 0.5202631950378418,
+      "active_predicted_norm": 0.9497079849243164
+    }
+  }
+}

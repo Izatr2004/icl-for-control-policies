@@ -1,0 +1,8 @@
+{
+  "continuation": "curriculum",
+  "last_saved_at_request": 153600,
+  "qualification_opened": false,
+  "steps": 156000,
+  "parent_sha256": "0df84dcfcf6814b6499b4d57538146a3c5b5cd8e7a34c75cf5bb6042fe4601ed",
+  "frozen_copy": "runs/mujoco-pusht/direct15/ppo-repair/camera-curriculum/parent.zip"
+}

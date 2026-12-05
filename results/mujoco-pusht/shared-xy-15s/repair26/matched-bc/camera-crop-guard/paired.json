@@ -1,0 +1,220 @@
+{
+  "base_seed": 319000000,
+  "episodes": 40,
+  "decisions_per_episode": 150,
+  "decision_hz": 10,
+  "policies": {
+    "state-ppo": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/test/state-ppo.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 40,
+        "finished": 39
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 9
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    },
+    "state-bc": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/test/state-bc.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 40,
+        "finished": 39
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 9
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    },
+    "camera-ppo": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/camera-crop-guard/camera-ppo.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 37,
+        "finished": 34
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 8
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 9
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 9
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 8,
+          "finished": 8
+        }
+      }
+    },
+    "camera-bc": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/camera-crop-guard/camera-bc.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 38,
+        "finished": 38
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 9
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 9
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    },
+    "camera-minimum-cost": {
+      "source": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/camera-crop-guard/camera-minimum-cost.json",
+      "overall": {
+        "episodes": 40,
+        "reached": 38,
+        "finished": 38
+      },
+      "quadrants": {
+        "1": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 9
+        },
+        "2": {
+          "episodes": 10,
+          "reached": 9,
+          "finished": 9
+        },
+        "3": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        },
+        "4": {
+          "episodes": 10,
+          "reached": 10,
+          "finished": 10
+        }
+      }
+    }
+  },
+  "paired_finishes": {
+    "state-ppo vs state-bc": {
+      "both": 38,
+      "first_only": 1,
+      "second_only": 1,
+      "neither": 0
+    },
+    "state-ppo vs camera-ppo": {
+      "both": 33,
+      "first_only": 6,
+      "second_only": 1,
+      "neither": 0
+    },
+    "state-ppo vs camera-bc": {
+      "both": 37,
+      "first_only": 2,
+      "second_only": 1,
+      "neither": 0
+    },
+    "state-ppo vs camera-minimum-cost": {
+      "both": 37,
+      "first_only": 2,
+      "second_only": 1,
+      "neither": 0
+    },
+    "state-bc vs camera-ppo": {
+      "both": 34,
+      "first_only": 5,
+      "second_only": 0,
+      "neither": 1
+    },
+    "state-bc vs camera-bc": {
+      "both": 38,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 1
+    },
+    "state-bc vs camera-minimum-cost": {
+      "both": 38,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 1
+    },
+    "camera-ppo vs camera-bc": {
+      "both": 34,
+      "first_only": 0,
+      "second_only": 4,
+      "neither": 2
+    },
+    "camera-ppo vs camera-minimum-cost": {
+      "both": 34,
+      "first_only": 0,
+      "second_only": 4,
+      "neither": 2
+    },
+    "camera-bc vs camera-minimum-cost": {
+      "both": 38,
+      "first_only": 0,
+      "second_only": 0,
+      "neither": 2
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "policy": "independent stable-baselines3 PPO, MLP 128x128, gSDE/8",
+  "reset": "natural randomized arm, movable T pose and goal for every episode",
+  "horizon": 150,
+  "action": "tip-relative 2 cm per axis plus signed lift at 10 Hz",
+  "observation": "measured joint state, tip/T/goal offsets, yaw, block velocity",
+  "training_reward": "direct_task.DirectTeacherEnv(sustained), 0.075 per tick times realized pose potential improvement over reset",
+  "train_seed": 1310010000,
+  "development_base": 1320000000,
+  "qualification_base": 1330000000,
+  "development_goals_per_quadrant": 3,
+  "qualification_goals_per_quadrant": 10,
+  "development_steps": [
+    108000,
+    120000,
+    144000,
+    192000,
+    384000,
+    600000,
+    900000,
+    1200000,
+    1800000,
+    2400000
+  ],
+  "checkpoint_interval": 4800,
+  "freeze": "first scheduled deterministic natural-reset development check with >=9/12 finishes",
+  "qualification": "evaluate the frozen digest once on 40 matched natural resets",
+  "parent_checkpoint": "runs/mujoco-pusht/direct15/direct-teachers-v2/ppo-state/candidate-96000.zip",
+  "parent_sha256": "27b4a8fb15cc683404b817a8f72bc855327ed83f8d772b6452c9bb26ffbe2187",
+  "parent_step": 96000,
+  "trigger": "at 96000 development has zero finishes and mean peak overlap below 0.35"
+}

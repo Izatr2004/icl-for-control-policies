@@ -1,0 +1,367 @@
+{
+  "episodes": 40,
+  "reached": 40,
+  "finished": 39,
+  "rows": [
+    {
+      "seed": 319010000,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9390467366205594,
+      "final": 0.9179784769773627,
+      "decisions": 10
+    },
+    {
+      "seed": 319020000,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9419612428600049,
+      "final": 0.9065998264541554,
+      "decisions": 8
+    },
+    {
+      "seed": 319030000,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.922209589122155,
+      "final": 0.9094090865714853,
+      "decisions": 7
+    },
+    {
+      "seed": 319040000,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9283539218413912,
+      "final": 0.9269381134317898,
+      "decisions": 4
+    },
+    {
+      "seed": 319010001,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9215484135909031,
+      "final": 0.9187348306284213,
+      "decisions": 4
+    },
+    {
+      "seed": 319020001,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9208462790133016,
+      "final": 0.9022726876140654,
+      "decisions": 4
+    },
+    {
+      "seed": 319030001,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9668866780325032,
+      "final": 0.9257635442958612,
+      "decisions": 6
+    },
+    {
+      "seed": 319040001,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9090120114980692,
+      "final": 0.9089547536045308,
+      "decisions": 9
+    },
+    {
+      "seed": 319010002,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9113181250413499,
+      "final": 0.9113181184252042,
+      "decisions": 3
+    },
+    {
+      "seed": 319020002,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9229611461337284,
+      "final": 0.9229320810606592,
+      "decisions": 8
+    },
+    {
+      "seed": 319030002,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9029897142238579,
+      "final": 0.9029897119078159,
+      "decisions": 13
+    },
+    {
+      "seed": 319040002,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9020028306377362,
+      "final": 0.9020028220073044,
+      "decisions": 11
+    },
+    {
+      "seed": 319010003,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9527115743378396,
+      "final": 0.9009306642927876,
+      "decisions": 6
+    },
+    {
+      "seed": 319020003,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9096704575866611,
+      "final": 0.9095780772780372,
+      "decisions": 10
+    },
+    {
+      "seed": 319030003,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.912768495745716,
+      "final": 0.9127173860522529,
+      "decisions": 8
+    },
+    {
+      "seed": 319040003,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9354417667873525,
+      "final": 0.9354417635335801,
+      "decisions": 8
+    },
+    {
+      "seed": 319010004,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9373819254120327,
+      "final": 0.9086649685251343,
+      "decisions": 9
+    },
+    {
+      "seed": 319020004,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9297345128893889,
+      "final": 0.9104907582169511,
+      "decisions": 8
+    },
+    {
+      "seed": 319030004,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9178059513558211,
+      "final": 0.9118179771177635,
+      "decisions": 10
+    },
+    {
+      "seed": 319040004,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9167464463555255,
+      "final": 0.9167430104939842,
+      "decisions": 3
+    },
+    {
+      "seed": 319010005,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9194536922103065,
+      "final": 0.9194520636988917,
+      "decisions": 12
+    },
+    {
+      "seed": 319020005,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.915851539306317,
+      "final": 0.9158515310231217,
+      "decisions": 7
+    },
+    {
+      "seed": 319030005,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9000217707721001,
+      "final": 0.9000217663150702,
+      "decisions": 11
+    },
+    {
+      "seed": 319040005,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9551224909232173,
+      "final": 0.9550155521620528,
+      "decisions": 5
+    },
+    {
+      "seed": 319010006,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9027097833904228,
+      "final": 0.9027097789639531,
+      "decisions": 7
+    },
+    {
+      "seed": 319020006,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9682617391605294,
+      "final": 0.931442903871182,
+      "decisions": 12
+    },
+    {
+      "seed": 319030006,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9127865639335719,
+      "final": 0.9127865610480093,
+      "decisions": 9
+    },
+    {
+      "seed": 319040006,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9285284477654152,
+      "final": 0.92852522482045,
+      "decisions": 10
+    },
+    {
+      "seed": 319010007,
+      "quadrant": 1,
+      "reached": true,
+      "finished": false,
+      "peak": 0.917926229562098,
+      "final": 0.8153778660177834,
+      "decisions": 13
+    },
+    {
+      "seed": 319020007,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9156235934919255,
+      "final": 0.915405705363426,
+      "decisions": 7
+    },
+    {
+      "seed": 319030007,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9065522086437018,
+      "final": 0.9065522086437018,
+      "decisions": 6
+    },
+    {
+      "seed": 319040007,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9398085677446545,
+      "final": 0.9397856684409535,
+      "decisions": 8
+    },
+    {
+      "seed": 319010008,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9079775961580852,
+      "final": 0.9049789320049927,
+      "decisions": 11
+    },
+    {
+      "seed": 319020008,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9224901923491082,
+      "final": 0.922489952544175,
+      "decisions": 12
+    },
+    {
+      "seed": 319030008,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9117366995307871,
+      "final": 0.9117366888907282,
+      "decisions": 7
+    },
+    {
+      "seed": 319040008,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9081240985237425,
+      "final": 0.9081240985237425,
+      "decisions": 6
+    },
+    {
+      "seed": 319010009,
+      "quadrant": 1,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9201184246454567,
+      "final": 0.9201184246454567,
+      "decisions": 7
+    },
+    {
+      "seed": 319020009,
+      "quadrant": 2,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9076038908374853,
+      "final": 0.9076038893544324,
+      "decisions": 9
+    },
+    {
+      "seed": 319030009,
+      "quadrant": 3,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9165501893158458,
+      "final": 0.9165421454245465,
+      "decisions": 8
+    },
+    {
+      "seed": 319040009,
+      "quadrant": 4,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9317648309252446,
+      "final": 0.9317648265292586,
+      "decisions": 9
+    }
+  ]
+}

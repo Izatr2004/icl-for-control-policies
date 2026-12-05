@@ -1,0 +1,103 @@
+{
+  "checkpoint_sha256": "199d616f0bb78b96afd009ff1b519e6b2160293fde629f0a4318f409c3b5b9b2",
+  "teacher": "camera-ppo",
+  "split": "validation",
+  "rows": [
+    {
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520100000,
+        520100001
+      ],
+      "support_finished": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.1319145533180341,
+      "final": 0.1319145533180341
+    },
+    {
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520200000,
+        520200001
+      ],
+      "support_finished": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.147937881690333,
+      "final": 0.147937881690333
+    },
+    {
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520300000,
+        520300001
+      ],
+      "support_finished": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.05905155722643491,
+      "final": 0.05905155722643491
+    },
+    {
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520100100,
+        520100101
+      ],
+      "support_finished": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0
+    },
+    {
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520200100,
+        520200101
+      ],
+      "support_finished": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0
+    },
+    {
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "condition": "correct",
+      "k": 2,
+      "support_seeds": [
+        520300100,
+        520300101
+      ],
+      "support_finished": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.05965251376320995,
+      "final": 0.05964959169516197
+    }
+  ]
+}

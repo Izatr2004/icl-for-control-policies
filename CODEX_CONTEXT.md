@@ -6,6 +6,41 @@
 
 Can a frozen transformer infer an unfamiliar Push-T goal from demonstrations and successfully control the robot, without explicit goal coordinates or test-time weight updates?
 
+## Izat's MuJoCo experiment
+
+The earlier stroke-based MuJoCo results are a model-assisted comparison. A geometric
+planner proposes and ranks eight contacts, and a fixed controller executes
+the push. PPO learns to select a contact. BC learns that selection from
+scripted demonstrations. The successful stroke transformers also use this
+controller. The camera stroke policy also uses an image-corrected physics model
+to track the T. Their context gains measure goal inference and contact selection
+with shared execution. For the original direct-control comparison, PPO must
+learn the per-step motor commands and BC must imitate the script's executed
+commands on the same action interface. Distill each source into a student
+that predicts those commands.
+The [direct motor teacher runs](experiments/mujoco_push_t/direct15/README.md)
+use tip-relative XY and lift on the full randomized 15-second task. Only the
+direct runs' separate 40-start test qualifies a source for this comparison.
+The 1,024-demo direct state BC passed its independent test with 32/40
+finishes and repeated at 28/40 on a second cohort. Across all 80 starts
+the frozen BC finished 60 and the source script finished 67. Its frozen
+source is `runs/mujoco-pusht/direct15/intent-bc/frozen-1024.json`; it
+retrieves direct motor commands from demonstrated lift/lower segments.
+Train a separate student for each teacher. Measure the change in each frozen
+student's success with correct, wrong-goal and empty demonstrations on the
+same new starts. Report the student action representation and the true-goal
+teacher ceiling separately. The study of independent human demonstrations
+requires human recordings. [MuJoCo protocol](experiments/mujoco_push_t/teacher_icl/README.md)
+
+The direct sim-state student trained on executed script commands finished 5/24 new
+Q1–Q3 goals and 3/24 held-out Q4 goals with two correct demonstrations. The
+student trained on the frozen BC teacher's commands finished 4/24 in each split
+on the same starts. Both finished zero with wrong-goal or empty prompts. The direct
+PPO teachers have separate development records and qualification criteria.
+[Frozen checkpoints, datasets and evaluation records](results/mujoco-pusht/direct15/README.md)
+
+## ManiSkill numerical reference
+
 Use Jimmy's shared ManiSkill `PushTVarGoal-v1` environment and its existing reset sampler for the numerical experiment. Nathan's Run 4 BC setup targets the same environment. Target orientation and robot base pose stay fixed. Each episode samples a reachable arm pose from the tip-start library and adds joint noise. The movable T starts with a sampled position and yaw.
 
 | Stage | Starting positions | Target positions | Explicit target coordinates |
@@ -23,17 +58,9 @@ Shared environment source: `state_rl/pusht_vargoal.py` on `jimmy-state-rl` at co
 
 ## Episode duration
 
-Allow 15 simulated seconds for training episodes, scripted demonstrations, and closed-loop policy and transformer evaluations. This is 300 steps at 20 Hz or 750 steps at 50 Hz. Report success reached during the episode and success at the deadline. Historical five-second scores retain their original horizon.
+Allow 15 simulated seconds for training episodes, scripted demonstrations, and closed-loop policy and transformer evaluations. The MuJoCo benchmark executes 150 commands at 10 Hz. A 20 Hz environment executes 300 commands and a 50 Hz environment executes 750. Report success reached during the episode and success at the deadline. Historical five-second scores retain their original horizon.
 
 ## Goal-conditioned teachers
-
-On Izat's MuJoCo branch, the released state and camera PPO controllers that
-select among planned pushing strokes are model-assisted baselines. PPO
-learns contact selection. A shared geometric planner and feedback controller
-generate the motor commands. The camera controller also uses a separate
-physics model for pose tracking. Use matched actions and observation processing
-for the primary direct-action PPO and scripted-data BC experiment.
-[MuJoCo teacher contracts and results](experiments/mujoco_push_t/repair26/README.md).
 
 Train PPO with randomized starts and targets across Q1–Q4, using numerical robot state, movable block pose, and explicit target coordinates. Collect demonstrations across that workspace and train a numerical BC teacher with the same goal-conditioned input. If BC learns from PPO demonstrations, describe the comparison as PPO and distilled BC. Validate both teachers across all quadrants and freeze them before collecting transformer supervision.
 
@@ -43,7 +70,7 @@ Each prompt uses one expert and one target. Collect multiple episodes with that 
 
 Keep robot state and the movable block pose in both support and query inputs. Exclude target coordinates, goal-relative features, and simulator-state fields that reveal the target. Demonstration movements and final block poses can convey the intended destination.
 
-Train one randomly initialized GPT-2-style learner on a balanced mixture of PPO and BC prompts. Use 12 causal layers, width 256, eight attention heads, numerical state and action projections, and query-action MSE. The initial prediction horizon is one action. Use only Q1–Q3 targets for training and select checkpoints and hyperparameters on separate Q1–Q3 validation goals.
+Nathan's historical mixed-source setup trained one learner on PPO and BC prompts. For Izat's current comparison, train a separately initialized learner for each teacher. The numerical motor reference uses 12 causal layers, width 256 and eight attention heads. For a comparison of pixel and numerical inputs, use the same recorded actions and match the backbone and training budget. The motor learner predicts one action at a time. Use Q1–Q3 targets for training and select checkpoints on separate Q1–Q3 validation goals.
 
 Use [the transformer spec](PushT_ICL_Transformer_Spec.md) for backbone and tokenization details. Its earlier split focuses on held-out policies. The primary split for this experiment holds out goal locations.
 

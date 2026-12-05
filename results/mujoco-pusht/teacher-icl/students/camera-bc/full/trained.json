@@ -1,0 +1,22 @@
+{
+  "steps": 2000,
+  "selection": "rollout",
+  "optimizer_devices": [
+    {
+      "through_step": 500,
+      "device": "cuda"
+    },
+    {
+      "through_step": 1000,
+      "device": "cuda"
+    },
+    {
+      "through_step": 1500,
+      "device": "cuda"
+    },
+    {
+      "through_step": 2000,
+      "device": "cuda"
+    }
+  ]
+}

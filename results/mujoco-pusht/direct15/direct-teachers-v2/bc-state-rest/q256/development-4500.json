@@ -1,0 +1,141 @@
+{
+  "sha256": "1bbe7dc7c58a5ca22ec534810d1baac4042c68d00688325c320ba2d223700498",
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.6924885113277347,
+      "final": 0.6274304992340042,
+      "touched": true,
+      "moved": 0.2598602564051859
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.6321568139671843,
+      "final": 0.6321568139671843,
+      "touched": true,
+      "moved": 0.19750835561120167
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8971870265861809,
+      "final": 0.8971870256128646,
+      "touched": true,
+      "moved": 0.1734762832029675
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "renderer": null,
+      "reached": true,
+      "finished": false,
+      "peak": 0.940859714922329,
+      "final": 0.623612990961008,
+      "touched": true,
+      "moved": 0.14881109721011423
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "renderer": null,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9197815665761304,
+      "final": 0.9197815640094427,
+      "touched": true,
+      "moved": 0.17251024407656573
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.7744624624887204,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.23767542647914322
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "renderer": null,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9353523025084488,
+      "final": 0.9290186502354532,
+      "touched": true,
+      "moved": 0.17134504435315262
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8957476208642376,
+      "final": 0.7059022430473043,
+      "touched": true,
+      "moved": 0.22877985955610627
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.2839520996371956,
+      "final": 0.0,
+      "touched": true,
+      "moved": 0.4284285224140958
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "renderer": null,
+      "reached": true,
+      "finished": true,
+      "peak": 0.9603193816363002,
+      "final": 0.9007997052024976,
+      "touched": true,
+      "moved": 0.11061594164973362
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8528714961491868,
+      "final": 0.8462740961034664,
+      "touched": true,
+      "moved": 0.11224305078876555
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "renderer": null,
+      "reached": false,
+      "finished": false,
+      "peak": 0.8801545049284242,
+      "final": 0.2596241056049677,
+      "touched": true,
+      "moved": 0.1738484561030513
+    }
+  ],
+  "n": 12,
+  "reached": 4,
+  "finished": 3,
+  "mean_peak": 0.8054444584660061
+}

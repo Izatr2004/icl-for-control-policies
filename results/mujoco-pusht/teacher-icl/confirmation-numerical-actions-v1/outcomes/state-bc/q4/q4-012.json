@@ -1,0 +1,138 @@
+{
+  "source": "state-bc",
+  "split": "q4",
+  "index": 12,
+  "quadrant": 4,
+  "true_goal_xy": [
+    0.525233197444777,
+    -0.05703903348332121
+  ],
+  "rows": [
+    {
+      "model": "old",
+      "context": "none",
+      "seed": 1264001202,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "actor_goal_xy": [
+        0.36576201260089874,
+        0.08882544934749603
+      ],
+      "goal_error_mm": 216.1191943049302
+    },
+    {
+      "model": "old",
+      "context": "one",
+      "seed": 1264001202,
+      "finished": false,
+      "reached": false,
+      "peak": 0.8988199744127705,
+      "final": 0.8988199699033932,
+      "actor_goal_xy": [
+        0.5248948284983634,
+        -0.05547952279448509
+      ],
+      "goal_error_mm": 1.5957967077579631
+    },
+    {
+      "model": "old",
+      "context": "correct",
+      "seed": 1264001202,
+      "finished": true,
+      "reached": true,
+      "peak": 0.9648951468631899,
+      "final": 0.9648226468387178,
+      "actor_goal_xy": [
+        0.5266651386022567,
+        -0.06126879155635834
+      ],
+      "goal_error_mm": 4.465569262132993
+    },
+    {
+      "model": "old",
+      "context": "wrong",
+      "seed": 1264001202,
+      "finished": false,
+      "reached": false,
+      "peak": 0.30832286719425195,
+      "final": 0.10701328689551508,
+      "actor_goal_xy": [
+        0.5149315619468688,
+        -0.16365133225917816
+      ],
+      "goal_error_mm": 107.10885091440554
+    },
+    {
+      "model": "new",
+      "context": "none",
+      "seed": 1264001202,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "actor_goal_xy": [
+        0.4462626479193568,
+        0.13965891301631927
+      ],
+      "goal_error_mm": 211.95855691507782
+    },
+    {
+      "model": "new",
+      "context": "one",
+      "seed": 1264001202,
+      "finished": true,
+      "reached": true,
+      "peak": 0.945583683479012,
+      "final": 0.9444084769220993,
+      "actor_goal_xy": [
+        0.5270561227202415,
+        -0.055865686386823654
+      ],
+      "goal_error_mm": 2.167902204617733
+    },
+    {
+      "model": "new",
+      "context": "correct",
+      "seed": 1264001202,
+      "finished": true,
+      "reached": true,
+      "peak": 0.9097778816776065,
+      "final": 0.9095215105857556,
+      "actor_goal_xy": [
+        0.5257594311237335,
+        -0.056498706340789795
+      ],
+      "goal_error_mm": 0.7542382288270659
+    },
+    {
+      "model": "new",
+      "context": "wrong",
+      "seed": 1264001202,
+      "finished": false,
+      "reached": false,
+      "peak": 0.34135667172753026,
+      "final": 0.11100621900889461,
+      "actor_goal_xy": [
+        0.5172562474012374,
+        -0.16345250606536865
+      ],
+      "goal_error_mm": 106.71203717935147
+    },
+    {
+      "model": "teacher",
+      "context": "true-goal",
+      "seed": 1264001202,
+      "finished": true,
+      "reached": true,
+      "peak": 0.9140096153681502,
+      "final": 0.9140096086050374,
+      "actor_goal_xy": [
+        0.525233197444777,
+        -0.05703903348332121
+      ],
+      "goal_error_mm": 0.0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "transformers": "4.49.0",
+  "support_pairs": 50,
+  "history_pairs": 4,
+  "queries": 150,
+  "maximum_cache_vs_full_difference": 0.0,
+  "model": "random initialized functional probe; no training or qualification data"
+}

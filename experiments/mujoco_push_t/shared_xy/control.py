@@ -3,7 +3,7 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
-from env import PushT, TARGET_YAW
+from env import PushT, TARGET_YAW, maniskill_pose_reward
 from scripted import FeedbackPushT
 
 CENTER_XY = np.array([.44, 0.])
@@ -78,11 +78,7 @@ class SharedXY(gym.Wrapper):
             cmd = self.unwrapped.joint_position_action(target, 0., .8)
             obs, _, term, trunc, info = self.env.step(cmd)
             e = self.unwrapped
-            xy, yaw = e.block_pose
-            rotation = .5*((1+np.cos(yaw-TARGET_YAW))/2)**2
-            translation = .5*(1-np.tanh(5*np.linalg.norm(xy-e.goal_xy)))**2
-            reach = np.linalg.norm(e.tip-e.data.joint("push_t_joint").qpos[:3])
-            reward += 1. if info['success'] else (rotation+translation+.05*np.sqrt(1-np.tanh(5*reach)))/3
+            reward += maniskill_pose_reward(e)
             peak = max(peak, info['overlap'])
             displacement = max(displacement, np.linalg.norm(self.unwrapped.block_pose[0] - self.start))
             touched |= any((i == self.stick_id and j in self.block_ids) or

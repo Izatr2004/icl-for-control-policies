@@ -1,0 +1,1042 @@
+{
+  "episodes": 40,
+  "reached": 37,
+  "finished": 37,
+  "rows": [
+    {
+      "seed": 319010000,
+      "quadrant": 1,
+      "finished": false,
+      "reached": false,
+      "completed_commands": 0,
+      "original_frontend": "negative-dimension crop exception before next action",
+      "first_invalid_evidence_frame": 1
+    },
+    {
+      "seed": 319020000,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9298012565835231,
+      "pose_error_percentiles": [
+        [
+          0.40511283406284915,
+          0.015142042860042452
+        ],
+        [
+          0.875606074049814,
+          0.2578672225762463
+        ],
+        [
+          2.344474242091243,
+          1.3462514092364928
+        ]
+      ],
+      "first_reach_command": 73,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030000,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9045223784750479,
+      "pose_error_percentiles": [
+        [
+          0.4540545693343896,
+          0.3514080428302957
+        ],
+        [
+          1.5774625496338301,
+          0.7631631038937642
+        ],
+        [
+          5.430225970460715,
+          2.3713917436702765
+        ]
+      ],
+      "first_reach_command": 82,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040000,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9309283174806091,
+      "pose_error_percentiles": [
+        [
+          0.2743115141424818,
+          0.191635959649111
+        ],
+        [
+          0.5736504547199378,
+          0.2002036114421765
+        ],
+        [
+          0.8665956397968074,
+          0.3998182634236257
+        ]
+      ],
+      "first_reach_command": 53,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010001,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.916831848329604,
+      "pose_error_percentiles": [
+        [
+          0.16738981989821014,
+          0.1262655432912575
+        ],
+        [
+          0.5393552358234572,
+          0.24223693680902425
+        ],
+        [
+          1.4109098206662063,
+          0.44407290634175145
+        ]
+      ],
+      "first_reach_command": 67,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020001,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9612648344259431,
+      "pose_error_percentiles": [
+        [
+          1.872282549504734,
+          0.3788187257526726
+        ],
+        [
+          1.872282592803079,
+          0.3788191228021869
+        ],
+        [
+          1.8722826010608515,
+          0.7759643138297577
+        ]
+      ],
+      "first_reach_command": 32,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030001,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9249620857174919,
+      "pose_error_percentiles": [
+        [
+          0.35137673461442653,
+          0.21019771085575498
+        ],
+        [
+          2.154121301519386,
+          1.1151883979864325
+        ],
+        [
+          4.9344106192663215,
+          3.8316118462838467
+        ]
+      ],
+      "first_reach_command": 88,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040001,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9335556454354471,
+      "pose_error_percentiles": [
+        [
+          0.8081927700666157,
+          0.3172222412486736
+        ],
+        [
+          0.8126164989433543,
+          0.31923194589178977
+        ],
+        [
+          2.092974595409485,
+          0.8599384784401217
+        ]
+      ],
+      "first_reach_command": 74,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010002,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9103871607248645,
+      "pose_error_percentiles": [
+        [
+          0.13642429741591366,
+          0.11084896007473025
+        ],
+        [
+          0.40698717871740087,
+          0.19792244550418253
+        ],
+        [
+          1.2469734318917063,
+          0.8446551424512226
+        ]
+      ],
+      "first_reach_command": 43,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "00000000:D5:00.0",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020002,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9125420099655202,
+      "pose_error_percentiles": [
+        [
+          0.46126485483889934,
+          0.11707788082816266
+        ],
+        [
+          2.7819945514152167,
+          1.552826980607764
+        ],
+        [
+          97.57651873391669,
+          53.0817595455269
+        ]
+      ],
+      "first_reach_command": 65,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030002,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9044925975335502,
+      "pose_error_percentiles": [
+        [
+          0.0551109333425964,
+          0.36247820451923174
+        ],
+        [
+          1.85232540135332,
+          0.3624812130982593
+        ],
+        [
+          3.2374363507154116,
+          1.661426239082748
+        ]
+      ],
+      "first_reach_command": 58,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040002,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9261941741596846,
+      "pose_error_percentiles": [
+        [
+          0.29689678759837357,
+          0.09971584636505854
+        ],
+        [
+          1.3836992462065092,
+          0.9928216165805641
+        ],
+        [
+          13.461764207934058,
+          12.49505852806784
+        ]
+      ],
+      "first_reach_command": 93,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010003,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.915082781624095,
+      "pose_error_percentiles": [
+        [
+          0.1819108548904691,
+          0.06727219046329089
+        ],
+        [
+          2.1394915241596992,
+          0.9513425522186798
+        ],
+        [
+          6.52918494795782,
+          3.406090522390963
+        ]
+      ],
+      "first_reach_command": 88,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020003,
+      "reached": false,
+      "finished": false,
+      "end_overlap": 0.8971891679784432,
+      "pose_error_percentiles": [
+        [
+          0.46772916206669984,
+          0.06294813313008896
+        ],
+        [
+          1.1215954153449144,
+          0.474885942129836
+        ],
+        [
+          3.4687106612491796,
+          2.150091956616708
+        ]
+      ],
+      "first_reach_command": null,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030003,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9435500954524071,
+      "pose_error_percentiles": [
+        [
+          0.5791958350409181,
+          0.3700846098853902
+        ],
+        [
+          2.7948778259576463,
+          1.173611066036041
+        ],
+        [
+          8.217628686398346,
+          4.2963061298831215
+        ]
+      ],
+      "first_reach_command": 46,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040003,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.901339555160172,
+      "pose_error_percentiles": [
+        [
+          0.7081971836508738,
+          0.65963682890762
+        ],
+        [
+          0.711972759556259,
+          0.6603508127008072
+        ],
+        [
+          2.417584179908983,
+          0.7899425287237994
+        ]
+      ],
+      "first_reach_command": 70,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010004,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9044911007632954,
+      "pose_error_percentiles": [
+        [
+          0.32150392612462986,
+          0.11001758912728313
+        ],
+        [
+          1.1993914903173206,
+          0.9184850234025702
+        ],
+        [
+          2.7334553702461135,
+          1.8397500267899234
+        ]
+      ],
+      "first_reach_command": 92,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020004,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9268621406522736,
+      "pose_error_percentiles": [
+        [
+          0.3652285658505152,
+          0.2606856176622576
+        ],
+        [
+          2.688244175520992,
+          0.9558258167658624
+        ],
+        [
+          4.027007426653356,
+          1.9359792651302212
+        ]
+      ],
+      "first_reach_command": 107,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030004,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9144942395969624,
+      "pose_error_percentiles": [
+        [
+          0.25156945975810746,
+          0.1569099096434867
+        ],
+        [
+          0.6376286967678467,
+          0.260099222328931
+        ],
+        [
+          1.1372345629144014,
+          0.8566608369438481
+        ]
+      ],
+      "first_reach_command": 93,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040004,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9005261462842764,
+      "pose_error_percentiles": [
+        [
+          0.2955315444904742,
+          0.01794529282789005
+        ],
+        [
+          0.6302369018917839,
+          0.12714390192486263
+        ],
+        [
+          1.137863201575435,
+          0.2871108260063099
+        ]
+      ],
+      "first_reach_command": 60,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010005,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9075397516082925,
+      "pose_error_percentiles": [
+        [
+          0.3663151230863512,
+          0.09046007604311887
+        ],
+        [
+          1.0469490661679268,
+          0.49241716878350905
+        ],
+        [
+          10.781933390311423,
+          5.041284025052159
+        ]
+      ],
+      "first_reach_command": 106,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020005,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9338142343140377,
+      "pose_error_percentiles": [
+        [
+          0.16371745858248093,
+          0.13137269438338334
+        ],
+        [
+          2.3421418476086497,
+          1.5321693817689495
+        ],
+        [
+          5.170834566473492,
+          3.1585662475266125
+        ]
+      ],
+      "first_reach_command": 91,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030005,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9022566830048258,
+      "pose_error_percentiles": [
+        [
+          0.332145655624002,
+          0.4582048019892552
+        ],
+        [
+          1.8185374372206207,
+          0.7427583310351054
+        ],
+        [
+          4.100672779494554,
+          3.0341587812723834
+        ]
+      ],
+      "first_reach_command": 75,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040005,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9135684167218922,
+      "pose_error_percentiles": [
+        [
+          0.12795092110851472,
+          0.06350190623840712
+        ],
+        [
+          0.9723771972301751,
+          0.30394494803035493
+        ],
+        [
+          2.0850765894519725,
+          1.078989612034256
+        ]
+      ],
+      "first_reach_command": 57,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010006,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9347031870081216,
+      "pose_error_percentiles": [
+        [
+          0.4489323817982845,
+          0.12594969472321998
+        ],
+        [
+          2.5182112221262765,
+          1.0987980662670367
+        ],
+        [
+          9.869085497242747,
+          4.257834446782497
+        ]
+      ],
+      "first_reach_command": 112,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020006,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.916338872655368,
+      "pose_error_percentiles": [
+        [
+          0.37843808804751095,
+          0.4382736523930272
+        ],
+        [
+          0.7339785634705915,
+          0.4383737081424846
+        ],
+        [
+          1.2726526874944661,
+          1.025151275921436
+        ]
+      ],
+      "first_reach_command": 74,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030006,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9179320112498609,
+      "pose_error_percentiles": [
+        [
+          0.35017907710555457,
+          0.24567377507222288
+        ],
+        [
+          3.919626767646889,
+          1.005556042837019
+        ],
+        [
+          34.857178925356585,
+          17.56393825464971
+        ]
+      ],
+      "first_reach_command": 75,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040006,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9401352864595212,
+      "pose_error_percentiles": [
+        [
+          0.4521121847980859,
+          0.06710005750263293
+        ],
+        [
+          1.1123804907154682,
+          0.4601111959146473
+        ],
+        [
+          2.2829187076203463,
+          1.4533498944091892
+        ]
+      ],
+      "first_reach_command": 106,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010007,
+      "reached": false,
+      "finished": false,
+      "end_overlap": 0.8980841566951865,
+      "pose_error_percentiles": [
+        [
+          0.08639050039002255,
+          0.10865221981726235
+        ],
+        [
+          2.623357532738651,
+          1.1096573509675842
+        ],
+        [
+          7.8605776704973405,
+          2.6628502261106446
+        ]
+      ],
+      "first_reach_command": null,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020007,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9417086330993792,
+      "pose_error_percentiles": [
+        [
+          0.34294667251152083,
+          0.07120832469160768
+        ],
+        [
+          2.294792013083091,
+          1.1611721352297228
+        ],
+        [
+          8.53438842149047,
+          3.2953686478580604
+        ]
+      ],
+      "first_reach_command": 94,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030007,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9020868860278282,
+      "pose_error_percentiles": [
+        [
+          0.2962250682608696,
+          0.1516947723120871
+        ],
+        [
+          2.855088691092696,
+          1.2311100315565222
+        ],
+        [
+          7.7221386239506735,
+          5.0722428291192605
+        ]
+      ],
+      "first_reach_command": 65,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040007,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9054491488960169,
+      "pose_error_percentiles": [
+        [
+          0.5563773044032658,
+          0.1724980411976489
+        ],
+        [
+          2.0302446556911047,
+          0.6248497883524154
+        ],
+        [
+          3.6768959757653357,
+          2.487892992290852
+        ]
+      ],
+      "first_reach_command": 103,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010008,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9062460711949076,
+      "pose_error_percentiles": [
+        [
+          0.27521298789463194,
+          0.1441500098701659
+        ],
+        [
+          1.2965292317876995,
+          0.5118395118102017
+        ],
+        [
+          72.32569360201393,
+          176.53802388413482
+        ]
+      ],
+      "first_reach_command": 130,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "identical_trajectory_to": "camera-ppo",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020008,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9112936774597994,
+      "pose_error_percentiles": [
+        [
+          0.7290262692548563,
+          0.3919605568874094
+        ],
+        [
+          1.245011669644768,
+          0.39266983988423526
+        ],
+        [
+          2.616210915382762,
+          1.5629447947330504
+        ]
+      ],
+      "first_reach_command": 44,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030008,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9279996011880051,
+      "pose_error_percentiles": [
+        [
+          1.0481993134469025,
+          0.2654788304188843
+        ],
+        [
+          4.304621136851461,
+          1.2787180014947537
+        ],
+        [
+          21.397017603213463,
+          2.1573707881200317
+        ]
+      ],
+      "first_reach_command": 59,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040008,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9262903873486993,
+      "pose_error_percentiles": [
+        [
+          0.40316270737952625,
+          0.06552809047429742
+        ],
+        [
+          0.6720005603595152,
+          0.3377815744657531
+        ],
+        [
+          7.425000987432404,
+          3.7514018600083854
+        ]
+      ],
+      "first_reach_command": 50,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319010009,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9218890516775563,
+      "pose_error_percentiles": [
+        [
+          0.31849171267256887,
+          0.133037191367525
+        ],
+        [
+          2.0230669753901234,
+          0.8457911559062765
+        ],
+        [
+          7.577651923589427,
+          3.438810317646828
+        ]
+      ],
+      "first_reach_command": 102,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 1,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319020009,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9023309652796212,
+      "pose_error_percentiles": [
+        [
+          0.6032781863185667,
+          0.10764141143448365
+        ],
+        [
+          1.8405404701009171,
+          0.5676926199401438
+        ],
+        [
+          5.200735777562399,
+          1.802157679767185
+        ]
+      ],
+      "first_reach_command": 89,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 2,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319030009,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9020401178076722,
+      "pose_error_percentiles": [
+        [
+          0.5671452473820329,
+          0.08000219740955772
+        ],
+        [
+          1.9460923614564012,
+          0.47977403753114894
+        ],
+        [
+          3.979124499131971,
+          2.069263149886476
+        ]
+      ],
+      "first_reach_command": 76,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 3,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    },
+    {
+      "seed": 319040009,
+      "reached": true,
+      "finished": true,
+      "end_overlap": 0.9458093729876104,
+      "pose_error_percentiles": [
+        [
+          0.15304438748660837,
+          0.20357642180738095
+        ],
+        [
+          0.5751372977626938,
+          0.20710049013838241
+        ],
+        [
+          2.800410430789698,
+          1.0126925521952235
+        ]
+      ],
+      "first_reach_command": 56,
+      "first_invalid_evidence_frame": null,
+      "invalid_evidence_crops": 0,
+      "quadrant": 4,
+      "renderer": "software",
+      "original_frontend": "identical decision path, guard never entered"
+    }
+  ]
+}

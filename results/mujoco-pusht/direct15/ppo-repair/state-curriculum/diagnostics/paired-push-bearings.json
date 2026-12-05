@@ -1,0 +1,340 @@
+{
+  "checkpoint": "candidate-1814400.zip",
+  "sha256": "894f11de6160d343050322f282e7deceb1628ccd89f699407031527abeae5e18",
+  "episodes_per_group": 8,
+  "conditions": "same seeds and 4\u20135 cm straight displacement, aligned yaw, pusher 14.5 mm behind near or far axial face. Motor-only calibration checks the two paths physically; none of its data enter PPO.",
+  "results": [
+    {
+      "sign": 1,
+      "control": "frozen-ppo",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.2922010094998388,
+          "first_5_action_projection": 0.6773339420021893,
+          "contact": true,
+          "final": 0.9426485050420134,
+          "finished": true
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.24866742671760597,
+          "first_5_action_projection": 0.5072477847600046,
+          "contact": true,
+          "final": 0.9182605586808276,
+          "finished": true
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.27167753551494184,
+          "first_5_action_projection": 0.6090939950378618,
+          "contact": true,
+          "final": 0.8905821819096669,
+          "finished": false
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.2978987988738646,
+          "first_5_action_projection": 0.6747275265734205,
+          "contact": true,
+          "final": 0.8829778524686098,
+          "finished": false
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.9938612827418336,
+          "first_5_action_projection": 0.6055884808166723,
+          "contact": true,
+          "final": 0.8827263480549785,
+          "finished": false
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.2541661382019812,
+          "first_5_action_projection": 0.5729256799938494,
+          "contact": true,
+          "final": 0.9432822182475937,
+          "finished": true
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.26362114738569264,
+          "first_5_action_projection": 0.5760709414985904,
+          "contact": true,
+          "final": 0.9078641049156989,
+          "finished": true
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.3003368950755328,
+          "first_5_action_projection": 0.6998017929977889,
+          "contact": true,
+          "final": 0.8759812277857643,
+          "finished": false
+        }
+      ],
+      "finished": 4,
+      "contact": 8,
+      "projection": 0.6153487679600471,
+      "mean_final": 0.9055403746381441,
+      "max_reset_tip_error_cm": 0.9938612827418336
+    },
+    {
+      "sign": 1,
+      "control": "contact-calibration",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.2922010094998388,
+          "first_5_action_projection": 0.883219808198994,
+          "contact": true,
+          "final": 0.9592880279281147,
+          "finished": true
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.24866742671760597,
+          "first_5_action_projection": 0.754213904434973,
+          "contact": true,
+          "final": 0.987304835072333,
+          "finished": true
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.27167753551494184,
+          "first_5_action_projection": 0.7522806585636034,
+          "contact": true,
+          "final": 0.9623215707499616,
+          "finished": true
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.2978987988738646,
+          "first_5_action_projection": 0.8219952295224868,
+          "contact": true,
+          "final": 0.9574635244041524,
+          "finished": true
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.9938612827418336,
+          "first_5_action_projection": 0.7767728705099924,
+          "contact": true,
+          "final": 0.9377231375610598,
+          "finished": true
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.2541661382019812,
+          "first_5_action_projection": 0.7831236020198827,
+          "contact": true,
+          "final": 0.9912462451169518,
+          "finished": true
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.26362114738569264,
+          "first_5_action_projection": 0.748797055118668,
+          "contact": true,
+          "final": 0.9616494205379589,
+          "finished": true
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.3003368950755328,
+          "first_5_action_projection": 0.8612394318965807,
+          "contact": true,
+          "final": 0.9390252792429797,
+          "finished": true
+        }
+      ],
+      "finished": 8,
+      "contact": 8,
+      "projection": 0.7977053200331476,
+      "mean_final": 0.962002755076689,
+      "max_reset_tip_error_cm": 0.9938612827418336
+    },
+    {
+      "sign": -1,
+      "control": "frozen-ppo",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38983591332565715,
+          "first_5_action_projection": 0.7988977938379745,
+          "contact": true,
+          "final": 0.5050380671626143,
+          "finished": false
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.681858654602464,
+          "first_5_action_projection": 0.9146746308901499,
+          "contact": true,
+          "final": 0.6262374000678205,
+          "finished": false
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.35274210131410305,
+          "first_5_action_projection": 0.6727327293946903,
+          "contact": true,
+          "final": 0.7924484401446311,
+          "finished": false
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.37722372836639373,
+          "first_5_action_projection": 0.7256983867154411,
+          "contact": true,
+          "final": 0.8780783504483041,
+          "finished": false
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38068712402413585,
+          "first_5_action_projection": 0.8221235907927905,
+          "contact": true,
+          "final": 0.8028599271555449,
+          "finished": false
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.35738831410835764,
+          "first_5_action_projection": 0.7412827986133059,
+          "contact": true,
+          "final": 0.7904063465040193,
+          "finished": false
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.33875598921401795,
+          "first_5_action_projection": 0.7081927146014686,
+          "contact": true,
+          "final": 0.4947090955243443,
+          "finished": false
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.38289266655073145,
+          "first_5_action_projection": 0.7869254710701348,
+          "contact": true,
+          "final": 0.825840964979941,
+          "finished": false
+        }
+      ],
+      "finished": 0,
+      "contact": 8,
+      "projection": 0.7713160144894944,
+      "mean_final": 0.7144523239984024,
+      "max_reset_tip_error_cm": 0.681858654602464
+    },
+    {
+      "sign": -1,
+      "control": "contact-calibration",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38983591332565715,
+          "first_5_action_projection": 0.6973745942790176,
+          "contact": true,
+          "final": 0.9269453426635696,
+          "finished": true
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.681858654602464,
+          "first_5_action_projection": 0.7624919535230933,
+          "contact": true,
+          "final": 0.9055398148312287,
+          "finished": true
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.35274210131410305,
+          "first_5_action_projection": 0.637833544608988,
+          "contact": true,
+          "final": 0.9447709130279522,
+          "finished": true
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.37722372836639373,
+          "first_5_action_projection": 0.682883170849881,
+          "contact": true,
+          "final": 0.9544677241763725,
+          "finished": true
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38068712402413585,
+          "first_5_action_projection": 0.7161125122909016,
+          "contact": true,
+          "final": 0.9287579798310219,
+          "finished": true
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.35738831410835764,
+          "first_5_action_projection": 0.6594993455158857,
+          "contact": true,
+          "final": 0.9379206049055444,
+          "finished": true
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.33875598921401795,
+          "first_5_action_projection": 0.6625491859827876,
+          "contact": true,
+          "final": 0.947066763139439,
+          "finished": true
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.38289266655073145,
+          "first_5_action_projection": 0.7239627509800153,
+          "contact": true,
+          "final": 0.9465877966551041,
+          "finished": true
+        }
+      ],
+      "finished": 8,
+      "contact": 8,
+      "projection": 0.6928383822538213,
+      "mean_final": 0.9365071174037791,
+      "max_reset_tip_error_cm": 0.681858654602464
+    }
+  ]
+}

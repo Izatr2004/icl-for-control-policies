@@ -1,0 +1,6 @@
+{
+  "step": 3200,
+  "device": "cuda",
+  "loss": 0.5174489617347717,
+  "train_episodes": 1080
+}

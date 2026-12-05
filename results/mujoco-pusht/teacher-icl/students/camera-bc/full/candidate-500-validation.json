@@ -1,0 +1,97 @@
+{
+  "checkpoint": "042e3ceb3a4061b7a49d482f2f912ec3656443331be2103635d08deb5bbbb41a",
+  "numerical_runtime": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "shapely": "2.1.2",
+    "mujoco": "4.0.1",
+    "gymnasium": "1.2.3",
+    "torch": "2.6.0+cpu"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.13191455329492563,
+      "final": 0.13191455329492563,
+      "contacted": false,
+      "max_displacement_m": 1.4415837315056611e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.14793787866948208,
+      "final": 0.14793787561021737,
+      "contacted": false,
+      "max_displacement_m": 1.4415837311646578e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05905155722238479,
+      "final": 0.05905155722238479,
+      "contacted": false,
+      "max_displacement_m": 1.4415837320082795e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "contacted": false,
+      "max_displacement_m": 1.4415837322534377e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "contacted": false,
+      "max_displacement_m": 1.4415837306123753e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05965251376320995,
+      "final": 0.05964960127041822,
+      "contacted": false,
+      "max_displacement_m": 1.4415837310735505e-06,
+      "renderer": "stock software EGL",
+      "renderer_pci_bus": null
+    }
+  ]
+}

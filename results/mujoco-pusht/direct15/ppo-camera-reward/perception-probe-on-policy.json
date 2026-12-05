@@ -1,0 +1,138 @@
+{
+  "source": "on-policy",
+  "policy_sha256": {
+    "initial": "53cd0989397bc8be52888c2ebf265353fea118df7aacde7d1c647f35a4681ebb",
+    "trained_9600": "9d708a42cee02e34ab84adbb4f29c3f5ed5e1daef0933dc7fb805ae9e70db88d"
+  },
+  "protocol": "linear ridge on frozen image activations and/or robot proprio + goal; inputs standardized on fit episodes",
+  "label": "visible red silhouette centroid in 96x96 image coordinates; R-G>45, R-B>35, R>100, at least 12 exposed pixels",
+  "read_arrays": "RGB, proprioception, explicit teacher goal and episode ID",
+  "episode_splits": {
+    "train": [
+      "episode-0000088.npz",
+      "episode-0000089.npz",
+      "episode-0000090.npz",
+      "episode-0000092.npz",
+      "episode-0000093.npz",
+      "episode-0000095.npz",
+      "episode-0000098.npz",
+      "episode-0000099.npz",
+      "episode-0000100.npz",
+      "episode-0000101.npz",
+      "episode-0000102.npz",
+      "episode-0000104.npz",
+      "episode-0000105.npz",
+      "episode-0000106.npz",
+      "episode-0000107.npz",
+      "episode-0000108.npz",
+      "episode-0000109.npz",
+      "episode-0000110.npz",
+      "episode-0000111.npz",
+      "episode-0000112.npz",
+      "episode-0000115.npz",
+      "episode-0000117.npz",
+      "episode-0000118.npz",
+      "episode-0000119.npz",
+      "episode-0000120.npz",
+      "episode-0000121.npz",
+      "episode-0000122.npz",
+      "episode-0000124.npz",
+      "episode-0000127.npz",
+      "episode-0000128.npz",
+      "episode-0000129.npz",
+      "episode-0000130.npz",
+      "episode-0000131.npz",
+      "episode-0000133.npz",
+      "episode-0000134.npz",
+      "episode-0000135.npz",
+      "episode-0000136.npz",
+      "episode-0000137.npz",
+      "episode-0000139.npz",
+      "episode-0000140.npz",
+      "episode-0000141.npz",
+      "episode-0000142.npz",
+      "episode-0000143.npz",
+      "episode-0000144.npz",
+      "episode-0000145.npz",
+      "episode-0000148.npz",
+      "episode-0000149.npz",
+      "episode-0000150.npz"
+    ],
+    "test": [
+      "episode-0000091.npz",
+      "episode-0000094.npz",
+      "episode-0000096.npz",
+      "episode-0000097.npz",
+      "episode-0000103.npz",
+      "episode-0000113.npz",
+      "episode-0000114.npz",
+      "episode-0000116.npz",
+      "episode-0000123.npz",
+      "episode-0000125.npz",
+      "episode-0000126.npz",
+      "episode-0000132.npz",
+      "episode-0000138.npz",
+      "episode-0000146.npz",
+      "episode-0000147.npz",
+      "episode-0000151.npz"
+    ]
+  },
+  "counts": {
+    "train_episodes": 48,
+    "test_episodes": 16,
+    "train_visible": 474,
+    "test_visible": 158,
+    "train_frames": 480,
+    "test_frames": 160
+  },
+  "metrics": {
+    "constant_train_mean": {
+      "mean_error_px": 17.328224659039257,
+      "median_error_px": 17.645333852515495,
+      "mean_episode_error_px": 17.28563092094926,
+      "r_squared": -0.10533957544286832
+    },
+    "goal_proprio_only": {
+      "mean_error_px": 17.915002782873025,
+      "median_error_px": 17.13941364796208,
+      "mean_episode_error_px": 17.88962370959323,
+      "r_squared": -0.18728104781740007
+    },
+    "initial_image_only": {
+      "mean_error_px": 16.965035370540434,
+      "median_error_px": 14.874152156804762,
+      "mean_episode_error_px": 16.942835653546137,
+      "r_squared": -0.1092905284592296
+    },
+    "initial_image_goal_proprio": {
+      "mean_error_px": 16.47454104023647,
+      "median_error_px": 14.436898373433745,
+      "mean_episode_error_px": 16.456615601672233,
+      "r_squared": -0.026776232066628936
+    },
+    "initial_joint_shuffled_test_images": {
+      "mean_error_px": 21.383879800061532,
+      "median_error_px": 20.048258667560283,
+      "mean_episode_error_px": 21.357485840044667,
+      "r_squared": -0.6618388214370288
+    },
+    "trained_9600_image_only": {
+      "mean_error_px": 13.377039919393333,
+      "median_error_px": 12.123516745427168,
+      "mean_episode_error_px": 13.349528719676401,
+      "r_squared": 0.29757158980942966
+    },
+    "trained_9600_image_goal_proprio": {
+      "mean_error_px": 13.746688477277317,
+      "median_error_px": 12.303404723472312,
+      "mean_episode_error_px": 13.714036537708864,
+      "r_squared": 0.2809869860612877
+    },
+    "trained_9600_joint_shuffled_test_images": {
+      "mean_error_px": 22.080766295181625,
+      "median_error_px": 20.602776745032386,
+      "mean_episode_error_px": 22.05134496849176,
+      "r_squared": -0.756314900096313
+    }
+  }
+}

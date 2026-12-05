@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "stock_light_seconds": 0.09683758025130373,
+    "mesh_light_seconds": 0.036667133375885896,
+    "red_iou": 0.9990934612235349,
+    "image_mae": 0.3658130787037037,
+    "same_lift": 1.0,
+    "xy_difference_cm": 0.0034111380227841437
+  },
+  "rows": [
+    {
+      "quadrant": 1,
+      "tick": 0,
+      "stock_light_seconds": 0.10397073399508372,
+      "mesh_light_seconds": 0.04057322999869939,
+      "red_iou": 0.9959839357429718,
+      "image_mae": 0.4915726273148148,
+      "same_lift": true,
+      "xy_difference_cm": 0.006467532832175493
+    },
+    {
+      "quadrant": 1,
+      "tick": 5,
+      "stock_light_seconds": 0.09748197300359607,
+      "mesh_light_seconds": 0.03367094200802967,
+      "red_iou": 1.0,
+      "image_mae": 0.4646267361111111,
+      "same_lift": true,
+      "xy_difference_cm": 0.0017889441223815084
+    },
+    {
+      "quadrant": 2,
+      "tick": 0,
+      "stock_light_seconds": 0.08182720599870663,
+      "mesh_light_seconds": 0.029350270007853396,
+      "red_iou": 1.0,
+      "image_mae": 0.24638310185185186,
+      "same_lift": true,
+      "xy_difference_cm": 0.001318890368565917
+    },
+    {
+      "quadrant": 2,
+      "tick": 5,
+      "stock_light_seconds": 0.08554251700115856,
+      "mesh_light_seconds": 0.0390703820012277,
+      "red_iou": 1.0,
+      "image_mae": 0.2582103587962963,
+      "same_lift": true,
+      "xy_difference_cm": 0.0011080083204433322
+    },
+    {
+      "quadrant": 3,
+      "tick": 0,
+      "stock_light_seconds": 0.09436290700978134,
+      "mesh_light_seconds": 0.03521064900269266,
+      "red_iou": 1.0,
+      "image_mae": 0.34573929398148145,
+      "same_lift": true,
+      "xy_difference_cm": 0.0024019943084567785
+    },
+    {
+      "quadrant": 3,
+      "tick": 5,
+      "stock_light_seconds": 0.1033803309983341,
+      "mesh_light_seconds": 0.03530660399701446,
+      "red_iou": 1.0,
+      "image_mae": 0.3367332175925926,
+      "same_lift": true,
+      "xy_difference_cm": 0.0039357272908091545
+    },
+    {
+      "quadrant": 4,
+      "tick": 0,
+      "stock_light_seconds": 0.104703798002447,
+      "mesh_light_seconds": 0.03572359400277492,
+      "red_iou": 1.0,
+      "image_mae": 0.3616898148148148,
+      "same_lift": true,
+      "xy_difference_cm": 0.004219394642859697
+    },
+    {
+      "quadrant": 4,
+      "tick": 5,
+      "stock_light_seconds": 0.10343117600132246,
+      "mesh_light_seconds": 0.044431395988794975,
+      "red_iou": 0.9967637540453075,
+      "image_mae": 0.4215494791666667,
+      "same_lift": true,
+      "xy_difference_cm": 0.006048612296581268
+    }
+  ]
+}

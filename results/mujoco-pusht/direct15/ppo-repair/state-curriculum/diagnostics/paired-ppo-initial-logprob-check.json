@@ -1,0 +1,6 @@
+{
+  "checkpoint": "candidate-1910400.zip",
+  "logprob_max_error": 6.556510925292969e-06,
+  "mean_kl_before_updates": 3.336904888100503e-13,
+  "num_rows_including_goal_oversamples": 2700
+}

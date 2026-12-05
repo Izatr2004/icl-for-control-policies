@@ -1,0 +1,29 @@
+{
+  "reference": "original 20 Hz ManiSkill-port normalized pose reward evaluated on the identical MuJoCo states",
+  "rows": [
+    {
+      "stage": "full",
+      "seed": 37111,
+      "ticks": 150,
+      "max_difference": 0.0,
+      "success_ticks": 0,
+      "largest_reward_change": 0.004933336705860958
+    },
+    {
+      "stage": "aligned",
+      "seed": 37112,
+      "ticks": 150,
+      "max_difference": 0.0,
+      "success_ticks": 0,
+      "largest_reward_change": 0.04691583204409555
+    },
+    {
+      "stage": "full",
+      "seed": 37113,
+      "ticks": 150,
+      "max_difference": 0.0,
+      "success_ticks": 0,
+      "largest_reward_change": 0.0036852073728521687
+    }
+  ]
+}

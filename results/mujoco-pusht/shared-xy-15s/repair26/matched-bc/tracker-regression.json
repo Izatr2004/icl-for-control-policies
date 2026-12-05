@@ -1,0 +1,26 @@
+{
+  "original": "ac01aa43d17ec851592606291888dd7162f7ea5cdb08fb3a1074392f66c96e2a",
+  "corrected": "340c2a91e2ae62d978bce3d566ab4c1a45cbfa2d435358971b217fee96ae8c9d",
+  "frames": [
+    {
+      "seed": 319010000,
+      "old_exception": "negative dimensions are not allowed",
+      "guarded": 1
+    },
+    {
+      "seed": 319020000,
+      "bitwise_equal": true,
+      "guarded": 0
+    },
+    {
+      "seed": 319030000,
+      "bitwise_equal": true,
+      "guarded": 0
+    },
+    {
+      "seed": 319040000,
+      "bitwise_equal": true,
+      "guarded": 0
+    }
+  ]
+}

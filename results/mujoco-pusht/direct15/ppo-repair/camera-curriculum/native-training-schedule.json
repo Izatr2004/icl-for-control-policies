@@ -1,0 +1,8 @@
+{
+  "maximum_curriculum_decisions": 600000,
+  "latest_native_handoff": 756000,
+  "remaining_budget_on_original_resets": 1800000,
+  "stalled_lesson_decisions": 230400,
+  "early_native_phase": "three consecutive 0/12 native checks after sustained training on one lesson",
+  "selection": "9/12 original-task finishes after at least 24000 consecutive native decisions"
+}

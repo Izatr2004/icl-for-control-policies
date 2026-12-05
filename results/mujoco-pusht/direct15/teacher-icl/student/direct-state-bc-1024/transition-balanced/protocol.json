@@ -1,0 +1,17 @@
+{
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "parent": "b9c98af502609ca26fa903e69d5bc368d9e660bcabbd21396ec1d4bb350ff51b",
+  "sample_probabilities": {
+    "descent": 0.24,
+    "ascent": 0.16,
+    "low": 0.31,
+    "high": 0.29
+  },
+  "query_action_dropout": 0.55,
+  "snapshots": [
+    400,
+    1000,
+    2000
+  ],
+  "validation": "Original 12 starts; report physical contact, movement, reach and finish"
+}

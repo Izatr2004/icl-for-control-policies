@@ -1,0 +1,38 @@
+{
+  "modality": "camera",
+  "seed": 81937,
+  "epochs": "uniform episode/tick SGD",
+  "updates": 500,
+  "train": [
+    "q1-312010000.npz",
+    "q1-312010001.npz",
+    "q2-312020001.npz",
+    "q2-312020002.npz",
+    "q3-312030001.npz",
+    "q3-312030003.npz",
+    "q4-312040000.npz",
+    "q4-312040001.npz"
+  ],
+  "validation": [
+    "q1-313010000.npz",
+    "q2-313020000.npz",
+    "q3-313030000.npz",
+    "q4-313040000.npz"
+  ],
+  "action": "per-tick DeltaXY displacement and lift",
+  "future": 6,
+  "executed": 2,
+  "history_lags": [
+    7,
+    2,
+    0
+  ],
+  "mixture_modes": 4,
+  "batch_size": 64,
+  "labels": "the direct motor commands executed by the independent script on successful episodes",
+  "candidate_updates": [
+    250,
+    500
+  ],
+  "stock_renderer_for_evaluation": true
+}

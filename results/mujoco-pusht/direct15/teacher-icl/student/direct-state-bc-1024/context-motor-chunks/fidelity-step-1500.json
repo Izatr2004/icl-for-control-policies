@@ -1,0 +1,29 @@
+{
+  "checkpoint_sha256": "1f454a1d72feaceadafd73ac2326d0475c65aadd5fbce29d6b2b75e3db675619",
+  "episodes": 36,
+  "ticks": 5400,
+  "demonstration_goal": "Two different validation rollouts of the same goal. History consists of recorded teacher states and issued actions.",
+  "lift_sign_accuracy": 0.7048148148148148,
+  "teacher_descents": 239,
+  "predicted_low_on_true_descent": 0.7907949790794979,
+  "teacher_active_push_ticks": 2141,
+  "mean_push_direction_cosine": 0.6056159517652397,
+  "mean_xy_absolute_error": 0.2765814404171587,
+  "active_pushes_by_distance": {
+    "under_3_cm": {
+      "ticks": 605,
+      "direction_cosine": 0.454970072077334,
+      "mean_xy_absolute_error": 0.37521128272426063
+    },
+    "3_to_8_cm": {
+      "ticks": 424,
+      "direction_cosine": 0.6206404644303247,
+      "mean_xy_absolute_error": 0.3982778437530901
+    },
+    "over_8_cm": {
+      "ticks": 1112,
+      "direction_cosine": 0.681848293349041,
+      "mean_xy_absolute_error": 0.3854556778524253
+    }
+  }
+}

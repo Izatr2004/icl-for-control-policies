@@ -1,0 +1,21 @@
+{
+  "sha256": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "step": 600,
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "conditions": [
+    "correct",
+    "wrong",
+    "none"
+  ],
+  "modes": [
+    "fresh",
+    "ensemble"
+  ],
+  "cohorts": [
+    "validation",
+    "test-in",
+    "test-q4"
+  ],
+  "execution": "Reobserve and issue one action each tick. Fresh uses the current prediction. Ensemble uses up to six forecasts for the current tick, weighted by exp(-age/2).",
+  "purpose": "Fixed intermediate checkpoint before later training and fresh confirmation. Report every cell."
+}

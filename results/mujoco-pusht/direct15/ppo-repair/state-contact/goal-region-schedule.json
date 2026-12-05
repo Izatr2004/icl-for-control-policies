@@ -1,0 +1,11 @@
+{
+  "from_decisions": 432000,
+  "gae_lambda": 0.985,
+  "minibatches": "keep every actual transition; add up to 12.5 percent more rows per epoch, taken only from the current on-policy rollout; no cross-update replay",
+  "maximum_repetitions": {
+    "0.50": 2,
+    "0.75": 6,
+    "0.90": 12
+  },
+  "priority": "better native overlap immediately before or after the real motor decision"
+}

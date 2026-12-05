@@ -1,0 +1,19 @@
+{
+  "context_checkpoint": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "context_step": 600,
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "motor_training": "Separate retrieval clone fitted to 432 Q1\u2013Q3 teacher-generated episodes; leave-one-episode-out demo endpoints.",
+  "motor_data_sha256": "1c75932f30619f64455c8cecdf9d9e918aab0c9bd66b79ce77b6eec915ca8941",
+  "commit": "Memory head uses three stored motor labels, with action correction from measured tip pose.",
+  "conditions": [
+    "correct",
+    "wrong",
+    "none"
+  ],
+  "cohorts": [
+    "validation",
+    "test-in",
+    "test-q4"
+  ],
+  "purpose": "Component diagnosis: frozen neural context encoder with a separately fitted non-neural motor head."
+}

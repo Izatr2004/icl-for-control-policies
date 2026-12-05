@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "/clifford-data/home/sastrygrp-izat/icl/experiments/mujoco_push_t/direct15/pixel_circular.py": "479872bf4182470c50cbb1720e5513e080bac6413ba665b44358513ed0c7c849",
+    "/clifford-data/home/sastrygrp-izat/icl/experiments/mujoco_push_t/direct15/pixel_cycles.py": "cfca25c0c312d68b8044935f6b086c7c9d283d97275fb63d471f5a85ab79c683",
+    "/clifford-data/home/sastrygrp-izat/icl/experiments/mujoco_push_t/direct15/pixel_moments.py": "50d685813d4ac84b6051c2e34c928760a81ffbc4cb1e11377b354ed63faa0eee",
+    "/clifford-data/home/sastrygrp-izat/icl/experiments/mujoco_push_t/direct15/pixel_intent.py": "6a98dbfba93271556016e201687af27096ee8ed47cafff5d6ce1c77e67d97949",
+    "/clifford-data/home/sastrygrp-izat/icl/experiments/mujoco_push_t/direct15/filtered_pixel_intent.py": "bfdc64a4842986cf51aafafa99e93ff4d48981dba8146c9bd78bb5bca813ec1a"
+  },
+  "training_seed_manifest": "runs/mujoco-pusht/direct15/pixel-intent-bc/q256/frozen.json",
+  "training_seed_sha256": "816e08756afe57d1a6fdd17ab686526086d329689c3f16bde8df1292232e0e25",
+  "representation_sha256": "139852a4c962d16f47dd370fdf98a892454b264173e3be0294b0cd14328a6664",
+  "protocol_sha256": "51f17bcbce8588313d39d2c0d69655eacbfbe3f8ad06d6234c4d58b19d0dc097"
+}

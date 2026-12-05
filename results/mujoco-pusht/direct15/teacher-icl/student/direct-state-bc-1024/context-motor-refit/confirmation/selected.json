@@ -1,0 +1,7 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-motor-refit/step-3200.pt",
+  "sha256": "4d81ccf1a91d28eef4ddc9bd0e850c9254e49fbc56d6d4983a524ec6c5d3cf96",
+  "validation_finishes": 2,
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "commit": 1
+}

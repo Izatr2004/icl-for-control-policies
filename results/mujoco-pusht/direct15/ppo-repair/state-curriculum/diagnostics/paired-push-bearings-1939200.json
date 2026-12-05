@@ -1,0 +1,174 @@
+{
+  "checkpoint": "candidate-1939200.zip",
+  "sha256": "d80099f0cfa2571942f113bb4fab31ea60c7841082b16c21009f516e54238109",
+  "episodes_per_group": 8,
+  "conditions": "same seeds and 4\u20135 cm straight displacement, aligned yaw, pusher 14.5 mm behind near or far axial face. Motor-only calibration checks the two paths physically; none of its data enter PPO.",
+  "results": [
+    {
+      "sign": 1,
+      "control": "frozen-ppo",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.2922010094998388,
+          "first_5_action_projection": 0.48621289629402387,
+          "contact": true,
+          "final": 0.8452493162080222,
+          "finished": false
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.24866742671760597,
+          "first_5_action_projection": 0.3349037390049036,
+          "contact": true,
+          "final": 0.8159663990735068,
+          "finished": false
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.27167753551494184,
+          "first_5_action_projection": 0.47382687780302624,
+          "contact": true,
+          "final": 0.8342529236996494,
+          "finished": false
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.2978987988738646,
+          "first_5_action_projection": 0.5605080085186167,
+          "contact": true,
+          "final": 0.8351051965483286,
+          "finished": false
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.9938612827418336,
+          "first_5_action_projection": 0.4621784856030381,
+          "contact": true,
+          "final": 0.8273455392683124,
+          "finished": false
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.2541661382019812,
+          "first_5_action_projection": 0.4145240409846934,
+          "contact": true,
+          "final": 0.8370396339570618,
+          "finished": false
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.26362114738569264,
+          "first_5_action_projection": 0.46064471488816794,
+          "contact": true,
+          "final": 0.8198923724534241,
+          "finished": false
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.3003368950755328,
+          "first_5_action_projection": 0.5749949827457117,
+          "contact": true,
+          "final": 0.8379725182408704,
+          "finished": false
+        }
+      ],
+      "finished": 0,
+      "contact": 8,
+      "projection": 0.47097421823027275,
+      "mean_final": 0.831602987431147,
+      "max_reset_tip_error_cm": 0.9938612827418336
+    },
+    {
+      "sign": -1,
+      "control": "frozen-ppo",
+      "rows": [
+        {
+          "seed": 1346010000,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38983591332565715,
+          "first_5_action_projection": 0.8782146503122832,
+          "contact": true,
+          "final": 0.4529406933729171,
+          "finished": false
+        },
+        {
+          "seed": 1346020000,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.681858654602464,
+          "first_5_action_projection": 0.9792538862401619,
+          "contact": true,
+          "final": 0.5482593578348064,
+          "finished": false
+        },
+        {
+          "seed": 1346030000,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.35274210131410305,
+          "first_5_action_projection": 0.7532214633207275,
+          "contact": true,
+          "final": 0.36125659212491407,
+          "finished": false
+        },
+        {
+          "seed": 1346040000,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.37722372836639373,
+          "first_5_action_projection": 0.7559617058113048,
+          "contact": true,
+          "final": 0.9015715158269771,
+          "finished": true
+        },
+        {
+          "seed": 1346010001,
+          "quadrant": 1,
+          "reset_tip_xy_error_cm": 0.38068712402413585,
+          "first_5_action_projection": 0.8710891097442426,
+          "contact": true,
+          "final": 0.5444089447068966,
+          "finished": false
+        },
+        {
+          "seed": 1346020001,
+          "quadrant": 2,
+          "reset_tip_xy_error_cm": 0.35738831410835764,
+          "first_5_action_projection": 0.8143967058271129,
+          "contact": true,
+          "final": 0.8541581453302157,
+          "finished": false
+        },
+        {
+          "seed": 1346030001,
+          "quadrant": 3,
+          "reset_tip_xy_error_cm": 0.33875598921401795,
+          "first_5_action_projection": 0.7660951387470217,
+          "contact": true,
+          "final": 0.5432518134865599,
+          "finished": false
+        },
+        {
+          "seed": 1346040001,
+          "quadrant": 4,
+          "reset_tip_xy_error_cm": 0.38289266655073145,
+          "first_5_action_projection": 0.8251232834320594,
+          "contact": true,
+          "final": 0.9207525710733414,
+          "finished": true
+        }
+      ],
+      "finished": 2,
+      "contact": 8,
+      "projection": 0.8304194929293642,
+      "mean_final": 0.6408249542195785,
+      "max_reset_tip_error_cm": 0.681858654602464
+    }
+  ]
+}

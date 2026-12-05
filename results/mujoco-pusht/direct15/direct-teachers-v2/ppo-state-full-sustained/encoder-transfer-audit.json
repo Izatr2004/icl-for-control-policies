@@ -1,0 +1,7 @@
+{
+  "source": "candidate-120000.zip (implementation check only)",
+  "observations_checked": 32,
+  "action_value_log_probability_bitwise_equal_before_after_and_reload": true,
+  "original_optimizer_parameter_moments_verified": 13,
+  "full_measurements_receiving_nonzero_gradient": 50
+}

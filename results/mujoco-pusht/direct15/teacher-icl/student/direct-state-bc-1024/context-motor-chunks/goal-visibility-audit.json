@@ -1,0 +1,30 @@
+{
+  "sha256": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "seed": 520100003,
+  "observed_ticks": 150,
+  "description": "Visibility audit on one fixed physical reset and fixed demonstrations. Only the goal marker and scoring footprint change after reset.",
+  "rollouts": [
+    {
+      "goal": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "physics": "1af6e31d36a2a07272cf44be9c3000cae58bec6baf37f6fa38742bcd6c0e1d73",
+      "actions": "c0c8231e7f8dd4c0234521a14b45bf4f3935a4f2b3946fef2bd3b9c2cbe2b68b",
+      "student_observations": "48d555bb95385efffe94b5e03636e94f76779597df24a9236f1ff59954997daf",
+      "peak": 0.9087789988147994,
+      "final": 0.8970460784430642
+    },
+    {
+      "goal": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "physics": "1af6e31d36a2a07272cf44be9c3000cae58bec6baf37f6fa38742bcd6c0e1d73",
+      "actions": "c0c8231e7f8dd4c0234521a14b45bf4f3935a4f2b3946fef2bd3b9c2cbe2b68b",
+      "student_observations": "48d555bb95385efffe94b5e03636e94f76779597df24a9236f1ff59954997daf",
+      "peak": 0,
+      "final": 0.0
+    }
+  ]
+}

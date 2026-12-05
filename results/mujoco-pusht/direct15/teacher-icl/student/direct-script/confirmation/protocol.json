@@ -1,0 +1,14 @@
+{
+  "teacher": "ca0848e6ab7b4195b5d4238d8eb140028e2075ba1ba67caf8b8a1c978c90e356",
+  "goal_seed_base": 2030000000,
+  "reset_seed_base": 2040000000,
+  "group_offset": "10000 * quadrant + 100 * within-quadrant index",
+  "splits": {
+    "fresh-in": "8 independent new goals per training quadrant",
+    "fresh-q4": "24 independent new goals in Q4"
+  },
+  "episodes": "Two independent demonstrations per goal; separate query reset at slot 3, identical for all policies.",
+  "selection": "Freeze the clean single-action snapshot selected on original Q1\u2013Q3 validation before scoring the fresh cohorts.",
+  "metrics": "Finish at 150 ticks is primary. Peak reach, contacts and paired discordant finishes compared with wrong and empty prompts are secondary.",
+  "source": "direct-script"
+}

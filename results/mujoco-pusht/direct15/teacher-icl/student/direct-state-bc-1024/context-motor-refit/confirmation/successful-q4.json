@@ -1,0 +1,18 @@
+{
+  "seed": 2040042103,
+  "selection": {
+    "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-motor-refit/step-3200.pt",
+    "sha256": "4d81ccf1a91d28eef4ddc9bd0e850c9254e49fbc56d6d4983a524ec6c5d3cf96",
+    "validation_finishes": 2,
+    "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+    "commit": 1
+  },
+  "frames": 150,
+  "seconds": 15.0,
+  "total_correct_prompt_finishes": 1,
+  "cohort_size": 24,
+  "initial_position_error_cm": 8.575036705528401,
+  "final_overlap": 0.9192466818416863,
+  "physics_sha256": "3de843e7a9fc0ff76678c839657f8ca2723a05572e5092b21cdfc349bdc1d350",
+  "render": "Post-hoc replay of the 150 recorded commands, with the scoring target visible to the viewer."
+}

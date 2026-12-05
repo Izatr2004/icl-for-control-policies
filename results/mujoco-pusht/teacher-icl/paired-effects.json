@@ -1,0 +1,1514 @@
+[
+  {
+    "source": "state-ppo",
+    "split": "test-in",
+    "student": "12-layer motor",
+    "file": "student/state-ppo/full/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-ppo",
+    "split": "test-in",
+    "student": "2-layer motor",
+    "file": "student/state-ppo/matched/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-ppo",
+    "split": "test-in",
+    "student": "2-layer stroke",
+    "file": "stroke-student/state-ppo/test-in-step-200.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 6,
+        "finished": 5
+      },
+      "correct": {
+        "reached": 7,
+        "finished": 4
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 7,
+          "lost": 0,
+          "net_percentage_points": 58.333333333333336
+        },
+        "finished": {
+          "gained": 4,
+          "lost": 0,
+          "net_percentage_points": 33.333333333333336
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 7,
+          "lost": 0,
+          "net_percentage_points": 58.333333333333336
+        },
+        "finished": {
+          "gained": 4,
+          "lost": 0,
+          "net_percentage_points": 33.333333333333336
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 3,
+          "lost": 2,
+          "net_percentage_points": 8.333333333333334
+        },
+        "finished": {
+          "gained": 2,
+          "lost": 3,
+          "net_percentage_points": -8.333333333333334
+        }
+      }
+    }
+  },
+  {
+    "source": "state-ppo",
+    "split": "test-q4",
+    "student": "12-layer motor",
+    "file": "student/state-ppo/full/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-ppo",
+    "split": "test-q4",
+    "student": "2-layer motor",
+    "file": "student/state-ppo/matched/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-ppo",
+    "split": "test-q4",
+    "student": "2-layer stroke",
+    "file": "stroke-student/state-ppo/test-q4-step-200.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 4,
+        "finished": 3
+      },
+      "correct": {
+        "reached": 5,
+        "finished": 2
+      },
+      "wrong": {
+        "reached": 1,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 5,
+          "lost": 0,
+          "net_percentage_points": 41.666666666666664
+        },
+        "finished": {
+          "gained": 2,
+          "lost": 0,
+          "net_percentage_points": 16.666666666666668
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 5,
+          "lost": 1,
+          "net_percentage_points": 33.333333333333336
+        },
+        "finished": {
+          "gained": 2,
+          "lost": 0,
+          "net_percentage_points": 16.666666666666668
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 2,
+          "lost": 1,
+          "net_percentage_points": 8.333333333333334
+        },
+        "finished": {
+          "gained": 1,
+          "lost": 2,
+          "net_percentage_points": -8.333333333333334
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-in",
+    "student": "12-layer motor",
+    "file": "student/state-bc/full/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-in",
+    "student": "2-layer motor",
+    "file": "student/state-bc/matched/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-in",
+    "student": "2-layer stroke",
+    "file": "stroke-student/state-bc/test-in-step-400.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 4,
+        "finished": 2
+      },
+      "correct": {
+        "reached": 6,
+        "finished": 5
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 6,
+          "lost": 0,
+          "net_percentage_points": 50.0
+        },
+        "finished": {
+          "gained": 5,
+          "lost": 0,
+          "net_percentage_points": 41.666666666666664
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 6,
+          "lost": 0,
+          "net_percentage_points": 50.0
+        },
+        "finished": {
+          "gained": 5,
+          "lost": 0,
+          "net_percentage_points": 41.666666666666664
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 3,
+          "lost": 1,
+          "net_percentage_points": 16.666666666666668
+        },
+        "finished": {
+          "gained": 4,
+          "lost": 1,
+          "net_percentage_points": 25.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-q4",
+    "student": "12-layer motor",
+    "file": "student/state-bc/full/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-q4",
+    "student": "2-layer motor",
+    "file": "student/state-bc/matched/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "state-bc",
+    "split": "test-q4",
+    "student": "2-layer stroke",
+    "file": "stroke-student/state-bc/test-q4-step-400.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 4,
+        "finished": 4
+      },
+      "correct": {
+        "reached": 5,
+        "finished": 4
+      },
+      "wrong": {
+        "reached": 1,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 5,
+          "lost": 0,
+          "net_percentage_points": 41.666666666666664
+        },
+        "finished": {
+          "gained": 4,
+          "lost": 0,
+          "net_percentage_points": 33.333333333333336
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 4,
+          "lost": 0,
+          "net_percentage_points": 33.333333333333336
+        },
+        "finished": {
+          "gained": 4,
+          "lost": 0,
+          "net_percentage_points": 33.333333333333336
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 2,
+          "lost": 1,
+          "net_percentage_points": 8.333333333333334
+        },
+        "finished": {
+          "gained": 1,
+          "lost": 1,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-in",
+    "student": "2-layer paired numerical motor",
+    "file": "student/camera-ppo/matched/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-in",
+    "student": "2-layer visual motor",
+    "file": "students/camera-ppo/full/test-in-4perq-rollouts.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-in",
+    "student": "2-layer stroke",
+    "file": "stroke-student/camera-ppo/test-in-step-800.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 5,
+        "finished": 4
+      },
+      "correct": {
+        "reached": 7,
+        "finished": 3
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 7,
+          "lost": 0,
+          "net_percentage_points": 58.333333333333336
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 7,
+          "lost": 0,
+          "net_percentage_points": 58.333333333333336
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 2,
+          "lost": 0,
+          "net_percentage_points": 16.666666666666668
+        },
+        "finished": {
+          "gained": 1,
+          "lost": 2,
+          "net_percentage_points": -8.333333333333334
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-q4",
+    "student": "2-layer paired numerical motor",
+    "file": "student/camera-ppo/matched/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-q4",
+    "student": "2-layer visual motor",
+    "file": "students/camera-ppo/full/test-q4-12perq-rollouts.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-ppo",
+    "split": "test-q4",
+    "student": "2-layer stroke",
+    "file": "stroke-student/camera-ppo/test-q4-step-800.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 5,
+        "finished": 2
+      },
+      "correct": {
+        "reached": 3,
+        "finished": 3
+      },
+      "wrong": {
+        "reached": 1,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 3,
+          "lost": 1,
+          "net_percentage_points": 16.666666666666668
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 3,
+          "lost": 5,
+          "net_percentage_points": -16.666666666666668
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 2,
+          "net_percentage_points": 8.333333333333334
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-in",
+    "student": "2-layer paired numerical motor",
+    "file": "student/camera-bc/matched/test-in.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-in",
+    "student": "2-layer visual motor",
+    "file": "students/camera-bc/full/test-in-4perq-rollouts.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-in",
+    "student": "2-layer stroke",
+    "file": "stroke-student/camera-bc/test-in-step-400.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 6,
+        "finished": 3
+      },
+      "correct": {
+        "reached": 6,
+        "finished": 3
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 6,
+          "lost": 0,
+          "net_percentage_points": 50.0
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 6,
+          "lost": 0,
+          "net_percentage_points": 50.0
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 3,
+          "lost": 3,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 2,
+          "lost": 2,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-q4",
+    "student": "2-layer paired numerical motor",
+    "file": "student/camera-bc/matched/test-q4.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-q4",
+    "student": "2-layer visual motor",
+    "file": "students/camera-bc/full/test-q4-12perq-rollouts.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 0,
+        "finished": 0
+      },
+      "correct": {
+        "reached": 0,
+        "finished": 0
+      },
+      "wrong": {
+        "reached": 0,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 0,
+          "lost": 0,
+          "net_percentage_points": 0.0
+        }
+      }
+    }
+  },
+  {
+    "source": "camera-bc",
+    "split": "test-q4",
+    "student": "2-layer stroke",
+    "file": "stroke-student/camera-bc/test-q4-step-400.json",
+    "n": 12,
+    "counts": {
+      "none": {
+        "reached": 0,
+        "finished": 0
+      },
+      "one": {
+        "reached": 3,
+        "finished": 2
+      },
+      "correct": {
+        "reached": 3,
+        "finished": 3
+      },
+      "wrong": {
+        "reached": 1,
+        "finished": 0
+      }
+    },
+    "two_correct_minus": {
+      "none": {
+        "reached": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "wrong": {
+        "reached": {
+          "gained": 3,
+          "lost": 1,
+          "net_percentage_points": 16.666666666666668
+        },
+        "finished": {
+          "gained": 3,
+          "lost": 0,
+          "net_percentage_points": 25.0
+        }
+      },
+      "one": {
+        "reached": {
+          "gained": 2,
+          "lost": 2,
+          "net_percentage_points": 0.0
+        },
+        "finished": {
+          "gained": 2,
+          "lost": 1,
+          "net_percentage_points": 8.333333333333334
+        }
+      }
+    }
+  }
+]

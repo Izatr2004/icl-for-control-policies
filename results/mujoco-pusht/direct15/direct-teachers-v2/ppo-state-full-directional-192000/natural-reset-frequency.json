@@ -1,0 +1,42 @@
+{
+  "description": "Initial-pose frequency on 1,000 auxiliary training-domain resets, 250/quadrant, without any simulated actions or development/held-out starts. No curriculum used.",
+  "seed_base": 1340000000,
+  "episodes": 1000,
+  "initial_pose_geometry": {
+    "distance_m": [
+      0.10231185833447407,
+      0.18092786186800103,
+      0.2682639684974224
+    ],
+    "orientation_error_deg": [
+      16.21881738849976,
+      90.7333278481274,
+      163.0216238038533
+    ],
+    "tip_distance_m": [
+      0.14397235451347995,
+      0.2295788735664694,
+      0.35718544582450773
+    ]
+  },
+  "counts": {
+    "within_14cm_yaw_45deg": [
+      12,
+      22,
+      24,
+      16
+    ],
+    "within_14cm_yaw_45deg_tip_24cm": [
+      8,
+      17,
+      15,
+      7
+    ],
+    "within_18cm_yaw_90deg_tip_30cm": [
+      49,
+      45,
+      55,
+      37
+    ]
+  }
+}

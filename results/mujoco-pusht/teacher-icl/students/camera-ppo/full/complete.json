@@ -1,0 +1,35 @@
+{
+  "criterion": "development finishes, reaches, mean peak overlap, negative held-out action loss",
+  "candidates": [
+    {
+      "checkpoint": "candidate-500.pt",
+      "finished": 0,
+      "reached": 0,
+      "peak": 0.06642608433098811,
+      "validation_loss": 0.06164821097627282
+    },
+    {
+      "checkpoint": "candidate-1000.pt",
+      "finished": 0,
+      "reached": 0,
+      "peak": 0.06642608432867893,
+      "validation_loss": 0.06259322150920828
+    },
+    {
+      "checkpoint": "candidate-1500.pt",
+      "finished": 0,
+      "reached": 0,
+      "peak": 0.06642608432455258,
+      "validation_loss": 0.05825119698420167
+    },
+    {
+      "checkpoint": "candidate-2000.pt",
+      "finished": 0,
+      "reached": 0,
+      "peak": 0.2124981061490129,
+      "validation_loss": 0.055319664534181356
+    }
+  ],
+  "selected_candidate": "candidate-2000.pt",
+  "checkpoint_sha256": "e363ce824b21d5f0289feaec2162101bd9912a615823e32886e36d0aedc62097"
+}

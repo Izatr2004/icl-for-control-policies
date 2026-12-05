@@ -1,0 +1,12 @@
+{
+  "real_train_goals": 6,
+  "real_validation_goals": 6,
+  "device": "cpu",
+  "uninterrupted": 8,
+  "resumed_chunks": [
+    3,
+    5
+  ],
+  "all_weight_tensors_bitwise_equal": true,
+  "all_validation_metrics_bitwise_equal": true
+}

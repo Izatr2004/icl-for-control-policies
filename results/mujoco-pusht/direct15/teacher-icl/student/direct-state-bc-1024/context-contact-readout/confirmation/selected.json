@@ -1,0 +1,8 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-contact-readout/step-1.pt",
+  "sha256": "07139003d3ec844a70e62a20ecf31d4a0106a5bd137ead25a6cf2ae4d27815b1",
+  "parent_sha256": "efa49bd3a4417fca88135b596b96a2f94d689c9b095c7ba414179e5f9f9e2182",
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "commit": 1,
+  "study": "Single fixed parametric contact readout, secondary paired confirmation."
+}

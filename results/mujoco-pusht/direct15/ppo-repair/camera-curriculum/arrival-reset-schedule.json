@@ -1,0 +1,13 @@
+{
+  "collection_began_at": 156000,
+  "after_decisions_at_same_level": 96000,
+  "training_only": true,
+  "non_native_replacement_probability": 0.2,
+  "source": "first own-policy decision in each overlap band per ordinary training episode",
+  "bands": [
+    "0.75 to below 0.90",
+    "at least 0.90"
+  ],
+  "capacity_per_quadrant_per_band": 12,
+  "final_level_and_all_scored_cohorts": "original scheduled reset, zero reservoir draws"
+}

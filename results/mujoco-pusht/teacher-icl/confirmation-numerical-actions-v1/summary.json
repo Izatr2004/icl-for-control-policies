@@ -1,0 +1,681 @@
+{
+  "manifest_sha256": "5a4d1221b9203a4cd580d857cb40d6722bd985d4866526a40174b6fd6068d1da",
+  "reports": {
+    "state-ppo": {
+      "id": {
+        "cells": {
+          "old/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 163.90613900249062,
+            "mean_final": 0.09281471690632342,
+            "mean_peak": 0.2718357179506685
+          },
+          "old/one": {
+            "n": 24,
+            "finished": 6,
+            "reached": 11,
+            "median_goal_error_mm": 5.415912480723795,
+            "mean_final": 0.746971120274096,
+            "mean_peak": 0.7964331802976848
+          },
+          "old/correct": {
+            "n": 24,
+            "finished": 8,
+            "reached": 13,
+            "median_goal_error_mm": 4.105559309023047,
+            "mean_final": 0.8896563195316558,
+            "mean_peak": 0.906822734816687
+          },
+          "old/wrong": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 43.528019885938825,
+            "mean_final": 0.4126616414927875,
+            "mean_peak": 0.5427141719418048
+          },
+          "new/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 109.40378889503945,
+            "mean_final": 0.18764355793758958,
+            "mean_peak": 0.29743280623246066
+          },
+          "new/one": {
+            "n": 24,
+            "finished": 8,
+            "reached": 10,
+            "median_goal_error_mm": 5.649758131380688,
+            "mean_final": 0.727540601656573,
+            "mean_peak": 0.7716369423878247
+          },
+          "new/correct": {
+            "n": 24,
+            "finished": 15,
+            "reached": 17,
+            "median_goal_error_mm": 3.194475191166287,
+            "mean_final": 0.8552985550395228,
+            "mean_peak": 0.8817545380916015
+          },
+          "new/wrong": {
+            "n": 24,
+            "finished": 0,
+            "reached": 1,
+            "median_goal_error_mm": 42.81814746684832,
+            "mean_final": 0.4234546833285713,
+            "mean_peak": 0.5629651677331567
+          },
+          "teacher/true-goal": {
+            "n": 24,
+            "finished": 22,
+            "reached": 23,
+            "median_goal_error_mm": 0.0,
+            "mean_final": 0.8589471912029926,
+            "mean_peak": 0.9096188934157953
+          }
+        },
+        "paired_finishes": {
+          "old/correct vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 8,
+            "second_only": 0,
+            "neither": 16,
+            "first_minus_second_pp": 33.333333333333336,
+            "two_sided_exact_p": 0.0078125
+          },
+          "old/correct vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 8,
+            "second_only": 0,
+            "neither": 16,
+            "first_minus_second_pp": 33.333333333333336,
+            "two_sided_exact_p": 0.0078125
+          },
+          "old/correct vs old/one": {
+            "episodes": 24,
+            "both": 2,
+            "first_only": 6,
+            "second_only": 4,
+            "neither": 12,
+            "first_minus_second_pp": 8.333333333333334,
+            "two_sided_exact_p": 0.75390625
+          },
+          "new/correct vs new/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 15,
+            "second_only": 0,
+            "neither": 9,
+            "first_minus_second_pp": 62.5,
+            "two_sided_exact_p": 6.103515625e-05
+          },
+          "new/correct vs new/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 15,
+            "second_only": 0,
+            "neither": 9,
+            "first_minus_second_pp": 62.5,
+            "two_sided_exact_p": 6.103515625e-05
+          },
+          "new/correct vs new/one": {
+            "episodes": 24,
+            "both": 7,
+            "first_only": 8,
+            "second_only": 1,
+            "neither": 8,
+            "first_minus_second_pp": 29.166666666666668,
+            "two_sided_exact_p": 0.0390625
+          },
+          "new/none vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/one vs old/one": {
+            "episodes": 24,
+            "both": 4,
+            "first_only": 4,
+            "second_only": 2,
+            "neither": 14,
+            "first_minus_second_pp": 8.333333333333334,
+            "two_sided_exact_p": 0.6875
+          },
+          "new/correct vs old/correct": {
+            "episodes": 24,
+            "both": 3,
+            "first_only": 12,
+            "second_only": 5,
+            "neither": 4,
+            "first_minus_second_pp": 29.166666666666668,
+            "two_sided_exact_p": 0.143463134765625
+          },
+          "new/wrong vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          }
+        }
+      },
+      "q4": {
+        "cells": {
+          "old/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 265.0750271849674,
+            "mean_final": 0.0,
+            "mean_peak": 0.10709122812407675
+          },
+          "old/one": {
+            "n": 24,
+            "finished": 4,
+            "reached": 5,
+            "median_goal_error_mm": 4.94910159778129,
+            "mean_final": 0.8791686442387827,
+            "mean_peak": 0.8809876613217013
+          },
+          "old/correct": {
+            "n": 24,
+            "finished": 10,
+            "reached": 13,
+            "median_goal_error_mm": 4.679988618524799,
+            "mean_final": 0.8494155748901697,
+            "mean_peak": 0.8750072900775496
+          },
+          "old/wrong": {
+            "n": 24,
+            "finished": 1,
+            "reached": 2,
+            "median_goal_error_mm": 65.53544775148755,
+            "mean_final": 0.36183307774814005,
+            "mean_peak": 0.514318342967347
+          },
+          "new/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 140.56499897695574,
+            "mean_final": 0.07136124533236708,
+            "mean_peak": 0.19130937246783952
+          },
+          "new/one": {
+            "n": 24,
+            "finished": 13,
+            "reached": 14,
+            "median_goal_error_mm": 4.259667536112115,
+            "mean_final": 0.894978300509799,
+            "mean_peak": 0.8981283052275723
+          },
+          "new/correct": {
+            "n": 24,
+            "finished": 10,
+            "reached": 11,
+            "median_goal_error_mm": 2.8654664064389266,
+            "mean_final": 0.8954653838949334,
+            "mean_peak": 0.9010483037584128
+          },
+          "new/wrong": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 66.6379432785026,
+            "mean_final": 0.3323388156607285,
+            "mean_peak": 0.4749168857928698
+          },
+          "teacher/true-goal": {
+            "n": 24,
+            "finished": 24,
+            "reached": 24,
+            "median_goal_error_mm": 0.0,
+            "mean_final": 0.9185627841107236,
+            "mean_peak": 0.920598297833096
+          }
+        },
+        "paired_finishes": {
+          "old/correct vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 10,
+            "second_only": 0,
+            "neither": 14,
+            "first_minus_second_pp": 41.666666666666664,
+            "two_sided_exact_p": 0.001953125
+          },
+          "old/correct vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 10,
+            "second_only": 1,
+            "neither": 13,
+            "first_minus_second_pp": 37.5,
+            "two_sided_exact_p": 0.01171875
+          },
+          "old/correct vs old/one": {
+            "episodes": 24,
+            "both": 2,
+            "first_only": 8,
+            "second_only": 2,
+            "neither": 12,
+            "first_minus_second_pp": 25.0,
+            "two_sided_exact_p": 0.109375
+          },
+          "new/correct vs new/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 10,
+            "second_only": 0,
+            "neither": 14,
+            "first_minus_second_pp": 41.666666666666664,
+            "two_sided_exact_p": 0.001953125
+          },
+          "new/correct vs new/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 10,
+            "second_only": 0,
+            "neither": 14,
+            "first_minus_second_pp": 41.666666666666664,
+            "two_sided_exact_p": 0.001953125
+          },
+          "new/correct vs new/one": {
+            "episodes": 24,
+            "both": 6,
+            "first_only": 4,
+            "second_only": 7,
+            "neither": 7,
+            "first_minus_second_pp": -12.5,
+            "two_sided_exact_p": 0.548828125
+          },
+          "new/none vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/one vs old/one": {
+            "episodes": 24,
+            "both": 4,
+            "first_only": 9,
+            "second_only": 0,
+            "neither": 11,
+            "first_minus_second_pp": 37.5,
+            "two_sided_exact_p": 0.00390625
+          },
+          "new/correct vs old/correct": {
+            "episodes": 24,
+            "both": 5,
+            "first_only": 5,
+            "second_only": 5,
+            "neither": 9,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/wrong vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 23,
+            "first_minus_second_pp": -4.166666666666667,
+            "two_sided_exact_p": 1.0
+          }
+        }
+      }
+    },
+    "state-bc": {
+      "id": {
+        "cells": {
+          "old/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 132.31126076310431,
+            "mean_final": 0.13509104830080124,
+            "mean_peak": 0.2894195587577919
+          },
+          "old/one": {
+            "n": 24,
+            "finished": 11,
+            "reached": 13,
+            "median_goal_error_mm": 5.9531538388141305,
+            "mean_final": 0.809073503230007,
+            "mean_peak": 0.8274532968311338
+          },
+          "old/correct": {
+            "n": 24,
+            "finished": 6,
+            "reached": 12,
+            "median_goal_error_mm": 4.989819565897461,
+            "mean_final": 0.871684745436955,
+            "mean_peak": 0.8917403283336626
+          },
+          "old/wrong": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 43.246873104339684,
+            "mean_final": 0.41214623808441964,
+            "mean_peak": 0.5523633598062586
+          },
+          "new/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 108.0360822936886,
+            "mean_final": 0.19199573319535332,
+            "mean_peak": 0.3335985855438605
+          },
+          "new/one": {
+            "n": 24,
+            "finished": 11,
+            "reached": 17,
+            "median_goal_error_mm": 3.94489366838946,
+            "mean_final": 0.7957465690097004,
+            "mean_peak": 0.8519614493366667
+          },
+          "new/correct": {
+            "n": 24,
+            "finished": 17,
+            "reached": 19,
+            "median_goal_error_mm": 3.369455160999887,
+            "mean_final": 0.9162507194325888,
+            "mean_peak": 0.9269033851805432
+          },
+          "new/wrong": {
+            "n": 24,
+            "finished": 0,
+            "reached": 2,
+            "median_goal_error_mm": 43.02884475110253,
+            "mean_final": 0.41941760653921345,
+            "mean_peak": 0.5864690984893687
+          },
+          "teacher/true-goal": {
+            "n": 24,
+            "finished": 24,
+            "reached": 24,
+            "median_goal_error_mm": 0.0,
+            "mean_final": 0.9170332601755238,
+            "mean_peak": 0.9229729623295445
+          }
+        },
+        "paired_finishes": {
+          "old/correct vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 6,
+            "second_only": 0,
+            "neither": 18,
+            "first_minus_second_pp": 25.0,
+            "two_sided_exact_p": 0.03125
+          },
+          "old/correct vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 6,
+            "second_only": 0,
+            "neither": 18,
+            "first_minus_second_pp": 25.0,
+            "two_sided_exact_p": 0.03125
+          },
+          "old/correct vs old/one": {
+            "episodes": 24,
+            "both": 4,
+            "first_only": 2,
+            "second_only": 7,
+            "neither": 11,
+            "first_minus_second_pp": -20.833333333333332,
+            "two_sided_exact_p": 0.1796875
+          },
+          "new/correct vs new/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 17,
+            "second_only": 0,
+            "neither": 7,
+            "first_minus_second_pp": 70.83333333333333,
+            "two_sided_exact_p": 1.52587890625e-05
+          },
+          "new/correct vs new/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 17,
+            "second_only": 0,
+            "neither": 7,
+            "first_minus_second_pp": 70.83333333333333,
+            "two_sided_exact_p": 1.52587890625e-05
+          },
+          "new/correct vs new/one": {
+            "episodes": 24,
+            "both": 9,
+            "first_only": 8,
+            "second_only": 2,
+            "neither": 5,
+            "first_minus_second_pp": 25.0,
+            "two_sided_exact_p": 0.109375
+          },
+          "new/none vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/one vs old/one": {
+            "episodes": 24,
+            "both": 7,
+            "first_only": 4,
+            "second_only": 4,
+            "neither": 9,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/correct vs old/correct": {
+            "episodes": 24,
+            "both": 5,
+            "first_only": 12,
+            "second_only": 1,
+            "neither": 6,
+            "first_minus_second_pp": 45.833333333333336,
+            "two_sided_exact_p": 0.00341796875
+          },
+          "new/wrong vs old/wrong": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          }
+        }
+      },
+      "q4": {
+        "cells": {
+          "old/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 236.33478046657012,
+            "mean_final": 0.001298240901856123,
+            "mean_peak": 0.13786608711224801
+          },
+          "old/one": {
+            "n": 24,
+            "finished": 7,
+            "reached": 9,
+            "median_goal_error_mm": 5.325582989064541,
+            "mean_final": 0.8553488581194916,
+            "mean_peak": 0.8750464074509897
+          },
+          "old/correct": {
+            "n": 24,
+            "finished": 7,
+            "reached": 12,
+            "median_goal_error_mm": 4.4544155031422115,
+            "mean_final": 0.8549839110840667,
+            "mean_peak": 0.8748243733554232
+          },
+          "old/wrong": {
+            "n": 24,
+            "finished": 1,
+            "reached": 1,
+            "median_goal_error_mm": 66.41624028330634,
+            "mean_final": 0.36239883651744664,
+            "mean_peak": 0.5146428714389459
+          },
+          "new/none": {
+            "n": 24,
+            "finished": 0,
+            "reached": 0,
+            "median_goal_error_mm": 213.83169415182738,
+            "mean_final": 0.015965836146609822,
+            "mean_peak": 0.14438991782829966
+          },
+          "new/one": {
+            "n": 24,
+            "finished": 10,
+            "reached": 10,
+            "median_goal_error_mm": 2.765810170273043,
+            "mean_final": 0.8766601702455025,
+            "mean_peak": 0.8805495328197912
+          },
+          "new/correct": {
+            "n": 24,
+            "finished": 14,
+            "reached": 18,
+            "median_goal_error_mm": 2.724060833580743,
+            "mean_final": 0.879343651995755,
+            "mean_peak": 0.9149022782447557
+          },
+          "new/wrong": {
+            "n": 24,
+            "finished": 1,
+            "reached": 2,
+            "median_goal_error_mm": 67.6709668271454,
+            "mean_final": 0.3560738673228942,
+            "mean_peak": 0.4885868401165851
+          },
+          "teacher/true-goal": {
+            "n": 24,
+            "finished": 24,
+            "reached": 24,
+            "median_goal_error_mm": 0.0,
+            "mean_final": 0.9187539042492031,
+            "mean_peak": 0.9204695497002792
+          }
+        },
+        "paired_finishes": {
+          "old/correct vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 7,
+            "second_only": 0,
+            "neither": 17,
+            "first_minus_second_pp": 29.166666666666668,
+            "two_sided_exact_p": 0.015625
+          },
+          "old/correct vs old/wrong": {
+            "episodes": 24,
+            "both": 1,
+            "first_only": 6,
+            "second_only": 0,
+            "neither": 17,
+            "first_minus_second_pp": 25.0,
+            "two_sided_exact_p": 0.03125
+          },
+          "old/correct vs old/one": {
+            "episodes": 24,
+            "both": 3,
+            "first_only": 4,
+            "second_only": 4,
+            "neither": 13,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/correct vs new/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 14,
+            "second_only": 0,
+            "neither": 10,
+            "first_minus_second_pp": 58.333333333333336,
+            "two_sided_exact_p": 0.0001220703125
+          },
+          "new/correct vs new/wrong": {
+            "episodes": 24,
+            "both": 1,
+            "first_only": 13,
+            "second_only": 0,
+            "neither": 10,
+            "first_minus_second_pp": 54.166666666666664,
+            "two_sided_exact_p": 0.000244140625
+          },
+          "new/correct vs new/one": {
+            "episodes": 24,
+            "both": 8,
+            "first_only": 6,
+            "second_only": 2,
+            "neither": 8,
+            "first_minus_second_pp": 16.666666666666668,
+            "two_sided_exact_p": 0.2890625
+          },
+          "new/none vs old/none": {
+            "episodes": 24,
+            "both": 0,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 24,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          },
+          "new/one vs old/one": {
+            "episodes": 24,
+            "both": 4,
+            "first_only": 6,
+            "second_only": 3,
+            "neither": 11,
+            "first_minus_second_pp": 12.5,
+            "two_sided_exact_p": 0.5078125
+          },
+          "new/correct vs old/correct": {
+            "episodes": 24,
+            "both": 5,
+            "first_only": 9,
+            "second_only": 2,
+            "neither": 8,
+            "first_minus_second_pp": 29.166666666666668,
+            "two_sided_exact_p": 0.0654296875
+          },
+          "new/wrong vs old/wrong": {
+            "episodes": 24,
+            "both": 1,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 23,
+            "first_minus_second_pp": 0.0,
+            "two_sided_exact_p": 1.0
+          }
+        }
+      }
+    }
+  }
+}

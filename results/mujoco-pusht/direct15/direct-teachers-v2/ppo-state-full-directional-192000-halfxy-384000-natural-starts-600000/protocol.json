@@ -1,0 +1,32 @@
+{
+  "rule": "At 600k or 900k after at least 192k decisions with the most recent uniform exploration setting, switch only with zero deterministic finishes, at most one reach and mean peak <=0.25 on the 12 registered development starts. No test-based switching.",
+  "first_phase_steps": 90000,
+  "fade_complete_at": 216000,
+  "minimum_uniform_steps_before_nomination": 180000,
+  "selection_probability": 0.7,
+  "bounds": {
+    "distance_max_m": 0.14,
+    "yaw_error_max_deg": 45.0,
+    "tip_distance_max_m": 0.24
+  },
+  "sampling": "Unmodified all-quadrant natural resets with integer seeds in [1500000000,1800000000). If selected for filtering, reject up to 127 starts based only on the initial physical geometry; accept draw 128 regardless. Other episodes use the first natural draw. All episodes play the full original 15 seconds with the identical PPO reward and motor interface.",
+  "selection": "Linear fade after 90k. From 216k onward always use the first original reset draw. Only nominate a frozen checkpoint on the uniform 12 development seeds following 180k further uniform training decisions; require >=9/12 before one 40-seed qualification.",
+  "parent": "runs/mujoco-pusht/direct15/direct-teachers-v2/ppo-state-full-directional-192000-halfxy-384000/candidate-600000.zip",
+  "parent_sha256": "2fc2eb6a8ec73ab45345e786d95cf9ca5c4c406871264a9725b1cdfabbaee9b6",
+  "uniform_resume_step": 816000,
+  "earliest_qualification_step": 996000,
+  "development_steps": [
+    648000,
+    690000,
+    756000,
+    816000,
+    900000,
+    996000,
+    1080000,
+    1200000,
+    1800000,
+    2400000
+  ],
+  "development_base": 1320000000,
+  "qualification_base": 1330000000
+}

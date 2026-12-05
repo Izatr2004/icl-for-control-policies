@@ -1,0 +1,15 @@
+{
+  "seed": 1320010000,
+  "matching_state_arrays": 150,
+  "matching_contacts_scores_and_ends": 150,
+  "formula_matches": 150,
+  "after_first_contact": 131,
+  "positive_component_ticks": [
+    0,
+    2
+  ],
+  "negative_component_ticks": [
+    29,
+    27
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checkpoint": "runs/mujoco-pusht/direct15/ppo-camera-reward/step-000009600.zip",
+  "sha256": "9d708a42cee02e34ab84adbb4f29c3f5ed5e1daef0933dc7fb805ae9e70db88d",
+  "image_sources": [
+    "episode-0000088.npz",
+    "episode-0000089.npz",
+    "episode-0000090.npz",
+    "episode-0000091.npz",
+    "episode-0000092.npz",
+    "episode-0000093.npz"
+  ],
+  "n": 60,
+  "max_action_delta": 0.0,
+  "max_value_delta": 0.0,
+  "adam_parameter_states_copied": 23,
+  "optimizer_updates": 158,
+  "initial_steps": 9600,
+  "new_projection_gradient_norm": 50.19484329223633,
+  "maximum_rgb_centroid_error_px": 7.04251803540501e-06,
+  "black_frame_moment_norm": 0.0,
+  "environment_steps_taken": 0,
+  "pixel_projection_cpu_ms_per_60_images": 9.0275623195339
+}

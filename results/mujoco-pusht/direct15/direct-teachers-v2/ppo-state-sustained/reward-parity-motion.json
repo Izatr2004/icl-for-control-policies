@@ -1,0 +1,12 @@
+{
+  "seed": 1320010001,
+  "quadrant": 1,
+  "policy": "original candidate-48000",
+  "commands": 150,
+  "matching_state_arrays": 150,
+  "matching_contact_overlap_and_deadline": 150,
+  "matching_reward_formula": 150,
+  "nontrivial_reward_changes": 146,
+  "minimum_reward_change": -0.01987890666568381,
+  "maximum_reward_change": -5.506429851753758e-07
+}

@@ -1,0 +1,12 @@
+{
+  "rule": "At either 192k or 384k, switch once if the natural full-state development policy has no reaches or finish, its mean peak is <= 0.15, and it lacks positive mean net improvement in both goal distance and yaw (joint requirement >2 mm and >1 degree).",
+  "checks": [
+    192000,
+    384000
+  ],
+  "development_per_quadrant": 3,
+  "test_opened_for_selection": false,
+  "observe": "per-seed actual initial/final T position and yaw",
+  "scores": "1-min(distance_m/.30,2); 1-absolute_wrapped_yaw_error/pi",
+  "directional_reward": "0.2 approach + 0.35 pose progress + 0.025 baseline-subtracted occupancy. After first physical contact add 6 and 4 times the signed translation and yaw score gains, and 8 and 6 times their once-only new personal best gains. Existing true success and deadline bonuses stay active. No contact-choice model or motor-action label."
+}

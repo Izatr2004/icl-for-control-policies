@@ -1,0 +1,246 @@
+{
+  "rows": [
+    {
+      "seed": 520100004,
+      "quadrant": 1,
+      "index": 0,
+      "peak": 0.9495678211586078,
+      "final": 0.903472921396486,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "77b0f654782565a975b63bb08cfe20f8e5ac47bd297d19db40dcfb22605505a1"
+    },
+    {
+      "seed": 520100005,
+      "quadrant": 1,
+      "index": 0,
+      "peak": 0.9087386000922869,
+      "final": 0.9087175644295704,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "3971279ae15f990dff547f66ee9368d41ac4a5e7a9d553ddaf8e0c3a6a8a05ec"
+    },
+    {
+      "seed": 520200004,
+      "quadrant": 2,
+      "index": 0,
+      "peak": 0.9611023987285578,
+      "final": 0.9611023987285578,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "76568448a29fbe60c6277d4b2d2c993c45d764d8e9ad27447b5c3e043903de28"
+    },
+    {
+      "seed": 520200005,
+      "quadrant": 2,
+      "index": 0,
+      "peak": 0.938452389682453,
+      "final": 0.9384425385499834,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "53d76b3c63de48d45ef290df73f8c1a0c1bee64e658126e6c7face4de0adaba6"
+    },
+    {
+      "seed": 520300004,
+      "quadrant": 3,
+      "index": 0,
+      "peak": 0.9158937956705422,
+      "final": 0.9158022159598457,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "6f8d2dce34a8b6b25a186829c4175be328b9b22ee94723e3367e75db3c837d46"
+    },
+    {
+      "seed": 520300005,
+      "quadrant": 3,
+      "index": 0,
+      "peak": 0.9133336169472906,
+      "final": 0.9123487327930203,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "b454bcfba865ff01821a33ff9f5fd5447e9f28e184068ec375ed13b32a654ed7"
+    },
+    {
+      "seed": 520100104,
+      "quadrant": 1,
+      "index": 1,
+      "peak": 0.9385717019766826,
+      "final": 0.9385659371809341,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "b272fc73e759026481782c16a25c87414cbd93943f20f7877f066eb62fc73b79"
+    },
+    {
+      "seed": 520100105,
+      "quadrant": 1,
+      "index": 1,
+      "peak": 0.9222561058216486,
+      "final": 0.9222545081146847,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "4871d07cf4b930b22393f5e738439affed2f36d89f4969e5718e0b5a436633a4"
+    },
+    {
+      "seed": 520200104,
+      "quadrant": 2,
+      "index": 1,
+      "peak": 0.9888319524322928,
+      "final": 0.8964118938902301,
+      "reached": true,
+      "finished": false,
+      "physics_sha256": "00fcad5a8b2e28c6c7bfa8d584407f8becb51550f50d5007fd98a171d8bc0169"
+    },
+    {
+      "seed": 520200105,
+      "quadrant": 2,
+      "index": 1,
+      "peak": 0.9285808276246795,
+      "final": 0.9285808268053446,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "1886300e96deb575dea861d92bd22bd102ba43bafd22f83abe5392dd2d19f0a2"
+    },
+    {
+      "seed": 520300104,
+      "quadrant": 3,
+      "index": 1,
+      "peak": 0.9571582279144741,
+      "final": 0.9571582279144741,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "cb842c3c2c21298943f700214b91197c9c059ab15688024bf70fa9ae250aa2f9"
+    },
+    {
+      "seed": 520300105,
+      "quadrant": 3,
+      "index": 1,
+      "peak": 0.9757601545371135,
+      "final": 0.9757427697245539,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "fa863d2a542e570e3785096d87de6f0cd6defdff595425b4cd8dbff1b10ef5dd"
+    },
+    {
+      "seed": 520100204,
+      "quadrant": 1,
+      "index": 2,
+      "peak": 0.951824575003225,
+      "final": 0.8459071329053377,
+      "reached": true,
+      "finished": false,
+      "physics_sha256": "7a3124b940a5e1f425df675f548b5aacdf27580b5ce0e4562473504e18163c2a"
+    },
+    {
+      "seed": 520100205,
+      "quadrant": 1,
+      "index": 2,
+      "peak": 0.9819936343613975,
+      "final": 0.926092439734146,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "600b35dc316b9f8737f156ee60c4407bd280bd0de2f9a3d4dd45e9c947389ab9"
+    },
+    {
+      "seed": 520200204,
+      "quadrant": 2,
+      "index": 2,
+      "peak": 0.9223313643049726,
+      "final": 0.9098892406613521,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "9a38f3fead324062427651c3c5fdbf7b01db47d7688ff20d0813a13dd39b6e97"
+    },
+    {
+      "seed": 520200205,
+      "quadrant": 2,
+      "index": 2,
+      "peak": 0.9669575859734525,
+      "final": 0.9669575851964796,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "171c5043ba3a2fe45ad64b8849d61308bb036d701defb8e9aac3d3d0aa9a394a"
+    },
+    {
+      "seed": 520300204,
+      "quadrant": 3,
+      "index": 2,
+      "peak": 0.9348677709013121,
+      "final": 0.9348623011114116,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "307385fdcc137f7a0f26c792e5ee399289c1de16693d22042a95f9d2135da0c7"
+    },
+    {
+      "seed": 520300205,
+      "quadrant": 3,
+      "index": 2,
+      "peak": 0.9522443406789108,
+      "final": 0.9416055699048991,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "0585002e5ba5912637572cbb9fbc0fb4585c84906f920e3885296a20a1e65687"
+    },
+    {
+      "seed": 520100304,
+      "quadrant": 1,
+      "index": 3,
+      "peak": 0.9266450024213104,
+      "final": 0.9266450022551838,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "1ba67eebc4504e0eae63ac59fde614588426df9022988f15088c036707f82851"
+    },
+    {
+      "seed": 520100305,
+      "quadrant": 1,
+      "index": 3,
+      "peak": 0.9657143355267818,
+      "final": 0.5898210053334205,
+      "reached": true,
+      "finished": false,
+      "physics_sha256": "4ec29043a8cc0ddc1906ee1ca77ecca673745e5b35101ab79f7ccff2f57100b7"
+    },
+    {
+      "seed": 520200304,
+      "quadrant": 2,
+      "index": 3,
+      "peak": 0.94805459712329,
+      "final": 0.9480545951707671,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "3140aad7ec70ef7c9646cce6b022d1b045d3a2b03f7ac4d7f80e375c555ab9ee"
+    },
+    {
+      "seed": 520200305,
+      "quadrant": 2,
+      "index": 3,
+      "peak": 0.9074528492461286,
+      "final": 0.9074037256959273,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "829d3da504ca50c063495561dfd7c68bed14b2b142eedb085d8100508b4a591e"
+    },
+    {
+      "seed": 520300304,
+      "quadrant": 3,
+      "index": 3,
+      "peak": 0.8996053485983839,
+      "final": 0.8987130627180077,
+      "reached": false,
+      "finished": false,
+      "physics_sha256": "d941ad1aaa6bcb99d67a0fcbb6ab5b159f0d0fad7ef7ed4dee89e6a61f9c5083"
+    },
+    {
+      "seed": 520300305,
+      "quadrant": 3,
+      "index": 3,
+      "peak": 0.8902065008922153,
+      "final": 0.8901388068380854,
+      "reached": false,
+      "finished": false,
+      "physics_sha256": "208859947325ec760fd413e18d69e98851f62abe360b88f0e7480a776963702e"
+    }
+  ],
+  "finished": 19,
+  "source": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca"
+}

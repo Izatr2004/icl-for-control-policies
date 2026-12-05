@@ -1,0 +1,131 @@
+{
+  "method": "demonstrated lift-cycle intent BC",
+  "training_count": 4096,
+  "episodes": 12,
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "peak": 0.9519492047703472,
+      "final": 0.9513081558417048,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "peak": 0.30027464593238373,
+      "final": 0.30027463623265577,
+      "reached": false,
+      "finished": false,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "peak": 0.863137820565634,
+      "final": 0.8335442868720107,
+      "reached": false,
+      "finished": false,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "peak": 0.9123727403492503,
+      "final": 0.9119967799249898,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "peak": 0.9300743270466155,
+      "final": 0.9255557263477294,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "peak": 0.8841029512782755,
+      "final": 0.8036694105383902,
+      "reached": false,
+      "finished": false,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "peak": 0.7432943068793383,
+      "final": 0.7432943068793383,
+      "reached": false,
+      "finished": false,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "peak": 0.9363231318927564,
+      "final": 0.924149490913179,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "peak": 0.9251427160606516,
+      "final": 0.9250146602061848,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "peak": 0.9759354305814504,
+      "final": 0.9305636104315389,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "peak": 0.9424875345580161,
+      "final": 0.929691484235133,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "peak": 0.9629236302828342,
+      "final": 0.9629236301878549,
+      "reached": true,
+      "finished": true,
+      "contact": true,
+      "moved": true
+    }
+  ],
+  "contact": 12,
+  "moved": 12,
+  "reached": 8,
+  "finished": 8
+}

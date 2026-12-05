@@ -1,0 +1,441 @@
+{
+  "checkpoint_sha256": "b3e352d638669f09fc756874e4d5677710e58e8829f7ab49dacfc1235b0a0cf7",
+  "teacher": "camera-bc",
+  "checkpoint_step": 250,
+  "split": "validation",
+  "per_quadrant": 2,
+  "offline": {
+    "correct": {
+      "query_ticks": 180,
+      "xy_mse": 0.016112955940964943,
+      "lift_error": 0.1,
+      "action_mse": 0.1440753039606433
+    },
+    "wrong": {
+      "query_ticks": 180,
+      "xy_mse": 0.016329063328966085,
+      "lift_error": 0.1,
+      "action_mse": 0.14421937555264405
+    },
+    "none": {
+      "query_ticks": 180,
+      "xy_mse": 0.016567741706967353,
+      "lift_error": 0.09444444444444444,
+      "action_mse": 0.13697108706390415
+    },
+    "one-correct": {
+      "query_ticks": 180,
+      "xy_mse": 0.016303605292018297,
+      "lift_error": 0.1,
+      "action_mse": 0.1442024035280122
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.13191455330346832,
+      "final": 0.13191455330346832,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.13191455331785282,
+      "final": 0.13191455331785282,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.13191455185212772,
+      "final": 0.13191455034418667,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.1319145518521229,
+      "final": 0.13191455033864158,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 1,
+      "seed": 520100003,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9326657862510727,
+      "final": 0.9140727424556863,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.14793788165210123,
+      "final": 0.14793788165210123,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.14793788165374358,
+      "final": 0.14793788165374358,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.147937881656614,
+      "final": 0.147937881656614,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.14793788165065833,
+      "final": 0.14793788165065833,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 2,
+      "seed": 520200003,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9167679242307268,
+      "final": 0.9167679209772536,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05905155475803438,
+      "final": 0.059051552255212136,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05905155475803157,
+      "final": 0.05905155224215994,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.059051554758034204,
+      "final": 0.059051552252509,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05905155723210197,
+      "final": 0.05905155723210197,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 0,
+      "quadrant": 3,
+      "seed": 520300003,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9797245600850052,
+      "final": 0.9304419869944144,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 1,
+      "seed": 520100103,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9312425838187453,
+      "final": 0.9129675468236006,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.035136593147461904,
+      "final": 0.035136593147461904,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 2,
+      "seed": 520200103,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9082702648588642,
+      "final": 0.9082702643675746,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05965251376320995,
+      "final": 0.0596496013027196,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "wrong",
+      "reached": false,
+      "finished": false,
+      "peak": 0.05965251376320995,
+      "final": 0.05964960129899342,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "none",
+      "reached": false,
+      "finished": false,
+      "peak": 0.06242462801528754,
+      "final": 0.06207915893862803,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "one-correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.09223572248669407,
+      "final": 0.0,
+      "renderer": "stock hardware EGL"
+    },
+    {
+      "index": 1,
+      "quadrant": 3,
+      "seed": 520300103,
+      "condition": "teacher-ceiling",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9150483091662799,
+      "final": 0.914954028617717,
+      "tracker_empty_crops": 0,
+      "tracker_first_empty_frame": 0,
+      "renderer": "stock hardware EGL"
+    }
+  ],
+  "by_context": {
+    "correct": {
+      "episodes": 6,
+      "reached": 0,
+      "finished": 0
+    },
+    "wrong": {
+      "episodes": 6,
+      "reached": 0,
+      "finished": 0
+    },
+    "none": {
+      "episodes": 6,
+      "reached": 0,
+      "finished": 0
+    },
+    "one-correct": {
+      "episodes": 6,
+      "reached": 0,
+      "finished": 0
+    },
+    "teacher-ceiling": {
+      "episodes": 6,
+      "reached": 6,
+      "finished": 6
+    }
+  },
+  "paired_changes": {
+    "correct minus wrong": {
+      "pairs": 6,
+      "first_only": 0,
+      "second_only": 0,
+      "deadline_rate_difference": 0.0,
+      "mean_peak_difference": -2.6706727107583816e-12
+    },
+    "correct minus none": {
+      "pairs": 6,
+      "first_only": 0,
+      "second_only": 0,
+      "deadline_rate_difference": 0.0,
+      "mean_peak_difference": -0.00046201880087493155
+    },
+    "correct minus one-correct": {
+      "pairs": 6,
+      "first_only": 0,
+      "second_only": 0,
+      "deadline_rate_difference": 0.0,
+      "mean_peak_difference": -0.01128663381537088
+    },
+    "one-correct minus none": {
+      "pairs": 6,
+      "first_only": 0,
+      "second_only": 0,
+      "deadline_rate_difference": 0.0,
+      "mean_peak_difference": 0.010824615014495947
+    },
+    "teacher-ceiling minus correct": {
+      "pairs": 6,
+      "first_only": 6,
+      "second_only": 0,
+      "deadline_rate_difference": 1.0,
+      "mean_peak_difference": 0.8641938208223134
+    }
+  }
+}

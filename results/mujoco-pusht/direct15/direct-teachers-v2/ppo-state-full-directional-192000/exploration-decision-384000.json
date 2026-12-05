@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "866e3e209189694c3e9a10043146137127174346ab7bd526da3afabe95ad006a",
+  "step": 384000,
+  "rule": "After at least 192000 uniform-start directional PPO decisions, continue with half the XY exploration standard deviation only if zero development finishes, <=1 reaches, mean peak overlap <=0.25, inferred mean XY clipping probability >=0.40 and mean XY standard deviation >=1.00. Leave the learned mean and the lift distribution unchanged.",
+  "switch": true,
+  "finished": 0,
+  "reached": 0,
+  "mean_peak": 0.07678868437064493,
+  "mean_xy_clip_probability": 0.6802811374266943,
+  "mean_xy_std": 1.5087493161360424,
+  "mean_distance_reduction_m": -0.00027660380916026916,
+  "mean_angle_reduction_deg": 0.3289687137175806,
+  "qualification_opened": false
+}

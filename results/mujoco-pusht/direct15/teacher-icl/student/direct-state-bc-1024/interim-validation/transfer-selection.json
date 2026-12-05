@@ -1,0 +1,6 @@
+{
+  "model": "context-motor-chunks-1360",
+  "sha256": "76b55ee809ef85c6ce1bab0c60504b1ab03c2e0abde598853df8a5be85289e82",
+  "rule": "Best of the two intermediate snapshots on 24 validation resets, ranked by finishes, reaches, mean peak and contacts.",
+  "evaluation": "Original distinct held-out goals in Q1\u2013Q3 and Q4; paired correct, same-quadrant wrong, and empty prompt."
+}

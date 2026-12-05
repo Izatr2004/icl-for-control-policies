@@ -1,0 +1,12 @@
+{
+  "steps": 194400,
+  "recent_episodes": 96,
+  "recent_reaches": 9,
+  "recent_finishes": 0,
+  "own_on_goal_starts_per_quadrant": {
+    "2": 1,
+    "4": 4,
+    "1": 4
+  },
+  "applies_to": "first curriculum level only; at most 20% of non-native training resets"
+}

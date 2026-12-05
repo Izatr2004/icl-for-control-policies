@@ -1,0 +1,128 @@
+{
+  "teacher_sha256": "ca0848e6ab7b4195b5d4238d8eb140028e2075ba1ba67caf8b8a1c978c90e356",
+  "rows": [
+    {
+      "seed": 530100003,
+      "quadrant": 1,
+      "index": 0,
+      "peak": 0.3850353197031104,
+      "final": 0.38222419687319664,
+      "reached": false,
+      "finished": false,
+      "physics_sha256": "de8cf70781a188a00121d79a74fcc5fb029db0897fd1390be03a80de77ac7f44"
+    },
+    {
+      "seed": 530200003,
+      "quadrant": 2,
+      "index": 0,
+      "peak": 0.8027152720227708,
+      "final": 0.8027152720227708,
+      "reached": false,
+      "finished": false,
+      "physics_sha256": "0d6042dc8f9db550bb311729e948a95382252f1a61272b15360b32f2a0972c37"
+    },
+    {
+      "seed": 530300003,
+      "quadrant": 3,
+      "index": 0,
+      "peak": 0.917951376981029,
+      "final": 0.9176836302100688,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "b721787b91d62ee503d3195acccd7d832b44b72e442438ae84754b1d17925cba"
+    },
+    {
+      "seed": 530100103,
+      "quadrant": 1,
+      "index": 1,
+      "peak": 0.9008686060555948,
+      "final": 0.9008686032674077,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "6cc794e830e185fd4f368902f600e36b8cb805d669024203df5b007281d89ff5"
+    },
+    {
+      "seed": 530200103,
+      "quadrant": 2,
+      "index": 1,
+      "peak": 0.9267992459893964,
+      "final": 0.9266536780040737,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "e756273a4058304764ba324f33c8ae379affc3d3ea081f5c07d3b85abc9d991f"
+    },
+    {
+      "seed": 530300103,
+      "quadrant": 3,
+      "index": 1,
+      "peak": 0.9635422441117109,
+      "final": 0.7191610746291882,
+      "reached": true,
+      "finished": false,
+      "physics_sha256": "b072c7fcd98cd4859e53ed2278a31c79b96801363bed631a9d639571a7becdfb"
+    },
+    {
+      "seed": 530100203,
+      "quadrant": 1,
+      "index": 2,
+      "peak": 0.9520500460250461,
+      "final": 0.9141658078417165,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "f3e35505a4afbd0f2c6546c99b76d345fbdd395b688a3724d3c57deb42aec9df"
+    },
+    {
+      "seed": 530200203,
+      "quadrant": 2,
+      "index": 2,
+      "peak": 0.930120568103939,
+      "final": 0.9299978395980238,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "1059f316d179921c2d2a3fcd5c05b065bdea58dfaf526104606bee643219727f"
+    },
+    {
+      "seed": 530300203,
+      "quadrant": 3,
+      "index": 2,
+      "peak": 0.9110678584156293,
+      "final": 0.9110678584156293,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "affada6c73c2d6f78c25f9714c52efa472adb901b615da544d7fcff53409d88a"
+    },
+    {
+      "seed": 530100303,
+      "quadrant": 1,
+      "index": 3,
+      "peak": 0.9258272546892927,
+      "final": 0.9257378581223349,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "415218bcb647f63b51e604f33953ed80c3ab421b1555bad3ec13e158dc8dcabd"
+    },
+    {
+      "seed": 530200303,
+      "quadrant": 2,
+      "index": 3,
+      "peak": 0.9137801046576934,
+      "final": 0.913690494335338,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "11b8164694107cc0488af7b52dee0667d260786ec0924b4f3cd42e43cb2455d5"
+    },
+    {
+      "seed": 530300303,
+      "quadrant": 3,
+      "index": 3,
+      "peak": 0.9099370844090104,
+      "final": 0.9099370835153291,
+      "reached": true,
+      "finished": true,
+      "physics_sha256": "66be6f5e5109a549ac27f08341ef01e375f0ed54007890b91c3e9defd874aa1e"
+    }
+  ],
+  "episodes": 12,
+  "finished": 9,
+  "reached": 10
+}

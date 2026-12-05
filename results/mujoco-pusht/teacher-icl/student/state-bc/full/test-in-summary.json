@@ -1,0 +1,47 @@
+{
+  "episodes_per_condition": 12,
+  "counts": {
+    "correct": {
+      "finished": 0,
+      "reached": 0
+    },
+    "wrong": {
+      "finished": 0,
+      "reached": 0
+    },
+    "none": {
+      "finished": 0,
+      "reached": 0
+    },
+    "one": {
+      "finished": 0,
+      "reached": 0
+    }
+  },
+  "correct_minus_control": {
+    "wrong": {
+      "finished": {
+        "net_percentage_points": 0.0,
+        "correct_only": 0,
+        "control_only": 0
+      },
+      "reached": {
+        "net_percentage_points": 0.0,
+        "correct_only": 0,
+        "control_only": 0
+      }
+    },
+    "none": {
+      "finished": {
+        "net_percentage_points": 0.0,
+        "correct_only": 0,
+        "control_only": 0
+      },
+      "reached": {
+        "net_percentage_points": 0.0,
+        "correct_only": 0,
+        "control_only": 0
+      }
+    }
+  }
+}

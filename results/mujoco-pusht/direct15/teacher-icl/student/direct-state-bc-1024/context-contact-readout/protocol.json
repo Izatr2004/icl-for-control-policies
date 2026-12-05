@@ -1,0 +1,10 @@
+{
+  "parent": "efa49bd3a4417fca88135b596b96a2f94d689c9b095c7ba414179e5f9f9e2182",
+  "source": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "episode_count": 1080,
+  "input": "Frozen transformer hidden state, demo-derived destination, pose and predicted command. No stored examples at deployment.",
+  "target": "Current teacher-commanded tip target in the T's frame, fitted on low commands; per-mode ridge with a pooled fallback.",
+  "weighting": "Double weight under 4 cm from the demo-inferred target; diagonal ridge 0.005.",
+  "execution": "One command per observed tick. For a predicted press, average direct displacement and measured-tip displacement to the predicted contact position.",
+  "evaluation": "One fixed model, original validation and both original paired test sets. No simulator lookahead."
+}

@@ -19,6 +19,13 @@ New training, demonstration collection, and closed-loop evaluation use a 15-seco
 
 ## Izat’s current experiments
 
+The direct-control MuJoCo Push-T study uses 150 XY/lift decisions in 15 seconds.
+Two independently trained transformers learned from the motion script and from a
+behavioral clone of that script. Each finished 8 of 48 fresh starts with two
+correct demonstrations and zero with empty or wrong-goal prompts. The snapshot
+includes both datasets, the selected transformers, and sim-state and camera PPO
+checkpoints. [Direct-control results and replay instructions](results/mujoco-pusht/direct15/README.md)
+
 The [15-second ManiSkill experiment](experiments/maniskill_15s/README.md) trains
 separate sim-state and RGB-camera PPO teachers on matched variable-goal Push-T
 resets. On a fresh GPU checkout, install the pinned environment with

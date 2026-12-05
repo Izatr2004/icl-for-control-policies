@@ -1,0 +1,26 @@
+{
+  "correct": {
+    "episodes": 12,
+    "finished": 3,
+    "reached": 7,
+    "median_goal_error_mm": 4.511238557129326
+  },
+  "wrong": {
+    "episodes": 12,
+    "finished": 0,
+    "reached": 0,
+    "median_goal_error_mm": 59.46185803085181
+  },
+  "none": {
+    "episodes": 12,
+    "finished": 0,
+    "reached": 0,
+    "median_goal_error_mm": 82.65255843814191
+  },
+  "one": {
+    "episodes": 12,
+    "finished": 4,
+    "reached": 5,
+    "median_goal_error_mm": 5.54859511557232
+  }
+}

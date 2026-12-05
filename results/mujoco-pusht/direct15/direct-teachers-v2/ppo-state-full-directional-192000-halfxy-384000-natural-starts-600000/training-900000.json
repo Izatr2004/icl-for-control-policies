@@ -1,0 +1,8 @@
+{
+  "step": 900000,
+  "episodes": 16,
+  "contact": 16,
+  "moved": 15,
+  "reached": 0,
+  "finished": 0
+}

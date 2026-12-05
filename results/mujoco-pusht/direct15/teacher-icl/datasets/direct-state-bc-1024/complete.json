@@ -1,0 +1,26 @@
+{
+  "teacher": "direct-state-bc-1024",
+  "sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "split": {
+    "train": {
+      "goals": 72,
+      "episodes": 216,
+      "finished": 159
+    },
+    "validation": {
+      "goals": 12,
+      "episodes": 36,
+      "finished": 29
+    },
+    "test-in": {
+      "goals": 12,
+      "episodes": 36,
+      "finished": 26
+    },
+    "test-q4": {
+      "goals": 12,
+      "episodes": 36,
+      "finished": 26
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "step": 192000,
+  "rule": "At either 192k or 384k, switch once if the natural full-state development policy has no reaches or finish, its mean peak is <= 0.15, and it lacks positive mean net improvement in both goal distance and yaw (joint requirement >2 mm and >1 degree).",
+  "switch": true,
+  "checkpoint_sha256": "516065c410b50f3a7202397cadf99e63166990d6f90335f64b954cf9820fbbfe",
+  "reached": 0,
+  "finished": 0,
+  "mean_peak": 0.09714242024914209,
+  "mean_distance_reduction_m": 0.005824105548778453,
+  "mean_angle_reduction_deg": -7.049295625185015,
+  "qualification_opened": false
+}

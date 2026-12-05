@@ -1,0 +1,43 @@
+{
+  "purpose": "Offline legality and replay check only; no curriculum training started",
+  "all_48_accepted_starts_bit_identical_to_original_unrestricted_seeded_resets": true,
+  "physics_and_reward_identical_under_12_commands_per_phase": true,
+  "phases": {
+    "prioritized": {
+      "samples": 16,
+      "filter_requested": 15,
+      "eligible": 15,
+      "max_draws": 79,
+      "observed_quadrants": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "fading": {
+      "samples": 16,
+      "filter_requested": 3,
+      "eligible": 3,
+      "max_draws": 66,
+      "observed_quadrants": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "fully_uniform": {
+      "samples": 16,
+      "filter_requested": 0,
+      "eligible": 0,
+      "max_draws": 1,
+      "observed_quadrants": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

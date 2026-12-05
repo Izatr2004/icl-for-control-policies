@@ -1,0 +1,7 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/pilot/step-1000.pt",
+  "sha256": "b9c98af502609ca26fa903e69d5bc368d9e660bcabbd21396ec1d4bb350ff51b",
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "commit": 1,
+  "study": "Original unchanged direct motor GPT pilot, matched baseline."
+}

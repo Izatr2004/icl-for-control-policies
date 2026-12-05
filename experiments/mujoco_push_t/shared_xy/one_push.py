@@ -19,8 +19,8 @@ BLOCK = 80_000
 
 
 class Curriculum(ProgressXY):
-    def __init__(self, stage):
-        super().__init__(True, 'state')
+    def __init__(self, stage, modality='state'):
+        super().__init__(True, modality)
         self.stage = stage
 
     def reset(self, **kwargs):
@@ -36,11 +36,16 @@ class Curriculum(ProgressXY):
         start = e.goal_xy - e.np_random.uniform(.04, .05) * direction
         if self.stage in ('aligned', 'random-pusher'):
             yaw = TARGET_YAW
-        if self.stage == 'aligned':
-            behind = start - .077 * direction
+        behind = start - .077 * direction if self.stage == 'aligned' else None
+        return self.install_start(start, yaw, behind)
+
+    def install_start(self, start, yaw, behind=None, height=.022):
+        """Prepare a reset before the first scored motor command."""
+        e = self.unwrapped
+        if behind is not None:
             # Position the arm during reset, before installing the scored block pose.
-            for height in (.09, .022):
-                tip = np.r_[behind, height]
+            for z in (.09, height):
+                tip = np.r_[behind, z]
                 for _ in range(65):
                     e.step(e.joint_position_action(tip, 0., .8))
         else:

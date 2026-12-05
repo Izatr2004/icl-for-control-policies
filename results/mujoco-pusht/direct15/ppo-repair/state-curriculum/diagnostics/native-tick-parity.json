@@ -1,0 +1,29 @@
+[
+  {
+    "level": 0,
+    "seed": 21390,
+    "gym_seconds": 1.4963088009972125,
+    "motor_ticks_seconds": 1.1819868580059847,
+    "max_state_difference": 0.0,
+    "max_metric_difference": 0.0,
+    "touched": 1
+  },
+  {
+    "level": 5,
+    "seed": 5124,
+    "gym_seconds": 1.0133032220037421,
+    "motor_ticks_seconds": 0.8939857040095376,
+    "max_state_difference": 0.0,
+    "max_metric_difference": 0.0,
+    "touched": 8
+  },
+  {
+    "level": 2,
+    "seed": 96543,
+    "gym_seconds": 1.2740123010007665,
+    "motor_ticks_seconds": 1.145731917989906,
+    "max_state_difference": 0.0,
+    "max_metric_difference": 0.0,
+    "touched": 0
+  }
+]

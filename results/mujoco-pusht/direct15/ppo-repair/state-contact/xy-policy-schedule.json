@@ -1,0 +1,5 @@
+{
+  "start_at_decisions": 288000,
+  "policy": "one learned lift probability and separate observation-dependent XY means and scales for raising and lowering; same native motor actions and PPO likelihood",
+  "initialization": "copy previous weights and Adam moments; new head initially has zero effect"
+}

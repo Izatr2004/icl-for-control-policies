@@ -1,0 +1,285 @@
+{
+  "teacher_forced": {
+    "ticks": 600,
+    "conditions": {
+      "correct": {
+        "xy_rmse": 0.4421302378177643,
+        "lift_sign_accuracy": 0.9116666666666666,
+        "median_xy_norm": 0.6998726725578308
+      },
+      "wrong": {
+        "xy_rmse": 0.4394625127315521,
+        "lift_sign_accuracy": 0.9116666666666666,
+        "median_xy_norm": 0.7054753303527832
+      },
+      "none": {
+        "xy_rmse": 0.43410658836364746,
+        "lift_sign_accuracy": 0.9116666666666666,
+        "median_xy_norm": 0.7589471340179443
+      }
+    },
+    "teacher_median_xy_norm": 1.0014252662658691,
+    "correct_wrong_xy_rms_change": 0.06661993265151978
+  },
+  "physical": {
+    "teacher": {
+      "contact": 12,
+      "moved": 12,
+      "finished": 10,
+      "peak": 0.9335234953703568,
+      "lift_fraction": 0.6699999999999999,
+      "mean_xy_norm": 0.7109379917383194
+    },
+    "student-correct": {
+      "contact": 0,
+      "moved": 0,
+      "finished": 0,
+      "peak": 0.09394439225356443,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.40332134316364926
+    }
+  },
+  "description": "Frozen selected checkpoint; diagnostics only on validation goal groups, exact teacher versus student slot 3 resets.",
+  "rows": [
+    {
+      "seed": 520100003,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9091064874630163,
+      "lift_fraction": 0.58,
+      "mean_xy_norm": 0.9903349876403809
+    },
+    {
+      "seed": 520100003,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.1319145533060001,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.5685158371925354
+    },
+    {
+      "seed": 520200003,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9023044219029938,
+      "lift_fraction": 0.6866666666666666,
+      "mean_xy_norm": 0.5808284878730774
+    },
+    {
+      "seed": 520200003,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.14793787866948163,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.3309757113456726
+    },
+    {
+      "seed": 520300003,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9675660011547017,
+      "lift_fraction": 0.6533333333333333,
+      "mean_xy_norm": 0.8302393555641174
+    },
+    {
+      "seed": 520300003,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.05905155721723987,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.3678153455257416
+    },
+    {
+      "seed": 520100103,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9384592174172268,
+      "lift_fraction": 0.7933333333333333,
+      "mean_xy_norm": 0.538505494594574
+    },
+    {
+      "seed": 520100103,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.25891047716140747
+    },
+    {
+      "seed": 520200103,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": false,
+      "peak": 0.911150178801452,
+      "lift_fraction": 0.5266666666666666,
+      "mean_xy_norm": 1.018214464187622
+    },
+    {
+      "seed": 520200103,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.49946674704551697
+    },
+    {
+      "seed": 520300103,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9169452991064847,
+      "lift_fraction": 0.48,
+      "mean_xy_norm": 0.6817178130149841
+    },
+    {
+      "seed": 520300103,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.05965251376320995,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.22831150889396667
+    },
+    {
+      "seed": 520100203,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9316980386077471,
+      "lift_fraction": 0.7466666666666667,
+      "mean_xy_norm": 0.6439919471740723
+    },
+    {
+      "seed": 520100203,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.15903778219051257,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.28539586067199707
+    },
+    {
+      "seed": 520200203,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9470740036618677,
+      "lift_fraction": 0.7,
+      "mean_xy_norm": 0.6500494480133057
+    },
+    {
+      "seed": 520200203,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.17455677796830535,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.5838416218757629
+    },
+    {
+      "seed": 520300203,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9374277070835292,
+      "lift_fraction": 0.6866666666666666,
+      "mean_xy_norm": 0.5547975301742554
+    },
+    {
+      "seed": 520300203,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.3062836527824402
+    },
+    {
+      "seed": 520100303,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": false,
+      "peak": 0.9598609246774029,
+      "lift_fraction": 0.6733333333333333,
+      "mean_xy_norm": 0.9900045990943909
+    },
+    {
+      "seed": 520100303,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.07575791479697178,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.4527209401130676
+    },
+    {
+      "seed": 520200303,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9574954028768733,
+      "lift_fraction": 0.8333333333333334,
+      "mean_xy_norm": 0.485048770904541
+    },
+    {
+      "seed": 520200303,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.31942372913105194,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.4084283709526062
+    },
+    {
+      "seed": 520300303,
+      "actor": "teacher",
+      "contact": true,
+      "moved": true,
+      "finished": true,
+      "peak": 0.9231942616909873,
+      "lift_fraction": 0.68,
+      "mean_xy_norm": 0.5675230026245117
+    },
+    {
+      "seed": 520300303,
+      "actor": "student-correct",
+      "contact": false,
+      "moved": false,
+      "finished": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "mean_xy_norm": 0.5491900444030762
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "modality": "state",
+  "initialization": "independent random weights",
+  "training_seed": 704000000,
+  "training_resets": "native unfiltered Q1-Q4 throughout",
+  "horizon_ticks": 150,
+  "control_hz": 10,
+  "action": "continuous 2 cm XY per axis and signed binary lift every tick",
+  "policy": "bounded tanh-normal XY and independent Bernoulli lift conditional on observations and last action",
+  "reward": "signed native T placement and surface-approach changes, achieved placement and terminal success",
+  "observation": "full simulator state and teacher goal",
+  "demonstration_count": 0,
+  "development_steps": [
+    2400,
+    9600,
+    24000,
+    48000,
+    96000,
+    192000,
+    384000,
+    600000,
+    900000,
+    1200000,
+    1800000,
+    2400000
+  ],
+  "update_steps": 600,
+  "development_base": 1320000000,
+  "test_base": 1330000000,
+  "development_gate": 9,
+  "strong_test_finishes": 32
+}

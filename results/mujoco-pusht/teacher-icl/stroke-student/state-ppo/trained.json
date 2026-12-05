@@ -1,0 +1,14 @@
+{
+  "teacher": "state-ppo",
+  "training_goals": 72,
+  "training_events": 1492,
+  "goal_labels": "observed final T center of successful disjoint query episode",
+  "steps": 800,
+  "query": "initial physical tip and T pose",
+  "checkpoint_candidates": [
+    200,
+    400,
+    600,
+    800
+  ]
+}

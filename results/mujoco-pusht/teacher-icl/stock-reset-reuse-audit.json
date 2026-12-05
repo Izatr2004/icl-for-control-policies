@@ -1,0 +1,17 @@
+{
+  "seed": 510100000,
+  "intervening_seed": 611000099,
+  "steps": 10,
+  "fields": [
+    "stock_rgb",
+    "proprio",
+    "MuJoCo qpos",
+    "MuJoCo qvel"
+  ],
+  "max_differences": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

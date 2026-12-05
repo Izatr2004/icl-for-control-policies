@@ -1,0 +1,10 @@
+{
+  "seed": 510100000,
+  "ticks": 150,
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "raw_command_to_servo_target_bit_identical": true,
+  "physics_qpos_qvel_sha256": "cade807e0d762a69447b1266a36f03332d40773c74043b15a14ce22b9a060f8e",
+  "pre_action_student_states_identical": true,
+  "overlaps_identical": true,
+  "task_outcome_identical": true
+}

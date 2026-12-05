@@ -1,0 +1,7 @@
+{
+  "update": 800,
+  "device": "cpu",
+  "updates_this_chunk": 50,
+  "gpu": null,
+  "validation_loss": 0.2437159630159537
+}

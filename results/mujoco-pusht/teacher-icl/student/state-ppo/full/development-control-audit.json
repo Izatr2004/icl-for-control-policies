@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "student": {
+      "episodes": 6,
+      "contacted": 4,
+      "moved_2cm": 4,
+      "median_lift_ticks": 4.5,
+      "finished": 0
+    },
+    "teacher": {
+      "episodes": 6,
+      "contacted": 6,
+      "moved_2cm": 6,
+      "median_lift_ticks": 105.5,
+      "finished": 6
+    }
+  },
+  "rows": [
+    {
+      "seed": 520100003,
+      "student": {
+        "contact_ticks": 142,
+        "maximum_block_motion_m": 0.11334341029850921,
+        "lift_ticks": 5,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 34,
+        "maximum_block_motion_m": 0.14530524301702344,
+        "lift_ticks": 94,
+        "finished": true
+      }
+    },
+    {
+      "seed": 520200003,
+      "student": {
+        "contact_ticks": 0,
+        "maximum_block_motion_m": 1.4415837313346867e-06,
+        "lift_ticks": 150,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 26,
+        "maximum_block_motion_m": 0.20974443332545625,
+        "lift_ticks": 112,
+        "finished": true
+      }
+    },
+    {
+      "seed": 520300003,
+      "student": {
+        "contact_ticks": 35,
+        "maximum_block_motion_m": 0.13871450003025568,
+        "lift_ticks": 4,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 27,
+        "maximum_block_motion_m": 0.18825852788069034,
+        "lift_ticks": 109,
+        "finished": true
+      }
+    },
+    {
+      "seed": 520100103,
+      "student": {
+        "contact_ticks": 76,
+        "maximum_block_motion_m": 0.081073792901058,
+        "lift_ticks": 4,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 14,
+        "maximum_block_motion_m": 0.2060297312258092,
+        "lift_ticks": 123,
+        "finished": true
+      }
+    },
+    {
+      "seed": 520200103,
+      "student": {
+        "contact_ticks": 0,
+        "maximum_block_motion_m": 1.4415837306173394e-06,
+        "lift_ticks": 150,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 40,
+        "maximum_block_motion_m": 0.2905858713351543,
+        "lift_ticks": 80,
+        "finished": true
+      }
+    },
+    {
+      "seed": 520300103,
+      "student": {
+        "contact_ticks": 143,
+        "maximum_block_motion_m": 0.14476578599341602,
+        "lift_ticks": 3,
+        "finished": false
+      },
+      "teacher": {
+        "contact_ticks": 34,
+        "maximum_block_motion_m": 0.1635324191219003,
+        "lift_ticks": 102,
+        "finished": true
+      }
+    }
+  ]
+}

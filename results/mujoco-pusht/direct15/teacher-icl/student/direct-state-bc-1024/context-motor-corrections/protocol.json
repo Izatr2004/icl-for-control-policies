@@ -1,0 +1,15 @@
+{
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "stages": [
+    400,
+    1200,
+    2400
+  ],
+  "seed": 615713,
+  "learning_rate": 0.00015,
+  "commit": 1,
+  "parent": "Select clean one-step checkpoint by validation finishes, reaches, mean peak, contacts, then earliest.",
+  "training": "Equal numbers of examples from clean teacher rollouts and teacher-executed recovery suffixes on the 72 training goals.",
+  "supports": "Clean training trajectories only. The target trajectory is excluded.",
+  "deployment": "One direct motor action per 100 ms. Correct, same-quadrant wrong and empty demonstrations on paired starts."
+}

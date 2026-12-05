@@ -1,0 +1,47 @@
+{
+  "teacher": "direct-script",
+  "source_files": {
+    "env.py": "78415ceaf9bf5461db74437799a203c0b721ce23db3db47d73b8c11a2d288916",
+    "scripted.py": "eda6d5631c3482cfb821c80ffcf9946cf5858374c8e041f80d6b56ad42d1c6ed",
+    "shared_xy/control.py": "c950ff9d9ba22c0e44db5b64383781fcfb7295f7a7d3357bfb545137bf5a30ae",
+    "direct15/delta_control.py": "1fe806c1e1482dda35de34f5a594053e5d08f214e88ce6a0d15133ed74d5b459"
+  },
+  "script_seed": "reset seed + 1",
+  "sha256": "ca0848e6ab7b4195b5d4238d8eb140028e2075ba1ba67caf8b8a1c978c90e356",
+  "sample_rule": "Keep every trajectory, including failures; three trajectories per goal",
+  "split": {
+    "train": {
+      "quadrants": [
+        1,
+        2,
+        3
+      ],
+      "goals_per_quadrant": 24
+    },
+    "validation": {
+      "quadrants": [
+        1,
+        2,
+        3
+      ],
+      "goals_per_quadrant": 4
+    },
+    "test-in": {
+      "quadrants": [
+        1,
+        2,
+        3
+      ],
+      "goals_per_quadrant": 4
+    },
+    "test-q4": {
+      "quadrants": [
+        4
+      ],
+      "goals_per_quadrant": 12
+    }
+  },
+  "student_input": "9 physical measurements from teacher_icl.data.student_state; true goal stored separately as reset metadata",
+  "labels": "script.command(info) encoded by DeltaXY.action_from_absolute actually passed to DeltaXY on each 100 ms tick",
+  "test_query": "reserved slot 3, shared across teacher ceiling and all student conditions"
+}

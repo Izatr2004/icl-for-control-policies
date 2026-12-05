@@ -1,0 +1,9 @@
+{
+  "mujoco": "4.0.1",
+  "numpy": "1.26.4",
+  "seed": 510100000,
+  "state_max_abs_error": 0.0,
+  "overlap_max_abs_error": 0.0,
+  "full_physics_digest_equal": false,
+  "finished_equal": true
+}

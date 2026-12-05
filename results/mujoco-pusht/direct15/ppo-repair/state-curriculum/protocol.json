@@ -1,0 +1,62 @@
+{
+  "modality": "state",
+  "parent_source": "runs/mujoco-pusht/direct15/ppo-repair/state-contact",
+  "parent_steps": 1574400,
+  "parent_sha256": "b26a86bb44061bfb57b947e38ac5044d80cbd1799ba51173d66c03643ece3426",
+  "levels": [
+    [
+      "aligned",
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "offset-pusher",
+      0.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "approach",
+      0.6,
+      0.1,
+      0.07,
+      0.12
+    ],
+    [
+      "random-pusher",
+      1.0,
+      0.3,
+      0.2,
+      0.35
+    ],
+    [
+      "turn-and-push",
+      1.0,
+      0.7,
+      0.6,
+      0.75
+    ],
+    [
+      "native",
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "rollout_size": 2400,
+  "starting_distribution": "65% current, 10% previous, 10% next, 15% native; final level 100% native",
+  "demonstration_count": 0,
+  "budget_additional_decisions": 2400000,
+  "optimizer_epochs": 4,
+  "train_seed_base": 728000000,
+  "lesson_interval": 9600,
+  "promote_after": "6 of 8 deterministic lesson finishes",
+  "native_development_interval": 48000,
+  "native_training_before_selection": 24000,
+  "development": "9 of 12 on the original four-quadrant task",
+  "qualification": "32 of 40 at tick 150"
+}

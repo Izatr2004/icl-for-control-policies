@@ -1,0 +1,17 @@
+{
+  "source": "state-ppo",
+  "teacher_sha256": "bda95d43f7f649263b88144e3943b3cbb24d06b23225e2e495a5dd1c7bbef187",
+  "config": {
+    "width": 64,
+    "layers": 2,
+    "heads": 4,
+    "steps": 500,
+    "batch": 16,
+    "train_goals": 4,
+    "dev_goals": 2
+  },
+  "train_groups": 12,
+  "train_episodes": 36,
+  "train_teacher_finishes": 36,
+  "validation_groups": 6
+}

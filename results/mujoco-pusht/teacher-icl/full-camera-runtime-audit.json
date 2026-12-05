@@ -1,0 +1,27 @@
+{
+  "runtime": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "shapely": "2.1.2",
+    "mujoco": "4.0.1",
+    "gymnasium": "1.2.3",
+    "torch": "2.6.0+cpu"
+  },
+  "transformers": "4.49.0",
+  "sources": {
+    "camera-ppo": {
+      "seed": 520200200,
+      "fresh_observer_on_recorded_RGB": true,
+      "verified_float64_commands": 150,
+      "digest": "8b7d23d864d4525987fb71efd8aa5494527a7eec34aac97706316bea3781754d",
+      "trained_student_cpu_forward": true
+    },
+    "camera-bc": {
+      "seed": 520200200,
+      "fresh_observer_on_recorded_RGB": true,
+      "verified_float64_commands": 150,
+      "digest": "fafa519336096f3b2322334bfd9fade50bd81afbf65ed27760d1ca3f0b0e832d",
+      "trained_student_cpu_forward": true
+    }
+  }
+}

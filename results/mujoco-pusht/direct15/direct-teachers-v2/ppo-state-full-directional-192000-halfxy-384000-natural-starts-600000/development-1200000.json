@@ -1,0 +1,118 @@
+{
+  "episodes": 12,
+  "contact": 12,
+  "moved": 11,
+  "reached": 0,
+  "finished": 0,
+  "mean_peak": 0.2287262994273109,
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "contact": true,
+      "moved": false,
+      "reached": false,
+      "finished": false,
+      "peak": 0.009541638933254798
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.11206299735698982
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.17147472326984692
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.17638379701279344
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.07843601230877903
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.20724432251676125
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.4997498195102613
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.18359640914246134
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.81745843189161
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "contact": true,
+      "moved": true,
+      "reached": false,
+      "finished": false,
+      "peak": 0.48876744118497273
+    }
+  ]
+}

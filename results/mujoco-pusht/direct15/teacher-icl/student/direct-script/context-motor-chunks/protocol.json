@@ -1,0 +1,24 @@
+{
+  "teacher": "ca0848e6ab7b4195b5d4238d8eb140028e2075ba1ba67caf8b8a1c978c90e356",
+  "train_snapshots": [
+    600,
+    1500,
+    3200,
+    6000,
+    10000
+  ],
+  "episodes_by_training_stage": [
+    216,
+    432,
+    648,
+    1080
+  ],
+  "split": "Only Q1\u2013Q3 training goals. Retain failures. Additional resets use disjoint slots 10\u201321.",
+  "observations": "Two trajectories with 25 state/action samples; nine physical query sensors only.",
+  "target": "Predict six demonstrated motor commands. Execute the first and reobserve at 10 Hz.",
+  "sampling": "Oversample lift transitions, ongoing presses, active travel and terminal lift. Drop query action history on 25 percent of examples.",
+  "select": "Choose among the same five snapshots on Q1\u2013Q3 validation by finishes, reaches, mean peak, contacts, then earliest. Freeze before tests.",
+  "extra_stage": "Use base episodes until 1500 updates; one extra round through 3200, two through 6000, four through 10000.",
+  "source": "direct-script",
+  "init": "Independent initialization from seed 95381; no teacher or student checkpoint."
+}

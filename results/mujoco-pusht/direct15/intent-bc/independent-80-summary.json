@@ -1,0 +1,32 @@
+{
+  "episodes": 80,
+  "checkpoint_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "actor": {
+    "reached": 68,
+    "finished": 60
+  },
+  "script": {
+    "reached": 69,
+    "finished": 67
+  },
+  "first": {
+    "actor": {
+      "reached": 35,
+      "finished": 32
+    },
+    "script": {
+      "reached": 36,
+      "finished": 35
+    }
+  },
+  "second": {
+    "actor": {
+      "reached": 33,
+      "finished": 28
+    },
+    "script": {
+      "reached": 33,
+      "finished": 32
+    }
+  }
+}

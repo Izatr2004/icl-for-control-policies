@@ -1,0 +1,17 @@
+{
+  "source": "camera-ppo",
+  "split": "validation",
+  "quadrant": 1,
+  "index": 0,
+  "support_slot": 0,
+  "seed": 520100000,
+  "reference": "runs/mujoco-pusht/teacher-icl/data/camera-ppo/validation/q1-000.npz",
+  "renderer": "recorded RGB, no new rendering",
+  "neutral_pose_replay_count": 150,
+  "blind_query_initial_exact": true,
+  "all_applied_float64_commands_certified": 150,
+  "single_ulp_tamper_rejected_at_tick": 2,
+  "old_new_and_four_contexts_interface_valid": true,
+  "actual_camera_goal_used_only_by_teacher_and_reference_check": true,
+  "fresh_confirmation_seeds_exactly_equal_numerical": true
+}

@@ -11,7 +11,7 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv
 
-from env import CENTER, EPISODE_SECONDS, SIGNS, TARGET_YAW, PushT, footprint
+from env import CENTER, EPISODE_SECONDS, SIGNS, TARGET_YAW, PushT, footprint, maniskill_pose_reward
 
 CONTROL_HZ = 20
 EPISODE_STEPS = EPISODE_SECONDS * CONTROL_HZ
@@ -101,14 +101,7 @@ class StatePushT(PushT):
                      self.tip, quat, self.goal_xy, .001, self.data.joint("push_t_joint").qpos].astype(np.float32)
 
     def compute_reward(self):
-        if self._success:
-            return 1.
-        xy, yaw = self.block_pose
-        distance = np.linalg.norm(xy-self.goal_xy)
-        reach = np.linalg.norm(self.tip-self.data.joint("push_t_joint").qpos[:3])
-        rotation = .5 * ((1 + np.cos(yaw-TARGET_YAW))/2)**2
-        translation = .5 * (1-np.tanh(5*distance))**2
-        return (rotation + translation + np.sqrt(1-np.tanh(5*reach))/20) / 3
+        return maniskill_pose_reward(self)
 
 
 def vector_env(n, training):

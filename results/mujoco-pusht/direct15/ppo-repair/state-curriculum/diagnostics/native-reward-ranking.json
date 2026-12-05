@@ -1,0 +1,525 @@
+{
+  "checkpoint": "candidate-2054400.zip",
+  "sha256": "61ee95b76da8f703d5d55c4f960709ca95e29439e92b0e957b3d20929a85ddfd",
+  "rows": [
+    {
+      "seed": 1370010000,
+      "quadrant": 1,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 16.258226959379556,
+          "reference": 18.175461670308792,
+          "old": 7.124335299137444,
+          "final": 0.3068853579408913,
+          "peak": 0.49721664745091887,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 3.8216941348100573,
+          "reference": 13.219421423060911,
+          "old": -0.3561572781841811,
+          "final": 0.09802290111119315,
+          "peak": 0.5638430306216697,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 16.170880059953728,
+          "reference": 18.459676040588494,
+          "old": 6.752774029431924,
+          "final": 0.28578411900102324,
+          "peak": 0.48640042758714813,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 11.64364437318732,
+          "reference": 14.762780227630778,
+          "old": 5.922434155623219,
+          "final": 0.3145606485602081,
+          "peak": 0.43182124880620637,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370020000,
+      "quadrant": 2,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": -0.11324015346619731,
+          "reference": 3.784201766833629,
+          "old": 0.00011101461223851639,
+          "final": 0.23500884503435224,
+          "peak": 0.2350088470170586,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": -0.13267966924234736,
+          "reference": 3.7647622424507516,
+          "old": 0.00011102321896525047,
+          "final": 0.23500884897275084,
+          "peak": 0.23500884897275084,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": -0.1296833174664347,
+          "reference": 3.7677586027981973,
+          "old": 0.00011101464743246137,
+          "final": 0.2350088450179518,
+          "peak": 0.2350088470170573,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": -0.1640329647746529,
+          "reference": 3.733408946945717,
+          "old": 0.00011102319169167818,
+          "final": 0.23500884897176622,
+          "peak": 0.23500884897176622,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370030000,
+      "quadrant": 3,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 7.45625554954695,
+          "reference": 5.007825641915393,
+          "old": 4.667333682715541,
+          "final": 0.34436523145826053,
+          "peak": 0.39361681717675107,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": -2.22155872885066,
+          "reference": 2.1156876866430294,
+          "old": -2.1183426404097045,
+          "final": 0.0,
+          "peak": 0.12357057929656906,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 0.4867456758279529,
+          "reference": 2.5579717739598387,
+          "old": 0.1476776769520976,
+          "final": 0.0,
+          "peak": 0.2491420072174299,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 11.917277267149974,
+          "reference": 7.52892717269416,
+          "old": 6.607253869539801,
+          "final": 0.15884257350585013,
+          "peak": 0.6919673560423472,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370040000,
+      "quadrant": 4,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 3.271936170109834,
+          "reference": 22.52255481499831,
+          "old": 2.207130418657836,
+          "final": 0.23911021454837803,
+          "peak": 0.23911021454837803,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 0.3916472554462904,
+          "reference": 21.848881886938653,
+          "old": 0.0005144320539570146,
+          "final": 0.03445615082626221,
+          "peak": 0.0344561512396357,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 0.7118448966940277,
+          "reference": 21.90112464935113,
+          "old": 0.2684693108892303,
+          "final": 0.079953856382681,
+          "peak": 0.08003568200084897,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 1.5387844472562666,
+          "reference": 22.091517422382868,
+          "old": 0.9050160884197168,
+          "final": 0.1893249007768218,
+          "peak": 0.1930663118145897,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370010001,
+      "quadrant": 1,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": -0.5450386486504704,
+          "reference": 1.9128886506717546,
+          "old": 0.00011313885227137721,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": -0.5925750952066171,
+          "reference": 1.8653522045750794,
+          "old": 0.00011313839279913918,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": -0.4866509633243121,
+          "reference": 1.9712764073707993,
+          "old": 0.00011306747938349959,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": -0.5142158093519573,
+          "reference": 1.943711561284888,
+          "old": 0.00011306753765061295,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370020001,
+      "quadrant": 2,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 6.329674361391767,
+          "reference": 7.654290433783364,
+          "old": 4.8066784753451595,
+          "final": 0.02860997119615802,
+          "peak": 0.03318661785917597,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 1.79782540893342,
+          "reference": 6.385740523576374,
+          "old": 1.5433794330938058,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": -1.8946658674914794,
+          "reference": 5.951379528707662,
+          "old": -1.7147508484623795,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 2.3643252620741038,
+          "reference": 5.37681515102179,
+          "old": 3.1188046587890703,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370030001,
+      "quadrant": 3,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 0.41086147339395207,
+          "reference": 5.250418792432507,
+          "old": 9.052539144716043e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 0.3850301665412055,
+          "reference": 5.2245874858243715,
+          "old": 9.052514683299817e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 0.24781361259846013,
+          "reference": 5.499807898320153,
+          "old": -0.4123464412916923,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 0.44548603678451637,
+          "reference": 5.249262040191151,
+          "old": 0.03587184102336499,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370040001,
+      "quadrant": 4,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 0.38334561945465684,
+          "reference": 15.881281709722215,
+          "old": 8.226696044411064e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 0.39795697697010657,
+          "reference": 15.895893067172373,
+          "old": 8.226702573532751e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 0.42070799690971505,
+          "reference": 15.918644133944976,
+          "old": 8.2220192738236e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 0.44766961666705707,
+          "reference": 15.945605753239239,
+          "old": 8.222065582069726e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370010002,
+      "quadrant": 1,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": -0.3014784382997244,
+          "reference": 3.103129395457017,
+          "old": -0.0001459491623545528,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": -0.30160829665372635,
+          "reference": 3.102999587535551,
+          "old": -0.00014599959489025593,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": -0.32412683982766377,
+          "reference": 3.0804809938930187,
+          "old": -0.0001459491262937318,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": -0.30368083150362635,
+          "reference": 3.1009270023297577,
+          "old": -0.0001459492389958017,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370020002,
+      "quadrant": 2,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": -0.03242210125112248,
+          "reference": 7.154863460713198,
+          "old": 5.1270234289829686e-05,
+          "final": 0.3114472621963858,
+          "peak": 0.3114488259329709,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": -0.023144490491886938,
+          "reference": 7.164141071363395,
+          "old": 5.1270343330734464e-05,
+          "final": 0.31144726220708047,
+          "peak": 0.3114488259329709,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": -0.04549151835051246,
+          "reference": 7.141794082434384,
+          "old": 5.123141371866924e-05,
+          "final": 0.3114472577257369,
+          "peak": 0.3114488259329709,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": -0.03220350772366866,
+          "reference": 7.155082054057431,
+          "old": 5.127041751275957e-05,
+          "final": 0.3114472622100978,
+          "peak": 0.3114488259329709,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370030002,
+      "quadrant": 3,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 6.120176608802231,
+          "reference": 9.410400392171011,
+          "old": 3.7027832604273185,
+          "final": 0.006835396867874472,
+          "peak": 0.006835396867874472,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 4.723898971908446,
+          "reference": 9.067254273791109,
+          "old": 2.649651741913434,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 6.066040453811982,
+          "reference": 7.6972998882250065,
+          "old": 5.36174760938307,
+          "final": 0.15825931695031983,
+          "peak": 0.1585468647030769,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": 10.977598687436108,
+          "reference": 12.519513420069677,
+          "old": 5.451092311162529,
+          "final": 0.029029318605501463,
+          "peak": 0.02906610013919612,
+          "finished": false
+        }
+      ]
+    },
+    {
+      "seed": 1370040002,
+      "quadrant": 4,
+      "rollouts": [
+        {
+          "rollout": 0,
+          "mixed": 0.4891183866935614,
+          "reference": 3.21280752800803,
+          "old": 0.19428166787570228,
+          "final": 0.029672034868084656,
+          "peak": 0.030944759720538458,
+          "finished": false
+        },
+        {
+          "rollout": 1,
+          "mixed": 0.12055027162597538,
+          "reference": 3.0384935222841065,
+          "old": 2.7558532038618466e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 2,
+          "mixed": 0.006537558233443409,
+          "reference": 2.924480808994858,
+          "old": 2.755842875435538e-05,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        },
+        {
+          "rollout": 3,
+          "mixed": -1.3349103455956062,
+          "reference": 2.823023911415504,
+          "old": -1.2399634478209374,
+          "final": 0.0,
+          "peak": 0.0,
+          "finished": false
+        }
+      ]
+    }
+  ],
+  "pairwise_final_overlap_ranking": {
+    "mixed": {
+      "aligned_pairs": 12,
+      "pairs": 15
+    },
+    "reference": {
+      "aligned_pairs": 11,
+      "pairs": 15
+    },
+    "old": {
+      "aligned_pairs": 13,
+      "pairs": 15
+    }
+  },
+  "protocol": "Four independent stochastic executions of the same frozen actor at each of 12 new native starts. Compare discounted rewards only within a seed when final overlap differs by at least five percentage points. All rewards score the same physical trajectories."
+}

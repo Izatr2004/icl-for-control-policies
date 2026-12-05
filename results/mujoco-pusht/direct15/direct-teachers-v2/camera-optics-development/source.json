@@ -1,0 +1,6 @@
+{
+  "stock": "runs/mujoco-pusht/direct15/direct-teachers-v2/bc-camera/q64/development-4000.json",
+  "checkpoint": "runs/mujoco-pusht/direct15/direct-teachers-v2/bc-camera/q64/step-4000.pt",
+  "sha256": "cb27b1e13aadb9abc4015b1ac94ed61946ee4c2f8438b56e97f432255ce3be75",
+  "protocol": "Same checkpoint, seed, device and dynamics. Change only reflections/shadows/MSAA."
+}

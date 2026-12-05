@@ -1,0 +1,12 @@
+{
+  "purpose": "Isolated gate and actual frozen PPO inference smoke test; zero optimizer steps",
+  "checks": [
+    "no gate after insufficient uniform exposure",
+    "improving model does not switch",
+    "weak model writes isolated archived handoff",
+    "loaded direct full-state PPO executes 150 ticks in both vectorized worlds",
+    "completed post-fade seed logs show no filtering"
+  ],
+  "worlds": 2,
+  "updates": 0
+}

@@ -1,0 +1,19 @@
+{
+  "seed": 2040040003,
+  "selection": {
+    "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-motor-chunks/step-6000.pt",
+    "sha256": "647f8873195ae119093e740fba5ff1ed89d87f1b3b67daa711d2a95a617f1985",
+    "validation_finishes": 4,
+    "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+    "commit": 1
+  },
+  "split": "fresh-q4",
+  "frames": 150,
+  "seconds": 15.0,
+  "total_correct_prompt_finishes": 4,
+  "cohort_size": 24,
+  "initial_position_error_cm": 15.053405331125624,
+  "final_overlap": 0.9202596917562808,
+  "physics_sha256": "6ac1e65af97b3f700b29bab99f06ca68dbd0ba70616b016d2d0a7953586be5b3",
+  "render": "Post-hoc replay of the 150 recorded commands, with the scoring target visible to the viewer."
+}

@@ -1,0 +1,101 @@
+{
+  "checkpoint_sha256": "9a997c0d76fe7ff96c11151b54bc675ef7fa1abfeb221a6023c266775a4b6894",
+  "rows": [
+    {
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.8361419808434881,
+      "final": 0.8361400796585046,
+      "inferred_goal_xy": [
+        0.5230799788236618,
+        0.05492883548140526
+      ],
+      "goal_error_mm": 4.435866252689868,
+      "contact_decisions": 8
+    },
+    {
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "condition": "correct",
+      "reached": true,
+      "finished": false,
+      "peak": 0.9738898631995677,
+      "final": 0.8711842453555383,
+      "inferred_goal_xy": [
+        0.34842394530773163,
+        0.11893070489168167
+      ],
+      "goal_error_mm": 6.387274347699135,
+      "contact_decisions": 11
+    },
+    {
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.8883408989942652,
+      "final": 0.88816095129255,
+      "inferred_goal_xy": [
+        0.39214783027768135,
+        -0.053447674959897995
+      ],
+      "goal_error_mm": 5.1938518888238505,
+      "contact_decisions": 6
+    },
+    {
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9632202000014803,
+      "final": 0.9632201963319446,
+      "inferred_goal_xy": [
+        0.4846898378431797,
+        0.10877015441656113
+      ],
+      "goal_error_mm": 3.0571104925273334,
+      "contact_decisions": 8
+    },
+    {
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9080687757272504,
+      "final": 0.9077737926181516,
+      "inferred_goal_xy": [
+        0.34904399007558823,
+        0.13774922490119934
+      ],
+      "goal_error_mm": 8.481496555181952,
+      "contact_decisions": 6
+    },
+    {
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9485303827500126,
+      "final": 0.9484995786878653,
+      "inferred_goal_xy": [
+        0.4017370404303074,
+        -0.1067628562450409
+      ],
+      "goal_error_mm": 5.7657180042421805,
+      "contact_decisions": 4
+    }
+  ]
+}

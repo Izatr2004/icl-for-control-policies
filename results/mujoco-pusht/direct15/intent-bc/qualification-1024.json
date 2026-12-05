@@ -1,0 +1,35 @@
+{
+  "method": "clean demonstration lift-cycle BC",
+  "independent_episodes": 40,
+  "actor": {
+    "reached": 35,
+    "finished": 32
+  },
+  "script": {
+    "reached": 36,
+    "finished": 35
+  },
+  "passed": true,
+  "criterion": 32,
+  "by_quadrant": {
+    "1": {
+      "reached": 9,
+      "finished": 9
+    },
+    "2": {
+      "reached": 7,
+      "finished": 6
+    },
+    "3": {
+      "reached": 10,
+      "finished": 8
+    },
+    "4": {
+      "reached": 9,
+      "finished": 9
+    }
+  },
+  "manifest_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "scores_sha256": "028c956ec215fc32a268ed3425f6017c4b14873262b9cdbebb42ea4b997b7d3c",
+  "script_sha256": "6a09dc4f68bcaa8d591e6ece0f64b60c27a20e43a162a57b3a36ff16c219ce82"
+}

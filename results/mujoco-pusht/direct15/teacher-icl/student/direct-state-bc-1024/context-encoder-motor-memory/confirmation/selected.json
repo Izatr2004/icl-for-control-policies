@@ -1,0 +1,8 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-state-bc-1024/context-motor-chunks/step-600.pt",
+  "sha256": "12714fd7bcdaa292bcf18789114d482efe37f1af73dcb63bd7a5e8911054ac1c",
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "motor_data_sha256": "1c75932f30619f64455c8cecdf9d9e918aab0c9bd66b79ce77b6eec915ca8941",
+  "architecture": "hybrid demonstration encoder and motor retrieval",
+  "study": "Fixed secondary reference on the 48 paired confirmation goals; model and data identical to original tests."
+}

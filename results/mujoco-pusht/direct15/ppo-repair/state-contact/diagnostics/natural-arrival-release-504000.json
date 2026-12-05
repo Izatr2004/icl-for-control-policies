@@ -1,0 +1,910 @@
+{
+  "label": "Intervention on a frozen policy for physics diagnosis only. All collection starts use the native randomized task.",
+  "checkpoint": "before-placement-credit-504000.zip",
+  "sha256": "008d4343f096d335f637ef3907af2dc595c210a4125b76512ff5b46b1711641b",
+  "episodes_screened": 64,
+  "selection": "first eight original rollouts attaining 75% at a decision, or 64 natural starts; prefer first 90% when reached",
+  "rows": [
+    {
+      "seed": 1327010012,
+      "threshold": 0.9,
+      "tick": 109,
+      "at_event": 0.924875306081646,
+      "policy_final": 0.7740448162547634,
+      "release_final": 0.20583059479147425,
+      "policy_peak": 0.9364265489671878,
+      "release_peak": 0.924875306081646,
+      "policy_commanded_lower_next_10": 8,
+      "next_10_xy_magnitude": 0.8946048617362976,
+      "motion_trace": {
+        "ppo": [
+          {
+            "tick": 104,
+            "overlap": 0.4020899968849836,
+            "block_speed_cm_per_s": 5.395852909682642,
+            "block_spin_deg_per_s": 8.628875217707819,
+            "center_error_cm": 4.633720889443195,
+            "yaw_error_deg": 5.467721271284762,
+            "contact": true,
+            "tip_height_cm": 5.356968867167364
+          },
+          {
+            "tick": 109,
+            "overlap": 0.924875306081646,
+            "block_speed_cm_per_s": 4.705047620100999,
+            "block_spin_deg_per_s": 12.280858282525939,
+            "center_error_cm": 0.42748102776958097,
+            "yaw_error_deg": 3.688883344440813,
+            "contact": true,
+            "tip_height_cm": 2.142897816180003
+          },
+          {
+            "tick": 110,
+            "overlap": 0.7881509438934189,
+            "block_speed_cm_per_s": 10.33446774918738,
+            "block_spin_deg_per_s": -0.2918958014116053,
+            "center_error_cm": 1.2079680097378083,
+            "yaw_error_deg": 3.6961669320477744,
+            "contact": true,
+            "tip_height_cm": 5.367630364494364
+          },
+          {
+            "tick": 111,
+            "overlap": 0.7008618744082561,
+            "block_speed_cm_per_s": 6.8070788544275835,
+            "block_spin_deg_per_s": 1.589076026746008,
+            "center_error_cm": 2.178365203647581,
+            "yaw_error_deg": 2.104219709474132,
+            "contact": true,
+            "tip_height_cm": 3.0319719238094094
+          },
+          {
+            "tick": 114,
+            "overlap": 0.7824101011629037,
+            "block_speed_cm_per_s": 7.346271632349966,
+            "block_spin_deg_per_s": 15.648792457414885,
+            "center_error_cm": 1.5241941459434947,
+            "yaw_error_deg": 0.3786175173382018,
+            "contact": true,
+            "tip_height_cm": 1.7551113200866024
+          },
+          {
+            "tick": 119,
+            "overlap": 0.8062338075229252,
+            "block_speed_cm_per_s": 6.13358686008254,
+            "block_spin_deg_per_s": 6.236616670106465,
+            "center_error_cm": 1.106782986056051,
+            "yaw_error_deg": 3.738395022852933,
+            "contact": true,
+            "tip_height_cm": 5.311563742980507
+          },
+          {
+            "tick": 150,
+            "overlap": 0.7740448162547634,
+            "block_speed_cm_per_s": 6.805395903159904,
+            "block_spin_deg_per_s": 14.23517937109577,
+            "center_error_cm": 0.20409815154696356,
+            "yaw_error_deg": 10.808653939976628,
+            "contact": true,
+            "tip_height_cm": 2.074539035823053
+          }
+        ],
+        "release": [
+          {
+            "tick": 104,
+            "overlap": 0.4020899968849836,
+            "block_speed_cm_per_s": 5.395852909682642,
+            "block_spin_deg_per_s": 8.628875217707819,
+            "center_error_cm": 4.633720889443195,
+            "yaw_error_deg": 5.467721271284762,
+            "contact": true,
+            "tip_height_cm": 5.356968867167364
+          },
+          {
+            "tick": 109,
+            "overlap": 0.924875306081646,
+            "block_speed_cm_per_s": 4.705047620100999,
+            "block_spin_deg_per_s": 12.280858282525939,
+            "center_error_cm": 0.42748102776958097,
+            "yaw_error_deg": 3.688883344440813,
+            "contact": true,
+            "tip_height_cm": 2.142897816180003
+          },
+          {
+            "tick": 110,
+            "overlap": 0.8671602871947607,
+            "block_speed_cm_per_s": 3.3941228101820897,
+            "block_spin_deg_per_s": 3.807147918578615,
+            "center_error_cm": 0.9937393017957221,
+            "yaw_error_deg": 3.166800171076909,
+            "contact": true,
+            "tip_height_cm": 5.37401007899393
+          },
+          {
+            "tick": 111,
+            "overlap": 0.793497908516495,
+            "block_speed_cm_per_s": 2.0833775045900755,
+            "block_spin_deg_per_s": 3.4262493183895297,
+            "center_error_cm": 1.5800679024307311,
+            "yaw_error_deg": 2.76690992599226,
+            "contact": true,
+            "tip_height_cm": 6.880513819755238
+          },
+          {
+            "tick": 114,
+            "overlap": 0.69590228668494,
+            "block_speed_cm_per_s": 1.1645963131084276,
+            "block_spin_deg_per_s": 0.05039707786705147,
+            "center_error_cm": 2.296711683115143,
+            "yaw_error_deg": 2.528221336362343,
+            "contact": true,
+            "tip_height_cm": 7.569125088857601
+          },
+          {
+            "tick": 119,
+            "overlap": 0.5690409281976245,
+            "block_speed_cm_per_s": 1.066219906729756,
+            "block_spin_deg_per_s": -0.45357445134077945,
+            "center_error_cm": 3.294143755118042,
+            "yaw_error_deg": 2.7943399810978766,
+            "contact": true,
+            "tip_height_cm": 7.60149543652672
+          },
+          {
+            "tick": 150,
+            "overlap": 0.20583059479147425,
+            "block_speed_cm_per_s": 1.0129684900185203,
+            "block_spin_deg_per_s": -0.3275693838998204,
+            "center_error_cm": 9.420520082050212,
+            "yaw_error_deg": 4.349316917793328,
+            "contact": true,
+            "tip_height_cm": 7.678417759139277
+          }
+        ]
+      },
+      "geometry_trace": {
+        "ppo": {
+          "1": {
+            "stick_end_z_cm": [
+              3.3,
+              9.8
+            ],
+            "tip_z_cm": 3.3,
+            "block_tops_cm": [
+              3.98,
+              3.98
+            ],
+            "block_z_cm": 1.98,
+            "block_tilt_degrees": 0.0,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              }
+            ]
+          },
+          "104": {
+            "stick_end_z_cm": [
+              5.36,
+              11.85
+            ],
+            "tip_z_cm": 5.36,
+            "block_tops_cm": [
+              7.66,
+              7.03
+            ],
+            "block_z_cm": 4.91,
+            "block_tilt_degrees": 6.05,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 5.38
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 5.3
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.0
+              }
+            ]
+          },
+          "109": {
+            "stick_end_z_cm": [
+              2.14,
+              8.64
+            ],
+            "tip_z_cm": 2.14,
+            "block_tops_cm": [
+              4.06,
+              4.44
+            ],
+            "block_z_cm": 2.08,
+            "block_tilt_degrees": 1.51,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.03
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.05
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 2.13
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 4.04
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 2.15
+              }
+            ]
+          },
+          "110": {
+            "stick_end_z_cm": [
+              5.37,
+              11.86
+            ],
+            "tip_z_cm": 5.37,
+            "block_tops_cm": [
+              8.16,
+              7.19
+            ],
+            "block_z_cm": 5.01,
+            "block_tilt_degrees": 10.45,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 5.4
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 5.26
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.17
+              }
+            ]
+          },
+          "111": {
+            "stick_end_z_cm": [
+              3.03,
+              9.53
+            ],
+            "tip_z_cm": 3.03,
+            "block_tops_cm": [
+              4.94,
+              4.78
+            ],
+            "block_z_cm": 2.72,
+            "block_tilt_degrees": 1.71,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 4.78
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 3.05
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 3.02
+              }
+            ]
+          },
+          "114": {
+            "stick_end_z_cm": [
+              1.76,
+              8.26
+            ],
+            "tip_z_cm": 1.76,
+            "block_tops_cm": [
+              4.03,
+              4.25
+            ],
+            "block_z_cm": 2.05,
+            "block_tilt_degrees": 0.84,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.02
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.02
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 1.75
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 4.03
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 1.76
+              }
+            ]
+          },
+          "119": {
+            "stick_end_z_cm": [
+              5.31,
+              11.81
+            ],
+            "tip_z_cm": 5.31,
+            "block_tops_cm": [
+              8.25,
+              7.55
+            ],
+            "block_z_cm": 5.43,
+            "block_tilt_degrees": 7.39,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 5.34
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 5.24
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.54
+              }
+            ]
+          },
+          "150": {
+            "stick_end_z_cm": [
+              2.07,
+              8.57
+            ],
+            "tip_z_cm": 2.07,
+            "block_tops_cm": [
+              4.0,
+              4.13
+            ],
+            "block_z_cm": 2.01,
+            "block_tilt_degrees": 0.51,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.02
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.02
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 4.0
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 2.07
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 2.08
+              }
+            ]
+          }
+        },
+        "release": {
+          "1": {
+            "stick_end_z_cm": [
+              3.3,
+              9.8
+            ],
+            "tip_z_cm": 3.3,
+            "block_tops_cm": [
+              3.98,
+              3.98
+            ],
+            "block_z_cm": 1.98,
+            "block_tilt_degrees": 0.0,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.01
+              }
+            ]
+          },
+          "104": {
+            "stick_end_z_cm": [
+              5.36,
+              11.85
+            ],
+            "tip_z_cm": 5.36,
+            "block_tops_cm": [
+              7.66,
+              7.03
+            ],
+            "block_z_cm": 4.91,
+            "block_tilt_degrees": 6.05,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 5.38
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 5.3
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.0
+              }
+            ]
+          },
+          "109": {
+            "stick_end_z_cm": [
+              2.14,
+              8.64
+            ],
+            "tip_z_cm": 2.14,
+            "block_tops_cm": [
+              4.06,
+              4.44
+            ],
+            "block_z_cm": 2.08,
+            "block_tilt_degrees": 1.51,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.03
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_0"
+                ],
+                "z_cm": -0.05
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 2.13
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 4.04
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 2.15
+              }
+            ]
+          },
+          "110": {
+            "stick_end_z_cm": [
+              5.37,
+              11.87
+            ],
+            "tip_z_cm": 5.37,
+            "block_tops_cm": [
+              8.11,
+              7.17
+            ],
+            "block_z_cm": 4.99,
+            "block_tilt_degrees": 9.9,
+            "contacts": [
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 5.41
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 5.27
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.15
+              }
+            ]
+          },
+          "111": {
+            "stick_end_z_cm": [
+              6.88,
+              13.38
+            ],
+            "tip_z_cm": 6.88,
+            "block_tops_cm": [
+              10.24,
+              8.61
+            ],
+            "block_z_cm": 6.32,
+            "block_tilt_degrees": 18.64,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.0
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 6.99
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 6.73
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 8.59
+              }
+            ]
+          },
+          "114": {
+            "stick_end_z_cm": [
+              7.57,
+              14.07
+            ],
+            "tip_z_cm": 7.57,
+            "block_tops_cm": [
+              11.15,
+              9.28
+            ],
+            "block_z_cm": 6.96,
+            "block_tilt_degrees": 21.77,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.0
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 7.71
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.42
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 9.27
+              }
+            ]
+          },
+          "119": {
+            "stick_end_z_cm": [
+              7.6,
+              14.1
+            ],
+            "tip_z_cm": 7.6,
+            "block_tops_cm": [
+              11.18,
+              9.31
+            ],
+            "block_z_cm": 6.99,
+            "block_tilt_degrees": 21.9,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.0
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 7.75
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.45
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 9.3
+              }
+            ]
+          },
+          "150": {
+            "stick_end_z_cm": [
+              7.68,
+              14.18
+            ],
+            "tip_z_cm": 7.68,
+            "block_tops_cm": [
+              11.24,
+              9.35
+            ],
+            "block_z_cm": 7.03,
+            "block_tilt_degrees": 22.12,
+            "contacts": [
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.0
+              },
+              {
+                "pair": [
+                  "floor",
+                  "t_part_1"
+                ],
+                "z_cm": -0.0
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_0"
+                ],
+                "z_cm": 7.82
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 7.52
+              },
+              {
+                "pair": [
+                  "ur5e/robotiq/push_t_stick",
+                  "t_part_1"
+                ],
+                "z_cm": 9.34
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

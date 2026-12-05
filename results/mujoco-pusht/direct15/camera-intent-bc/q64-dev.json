@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "dbec79ac1894dfdccbba71375c2d776194b791fa63fc27cb6236aba1a465443f",
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "renderer": "Mesa software EGL",
+      "peak": 0.9263108283965541,
+      "final": 0.9251026895110487,
+      "reached": true,
+      "finished": true,
+      "moved": true,
+      "contact": true
+    }
+  ],
+  "n": 1,
+  "finished": 1,
+  "reached": 1,
+  "moved": 1,
+  "contact": 1
+}

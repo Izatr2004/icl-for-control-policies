@@ -1,0 +1,22 @@
+{
+  "source": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "slots": [
+    4,
+    5
+  ],
+  "quadrants": [
+    1,
+    2,
+    3
+  ],
+  "conditions": [
+    "correct",
+    "wrong",
+    "none"
+  ],
+  "purpose": "Interim one-action diagnostics on two new resets per validation goal. These snapshots do not enter final selection.",
+  "models": {
+    "context-motor-chunks-1360": "76b55ee809ef85c6ce1bab0c60504b1ab03c2e0abde598853df8a5be85289e82",
+    "context-motor-refit-160": "340af4e1667d7ec5ed60f9685bb4d1d8738a3b02172a4c9c74c2b6da6e24b355"
+  }
+}

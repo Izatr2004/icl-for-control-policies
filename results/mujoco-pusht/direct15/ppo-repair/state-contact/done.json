@@ -1,0 +1,8 @@
+{
+  "continuation": "curriculum",
+  "last_saved_at_request": 1572000,
+  "qualification_opened": false,
+  "steps": 1574400,
+  "parent_sha256": "b26a86bb44061bfb57b947e38ac5044d80cbd1799ba51173d66c03643ece3426",
+  "frozen_copy": "runs/mujoco-pusht/direct15/ppo-repair/state-curriculum/parent.zip"
+}

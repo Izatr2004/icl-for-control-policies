@@ -1,0 +1,8 @@
+{
+  "seed": 1311724099,
+  "commands": 150,
+  "matching_state_arrays": 150,
+  "matching_contact_overlap_and_deadline": 150,
+  "matching_reward_formula": 150,
+  "nontrivial_reward_changes": 0
+}

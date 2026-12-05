@@ -1,0 +1,12 @@
+{
+  "parent_sha256": "92db8f7f4f1dfab6b8d8168931b562da6339ef9db4ce4be87d6afed43f0af381",
+  "initialized_spatial_sha256": "73028e758253740343ff9868bc0714c555ce496462623ced851c7ebfc617bd0f",
+  "sampled_frames": 10,
+  "initialized_max_action_delta": 0.0,
+  "initialized_max_value_delta": 0.0,
+  "initial_projection_norm": 0.0,
+  "trained_projection_norm": 0.09207434207201004,
+  "verified_trained_steps": 39600,
+  "trained_updates": 10,
+  "heldout_opened": false
+}

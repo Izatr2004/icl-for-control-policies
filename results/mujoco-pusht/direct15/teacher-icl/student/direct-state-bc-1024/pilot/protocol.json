@@ -1,0 +1,20 @@
+{
+  "teacher": "direct-state-bc-1024",
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "config": {
+    "width": 64,
+    "layers": 2,
+    "heads": 4,
+    "steps": 1000,
+    "batch": 16,
+    "train_goals": 24,
+    "dev_goals": 4
+  },
+  "decisions_per_episode": 150,
+  "observation": "Nine physical tip and T features, no goal input; same representation for context and current state",
+  "action": "Three direct per-tick normalized motor commands: 2 cm world XY increments and lift",
+  "context": "Two demonstrations decimated to 25 pairs each, four recent motor pairs and current state; up to 109 tokens",
+  "training": "Sample three distinct same-goal trajectories; randomize query member and context size, including zero context",
+  "selection": "Highest development finishes, reaches, then mean peak, then lowest action loss, among steps 500/1000",
+  "evaluation": "Fresh slot 3 for teacher and student. Correct, same-quadrant next wrong goal, and empty demonstration context"
+}

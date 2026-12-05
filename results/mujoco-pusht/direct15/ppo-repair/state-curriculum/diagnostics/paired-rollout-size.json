@@ -1,0 +1,546 @@
+{
+  "checkpoint": "candidate-1910400.zip",
+  "sha256": "94eb3dce262981c000efab7fa67872c9dac98f1c911ba03210cf80b363b177ad",
+  "episodes_per_arm_per_pair": 32,
+  "replicates": [
+    {
+      "two_updates_2400": {
+        "optimizer_minibatches": [
+          3,
+          16
+        ],
+        "native": {
+          "rows": [
+            {
+              "seed": 1361510000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.024919406435595818
+            },
+            {
+              "seed": 1361520000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.18278454944169026
+            },
+            {
+              "seed": 1361530000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.3053830661649413
+            },
+            {
+              "seed": 1361540000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1361510001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.14906105366545666
+            },
+            {
+              "seed": 1361520001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.27722969569112477
+            },
+            {
+              "seed": 1361530001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1361540001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.2597483969465775
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 5,
+          "mean_final": 0.14989077104317328
+        },
+        "offset": {
+          "rows": [
+            {
+              "seed": 1361110000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.716857835621706
+            },
+            {
+              "seed": 1361120000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7283566738096761
+            },
+            {
+              "seed": 1361130000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7524210910370046
+            },
+            {
+              "seed": 1361140000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8288644670829225
+            },
+            {
+              "seed": 1361110001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7170746703454434
+            },
+            {
+              "seed": 1361120001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7322604248635051
+            },
+            {
+              "seed": 1361130001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7836377511578277
+            },
+            {
+              "seed": 1361140001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.6324825615401882
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 8,
+          "mean_final": 0.7364944344322841
+        }
+      },
+      "one_update_4800": {
+        "optimizer_minibatches": [
+          3
+        ],
+        "native": {
+          "rows": [
+            {
+              "seed": 1361510000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.024919406431494484
+            },
+            {
+              "seed": 1361520000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.031840140253103305
+            },
+            {
+              "seed": 1361530000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.13255314556363035
+            },
+            {
+              "seed": 1361540000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1361510001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.14906105366545666
+            },
+            {
+              "seed": 1361520001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1361530001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1361540001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.302653601959104
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 6,
+          "mean_final": 0.0801284184840986
+        },
+        "offset": {
+          "rows": [
+            {
+              "seed": 1361110000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7342592440664762
+            },
+            {
+              "seed": 1361120000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7565044335974684
+            },
+            {
+              "seed": 1361130000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7625943511349689
+            },
+            {
+              "seed": 1361140000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.844862053139025
+            },
+            {
+              "seed": 1361110001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7298815924511445
+            },
+            {
+              "seed": 1361120001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7803340634448733
+            },
+            {
+              "seed": 1361130001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8212696439056394
+            },
+            {
+              "seed": 1361140001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.6474109429935055
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 8,
+          "mean_final": 0.7596395405916376
+        }
+      }
+    },
+    {
+      "two_updates_2400": {
+        "optimizer_minibatches": [
+          4,
+          24
+        ],
+        "native": {
+          "rows": [
+            {
+              "seed": 1362510000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.02759137992553096
+            },
+            {
+              "seed": 1362520000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.002360524614107684
+            },
+            {
+              "seed": 1362530000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362540000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362510001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.3762905691627153
+            },
+            {
+              "seed": 1362520001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362530001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.3037201409372969
+            },
+            {
+              "seed": 1362540001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.16895940918879762
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 2,
+          "mean_final": 0.10986525297855607
+        },
+        "offset": {
+          "rows": [
+            {
+              "seed": 1362110000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7843590775075476
+            },
+            {
+              "seed": 1362120000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7978198261346645
+            },
+            {
+              "seed": 1362130000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.737116780423541
+            },
+            {
+              "seed": 1362140000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8178986062659606
+            },
+            {
+              "seed": 1362110001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7693682412004402
+            },
+            {
+              "seed": 1362120001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7535511657896296
+            },
+            {
+              "seed": 1362130001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7203475660522941
+            },
+            {
+              "seed": 1362140001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8899397553397661
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 8,
+          "mean_final": 0.7838001273392304
+        }
+      },
+      "one_update_4800": {
+        "optimizer_minibatches": [
+          47
+        ],
+        "native": {
+          "rows": [
+            {
+              "seed": 1362510000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.027591379905523957
+            },
+            {
+              "seed": 1362520000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0023605246131263302
+            },
+            {
+              "seed": 1362530000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362540000,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362510001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.07874067387546048
+            },
+            {
+              "seed": 1362520001,
+              "contact": false,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.0
+            },
+            {
+              "seed": 1362530001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.32659890118796325
+            },
+            {
+              "seed": 1362540001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.10634351469303811
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 3,
+          "mean_final": 0.06770437428438901
+        },
+        "offset": {
+          "rows": [
+            {
+              "seed": 1362110000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7591595309706799
+            },
+            {
+              "seed": 1362120000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8027758000839046
+            },
+            {
+              "seed": 1362130000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7462552402789981
+            },
+            {
+              "seed": 1362140000,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8414148338876803
+            },
+            {
+              "seed": 1362110001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7758801357366005
+            },
+            {
+              "seed": 1362120001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7676856689113043
+            },
+            {
+              "seed": 1362130001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.7159305479257418
+            },
+            {
+              "seed": 1362140001,
+              "contact": true,
+              "reached": false,
+              "finished": false,
+              "overlap": 0.8890941529270864
+            }
+          ],
+          "finished": 0,
+          "reached": 0,
+          "contact": 8,
+          "mean_final": 0.7872744888402495
+        }
+      }
+    }
+  ],
+  "protocol": "Equal 4,800 genuine on-policy motor decisions per arm and replicate. The first 2,400 are identical. The second 2,400 use matched reset and exploration seeds under each current actor. Four epochs, same KL safeguard and learning rate 0.0003; minibatches of 200 vs 400. No reservoir resets in this diagnostic. Evaluation uses eight new native and eight offset starts per pair. Pooled GAE and return targets verified exactly."
+}

@@ -1,0 +1,97 @@
+{
+  "source": {
+    "stock": "runs/mujoco-pusht/direct15/direct-teachers-v2/bc-camera/q64/development-4000.json",
+    "checkpoint": "runs/mujoco-pusht/direct15/direct-teachers-v2/bc-camera/q64/step-4000.pt",
+    "sha256": "cb27b1e13aadb9abc4015b1ac94ed61946ee4c2f8438b56e97f432255ce3be75",
+    "protocol": "Same checkpoint, seed, device and dynamics. Change only reflections/shadows/MSAA."
+  },
+  "stock_finishes": 0,
+  "fast_finishes": 0,
+  "mean_peak_delta_fast_minus_stock": 0.015362485890608244,
+  "rows": [
+    {
+      "seed": 1320010000,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": -0.42937641231639995
+    },
+    {
+      "seed": 1320020000,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.2568606635086667
+    },
+    {
+      "seed": 1320030000,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.3063433166293939
+    },
+    {
+      "seed": 1320040000,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.0
+    },
+    {
+      "seed": 1320010001,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.0
+    },
+    {
+      "seed": 1320020001,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": -0.37462265240052717
+    },
+    {
+      "seed": 1320030001,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.0677923880138957
+    },
+    {
+      "seed": 1320040001,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": -0.04668059866496932
+    },
+    {
+      "seed": 1320010002,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.19834916903857103
+    },
+    {
+      "seed": 1320020002,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.46635525298263736
+    },
+    {
+      "seed": 1320030002,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": -0.26581858268929964
+    },
+    {
+      "seed": 1320040002,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "stock_finished": false,
+      "fast_finished": false,
+      "peak_delta_fast_minus_stock": 0.005147286585330313
+    }
+  ]
+}

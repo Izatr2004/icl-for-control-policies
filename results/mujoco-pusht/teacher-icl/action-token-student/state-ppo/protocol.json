@@ -1,0 +1,27 @@
+{
+  "config": {
+    "width": 64,
+    "layers": 2,
+    "heads": 4,
+    "backbone_positions": 128,
+    "tokens_per_complete_demonstration": 32,
+    "query_tokens": 1,
+    "max_prompt_tokens": 65,
+    "support_token": "single observed pose, motor command and finite differences per selected timestamp",
+    "selection": "clock coverage, first low-height commands after lowering and latest T movement",
+    "coordinate_frame": "physical last observed displacement heading of each support",
+    "target": "inverse estimate on three training demonstrations; training code does not read true goals",
+    "validation": "first two indices in each of Q1,Q2,Q3; query slot 3; next of two indices for wrong context",
+    "training_steps": 1600,
+    "checkpoint": "fixed final step without validation selection",
+    "source_seeds": {
+      "ppo": 22821,
+      "bc": 84739
+    }
+  },
+  "training_groups": 72,
+  "train_episodes": 216,
+  "face_events": 1492,
+  "parameters": 111374,
+  "pseudo_high_confidence": 72
+}

@@ -1,0 +1,7 @@
+{
+  "path": "runs/mujoco-pusht/direct15/teacher-icl/student/direct-script/context-motor-chunks/step-10000.pt",
+  "sha256": "22f09f5eb46b69973ff86c5b71829368e0709f4d75419a841fb9eadf386f158a",
+  "validation_finishes": 1,
+  "teacher_sha256": "ca0848e6ab7b4195b5d4238d8eb140028e2075ba1ba67caf8b8a1c978c90e356",
+  "commit": 1
+}

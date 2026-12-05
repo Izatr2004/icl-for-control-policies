@@ -1,0 +1,15 @@
+{
+  "teacher": "direct-state-bc-1024",
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "config": {
+    "width": 64,
+    "layers": 2,
+    "heads": 4,
+    "steps": 1000,
+    "batch": 16,
+    "train_goals": 24,
+    "dev_goals": 4
+  },
+  "train_goals": 72,
+  "validation_goals": 12
+}

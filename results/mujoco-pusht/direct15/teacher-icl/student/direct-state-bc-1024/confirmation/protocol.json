@@ -1,0 +1,13 @@
+{
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "goal_seed_base": 2030000000,
+  "reset_seed_base": 2040000000,
+  "group_offset": "10000 * quadrant + 100 * within-quadrant index",
+  "splits": {
+    "fresh-in": "8 independent new goals per training quadrant",
+    "fresh-q4": "24 independent new goals in Q4"
+  },
+  "episodes": "Two independent demonstrations per goal; separate query reset at slot 3, identical for all policies.",
+  "selection": "Single-action clean and recovery transformers only. Rank on original validation finishes, reaches, mean peak, contacts. Break ties in favor of clean. Freeze before fresh evaluation.",
+  "metrics": "Finish at 150 ticks is primary. Peak reach, contacts and paired discordant finishes compared with wrong and empty prompts are secondary."
+}

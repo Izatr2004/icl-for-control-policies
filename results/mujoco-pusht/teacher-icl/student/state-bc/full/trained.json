@@ -1,0 +1,17 @@
+{
+  "source": "state-bc",
+  "teacher_sha256": "a6a064c564f17f6ee680c457bc1b23488b70d6106ecb92f21a82c41a7c3d4422",
+  "config": {
+    "width": 256,
+    "layers": 12,
+    "heads": 8,
+    "steps": 4000,
+    "batch": 32,
+    "train_goals": 24,
+    "dev_goals": 4
+  },
+  "train_groups": 72,
+  "train_episodes": 216,
+  "train_teacher_finishes": 209,
+  "validation_groups": 12
+}

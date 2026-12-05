@@ -1,0 +1,263 @@
+{
+  "purpose": "Frozen pilot, validation labels only. Support poses/actions and query physical states retained; zero selected previous student-action inputs for all ticks. No learned weights changed.",
+  "summary": {
+    "lift-only": {
+      "contact": 0,
+      "moved": 0,
+      "finished": 0,
+      "reached": 0,
+      "lift_fraction": 1.0,
+      "mean_peak": 0.09394439224640456
+    },
+    "all-query-actions": {
+      "contact": 0,
+      "moved": 0,
+      "finished": 0,
+      "reached": 0,
+      "lift_fraction": 1.0,
+      "mean_peak": 0.09394439176923948
+    }
+  },
+  "rows": [
+    {
+      "mask": "lift-only",
+      "seed": 520100003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.13191455329036444,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520200003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.14793787866948163,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520300003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.05905155718652439,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520100103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520200103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520300103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.05965251376320995,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520100203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.15903778219051257,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520200203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.17455677796830535,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520300203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520100303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.07575791479697178,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520200303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.3194237290914847,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "lift-only",
+      "seed": 520300303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520100003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.13191455185212267,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520200003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.14793787866948208,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520300003,
+      "finished": false,
+      "reached": false,
+      "peak": 0.05905155475803143,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520100103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520200103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520300103,
+      "finished": false,
+      "reached": false,
+      "peak": 0.05965251376320995,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520100203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.15903778219051257,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520200203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.17455677796830535,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520300203,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520100303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.07575791479697178,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520200303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.3194237272322379,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    },
+    {
+      "mask": "all-query-actions",
+      "seed": 520300303,
+      "finished": false,
+      "reached": false,
+      "peak": 0.0,
+      "lift_fraction": 1.0,
+      "contact": false,
+      "moved": false
+    }
+  ]
+}

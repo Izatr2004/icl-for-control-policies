@@ -1,0 +1,532 @@
+{
+  "split": "validation",
+  "source": "state-ppo",
+  "checkpoint": "step-200.pt",
+  "student_sha256": "9a997c0d76fe7ff96c11151b54bc675ef7fa1abfeb221a6023c266775a4b6894",
+  "teacher_sha256": "bda95d43f7f649263b88144e3943b3cbb24d06b23225e2e495a5dd1c7bbef187",
+  "matched_support_slots": [
+    0,
+    1
+  ],
+  "query_slot": 3,
+  "conditions": {
+    "estimated-student": {
+      "n": 6,
+      "reached": 4,
+      "finished": 3,
+      "near_miss_85_to_90": 2,
+      "mean_final_overlap": 0.9024964739907592,
+      "mean_peak_overlap": 0.9196986835860108,
+      "median_target_error_mm": 5.479784946533016
+    },
+    "estimated-teacher": {
+      "n": 6,
+      "reached": 4,
+      "finished": 3,
+      "near_miss_85_to_90": 3,
+      "mean_final_overlap": 0.9013543025857235,
+      "mean_peak_overlap": 0.9109068843682868,
+      "median_target_error_mm": 5.479784946533016
+    },
+    "true-student": {
+      "n": 6,
+      "reached": 6,
+      "finished": 6,
+      "near_miss_85_to_90": 0,
+      "mean_final_overlap": 0.9226615808048223,
+      "mean_peak_overlap": 0.9296724953112164,
+      "median_target_error_mm": 0.0
+    },
+    "true-teacher": {
+      "n": 6,
+      "reached": 6,
+      "finished": 6,
+      "near_miss_85_to_90": 0,
+      "mean_final_overlap": 0.9180942579548544,
+      "mean_peak_overlap": 0.9250760525593736,
+      "median_target_error_mm": 0.0
+    }
+  },
+  "rows": [
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "actor_goal_xy": [
+        0.5230799788236618,
+        0.05492883548140526
+      ],
+      "goal_error_m": 0.004435866252689868,
+      "reached": false,
+      "finished": false,
+      "peak_overlap": 0.8361419808434881,
+      "final_overlap": 0.8361400796585046
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "actor_goal_xy": [
+        0.5230799788236618,
+        0.05492883548140526
+      ],
+      "goal_error_m": 0.004435866252689868,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.912405757024998,
+      "final_overlap": 0.912405757024998
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "actor_goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9046011485054211,
+      "final_overlap": 0.9046011400917325
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "actor_goal_xy": [
+        0.5235634114582794,
+        0.05933828015160347
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9046011485054211,
+      "final_overlap": 0.9046011400917325
+    },
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "actor_goal_xy": [
+        0.34842394530773163,
+        0.11893070489168167
+      ],
+      "goal_error_m": 0.006387274347699135,
+      "reached": true,
+      "finished": false,
+      "peak_overlap": 0.9738898631995677,
+      "final_overlap": 0.8711842453555383
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "actor_goal_xy": [
+        0.34842394530773163,
+        0.11893070489168167
+      ],
+      "goal_error_m": 0.006387274347699135,
+      "reached": false,
+      "finished": false,
+      "peak_overlap": 0.878479941274065,
+      "final_overlap": 0.878479236894573
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "actor_goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.942069397229744,
+      "final_overlap": 0.9002099855214973
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "actor_goal_xy": [
+        0.3495600844162672,
+        0.11264528831687683
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.942069397229744,
+      "final_overlap": 0.9002099855214973
+    },
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "actor_goal_xy": [
+        0.39214783027768135,
+        -0.053447674959897995
+      ],
+      "goal_error_m": 0.005193851888823851,
+      "reached": false,
+      "finished": false,
+      "peak_overlap": 0.8883408989942652,
+      "final_overlap": 0.88816095129255
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "actor_goal_xy": [
+        0.39214783027768135,
+        -0.053447674959897995
+      ],
+      "goal_error_m": 0.005193851888823851,
+      "reached": false,
+      "finished": false,
+      "peak_overlap": 0.8883408989942652,
+      "final_overlap": 0.88816095129255
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "actor_goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9281355970596522,
+      "final_overlap": 0.9281046660221348
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "actor_goal_xy": [
+        0.39557018012175216,
+        -0.057354543141424935
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9281355970596522,
+      "final_overlap": 0.9281046660221348
+    },
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "actor_goal_xy": [
+        0.4846898378431797,
+        0.10877015441656113
+      ],
+      "goal_error_m": 0.003057110492527333,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9632202000014803,
+      "final_overlap": 0.9632201963319446
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "actor_goal_xy": [
+        0.4846898378431797,
+        0.10877015441656113
+      ],
+      "goal_error_m": 0.003057110492527333,
+      "reached": true,
+      "finished": false,
+      "peak_overlap": 0.9296155504391292,
+      "final_overlap": 0.8728064989962029
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "actor_goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9378341094532189,
+      "final_overlap": 0.9378341028697108
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "actor_goal_xy": [
+        0.4851406913981265,
+        0.11179383687930627
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9378341094532189,
+      "final_overlap": 0.9378341028697108
+    },
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "actor_goal_xy": [
+        0.34904399007558823,
+        0.13774922490119934
+      ],
+      "goal_error_m": 0.008481496555181952,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9080687757272504,
+      "final_overlap": 0.9077737926181516
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "actor_goal_xy": [
+        0.34904399007558823,
+        0.13774922490119934
+      ],
+      "goal_error_m": 0.008481496555181952,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9080687757272504,
+      "final_overlap": 0.9077737926181516
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "actor_goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9442766299169465,
+      "final_overlap": 0.9441019086146102
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "actor_goal_xy": [
+        0.35597516903706894,
+        0.13286102052540955
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.91669797340589,
+      "final_overlap": 0.9166979715148037
+    },
+    {
+      "selector": "student",
+      "target": "estimated",
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "actor_goal_xy": [
+        0.4017370404303074,
+        -0.1067628562450409
+      ],
+      "goal_error_m": 0.005765718004242181,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9485303827500126,
+      "final_overlap": 0.9484995786878653
+    },
+    {
+      "selector": "teacher",
+      "target": "estimated",
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "actor_goal_xy": [
+        0.4017370404303074,
+        -0.1067628562450409
+      ],
+      "goal_error_m": 0.005765718004242181,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.9485303827500126,
+      "final_overlap": 0.9484995786878653
+    },
+    {
+      "selector": "student",
+      "target": "true",
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "actor_goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.921118089702316,
+      "final_overlap": 0.9211176817092483
+    },
+    {
+      "selector": "teacher",
+      "target": "true",
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "actor_goal_xy": [
+        0.4058254475569224,
+        -0.11082837358868684
+      ],
+      "goal_error_m": 0.0,
+      "reached": true,
+      "finished": true,
+      "peak_overlap": 0.921118089702316,
+      "final_overlap": 0.9211176817092483
+    }
+  ]
+}

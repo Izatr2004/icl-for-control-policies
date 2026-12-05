@@ -1,0 +1,8 @@
+{
+  "base": 319000000,
+  "episodes": 40,
+  "method": "always select minimum supplied rank",
+  "controller": "frozen PoseObserverActor",
+  "selection": false,
+  "replay": "If all selected faces on an already executed trace match, determinism guarantees identical commands. Other seeds receive independent rollouts."
+}

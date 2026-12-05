@@ -1,0 +1,14 @@
+{
+  "parent": "efa49bd3a4417fca88135b596b96a2f94d689c9b095c7ba414179e5f9f9e2182",
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "press_examples": 64876,
+  "mode_counts": [
+    1684,
+    3689,
+    33612,
+    13544,
+    12347
+  ],
+  "trainable_coefficients": 2010,
+  "episodes": 1080
+}

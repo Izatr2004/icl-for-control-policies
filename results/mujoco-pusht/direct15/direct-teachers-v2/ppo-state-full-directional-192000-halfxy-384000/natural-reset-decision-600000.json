@@ -1,0 +1,11 @@
+{
+  "rule": "At 600k or 900k after at least 192k decisions with the most recent uniform exploration setting, switch only with zero deterministic finishes, at most one reach and mean peak <=0.25 on the 12 registered development starts. No test-based switching.",
+  "checkpoint_sha256": "2fc2eb6a8ec73ab45345e786d95cf9ca5c4c406871264a9725b1cdfabbaee9b6",
+  "step": 600000,
+  "latest_uniform_setting_step": 384000,
+  "finished": 0,
+  "reached": 0,
+  "mean_peak": 0.07643400022066223,
+  "switch": true,
+  "qualification_opened": false
+}

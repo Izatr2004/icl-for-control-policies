@@ -1,0 +1,294 @@
+{
+  "checkpoint_sha256": "40be583ff9a41ebdd684b3448316fcc7146f0dcfcb79cfe6f34bf94986ba66f8",
+  "protocol": "validation only, 12 identical natural starts per system; switches never enter policy training",
+  "rows": [
+    {
+      "seed": 1320010000,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.7481169590977081,
+      "peak": 0.8206259926276348,
+      "final": 0.48733430604755845,
+      "finished": false
+    },
+    {
+      "seed": 1320010000,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.9017265269937954,
+      "peak": 0.9017265277867078,
+      "final": 0.9017265241140984,
+      "finished": true
+    },
+    {
+      "seed": 1320010000,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.29171915018381533,
+      "peak": 0.9292054795205498,
+      "final": 0.9292054762258158,
+      "finished": true
+    },
+    {
+      "seed": 1320020000,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.35628728004277405,
+      "peak": 0.7753668811080477,
+      "final": 0.7369097076702846,
+      "finished": false
+    },
+    {
+      "seed": 1320020000,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.41536554722193036,
+      "peak": 0.762879030154856,
+      "final": 0.7602403231326927,
+      "finished": false
+    },
+    {
+      "seed": 1320020000,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.22599831915672897,
+      "peak": 0.5235862363196675,
+      "final": 0.3891169230979242,
+      "finished": false
+    },
+    {
+      "seed": 1320030000,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.26189542648696285,
+      "peak": 0.4454275277183967,
+      "final": 0.21033528397110754,
+      "finished": false
+    },
+    {
+      "seed": 1320030000,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.34296185981142163,
+      "peak": 0.5250133942187448,
+      "final": 0.45721211437428144,
+      "finished": false
+    },
+    {
+      "seed": 1320030000,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.3744262443582347,
+      "peak": 0.835276541848563,
+      "final": 0.835276541848563,
+      "finished": false
+    },
+    {
+      "seed": 1320040000,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.2581797748916223,
+      "peak": 0.7727355007274135,
+      "final": 0.7577910398924207,
+      "finished": false
+    },
+    {
+      "seed": 1320040000,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.7661053893608797,
+      "peak": 0.8758098253820106,
+      "final": 0.6221450164673393,
+      "finished": false
+    },
+    {
+      "seed": 1320040000,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.24388250734493933,
+      "peak": 0.901676529170753,
+      "final": 0.9016563040325406,
+      "finished": true
+    },
+    {
+      "seed": 1320010001,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.5085509824914809,
+      "peak": 0.8597612530638606,
+      "final": 0.8595956388095437,
+      "finished": false
+    },
+    {
+      "seed": 1320010001,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.942689008982087,
+      "peak": 0.9786702676876281,
+      "final": 0.9426890120122482,
+      "finished": true
+    },
+    {
+      "seed": 1320010001,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.29368625869180265,
+      "peak": 0.8383126925116497,
+      "final": 0.8220385588802518,
+      "finished": false
+    },
+    {
+      "seed": 1320020001,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.6035687345784065,
+      "peak": 0.6994804176516104,
+      "final": 0.6980267744609916,
+      "finished": false
+    },
+    {
+      "seed": 1320020001,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.9252949393783263,
+      "peak": 0.9252949405128876,
+      "final": 0.9252949362829078,
+      "finished": true
+    },
+    {
+      "seed": 1320020001,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.13471241342332418,
+      "peak": 0.9087631664222943,
+      "final": 0.9086875842856929,
+      "finished": true
+    },
+    {
+      "seed": 1320030001,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.41671216832175423,
+      "peak": 0.8869150464861482,
+      "final": 0.7956934243796342,
+      "finished": false
+    },
+    {
+      "seed": 1320030001,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.8362205235874448,
+      "peak": 0.8362205235874448,
+      "final": 0.8261559886029572,
+      "finished": false
+    },
+    {
+      "seed": 1320030001,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.006853501751983444,
+      "peak": 0.48921241451100117,
+      "final": 0.4010109642355629,
+      "finished": false
+    },
+    {
+      "seed": 1320040001,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.9338022030043223,
+      "peak": 0.9340177416981876,
+      "final": 0.9338012060575542,
+      "finished": true
+    },
+    {
+      "seed": 1320040001,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.9338012084813333,
+      "peak": 0.9340177416981876,
+      "final": 0.9338012060575542,
+      "finished": true
+    },
+    {
+      "seed": 1320040001,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.0,
+      "peak": 0.1838304425958931,
+      "final": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1320010002,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.8383225450944928,
+      "peak": 0.8485793256196654,
+      "final": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1320010002,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.9197920427204398,
+      "peak": 0.9197920428173486,
+      "final": 0.9197920425939987,
+      "finished": true
+    },
+    {
+      "seed": 1320010002,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.08644070711207978,
+      "peak": 0.146100090395655,
+      "final": 0.0,
+      "finished": false
+    },
+    {
+      "seed": 1320020002,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.6582280485265446,
+      "peak": 0.8775303525054079,
+      "final": 0.792315799376593,
+      "finished": false
+    },
+    {
+      "seed": 1320020002,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.8173213553910131,
+      "peak": 0.8775303525054079,
+      "final": 0.8686901391392575,
+      "finished": false
+    },
+    {
+      "seed": 1320020002,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.28213034954030825,
+      "peak": 0.9344284990712602,
+      "final": 0.9344284983577754,
+      "finished": true
+    },
+    {
+      "seed": 1320030002,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.6976706534663245,
+      "peak": 0.9234664224353442,
+      "final": 0.7657538334558263,
+      "finished": false
+    },
+    {
+      "seed": 1320030002,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.8244885025920221,
+      "peak": 0.894279276606741,
+      "final": 0.7946556728874071,
+      "finished": false
+    },
+    {
+      "seed": 1320030002,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.344048519225328,
+      "peak": 0.910914127891917,
+      "final": 0.9108760184839373,
+      "finished": true
+    },
+    {
+      "seed": 1320040002,
+      "condition": "script-then-clone-60",
+      "overlap_at_switch": 0.489565149838405,
+      "peak": 0.7590198098703389,
+      "final": 0.7590198098703389,
+      "finished": false
+    },
+    {
+      "seed": 1320040002,
+      "condition": "script-then-clone-100",
+      "overlap_at_switch": 0.9220315408459131,
+      "peak": 0.9222026193280488,
+      "final": 0.9220315411055919,
+      "finished": true
+    },
+    {
+      "seed": 1320040002,
+      "condition": "clone-then-script-60",
+      "overlap_at_switch": 0.0,
+      "peak": 0.8261993559530881,
+      "final": 0.8261596879071806,
+      "finished": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "teacher": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "train_snapshots": [
+    600,
+    1500,
+    3200,
+    6000,
+    10000
+  ],
+  "episodes_by_training_stage": [
+    216,
+    432,
+    648,
+    1080
+  ],
+  "split": "Only Q1\u2013Q3 training goals. Retain failures. Additional resets use disjoint slots 10\u201321.",
+  "observations": "Two trajectories with 25 state/action samples; nine physical query sensors only.",
+  "target": "Six demonstrated motor commands; execute three then reobserve. Learned endpoint attention, motor transformer, learned mode and lift.",
+  "sampling": "Oversample lift transitions, ongoing presses, active travel and terminal lift. Drop query action history on 25 percent of examples.",
+  "select": "Validation finishes, reaches, mean peak, contacts, then earliest snapshot. Test one fixed candidate with correct/wrong/empty.",
+  "extra_stage": "Use base episodes until 1500 updates; one extra round through 3200, two through 6000, four through 10000."
+}

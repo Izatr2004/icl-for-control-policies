@@ -1,0 +1,19 @@
+{
+  "state": {
+    "checkpoint": "candidate-1814400.zip",
+    "sha256": "894f11de6160d343050322f282e7deceb1628ccd89f699407031527abeae5e18",
+    "actions_log_probs_initial_values": "exact",
+    "inherited_adam": "exact",
+    "saved_roundtrip": "exact",
+    "clock_value_gradient": true,
+    "verified_training_decisions": 2400
+  },
+  "camera": {
+    "checkpoint": "candidate-165600.zip",
+    "sha256": "0b5930502f0c95e0808e0395a00bf7fa50ea2df3777546e5e6698e9c3b02dbcd",
+    "actions_log_probs_initial_values": "exact",
+    "inherited_adam": "exact",
+    "saved_roundtrip": "exact",
+    "clock_value_gradient": true
+  }
+}

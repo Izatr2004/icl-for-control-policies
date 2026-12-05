@@ -1,0 +1,5 @@
+{
+  "primary": "Re-observe after every commanded action; predict a six-step motor sequence in training.",
+  "extension": "Execute first three then re-observe, scored separately.",
+  "selection": "Apply original validation ranking within each action interface before fixed paired tests."
+}

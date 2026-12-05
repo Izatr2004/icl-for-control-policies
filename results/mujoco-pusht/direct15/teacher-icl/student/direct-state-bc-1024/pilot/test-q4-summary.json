@@ -1,0 +1,31 @@
+{
+  "episodes_per_condition": 12,
+  "counts": {
+    "correct": {
+      "reached": 0,
+      "finished": 0
+    },
+    "wrong": {
+      "reached": 0,
+      "finished": 0
+    },
+    "none": {
+      "reached": 0,
+      "finished": 0
+    }
+  },
+  "correct_minus_control": {
+    "wrong": {
+      "net_percentage_points": 0.0,
+      "correct_only": 0,
+      "control_only": 0
+    },
+    "none": {
+      "net_percentage_points": 0.0,
+      "correct_only": 0,
+      "control_only": 0
+    }
+  },
+  "teacher_finished": 6,
+  "teacher_reached": 8
+}

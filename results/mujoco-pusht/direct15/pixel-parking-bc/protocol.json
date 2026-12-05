@@ -1,0 +1,31 @@
+{
+  "sizes": [
+    64,
+    256
+  ],
+  "splits": {
+    "dev": [
+      1320000000,
+      3
+    ],
+    "replication": [
+      1325000000,
+      5
+    ],
+    "test": [
+      1352000000,
+      10
+    ]
+  },
+  "pilot_public_only": true,
+  "final_dev_gate": 9,
+  "final_replication_gate": 14,
+  "qualification_target": 32,
+  "control_hz": 10,
+  "episode_ticks": 150,
+  "optics": "Original stock target-hidden RGB in development, stock Mesa RGB throughout qualification",
+  "representation": "red foreground moments and support projections. Camera-to-observed-goal map learned from terminal image/goal pairs. Orientation is relative to terminal images, trained by rotating observed foreground points. No shape dimensions, extrinsics, camera model, object-state or heading labels.",
+  "decisions": "lift-cycle intents learned from observed tip + actual motor labels; closed-loop direct XY and binary lift",
+  "mode": "Learn terminal lifted label from red pixels centered on the visible goal using only the learned terminal-image affine mapping. No simulator object data or task outline.",
+  "calibration": "offline validation only. Maximize terminal recall under <=1% false active-tick parking, tie break by near-switch recall; final 1024 candidate only can enter independent test."
+}

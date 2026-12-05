@@ -1,0 +1,94 @@
+{
+  "purpose": "Reward check only; no training or qualification episodes",
+  "mean_returns": {
+    "stationary": -0.11212324081417144,
+    "random-held": 0.04826511444148723,
+    "script": 40.34670255131267
+  },
+  "rows": [
+    {
+      "q": 1,
+      "seed": 1320010000,
+      "mode": "stationary",
+      "episode_return": -0.06071540390143893,
+      "finished": false
+    },
+    {
+      "q": 1,
+      "seed": 1320010000,
+      "mode": "random-held",
+      "episode_return": -0.7492873924241459,
+      "finished": false
+    },
+    {
+      "q": 1,
+      "seed": 1320010000,
+      "mode": "script",
+      "episode_return": 64.62829213414537,
+      "finished": true
+    },
+    {
+      "q": 2,
+      "seed": 1320020000,
+      "mode": "stationary",
+      "episode_return": -0.10002216176604743,
+      "finished": false
+    },
+    {
+      "q": 2,
+      "seed": 1320020000,
+      "mode": "random-held",
+      "episode_return": 0.7376151813863512,
+      "finished": false
+    },
+    {
+      "q": 2,
+      "seed": 1320020000,
+      "mode": "script",
+      "episode_return": 48.32940589518668,
+      "finished": true
+    },
+    {
+      "q": 3,
+      "seed": 1320030000,
+      "mode": "stationary",
+      "episode_return": -0.19115107912173027,
+      "finished": false
+    },
+    {
+      "q": 3,
+      "seed": 1320030000,
+      "mode": "random-held",
+      "episode_return": -0.0962954308618075,
+      "finished": false
+    },
+    {
+      "q": 3,
+      "seed": 1320030000,
+      "mode": "script",
+      "episode_return": 21.557635128227695,
+      "finished": false
+    },
+    {
+      "q": 4,
+      "seed": 1320040000,
+      "mode": "stationary",
+      "episode_return": -0.09660431846746911,
+      "finished": false
+    },
+    {
+      "q": 4,
+      "seed": 1320040000,
+      "mode": "random-held",
+      "episode_return": 0.3010280996655511,
+      "finished": false
+    },
+    {
+      "q": 4,
+      "seed": 1320040000,
+      "mode": "script",
+      "episode_return": 26.871477047690913,
+      "finished": false
+    }
+  ]
+}

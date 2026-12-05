@@ -1,0 +1,26 @@
+{
+  "kind": "implementation replay, excluded from all scored results",
+  "source": "camera-ppo",
+  "split": "validation",
+  "quadrant": 1,
+  "index": 2,
+  "slot": 0,
+  "seed": 520100200,
+  "recording": "runs/mujoco-pusht/teacher-icl/data/camera-ppo/validation/q1-002.npz",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "shapely": "2.1.2",
+    "mujoco": "4.0.1",
+    "gymnasium": "1.2.3",
+    "torch": "2.6.0+cpu"
+  },
+  "renderer": "stock software EGL",
+  "exact_raw_images": 150,
+  "exact_proprioception": 150,
+  "exact_applied_float64_commands": 150,
+  "exact_stored_overlaps": 150,
+  "endpoint_flags_equal": true,
+  "blind_query_initial_equal": true,
+  "action_sha256": "c9a4ac78093a73404bf08bfe1e7141fdde9b277a49046c4d7f3db305793a0710"
+}

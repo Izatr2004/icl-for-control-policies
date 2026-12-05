@@ -1,0 +1,365 @@
+{
+  "checkpoint": "candidate-48000.zip",
+  "rows": [
+    {
+      "kind": "policy",
+      "seed": 1320010000,
+      "discounted_return": 0.6664241113087478,
+      "total_return": 0.2480970737275385,
+      "peak": 0.0,
+      "first_contact_tick": 18,
+      "first_side_cosine": -0.9251524292131461,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -34.50806535138757,
+      "final_xy": [
+        0.6366123748047637,
+        -0.43226867758382875
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320010000,
+      "discounted_return": -0.5391067487832844,
+      "total_return": -0.7115859825836842,
+      "peak": 0.0,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -1.62971529715783e-05,
+      "final_xy": [
+        0.5375129126159064,
+        -0.09879054690595643
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320010001,
+      "discounted_return": -2.3257983729853824,
+      "total_return": -2.9574345614085438,
+      "peak": 0.005436476262053026,
+      "first_contact_tick": 6,
+      "first_side_cosine": -0.9285411165632245,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -51.641092447826374,
+      "final_xy": [
+        0.10769027851535795,
+        -0.3887585932941973
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320010001,
+      "discounted_return": 0.038659234026580926,
+      "total_return": -0.20151640005996005,
+      "peak": 0.005436476262053026,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -0.00012616285293698404,
+      "final_xy": [
+        0.5063814476455709,
+        -0.0031231076334220283
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320010002,
+      "discounted_return": 2.6049447549354006,
+      "total_return": 2.5570500471099873,
+      "peak": 0.06031650322995173,
+      "first_contact_tick": 29,
+      "first_side_cosine": 0.38595855234814624,
+      "closest_gain_cm": 1.73534399311511,
+      "final_gain_cm": -13.265341722511995,
+      "final_xy": [
+        0.7421691619134442,
+        0.2798291480911511
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320010002,
+      "discounted_return": 1.140496686198427,
+      "total_return": 1.5047524822619474,
+      "peak": 0.0,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -8.071417551824833e-05,
+      "final_xy": [
+        0.347107298560354,
+        0.014247075362968252
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320020000,
+      "discounted_return": 0.7102800060911962,
+      "total_return": 0.46393159692557456,
+      "peak": 0.2658528298847801,
+      "first_contact_tick": 11,
+      "first_side_cosine": -0.8994255342148351,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -26.489868944775996,
+      "final_xy": [
+        0.7668398283492227,
+        0.29172551532184027
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320020000,
+      "discounted_return": -0.31251326947190844,
+      "total_return": -0.5478544293751058,
+      "peak": 0.15720329691611118,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -0.00014362931309575,
+      "final_xy": [
+        0.5464557524496236,
+        0.12904648219317094
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320020001,
+      "discounted_return": -1.3382855029049814,
+      "total_return": -2.3389408658532984,
+      "peak": 0.0,
+      "first_contact_tick": 21,
+      "first_side_cosine": -0.999937708563291,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -48.157375935701175,
+      "final_xy": [
+        0.6633525043883183,
+        -0.433073127984995
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320020001,
+      "discounted_return": -0.2303147182747684,
+      "total_return": -0.31142574477807505,
+      "peak": 0.0,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -9.26708796450404e-05,
+      "final_xy": [
+        0.4032986332413482,
+        -0.015789188606405796
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320020002,
+      "discounted_return": -0.484932665108288,
+      "total_return": -1.059340023993706,
+      "peak": 0.17638379668438894,
+      "first_contact_tick": 20,
+      "first_side_cosine": -0.06736192362447577,
+      "closest_gain_cm": 0.0417987810953091,
+      "final_gain_cm": -31.397438632642988,
+      "final_xy": [
+        0.8056181459865355,
+        0.06527751504456407
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320020002,
+      "discounted_return": -0.10485266879355641,
+      "total_return": -0.30022509811684017,
+      "peak": 0.17638379668438917,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 2.6218226779894938e-05,
+      "final_gain_cm": 2.6209387113396154e-05,
+      "final_xy": [
+        0.4675600990370456,
+        0.06496259356644975
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320030000,
+      "discounted_return": 0.21325523894483742,
+      "total_return": -0.17214641687474835,
+      "peak": 0.07843601230877903,
+      "first_contact_tick": 12,
+      "first_side_cosine": -0.7181179102837135,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -34.10212064247585,
+      "final_xy": [
+        0.7102984088661326,
+        -0.41433315099611023
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320030000,
+      "discounted_return": -0.6900588399247929,
+      "total_return": -1.0694962237406358,
+      "peak": 0.07843601230877903,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -9.156484079009264e-05,
+      "final_xy": [
+        0.5182048647162927,
+        -0.11895186266568993
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320030001,
+      "discounted_return": 0.24183276044339222,
+      "total_return": -0.011453491881030202,
+      "peak": 0.020073070455759446,
+      "first_contact_tick": 11,
+      "first_side_cosine": -0.8663847658403084,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -29.97418874522203,
+      "final_xy": [
+        0.7622777233612984,
+        0.1752151476785833
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320030001,
+      "discounted_return": 0.2591561743599901,
+      "total_return": 0.24512419438854832,
+      "peak": 0.020073070455759446,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -7.0890850015215e-05,
+      "final_xy": [
+        0.4153453860934372,
+        0.08620055129623122
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320030002,
+      "discounted_return": 2.6450689633405537,
+      "total_return": 2.8465848437862737,
+      "peak": 0.12538081861946182,
+      "first_contact_tick": 21,
+      "first_side_cosine": -0.9992153966686872,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -3.115803231437417,
+      "final_xy": [
+        0.31557695425990384,
+        0.07662745674074337
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320030002,
+      "discounted_return": 1.1169665751693638,
+      "total_return": 1.530474728026783,
+      "peak": 0.12538081861946182,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -0.000134328852664789,
+      "final_xy": [
+        0.3157431475442826,
+        0.036281916199261806
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320040000,
+      "discounted_return": -0.48401858526448505,
+      "total_return": -0.9683061816344227,
+      "peak": 0.18087627014316837,
+      "first_contact_tick": 16,
+      "first_side_cosine": -0.9823942012265968,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -41.68544100483539,
+      "final_xy": [
+        0.8786322716386133,
+        -0.43039082845459264
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320040000,
+      "discounted_return": -0.8652853912101648,
+      "total_return": -1.0852915558242326,
+      "peak": 0.18087627014316837,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -0.00014080697815083143,
+      "final_xy": [
+        0.5931126784438179,
+        -0.12656011841639703
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320040001,
+      "discounted_return": 26.02068260858252,
+      "total_return": 34.26518603516771,
+      "peak": 0.7397908290188489,
+      "first_contact_tick": 0,
+      "first_side_cosine": 0.9789720664610363,
+      "closest_gain_cm": 13.616520341109059,
+      "final_gain_cm": 12.929132452057567,
+      "final_xy": [
+        0.4938314827703048,
+        -0.13473057625901375
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320040001,
+      "discounted_return": -0.7340266662923037,
+      "total_return": -1.0046233510400782,
+      "peak": 0.13815332414596365,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 0.0,
+      "final_gain_cm": -7.6767656870258e-06,
+      "final_xy": [
+        0.4122343527916152,
+        0.0067738669840655755
+      ]
+    },
+    {
+      "kind": "policy",
+      "seed": 1320040002,
+      "discounted_return": 1.1757388994473477,
+      "total_return": 1.1222432695937135,
+      "peak": 0.03526493590680029,
+      "first_contact_tick": 14,
+      "first_side_cosine": -0.9790854421554518,
+      "closest_gain_cm": 6.123093912457911e-05,
+      "final_gain_cm": -20.032993158119716,
+      "final_xy": [
+        0.7626437759339627,
+        -0.18930253622466303
+      ]
+    },
+    {
+      "kind": "stationary",
+      "seed": 1320040002,
+      "discounted_return": -0.8416841893480322,
+      "total_return": -1.1817510295955067,
+      "peak": 0.035264937132270364,
+      "first_contact_tick": null,
+      "first_side_cosine": null,
+      "closest_gain_cm": 6.12382633088937e-05,
+      "final_gain_cm": 6.12382633088937e-05,
+      "final_xy": [
+        0.5772259973687266,
+        -0.10944288389802367
+      ]
+    }
+  ]
+}

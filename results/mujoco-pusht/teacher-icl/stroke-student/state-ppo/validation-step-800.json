@@ -1,0 +1,101 @@
+{
+  "checkpoint_sha256": "ae5357a09f8fdb9ca15403f115222f1f105485e6e5cf05ca55c44bf6e1b1a4cd",
+  "rows": [
+    {
+      "seed": 520100003,
+      "quadrant": 1,
+      "index": 0,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9087363641607472,
+      "final": 0.9087363563506987,
+      "inferred_goal_xy": [
+        0.5215619528293609,
+        0.0542505644261837
+      ],
+      "goal_error_mm": 5.467237688811061,
+      "contact_decisions": 8
+    },
+    {
+      "seed": 520200003,
+      "quadrant": 2,
+      "index": 0,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.8544253085955399,
+      "final": 0.8543910978066543,
+      "inferred_goal_xy": [
+        0.3472193503379822,
+        0.11844569444656372
+      ],
+      "goal_error_mm": 6.254897864438238,
+      "contact_decisions": 5
+    },
+    {
+      "seed": 520300003,
+      "quadrant": 3,
+      "index": 0,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9047718395806621,
+      "final": 0.9047368630326148,
+      "inferred_goal_xy": [
+        0.39061252266168595,
+        -0.05327501520514488
+      ],
+      "goal_error_mm": 6.4203516783926675,
+      "contact_decisions": 6
+    },
+    {
+      "seed": 520100103,
+      "quadrant": 1,
+      "index": 1,
+      "condition": "correct",
+      "reached": true,
+      "finished": true,
+      "peak": 0.9375739932351832,
+      "final": 0.9375739867519252,
+      "inferred_goal_xy": [
+        0.48326331615448,
+        0.10841578245162964
+      ],
+      "goal_error_mm": 3.864684918826178,
+      "contact_decisions": 3
+    },
+    {
+      "seed": 520200103,
+      "quadrant": 2,
+      "index": 1,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.8418399035705155,
+      "final": 0.8418399002583565,
+      "inferred_goal_xy": [
+        0.34822727233171463,
+        0.13739529252052307
+      ],
+      "goal_error_mm": 8.977166918494436,
+      "contact_decisions": 8
+    },
+    {
+      "seed": 520300103,
+      "quadrant": 3,
+      "index": 1,
+      "condition": "correct",
+      "reached": false,
+      "finished": false,
+      "peak": 0.8900219960958031,
+      "final": 0.8221795307481049,
+      "inferred_goal_xy": [
+        0.40059418842196465,
+        -0.10804811120033264
+      ],
+      "goal_error_mm": 5.924181891634994,
+      "contact_decisions": 4
+    }
+  ]
+}

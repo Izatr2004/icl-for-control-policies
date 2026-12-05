@@ -1,0 +1,25 @@
+{
+  "source": "4370843a7d9a33e7c3335d6fae1522d7bd4bf459c1600ff0e122c81ac5c96707",
+  "protocol": "b78a29cbd11de6efaf2bf757dca2bd919f467a7af1701d4293ca8c5208176ed1",
+  "gate_source": "126cc1584c73f7ac73913791deac166cd0e78b638e3c89372a0fdfc21b09706b",
+  "validation": [
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010000.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010001.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010002.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010003.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020000.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020001.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020002.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020003.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030000.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030001.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030003.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030004.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040000.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040001.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040002.npz",
+    "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040003.npz"
+  ],
+  "seed": 14756,
+  "updates": 2250
+}

@@ -1,0 +1,17 @@
+{
+  "steps": 2006400,
+  "previous": "before-deadline-critic-2006400.zip",
+  "sha256": "2a671d581c5de2502f3ac0fe8f1083b5674ba400db3b79977bc4b2b22e3a677b",
+  "native_development": [
+    {
+      "steps": 1958400,
+      "finished": 0
+    },
+    {
+      "steps": 2006400,
+      "finished": 0
+    }
+  ],
+  "input": "fraction of the 150 ticks remaining, provided only to the value function",
+  "initialization": "zero new value residual; original motor action distribution, value estimates and Adam moments"
+}

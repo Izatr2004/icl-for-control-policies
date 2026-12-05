@@ -17,9 +17,9 @@ APPROACH_STEPS = 80_000
 ROOTS = {'baseline': OUT, 'progress': PROGRESS, 'approach': APPROACH}
 
 
-def save(model, path):
+def save(model, path, *, exclude=None):
     pending = path.with_name(path.stem+'-pending.zip')
-    model.save(pending)
+    model.save(pending, exclude=exclude)
     pending.replace(path)
 
 

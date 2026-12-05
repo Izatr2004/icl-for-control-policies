@@ -14,6 +14,8 @@ class RecoveryPose(CameraPose):
         self.low_visibility=False
         self.bounded=bounded
         self.global_searches=0
+        self.invalid_evidence_crops=0
+        self.first_invalid_evidence_frame=None
 
     def estimate(self, rgb):
         red, green, blue = rgb.astype(float).transpose(2,0,1)
@@ -55,7 +57,16 @@ class RecoveryPose(CameraPose):
 
         def evidence(p):
             cx,cy=np.round(p[:2]).astype(int)
-            yy,xx=np.mgrid[max(cy-22,0):min(cy+23,self.size),max(cx-22,0):min(cx+23,self.size)]
+            x0,x1=max(cx-22,0),min(cx+23,self.size)
+            y0,y1=max(cy-22,0),min(cy+23,self.size)
+            # The unconstrained least-squares fit can leave the entire image.
+            # This crop would have a negative dimension and gives no evidence.
+            if x1 < x0 or y1 < y0:
+                self.invalid_evidence_crops+=1
+                if self.first_invalid_evidence_frame is None:
+                    self.first_invalid_evidence_frame=self.tick
+                return -np.inf
+            yy,xx=np.mgrid[y0:y1,x0:x1]
             top=silhouette(xx-p[0],yy-p[1],p[2],self.scale)
             # Reduction in the weighted image residual compared with an empty scene.
             return np.sum(weight[yy,xx]**2 * (2*observed[yy,xx]-top)*top)
@@ -88,6 +99,9 @@ class RecoveryPose(CameraPose):
                     score += 24 * coverage(p)
                 if score>best_score:
                     best_score,best=score,p
+            if best_score == -np.inf:
+                # Each template's coarse peak is an actual pixel inside the search bounds.
+                best=max(candidates,key=lambda item:item[0])[1]
         self.low_visibility=count<145
         self.last=best
         return self.world_pose(best)

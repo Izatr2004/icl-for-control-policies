@@ -1,0 +1,820 @@
+{
+  "study": "Independent numerical student confirmation; fixed after original development",
+  "goals_namespace": 1130000000,
+  "episodes_namespace": 1240000000,
+  "sampling": "CENTER + quadrant signs times independent uniform offsets [.025,.095]m along X and [.035,.17]m along Y; original natural randomized T yaw, arm and T positions; fixed target yaw",
+  "support": "two unfiltered independent demonstrations of each frozen teacher per target; slot zero used for one support",
+  "query": "same fresh natural reset (slot two) for every system, context and source",
+  "conditions": [
+    "none",
+    "one",
+    "correct",
+    "wrong"
+  ],
+  "wrong": "both demonstrations from next goal cyclically in the same source, split and quadrant",
+  "endpoint": "90% overlap after all 150 10-Hz commands; within-episode reach also recorded",
+  "primary": "two correct versus zero and two wrong, within student and split; old versus new under identical correct support",
+  "secondary": "one versus two correct supports, goal error, final and peak overlap and true-target teacher ceiling",
+  "model_selection": "All six checkpoint digests frozen before confirmation; no retraining or selection on these starts",
+  "reporting": "Per-seed rows and paired exact two-sided sign/binomial discordance p-values; descriptive, without multiplicity adjustment",
+  "cases": [
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 0,
+      "goal_seed": 1131000000,
+      "goal_xy": [
+        0.4914077009566571,
+        0.1102588702136839
+      ],
+      "support_seeds": [
+        1241000000,
+        1241000001
+      ],
+      "fresh_query_seed": 1241000002,
+      "same_quadrant_wrong_index": 1
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 0,
+      "goal_seed": 1132000000,
+      "goal_xy": [
+        0.3707444614337727,
+        0.1644547175301686
+      ],
+      "support_seeds": [
+        1242000000,
+        1242000001
+      ],
+      "fresh_query_seed": 1242000002,
+      "same_quadrant_wrong_index": 1
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 0,
+      "goal_seed": 1133000000,
+      "goal_xy": [
+        0.34874101572435506,
+        -0.12808419950044872
+      ],
+      "support_seeds": [
+        1243000000,
+        1243000001
+      ],
+      "fresh_query_seed": 1243000002,
+      "same_quadrant_wrong_index": 1
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 1,
+      "goal_seed": 1131000100,
+      "goal_xy": [
+        0.5188536402914381,
+        0.14282167563937387
+      ],
+      "support_seeds": [
+        1241000100,
+        1241000101
+      ],
+      "fresh_query_seed": 1241000102,
+      "same_quadrant_wrong_index": 2
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 1,
+      "goal_seed": 1132000100,
+      "goal_xy": [
+        0.357864244124104,
+        0.12032637711798184
+      ],
+      "support_seeds": [
+        1242000100,
+        1242000101
+      ],
+      "fresh_query_seed": 1242000102,
+      "same_quadrant_wrong_index": 2
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 1,
+      "goal_seed": 1133000100,
+      "goal_xy": [
+        0.3531659884200449,
+        -0.10097338103519685
+      ],
+      "support_seeds": [
+        1243000100,
+        1243000101
+      ],
+      "fresh_query_seed": 1243000102,
+      "same_quadrant_wrong_index": 2
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 2,
+      "goal_seed": 1131000200,
+      "goal_xy": [
+        0.4729126208416267,
+        0.05051193782002467
+      ],
+      "support_seeds": [
+        1241000200,
+        1241000201
+      ],
+      "fresh_query_seed": 1241000202,
+      "same_quadrant_wrong_index": 3
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 2,
+      "goal_seed": 1132000200,
+      "goal_xy": [
+        0.3960403493448605,
+        0.16720863648352116
+      ],
+      "support_seeds": [
+        1242000200,
+        1242000201
+      ],
+      "fresh_query_seed": 1242000202,
+      "same_quadrant_wrong_index": 3
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 2,
+      "goal_seed": 1133000200,
+      "goal_xy": [
+        0.34652329138615573,
+        -0.13788547245209087
+      ],
+      "support_seeds": [
+        1243000200,
+        1243000201
+      ],
+      "fresh_query_seed": 1243000202,
+      "same_quadrant_wrong_index": 3
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 3,
+      "goal_seed": 1131000300,
+      "goal_xy": [
+        0.4861987573269607,
+        0.09122519438960325
+      ],
+      "support_seeds": [
+        1241000300,
+        1241000301
+      ],
+      "fresh_query_seed": 1241000302,
+      "same_quadrant_wrong_index": 4
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 3,
+      "goal_seed": 1132000300,
+      "goal_xy": [
+        0.37913629530763326,
+        0.08997990184797491
+      ],
+      "support_seeds": [
+        1242000300,
+        1242000301
+      ],
+      "fresh_query_seed": 1242000302,
+      "same_quadrant_wrong_index": 4
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 3,
+      "goal_seed": 1133000300,
+      "goal_xy": [
+        0.36413233510187815,
+        -0.16378561676316652
+      ],
+      "support_seeds": [
+        1243000300,
+        1243000301
+      ],
+      "fresh_query_seed": 1243000302,
+      "same_quadrant_wrong_index": 4
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 4,
+      "goal_seed": 1131000400,
+      "goal_xy": [
+        0.48726923075200346,
+        0.050680587900154186
+      ],
+      "support_seeds": [
+        1241000400,
+        1241000401
+      ],
+      "fresh_query_seed": 1241000402,
+      "same_quadrant_wrong_index": 5
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 4,
+      "goal_seed": 1132000400,
+      "goal_xy": [
+        0.4098314985479557,
+        0.07746507057019505
+      ],
+      "support_seeds": [
+        1242000400,
+        1242000401
+      ],
+      "fresh_query_seed": 1242000402,
+      "same_quadrant_wrong_index": 5
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 4,
+      "goal_seed": 1133000400,
+      "goal_xy": [
+        0.347337747663936,
+        -0.15515233662249178
+      ],
+      "support_seeds": [
+        1243000400,
+        1243000401
+      ],
+      "fresh_query_seed": 1243000402,
+      "same_quadrant_wrong_index": 5
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 5,
+      "goal_seed": 1131000500,
+      "goal_xy": [
+        0.5296543371197728,
+        0.05825047683965767
+      ],
+      "support_seeds": [
+        1241000500,
+        1241000501
+      ],
+      "fresh_query_seed": 1241000502,
+      "same_quadrant_wrong_index": 6
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 5,
+      "goal_seed": 1132000500,
+      "goal_xy": [
+        0.4094467768188374,
+        0.0646347294662234
+      ],
+      "support_seeds": [
+        1242000500,
+        1242000501
+      ],
+      "fresh_query_seed": 1242000502,
+      "same_quadrant_wrong_index": 6
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 5,
+      "goal_seed": 1133000500,
+      "goal_xy": [
+        0.38454479379455797,
+        -0.0860184129589116
+      ],
+      "support_seeds": [
+        1243000500,
+        1243000501
+      ],
+      "fresh_query_seed": 1243000502,
+      "same_quadrant_wrong_index": 6
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 6,
+      "goal_seed": 1131000600,
+      "goal_xy": [
+        0.5313422568634832,
+        0.0892004971788165
+      ],
+      "support_seeds": [
+        1241000600,
+        1241000601
+      ],
+      "fresh_query_seed": 1241000602,
+      "same_quadrant_wrong_index": 7
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 6,
+      "goal_seed": 1132000600,
+      "goal_xy": [
+        0.36239866897085343,
+        0.06561704940982403
+      ],
+      "support_seeds": [
+        1242000600,
+        1242000601
+      ],
+      "fresh_query_seed": 1242000602,
+      "same_quadrant_wrong_index": 7
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 6,
+      "goal_seed": 1133000600,
+      "goal_xy": [
+        0.40638780269953423,
+        -0.046099301205369085
+      ],
+      "support_seeds": [
+        1243000600,
+        1243000601
+      ],
+      "fresh_query_seed": 1243000602,
+      "same_quadrant_wrong_index": 7
+    },
+    {
+      "split": "id",
+      "quadrant": 1,
+      "index": 7,
+      "goal_seed": 1131000700,
+      "goal_xy": [
+        0.5074619261399879,
+        0.05358620532031909
+      ],
+      "support_seeds": [
+        1241000700,
+        1241000701
+      ],
+      "fresh_query_seed": 1241000702,
+      "same_quadrant_wrong_index": 0
+    },
+    {
+      "split": "id",
+      "quadrant": 2,
+      "index": 7,
+      "goal_seed": 1132000700,
+      "goal_xy": [
+        0.40086588380220056,
+        0.047029505447857556
+      ],
+      "support_seeds": [
+        1242000700,
+        1242000701
+      ],
+      "fresh_query_seed": 1242000702,
+      "same_quadrant_wrong_index": 0
+    },
+    {
+      "split": "id",
+      "quadrant": 3,
+      "index": 7,
+      "goal_seed": 1133000700,
+      "goal_xy": [
+        0.3755167308392167,
+        -0.1443445250059188
+      ],
+      "support_seeds": [
+        1243000700,
+        1243000701
+      ],
+      "fresh_query_seed": 1243000702,
+      "same_quadrant_wrong_index": 0
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 0,
+      "goal_seed": 1154000000,
+      "goal_xy": [
+        0.47357898485897304,
+        -0.15846811168385672
+      ],
+      "support_seeds": [
+        1264000000,
+        1264000001
+      ],
+      "fresh_query_seed": 1264000002,
+      "same_quadrant_wrong_index": 1
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 1,
+      "goal_seed": 1154000100,
+      "goal_xy": [
+        0.47236580600203654,
+        -0.06288975356964135
+      ],
+      "support_seeds": [
+        1264000100,
+        1264000101
+      ],
+      "fresh_query_seed": 1264000102,
+      "same_quadrant_wrong_index": 2
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 2,
+      "goal_seed": 1154000200,
+      "goal_xy": [
+        0.46933670011239165,
+        -0.07122690135930758
+      ],
+      "support_seeds": [
+        1264000200,
+        1264000201
+      ],
+      "fresh_query_seed": 1264000202,
+      "same_quadrant_wrong_index": 3
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 3,
+      "goal_seed": 1154000300,
+      "goal_xy": [
+        0.5324765080066984,
+        -0.10130122630045872
+      ],
+      "support_seeds": [
+        1264000300,
+        1264000301
+      ],
+      "fresh_query_seed": 1264000302,
+      "same_quadrant_wrong_index": 4
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 4,
+      "goal_seed": 1154000400,
+      "goal_xy": [
+        0.4835790046877169,
+        -0.09315550629105596
+      ],
+      "support_seeds": [
+        1264000400,
+        1264000401
+      ],
+      "fresh_query_seed": 1264000402,
+      "same_quadrant_wrong_index": 5
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 5,
+      "goal_seed": 1154000500,
+      "goal_xy": [
+        0.5265894244450411,
+        -0.04279455931041126
+      ],
+      "support_seeds": [
+        1264000500,
+        1264000501
+      ],
+      "fresh_query_seed": 1264000502,
+      "same_quadrant_wrong_index": 6
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 6,
+      "goal_seed": 1154000600,
+      "goal_xy": [
+        0.4947557173336311,
+        -0.12247763914055942
+      ],
+      "support_seeds": [
+        1264000600,
+        1264000601
+      ],
+      "fresh_query_seed": 1264000602,
+      "same_quadrant_wrong_index": 7
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 7,
+      "goal_seed": 1154000700,
+      "goal_xy": [
+        0.5249156910813801,
+        -0.1644292293065319
+      ],
+      "support_seeds": [
+        1264000700,
+        1264000701
+      ],
+      "fresh_query_seed": 1264000702,
+      "same_quadrant_wrong_index": 8
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 8,
+      "goal_seed": 1154000800,
+      "goal_xy": [
+        0.46694260806664534,
+        -0.08055580118036934
+      ],
+      "support_seeds": [
+        1264000800,
+        1264000801
+      ],
+      "fresh_query_seed": 1264000802,
+      "same_quadrant_wrong_index": 9
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 9,
+      "goal_seed": 1154000900,
+      "goal_xy": [
+        0.520015374374049,
+        -0.11285238188744062
+      ],
+      "support_seeds": [
+        1264000900,
+        1264000901
+      ],
+      "fresh_query_seed": 1264000902,
+      "same_quadrant_wrong_index": 10
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 10,
+      "goal_seed": 1154001000,
+      "goal_xy": [
+        0.5246830251753822,
+        -0.11193455385403245
+      ],
+      "support_seeds": [
+        1264001000,
+        1264001001
+      ],
+      "fresh_query_seed": 1264001002,
+      "same_quadrant_wrong_index": 11
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 11,
+      "goal_seed": 1154001100,
+      "goal_xy": [
+        0.5314847614017381,
+        -0.1055994819620603
+      ],
+      "support_seeds": [
+        1264001100,
+        1264001101
+      ],
+      "fresh_query_seed": 1264001102,
+      "same_quadrant_wrong_index": 12
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 12,
+      "goal_seed": 1154001200,
+      "goal_xy": [
+        0.525233197444777,
+        -0.05703903348332121
+      ],
+      "support_seeds": [
+        1264001200,
+        1264001201
+      ],
+      "fresh_query_seed": 1264001202,
+      "same_quadrant_wrong_index": 13
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 13,
+      "goal_seed": 1154001300,
+      "goal_xy": [
+        0.518708006929752,
+        -0.1679774323167072
+      ],
+      "support_seeds": [
+        1264001300,
+        1264001301
+      ],
+      "fresh_query_seed": 1264001302,
+      "same_quadrant_wrong_index": 14
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 14,
+      "goal_seed": 1154001400,
+      "goal_xy": [
+        0.47256758814414623,
+        -0.1614611189724886
+      ],
+      "support_seeds": [
+        1264001400,
+        1264001401
+      ],
+      "fresh_query_seed": 1264001402,
+      "same_quadrant_wrong_index": 15
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 15,
+      "goal_seed": 1154001500,
+      "goal_xy": [
+        0.5079559325802563,
+        -0.059886956481489964
+      ],
+      "support_seeds": [
+        1264001500,
+        1264001501
+      ],
+      "fresh_query_seed": 1264001502,
+      "same_quadrant_wrong_index": 16
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 16,
+      "goal_seed": 1154001600,
+      "goal_xy": [
+        0.4910867068259075,
+        -0.14989758181024376
+      ],
+      "support_seeds": [
+        1264001600,
+        1264001601
+      ],
+      "fresh_query_seed": 1264001602,
+      "same_quadrant_wrong_index": 17
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 17,
+      "goal_seed": 1154001700,
+      "goal_xy": [
+        0.5210099808180692,
+        -0.14049279893601752
+      ],
+      "support_seeds": [
+        1264001700,
+        1264001701
+      ],
+      "fresh_query_seed": 1264001702,
+      "same_quadrant_wrong_index": 18
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 18,
+      "goal_seed": 1154001800,
+      "goal_xy": [
+        0.5265243409102622,
+        -0.054238029585156736
+      ],
+      "support_seeds": [
+        1264001800,
+        1264001801
+      ],
+      "fresh_query_seed": 1264001802,
+      "same_quadrant_wrong_index": 19
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 19,
+      "goal_seed": 1154001900,
+      "goal_xy": [
+        0.48037319015361674,
+        -0.16869619448561818
+      ],
+      "support_seeds": [
+        1264001900,
+        1264001901
+      ],
+      "fresh_query_seed": 1264001902,
+      "same_quadrant_wrong_index": 20
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 20,
+      "goal_seed": 1154002000,
+      "goal_xy": [
+        0.5283675837812136,
+        -0.08073441037201795
+      ],
+      "support_seeds": [
+        1264002000,
+        1264002001
+      ],
+      "fresh_query_seed": 1264002002,
+      "same_quadrant_wrong_index": 21
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 21,
+      "goal_seed": 1154002100,
+      "goal_xy": [
+        0.5183672450059715,
+        -0.10622171911537828
+      ],
+      "support_seeds": [
+        1264002100,
+        1264002101
+      ],
+      "fresh_query_seed": 1264002102,
+      "same_quadrant_wrong_index": 22
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 22,
+      "goal_seed": 1154002200,
+      "goal_xy": [
+        0.47005314313873486,
+        -0.05192706735863934
+      ],
+      "support_seeds": [
+        1264002200,
+        1264002201
+      ],
+      "fresh_query_seed": 1264002202,
+      "same_quadrant_wrong_index": 23
+    },
+    {
+      "split": "q4",
+      "quadrant": 4,
+      "index": 23,
+      "goal_seed": 1154002300,
+      "goal_xy": [
+        0.47429956354289815,
+        -0.1673248169750858
+      ],
+      "support_seeds": [
+        1264002300,
+        1264002301
+      ],
+      "fresh_query_seed": 1264002302,
+      "same_quadrant_wrong_index": 0
+    }
+  ],
+  "source_files": {
+    "state-ppo": {
+      "teacher": {
+        "path": "runs/mujoco-pusht/shared-xy-15s/repair26/state-metric/selected.pt",
+        "sha256": "bda95d43f7f649263b88144e3943b3cbb24d06b23225e2e495a5dd1c7bbef187"
+      },
+      "old": {
+        "path": "runs/mujoco-pusht/teacher-icl/stroke-student/state-ppo/step-200.pt",
+        "sha256": "9a997c0d76fe7ff96c11151b54bc675ef7fa1abfeb221a6023c266775a4b6894"
+      },
+      "new": {
+        "path": "runs/mujoco-pusht/teacher-icl/action-token-student/state-ppo/frozen.pt",
+        "sha256": "f8e6b15967c1b0a381f2e2cd2edbad40ca7e15641ffeea23ac955ca00cce0702"
+      }
+    },
+    "state-bc": {
+      "teacher": {
+        "path": "runs/mujoco-pusht/shared-xy-15s/repair26/matched-bc/state/selected.pt",
+        "sha256": "a6a064c564f17f6ee680c457bc1b23488b70d6106ecb92f21a82c41a7c3d4422"
+      },
+      "old": {
+        "path": "runs/mujoco-pusht/teacher-icl/stroke-student/state-bc/step-400.pt",
+        "sha256": "e852235a12d0031e3317ba6d2269ae7e23287cb6ad6a2053674a125ab9b011e9"
+      },
+      "new": {
+        "path": "runs/mujoco-pusht/teacher-icl/action-token-student/state-bc/frozen.pt",
+        "sha256": "a5ca853209656a159b85857c3c4e83c2d619bfe1e1aa8f3d8266f54077ca0d27"
+      }
+    }
+  }
+}

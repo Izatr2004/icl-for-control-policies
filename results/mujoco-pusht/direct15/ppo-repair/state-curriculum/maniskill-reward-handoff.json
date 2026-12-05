@@ -1,0 +1,8 @@
+{
+  "steps": 1766400,
+  "previous": "before-reference-reward-1766400.zip",
+  "sha256": "a276f5eba4103447702b10f9ae9be24e1b98dc7167c48cd1213c35930b56874c",
+  "component": "normalized ManiSkill translation, yaw and tip reach at each 10 Hz decision",
+  "centering": "subtract the same scalar at reset on each of the 150 decisions",
+  "retained": "15-second success reward, earlier shaping, actor, critic and Adam moments"
+}

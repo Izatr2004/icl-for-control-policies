@@ -274,3 +274,12 @@ correct, same-quadrant wrong, and empty context on the same starts.
 ## Repaired state and camera teachers
 
 The [contact-selection PPO experiments](repair26/README.md) include frozen weights, paired evaluation procedures, original direct-action baselines and the camera observation contract. All closed-loop comparisons run to the 15-second deadline.
+
+## Distillation from separate frozen teachers
+
+The model-assisted MuJoCo ICL experiment measures how much correct
+demonstrations help the frozen student when its teacher uses contact planning
+and a fixed stroke executor. State PPO, camera PPO, and their scripted-data BC
+counterparts supply independent student training runs. Every teacher sees the
+goal. Each student sees only the demonstrations and its own observable query
+history. [Hidden-goal protocol and controls](teacher_icl/README.md)

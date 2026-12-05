@@ -1,0 +1,18 @@
+{
+  "camera-ppo": {
+    "training_seed": 1421,
+    "real_groups": 6,
+    "batches": 48,
+    "batch_size": 16,
+    "all_support_history_query_row_ids_and_motor_labels_exact": true,
+    "draw_sha256": "10251948c341a40922f94738dfc0b46d329ec4620be4ccee5b5387355b9222a5"
+  },
+  "camera-bc": {
+    "training_seed": 1421,
+    "real_groups": 6,
+    "batches": 48,
+    "batch_size": 16,
+    "all_support_history_query_row_ids_and_motor_labels_exact": true,
+    "draw_sha256": "5bd21e8fdb13a3c77b2c327574c52dd453016e7ae6b5d7f6ca294d1837a645bf"
+  }
+}

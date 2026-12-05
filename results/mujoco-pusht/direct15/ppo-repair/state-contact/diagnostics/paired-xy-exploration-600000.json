@@ -1,0 +1,411 @@
+{
+  "label": "Frozen-policy sampling diagnostic on 16 new native starts; no optimizer or action from another policy. Not a qualification result.",
+  "sha256": "3b4ab960071c4bdee3a3b8c4efdffee9af2f4dab2d62e58092f0513a9cfdff18",
+  "rho": 0.65,
+  "metrics": {
+    "independent": {
+      "contact": 15,
+      "moved": 15,
+      "reached": 0,
+      "finished": 0,
+      "peak": 0.2500963874436276,
+      "final": 0.18126372477248912,
+      "gained_cm": 8.132501293650147
+    },
+    "correlated": {
+      "contact": 14,
+      "moved": 14,
+      "reached": 0,
+      "finished": 0,
+      "peak": 0.2502766563319377,
+      "final": 0.20098971099771207,
+      "gained_cm": 7.75160902823561
+    }
+  },
+  "rows": [
+    {
+      "seed": 1328010000,
+      "quadrant": 1,
+      "paired": {
+        "independent": {
+          "peak": 0.0,
+          "final": 0.0,
+          "gained_cm": -1.817695704755734,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.0,
+          "final": 0.0,
+          "gained_cm": -1.5033641677426768,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328020000,
+      "quadrant": 2,
+      "paired": {
+        "independent": {
+          "peak": 0.4329270400080098,
+          "final": 0.32909004190914043,
+          "gained_cm": 19.70589514981207,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.39890895254968806,
+          "final": 0.35526982190703854,
+          "gained_cm": 21.816404788222766,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328030000,
+      "quadrant": 3,
+      "paired": {
+        "independent": {
+          "peak": 0.15331502621982454,
+          "final": 0.12746460072673535,
+          "gained_cm": 6.850022549084003,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.15554238107074037,
+          "final": 0.1549759343007427,
+          "gained_cm": 6.894310777419987,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328040000,
+      "quadrant": 4,
+      "paired": {
+        "independent": {
+          "peak": 0.011909979658688303,
+          "final": 0.0,
+          "gained_cm": -3.252650435482546,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.009614047881256334,
+          "final": 0.0,
+          "gained_cm": -3.6612443026967147,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328010001,
+      "quadrant": 1,
+      "paired": {
+        "independent": {
+          "peak": 0.03976606135244799,
+          "final": 0.0,
+          "gained_cm": 0.7002602497944127,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.03976606135244798,
+          "final": 0.0,
+          "gained_cm": 2.558154435257393,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328020001,
+      "quadrant": 2,
+      "paired": {
+        "independent": {
+          "peak": 0.5414491713333497,
+          "final": 0.25713085959820464,
+          "gained_cm": 23.393234428132466,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.24776785278686805,
+          "final": 0.24693441281224468,
+          "gained_cm": 19.8251783007865,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328030001,
+      "quadrant": 3,
+      "paired": {
+        "independent": {
+          "peak": 0.04357694983634816,
+          "final": 0.043544976953812396,
+          "gained_cm": 9.407297471175744,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.0,
+          "final": 0.0,
+          "gained_cm": -8.070205123217683,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328040001,
+      "quadrant": 4,
+      "paired": {
+        "independent": {
+          "peak": 0.6795924955086852,
+          "final": 0.5205242211453706,
+          "gained_cm": 14.108102188736451,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.44441986138265355,
+          "final": 0.16510588261417466,
+          "gained_cm": 6.417147863430864,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328010002,
+      "quadrant": 1,
+      "paired": {
+        "independent": {
+          "peak": 0.09584103112306729,
+          "final": 0.0,
+          "gained_cm": -3.7726125434486892,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.08943584615124371,
+          "final": 0.08943491781016778,
+          "gained_cm": 2.7984292144678236e-05,
+          "contact": false,
+          "moved": false,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328020002,
+      "quadrant": 2,
+      "paired": {
+        "independent": {
+          "peak": 0.390229420209264,
+          "final": 0.3645567948999127,
+          "gained_cm": 2.09084862870243,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.482533079639879,
+          "final": 0.47062453321952674,
+          "gained_cm": 4.383947975328007,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328030002,
+      "quadrant": 3,
+      "paired": {
+        "independent": {
+          "peak": 0.4613230709737963,
+          "final": 0.3242897730801234,
+          "gained_cm": 18.82534187471205,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.5818368108130376,
+          "final": 0.5818368108130376,
+          "gained_cm": 18.685143058148245,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328040002,
+      "quadrant": 4,
+      "paired": {
+        "independent": {
+          "peak": 0.0,
+          "final": 0.0,
+          "gained_cm": -6.728253937327011e-05,
+          "contact": false,
+          "moved": false,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.0,
+          "final": 0.0,
+          "gained_cm": -6.72672653967421e-05,
+          "contact": false,
+          "moved": false,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328010003,
+      "quadrant": 1,
+      "paired": {
+        "independent": {
+          "peak": 0.3386936127571399,
+          "final": 0.3386936127571399,
+          "gained_cm": 20.20431369062272,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.2060589727954319,
+          "final": 0.19651654747906963,
+          "gained_cm": 16.143317515535244,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328020003,
+      "quadrant": 2,
+      "paired": {
+        "independent": {
+          "peak": 0.4074368139835362,
+          "final": 0.38850445828185637,
+          "gained_cm": 8.602500594219569,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.5430019054663716,
+          "final": 0.4832153584163268,
+          "gained_cm": 9.097329472264873,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328030003,
+      "quadrant": 3,
+      "paired": {
+        "independent": {
+          "peak": 0.019262866729383175,
+          "final": 0.0,
+          "gained_cm": 0.6584703974884337,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.3397097069051734,
+          "final": 0.23041144872657315,
+          "gained_cm": 15.798507286444352,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    },
+    {
+      "seed": 1328040003,
+      "quadrant": 4,
+      "paired": {
+        "independent": {
+          "peak": 0.3862186594045019,
+          "final": 0.20642025700753,
+          "gained_cm": 14.416759442148363,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        },
+        "correlated": {
+          "peak": 0.46583102251621117,
+          "final": 0.24150970786449064,
+          "gained_cm": 15.641155855561845,
+          "contact": true,
+          "moved": true,
+          "reached": false,
+          "finished": false
+        }
+      }
+    }
+  ]
+}

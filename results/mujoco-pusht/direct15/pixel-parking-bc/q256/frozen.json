@@ -1,0 +1,38 @@
+{
+  "design": {
+    "source": "816e08756afe57d1a6fdd17ab686526086d329689c3f16bde8df1292232e0e25",
+    "protocol": "b78a29cbd11de6efaf2bf757dca2bd919f467a7af1701d4293ca8c5208176ed1",
+    "gate_source": "126cc1584c73f7ac73913791deac166cd0e78b638e3c89372a0fdfc21b09706b",
+    "validation": [
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010000.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010001.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010002.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q1-313010003.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020000.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020001.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020002.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q2-313020003.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030000.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030001.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030003.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q3-313030004.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040000.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040001.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040002.npz",
+      "runs/mujoco-pusht/direct15/demos-rgb-direct-bc/validation/q4-313040003.npz"
+    ],
+    "seed": 14756,
+    "updates": 5000
+  },
+  "checkpoint_sha256": "4eb15d021ecd01fd308dad5c45c5eb1a59af65043bda072f4e618b1b34582918",
+  "validation": {
+    "cut": 0.3,
+    "positive": 880,
+    "total_positive": 891,
+    "false_active": 15,
+    "total_active": 1509,
+    "near_positive": 101,
+    "near_total": 112
+  },
+  "selected_update": 3500
+}

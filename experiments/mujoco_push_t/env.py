@@ -1,10 +1,12 @@
 """Variable-goal Push-T on OCBench's MuJoCo arm and joint-delta controller."""
+import math
+
 import gymnasium as gym
 import mujoco
 import numpy as np
 from ocbench.envs.manipulation_env import ManipulationEnv
+from shapely import polygons
 from shapely.geometry import box
-from shapely.affinity import rotate, translate
 
 CENTER = np.array([.44, 0.])
 SIGNS = np.array([[1, 1], [-1, 1], [-1, -1], [1, -1]])
@@ -14,10 +16,31 @@ CONTROL_HZ = 50
 HORIZON = EPISODE_SECONDS * CONTROL_HZ
 T_PARTS = (((0, -.0375), (.10, .025)), ((0, .0625), (.025, .075)))
 SHAPE = box(-.10, -.0625, .10, -.0125).union(box(-.025, -.0125, .025, .1375))
+OUTLINE_X, OUTLINE_Y = np.asarray(SHAPE.exterior.coords).T
 
 
 def footprint(xy, yaw):
-    return translate(rotate(SHAPE, yaw, origin=(0, 0), use_radians=True), *xy)
+    c, s = math.cos(yaw), math.sin(yaw)
+    # Match Shapely's rotation at exact multiples of a quarter turn.
+    if abs(c) < 2.5e-16:
+        c = 0.
+    if abs(s) < 2.5e-16:
+        s = 0.
+    coordinates = np.column_stack((c*OUTLINE_X - s*OUTLINE_Y + xy[0],
+                                   s*OUTLINE_X + c*OUTLINE_Y + xy[1]))
+    return polygons(coordinates)
+
+
+def maniskill_pose_reward(world):
+    """Normalized PushT-v1 reward used by the variable-goal ManiSkill PPO reference."""
+    if world._success:
+        return 1.
+    xy, yaw = world.block_pose
+    distance = np.linalg.norm(xy-world.goal_xy)
+    reach = np.linalg.norm(world.tip-world.data.joint("push_t_joint").qpos[:3])
+    rotation = .5*((1+np.cos(yaw-TARGET_YAW))/2)**2
+    translation = .5*(1-np.tanh(5*distance))**2
+    return float((rotation+translation+np.sqrt(1-np.tanh(5*reach))/20)/3)
 
 
 class PushT(ManipulationEnv):

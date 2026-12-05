@@ -1,0 +1,33 @@
+{
+  "checkpoint": "candidate-1814400.zip",
+  "sha256": "894f11de6160d343050322f282e7deceb1628ccd89f699407031527abeae5e18",
+  "episodes": 48,
+  "protocol": "frozen stochastic PPO, 16 new episodes per aligned/offset/native reset, four episode-held-out folds balanced by quadrant and reset, same 8 critic components in both regressions",
+  "per_fold_mean_squared_error": [
+    {
+      "state": 1965.1382180092621,
+      "state_and_clock": 1754.9812101112648,
+      "frozen": 1581.7245463352426
+    },
+    {
+      "state": 1092.5998900874015,
+      "state_and_clock": 932.1083896065705,
+      "frozen": 1183.294042798529
+    },
+    {
+      "state": 1524.6624656203815,
+      "state_and_clock": 1157.7571151890354,
+      "frozen": 1639.0682735036567
+    },
+    {
+      "state": 1586.7326249008363,
+      "state_and_clock": 1096.685839948907,
+      "frozen": 2142.620051410309
+    }
+  ],
+  "held_out_return_rmse": {
+    "state": 39.27191489671048,
+    "state_and_clock": 35.148017564493514,
+    "frozen": 40.45586148522776
+  }
+}

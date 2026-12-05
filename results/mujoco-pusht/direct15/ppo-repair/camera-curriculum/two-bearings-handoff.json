@@ -1,0 +1,7 @@
+{
+  "steps": 175200,
+  "previous": "before-two-bearings-175200.zip",
+  "sha256": "a9b94fe4d98ea08cbbbdd7b23fbd0330d6980437b27b80fc3c5635bf801059b0",
+  "training": "equal probability of the two axial reference directions on ordinary curriculum starts",
+  "diagnostics": "original one-direction lesson checks and native benchmark cohorts"
+}

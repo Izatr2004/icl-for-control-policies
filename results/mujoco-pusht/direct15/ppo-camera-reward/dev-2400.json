@@ -1,0 +1,142 @@
+{
+  "steps": 2400,
+  "checkpoint_sha256": "53b6ae08e1ee059d73cca5fc736be0725856c89f9fe0c43ea27407585ae3ce58",
+  "episodes": 12,
+  "reached": 0,
+  "finished": 0,
+  "mean_peak": 0.07643400032219437,
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.15720329691611118,
+      "final": 0.15720055069649674,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.07843601230877903,
+      "final": 0.07843559328452433,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.18087627014316837,
+      "final": 0.18087256864034543,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.005436476262053026,
+      "final": 0.005436254469166951,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.020073070455759446,
+      "final": 0.02007250600845108,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.13815332414596365,
+      "final": 0.13814944698460888,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "reached": false,
+      "finished": false,
+      "peak": 0.0,
+      "final": 0.0,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "reached": false,
+      "finished": false,
+      "peak": 0.17638379789114236,
+      "final": 0.17638379789114236,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "reached": false,
+      "finished": false,
+      "peak": 0.12538081861946182,
+      "final": 0.125377127744083,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "reached": false,
+      "finished": false,
+      "peak": 0.035264937123893676,
+      "final": 0.035264937123893676,
+      "contact": false,
+      "moved": false,
+      "stock_renderer": "00000000:D2:00.0"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "rule": "After at least 192000 uniform-start directional PPO decisions, continue with half the XY exploration standard deviation only if zero development finishes, <=1 reaches, mean peak overlap <=0.25, inferred mean XY clipping probability >=0.40 and mean XY standard deviation >=1.00. Leave the learned mean and the lift distribution unchanged.",
+  "step": 384000,
+  "expected_xy_factor": 0.5,
+  "development_only": true,
+  "uniform_training_resets": true
+}

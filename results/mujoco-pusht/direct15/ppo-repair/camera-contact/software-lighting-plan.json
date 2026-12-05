@@ -1,0 +1,7 @@
+{
+  "from_decisions": 96000,
+  "software_training": "one stock episode then three without shadows and reflections, original MSAA in all four",
+  "hardware_training": "stock",
+  "development_and_qualification": "stock",
+  "measured_probe": "software-lighting-probe.json"
+}

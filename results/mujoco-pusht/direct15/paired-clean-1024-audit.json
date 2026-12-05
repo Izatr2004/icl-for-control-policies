@@ -1,0 +1,5154 @@
+{
+  "episode_count": 1024,
+  "per_quadrant": 256,
+  "decisions": 153600,
+  "seeded_motor_sha256": "af8895d7e2b6971965789e5c5960895efee951a555848bf75cd6e38591bf4735",
+  "replay_methods": {
+    "checked direct motor-action replay": 792,
+    "native visual transforms captured during checked full motor-action replay": 232
+  },
+  "renderers": {
+    "Mesa software EGL": 21,
+    "NVIDIA EGL 00000000:D6:00.0": 948,
+    "NVIDIA EGL 00000000:D5:00.0": 55
+  },
+  "fields_identical": [
+    "seed",
+    "quadrant",
+    "finished",
+    "reached",
+    "observed teacher goal",
+    "robot proprio",
+    "physical state",
+    "motor commands",
+    "overlap"
+  ],
+  "original_camera_shape": [
+    150,
+    96,
+    96,
+    3
+  ],
+  "selected": [
+    {
+      "episode": "q1-312010000.npz",
+      "seed": 312010000,
+      "motor_sha256": "51a24c7a9934912c9cd94e2a225bbf7d2422d979acb75fe9b3de8d7e171114b5"
+    },
+    {
+      "episode": "q1-312010001.npz",
+      "seed": 312010001,
+      "motor_sha256": "805912bf073f7ef3bf1899d491bf086da748fca70cf9ed738cb6bbb017b45013"
+    },
+    {
+      "episode": "q1-312010002.npz",
+      "seed": 312010002,
+      "motor_sha256": "882d3cfddd89b9e4691b4d3429157de48204e31d98d1373c0bbd20d08ccd6e38"
+    },
+    {
+      "episode": "q1-312010004.npz",
+      "seed": 312010004,
+      "motor_sha256": "e60ea4a0a7547ff551153db0e470fdbb29e7335a27a4849b07a241b525304153"
+    },
+    {
+      "episode": "q1-312010005.npz",
+      "seed": 312010005,
+      "motor_sha256": "4ff4d9861203423a39640d28550909845c49cbe4943325d48036079f862c15c3"
+    },
+    {
+      "episode": "q1-312010006.npz",
+      "seed": 312010006,
+      "motor_sha256": "633cb4b049d478368dd7f0439bc0deda6e85b727b3c28550432fe93e062af0ba"
+    },
+    {
+      "episode": "q1-312010007.npz",
+      "seed": 312010007,
+      "motor_sha256": "adeed4fa8bd122aa4ae323c8882627b5de31c3c30ed90671ef6451dbc4040da5"
+    },
+    {
+      "episode": "q1-312010008.npz",
+      "seed": 312010008,
+      "motor_sha256": "8aceb92bd7adacf392e19d910958122d66cbd35db48a54d4336d6bfff8c12cd3"
+    },
+    {
+      "episode": "q1-312010009.npz",
+      "seed": 312010009,
+      "motor_sha256": "9275546fcbc29885ba63b53ba0a53cd2827b2b448a6f645a433a23795ac91f8d"
+    },
+    {
+      "episode": "q1-312010010.npz",
+      "seed": 312010010,
+      "motor_sha256": "b0858a58cece46923b603454b6c0b65b1623e342eaa59b6c19c7df27dbe3f8e5"
+    },
+    {
+      "episode": "q1-312010011.npz",
+      "seed": 312010011,
+      "motor_sha256": "8191566c45ff0096836ea7c9009ff1ece4053d08034208225b3a2be06748b52c"
+    },
+    {
+      "episode": "q1-312010012.npz",
+      "seed": 312010012,
+      "motor_sha256": "c6e79376cce141c11bd7c174ec997ef145340dbb52c426ddc63567c12a38049e"
+    },
+    {
+      "episode": "q1-312010013.npz",
+      "seed": 312010013,
+      "motor_sha256": "76a2e7764cf885efac91b6dd18fec70d033a48bdfdf5ae874eb49398f350c3d4"
+    },
+    {
+      "episode": "q1-312010015.npz",
+      "seed": 312010015,
+      "motor_sha256": "e9f068f365d161a6c8625c1ec45a46eea9d160486f445869336ed73c107c5bfb"
+    },
+    {
+      "episode": "q1-312010016.npz",
+      "seed": 312010016,
+      "motor_sha256": "8745f8aec0e2969d6eeb74ff18cc677fadbffb87be7b8eb668076663221c5f44"
+    },
+    {
+      "episode": "q1-312010017.npz",
+      "seed": 312010017,
+      "motor_sha256": "6335607a9488e97f6f971f05c931b53e4b1817ed99754d8bf0613204e78fd8ee"
+    },
+    {
+      "episode": "q1-312010018.npz",
+      "seed": 312010018,
+      "motor_sha256": "89d100879c1817dded246ca22beebb5cc3255e7596facf9a0188edafdcef756b"
+    },
+    {
+      "episode": "q1-312010019.npz",
+      "seed": 312010019,
+      "motor_sha256": "611a2fa14bee156087759a38366ea178342af3169b4cbb30cea75bbedd995c39"
+    },
+    {
+      "episode": "q1-312010020.npz",
+      "seed": 312010020,
+      "motor_sha256": "272eac0651cc3ee3b0a7ae4acfb7a3cb61b66097ad787dc22d59e2ee077ceb55"
+    },
+    {
+      "episode": "q1-312010021.npz",
+      "seed": 312010021,
+      "motor_sha256": "a54f5ee2db4c7166b026a35cacadb447d8f8af197dea3667377642a0b2fa487b"
+    },
+    {
+      "episode": "q1-312010022.npz",
+      "seed": 312010022,
+      "motor_sha256": "b9790b204c5b7ab751a3174b136c1ed3f3530ee8c98a59921d24dcc41a7ed832"
+    },
+    {
+      "episode": "q1-312010025.npz",
+      "seed": 312010025,
+      "motor_sha256": "82d0a050d64fc0d6f0822f155b972dbaf9c783d3489610a8d8a2cbfe52792d0e"
+    },
+    {
+      "episode": "q1-312010026.npz",
+      "seed": 312010026,
+      "motor_sha256": "99be513af9930d0e377cb427cb4e18a0d3b3f58fe97731cba03655bf19f44133"
+    },
+    {
+      "episode": "q1-312010027.npz",
+      "seed": 312010027,
+      "motor_sha256": "a2ae03becdac564279d697a75e11140fe28a5894a1ab3d67c2067098c7b03191"
+    },
+    {
+      "episode": "q1-312010028.npz",
+      "seed": 312010028,
+      "motor_sha256": "9d5a019f75e5f339867dc24759d26339abe8a23ea4aa6961c5f9e1fdaaa69b1c"
+    },
+    {
+      "episode": "q1-312010029.npz",
+      "seed": 312010029,
+      "motor_sha256": "293ab66ee6959c63eeac2e72db40fc3ec68ad564f92609ee22a1011753b0d518"
+    },
+    {
+      "episode": "q1-312010030.npz",
+      "seed": 312010030,
+      "motor_sha256": "aa5f01d8119d9f1d6baa062c8503849467b123c08348d4e23e44ba947952dda1"
+    },
+    {
+      "episode": "q1-312010032.npz",
+      "seed": 312010032,
+      "motor_sha256": "9b53b1f16cfec2b42b88809af0b8d8131b98aa5c3da26b4b02e59e7827e83a96"
+    },
+    {
+      "episode": "q1-312010033.npz",
+      "seed": 312010033,
+      "motor_sha256": "1c37b3c1a4c7191fe40a9ac74aae32866a25fd3e25812630ef5f35caa1f11edd"
+    },
+    {
+      "episode": "q1-312010034.npz",
+      "seed": 312010034,
+      "motor_sha256": "c0ce983bfccc09db95cdf706800057f1e42b957ced08bfa7da80b1380ef0c14e"
+    },
+    {
+      "episode": "q1-312010035.npz",
+      "seed": 312010035,
+      "motor_sha256": "b7ba1eda3aee3b1fe84e25edffa44bd6f9b4b09d8fb42ef52beee9acca6218c3"
+    },
+    {
+      "episode": "q1-312010036.npz",
+      "seed": 312010036,
+      "motor_sha256": "5b12853a76fdf086112b812afc8be142e9e279cc13af5576dee26478e3c1c7e3"
+    },
+    {
+      "episode": "q1-312010037.npz",
+      "seed": 312010037,
+      "motor_sha256": "11963f550bfcabe250be02dadcf2b13d49810b93a366afb432bda9718f5b44dc"
+    },
+    {
+      "episode": "q1-312010038.npz",
+      "seed": 312010038,
+      "motor_sha256": "1030e6978cee56d99abf5812a4835d1aa80d9debf66a4e79813da5f3f9894f00"
+    },
+    {
+      "episode": "q1-312010039.npz",
+      "seed": 312010039,
+      "motor_sha256": "4b5b145065c3067e712eba16f37e785273da4a3d029e8ce641fa27da04cada25"
+    },
+    {
+      "episode": "q1-312010041.npz",
+      "seed": 312010041,
+      "motor_sha256": "f015ef93ab71606a8c911353813603ff6112c1c622b0fc96016eab7ee7115d18"
+    },
+    {
+      "episode": "q1-312010044.npz",
+      "seed": 312010044,
+      "motor_sha256": "f3a2eefbdacfff038dc1ef4c3703d7446d99533a593ff95279968d0b4f958425"
+    },
+    {
+      "episode": "q1-312010046.npz",
+      "seed": 312010046,
+      "motor_sha256": "25fbd63084e01a3ff8f02a4f262493824d2c97d23b6a74f1c5b35f9011d5c7d4"
+    },
+    {
+      "episode": "q1-312010047.npz",
+      "seed": 312010047,
+      "motor_sha256": "dd0df2563c58440db7351d8c0d3552863aa8ee7acd43a876c0c89a2aac32e779"
+    },
+    {
+      "episode": "q1-312010048.npz",
+      "seed": 312010048,
+      "motor_sha256": "89225e7386289254669791cabac6eb43a3bf581d5e039927e992e30bfa01bee9"
+    },
+    {
+      "episode": "q1-312010050.npz",
+      "seed": 312010050,
+      "motor_sha256": "124617433f382b40a8ccaec79f7347c4783f3b4a83440d1dc5ab2fca535d105b"
+    },
+    {
+      "episode": "q1-312010053.npz",
+      "seed": 312010053,
+      "motor_sha256": "898b97d586d5408f84a06fdc9747240e66b15307e3d400ff89d54274a1a61568"
+    },
+    {
+      "episode": "q1-312010054.npz",
+      "seed": 312010054,
+      "motor_sha256": "ce0f2d723134aff7b3c0ffea4e3caf5d846cf32b3bc4745e9c8200014b81a843"
+    },
+    {
+      "episode": "q1-312010055.npz",
+      "seed": 312010055,
+      "motor_sha256": "7d05e61f94465cae6d861a1762da6b05c67d6e09c455bf6e43eb1d2c13eba3eb"
+    },
+    {
+      "episode": "q1-312010056.npz",
+      "seed": 312010056,
+      "motor_sha256": "08e662cb53878fe79919c6e4f940fd9de5fc0c937d93630091b59d9fd5c1283b"
+    },
+    {
+      "episode": "q1-312010057.npz",
+      "seed": 312010057,
+      "motor_sha256": "b389438dc589283f2ee26b69afc6320b62a238ab1abae722ca2633dba446923c"
+    },
+    {
+      "episode": "q1-312010058.npz",
+      "seed": 312010058,
+      "motor_sha256": "3eccd858bb66bea4e19623a4804170fb39c116bd8fd37759199769d22a4749c4"
+    },
+    {
+      "episode": "q1-312010059.npz",
+      "seed": 312010059,
+      "motor_sha256": "622f6e6fac3e674156a4a292055f34bd27bd3c384f70ccef7a413b4565e5c92f"
+    },
+    {
+      "episode": "q1-312010060.npz",
+      "seed": 312010060,
+      "motor_sha256": "947f4d6ea2e5a3ef6d17973e8638f3151dc0434cfc78072977e017d2b9a93995"
+    },
+    {
+      "episode": "q1-312010062.npz",
+      "seed": 312010062,
+      "motor_sha256": "cb3715e601c893e3464e6feb041efa030391870107ea341bd5ddaa427252594e"
+    },
+    {
+      "episode": "q1-312010063.npz",
+      "seed": 312010063,
+      "motor_sha256": "3239439b2d1ab07e6cc8acb27074caaa81e6706387ab5e0348059f7716692c27"
+    },
+    {
+      "episode": "q1-312010064.npz",
+      "seed": 312010064,
+      "motor_sha256": "6c7b875af9e129e5cbcb82824aa0209224e67fc361eb86cb5d3ed9ce0a6a60f0"
+    },
+    {
+      "episode": "q1-312010065.npz",
+      "seed": 312010065,
+      "motor_sha256": "a5df8cc35d4e9f7bee339cd89b36b3e53a6ad6d44137c13646bad9808f596ea1"
+    },
+    {
+      "episode": "q1-312010066.npz",
+      "seed": 312010066,
+      "motor_sha256": "72a98de9d41f22a71db7a026128ddef7e2e357db56ce5c402e00a7d3ba98ca3e"
+    },
+    {
+      "episode": "q1-312010067.npz",
+      "seed": 312010067,
+      "motor_sha256": "206e9321d77f2a68d4ebc2e5aac2aca316e07852a8744575b2d4d8f19603013e"
+    },
+    {
+      "episode": "q1-312010068.npz",
+      "seed": 312010068,
+      "motor_sha256": "7a6b4033e1a499437bd7fbe4daae3e06a60c153ccf855c8ecdba0221b57c76d3"
+    },
+    {
+      "episode": "q1-312010069.npz",
+      "seed": 312010069,
+      "motor_sha256": "9cf8625a4ed7da9b74e7ecf090b4f147a53ef1bbff879b86d3bede1c5a5679e5"
+    },
+    {
+      "episode": "q1-312010071.npz",
+      "seed": 312010071,
+      "motor_sha256": "bc4a52bf6de095ffc8d82eabb2cc9d1a2cfdfdbc72bbb41b3abb6738118827ec"
+    },
+    {
+      "episode": "q1-312010072.npz",
+      "seed": 312010072,
+      "motor_sha256": "1c8141d65b631b118608a717af5e166d37f2134a03cc5748256e4b1ec8dca60f"
+    },
+    {
+      "episode": "q1-312010073.npz",
+      "seed": 312010073,
+      "motor_sha256": "2faadb9cfe6d77f817c4fc051fac15f0c714b337687e436a7c840a139c424d3e"
+    },
+    {
+      "episode": "q1-312010074.npz",
+      "seed": 312010074,
+      "motor_sha256": "5c1fc73a08e43862c5f3cae589aefe6195ed93ff9ae92804b60130107ac7ca3e"
+    },
+    {
+      "episode": "q1-312010075.npz",
+      "seed": 312010075,
+      "motor_sha256": "92711918ac01e53deb757b9a41a31865ab653949efc3ccfe195614fe7fabb009"
+    },
+    {
+      "episode": "q1-312010076.npz",
+      "seed": 312010076,
+      "motor_sha256": "85863097a97d746b04b6a0e82e6c2b6d1f8f14af5a1224a8570d0069d5a2c5ba"
+    },
+    {
+      "episode": "q1-312010077.npz",
+      "seed": 312010077,
+      "motor_sha256": "871b192a82cefd6a8725c4d2b733962c4e922cd148f147224ca263d59f2db056"
+    },
+    {
+      "episode": "q1-312010078.npz",
+      "seed": 312010078,
+      "motor_sha256": "c9b48e9e4218f15ff508bcb4b9c0020a3d5abc0201ce22a7e49acfd385df3e1e"
+    },
+    {
+      "episode": "q1-312010079.npz",
+      "seed": 312010079,
+      "motor_sha256": "291ee21839ca295e160c5e2e11172722cb7b450b71fbfbe8b604bcc5908de05e"
+    },
+    {
+      "episode": "q1-312010080.npz",
+      "seed": 312010080,
+      "motor_sha256": "e213d4113e02904afe1f18d2413ce006cdffc8275e6649b0a1bf77fbbe11f83c"
+    },
+    {
+      "episode": "q1-312010081.npz",
+      "seed": 312010081,
+      "motor_sha256": "ff2ca8fb4a39d71b412a02836e9a8a1d5cd32d4faf54f2afe13ec266aa03ae2f"
+    },
+    {
+      "episode": "q1-312010082.npz",
+      "seed": 312010082,
+      "motor_sha256": "5b8b2cf0ff093c86083c237c6fc50b1be673cfbcde6baa51f54e42d5820557db"
+    },
+    {
+      "episode": "q1-312010083.npz",
+      "seed": 312010083,
+      "motor_sha256": "715a0d7a02e4ce7aefd17d93703ed4507b90a4faa56dbef81a6441efba17b789"
+    },
+    {
+      "episode": "q1-312010084.npz",
+      "seed": 312010084,
+      "motor_sha256": "e67f7018f30ddf91bc5cd015ece5dce2ffbed4094dfe7792864adbf885b77e0b"
+    },
+    {
+      "episode": "q1-312010086.npz",
+      "seed": 312010086,
+      "motor_sha256": "f60a05e075b158ee3068bbbad5377c093c6be593c124a4b6ac719306cc4d33e7"
+    },
+    {
+      "episode": "q1-312010087.npz",
+      "seed": 312010087,
+      "motor_sha256": "0f877020873c243253a596cd9dd2d81b996c5ad2fbc3a23cb1ff06223fa232b9"
+    },
+    {
+      "episode": "q1-312010088.npz",
+      "seed": 312010088,
+      "motor_sha256": "55b86f31a6dd265e9b2f837a41aafcabf04d4c96371ebb3f8db2c8fcb273ad22"
+    },
+    {
+      "episode": "q1-312010089.npz",
+      "seed": 312010089,
+      "motor_sha256": "5c56c2397777b52cf207d270a448ad1bad03772c3baf57a2bb44748aa322680a"
+    },
+    {
+      "episode": "q1-312010090.npz",
+      "seed": 312010090,
+      "motor_sha256": "50c7aece46bd4ada74cd2be3ab24182d7b83b0c444be9ff67f98725ba512d274"
+    },
+    {
+      "episode": "q1-312010091.npz",
+      "seed": 312010091,
+      "motor_sha256": "75b0f410d5beb00ac10373f644e62806d58f28202ba3c5342f33267ef4169a30"
+    },
+    {
+      "episode": "q1-312010094.npz",
+      "seed": 312010094,
+      "motor_sha256": "fb0ea7b9895b33b3e44eeb6f0cef82f01b3e0cd80c936115961951bb49bdfe7e"
+    },
+    {
+      "episode": "q1-312010095.npz",
+      "seed": 312010095,
+      "motor_sha256": "a7cc8725d0cf715169ad5e0686dced7c2abfffc49226c8f228b7ae1a14c9b4d7"
+    },
+    {
+      "episode": "q1-312010096.npz",
+      "seed": 312010096,
+      "motor_sha256": "286ba3e57059d5c8423ba953937326ac986975d096aa0d69ea81b86f81a8a109"
+    },
+    {
+      "episode": "q1-312010097.npz",
+      "seed": 312010097,
+      "motor_sha256": "5ca86736610adc33b94524a0c0096af0473384bfd462c1084b08d720ccdc8f49"
+    },
+    {
+      "episode": "q1-312010099.npz",
+      "seed": 312010099,
+      "motor_sha256": "7478df3608c8b7ca53601f1952a28e2ea9d83f927d6957f15b5ae82586e9c5b9"
+    },
+    {
+      "episode": "q1-312010100.npz",
+      "seed": 312010100,
+      "motor_sha256": "e3248eaa2ef499a37838194968e29e2eb002ab80a291b505bffe7d4aac9b2ae3"
+    },
+    {
+      "episode": "q1-312010101.npz",
+      "seed": 312010101,
+      "motor_sha256": "9d73ab3b31bf1ecdc3bd9110653dfc617030da3f945e7f9a161ec87f5c33f3cd"
+    },
+    {
+      "episode": "q1-312010102.npz",
+      "seed": 312010102,
+      "motor_sha256": "83a0d1c46af822a6194ea4a9a43358e46728e60f9502d09e2a64281919926206"
+    },
+    {
+      "episode": "q1-312010103.npz",
+      "seed": 312010103,
+      "motor_sha256": "0238679815d30a0da17dae594230ba15f36236ff6f92c4884843ee3656a75812"
+    },
+    {
+      "episode": "q1-312010104.npz",
+      "seed": 312010104,
+      "motor_sha256": "e54c491a62c5f2cf66f9fd5d8b79c0b8e2bca90544b3090901852e384436860c"
+    },
+    {
+      "episode": "q1-312010105.npz",
+      "seed": 312010105,
+      "motor_sha256": "9b53d62d86fd2d20d63b8617b457af098be429596ad24ecff07f83721f36e5e8"
+    },
+    {
+      "episode": "q1-312010106.npz",
+      "seed": 312010106,
+      "motor_sha256": "c5d5cb96492e6a48c438f9522ce3be24d1afe35c73a2ce7960628531417db654"
+    },
+    {
+      "episode": "q1-312010107.npz",
+      "seed": 312010107,
+      "motor_sha256": "df171a937fc057d6c41c486f1e2720baf79d98842d113775dcd59c17924c6cd9"
+    },
+    {
+      "episode": "q1-312010108.npz",
+      "seed": 312010108,
+      "motor_sha256": "0e9845944febedf863c976f7e2f044b8a533978377ba960094aacbdf8505060f"
+    },
+    {
+      "episode": "q1-312010109.npz",
+      "seed": 312010109,
+      "motor_sha256": "2c1027a5d48330208ad8b344623371f93889f02b319d683255b183edc317d295"
+    },
+    {
+      "episode": "q1-312010110.npz",
+      "seed": 312010110,
+      "motor_sha256": "91a942329c8cca6b850c2477b8b63c387a7dbed2c6913ca84b949d9dd09c2d53"
+    },
+    {
+      "episode": "q1-312010111.npz",
+      "seed": 312010111,
+      "motor_sha256": "6c81d04295abe29849a9d53efbcb57819ebb3bdce26f1871b05346e4da230ec8"
+    },
+    {
+      "episode": "q1-312010112.npz",
+      "seed": 312010112,
+      "motor_sha256": "00da61bb5aef9e3b6f1ad029e8958b2544be1d0d80aaa9814b58a15d4e3d290b"
+    },
+    {
+      "episode": "q1-312010113.npz",
+      "seed": 312010113,
+      "motor_sha256": "833f316f32d18f9a7af4dcb69c87d7e25c78b6fa2c495e6da086cac454085e52"
+    },
+    {
+      "episode": "q1-312010115.npz",
+      "seed": 312010115,
+      "motor_sha256": "6e853bd5199cdc303862a8ff3532ff593c4ab2d3242db89648a6c72051a8098d"
+    },
+    {
+      "episode": "q1-312010116.npz",
+      "seed": 312010116,
+      "motor_sha256": "243f784caf15f5b92d5d9caf31ce2ff6ede1fa9c96b3775c6de35f787a89e863"
+    },
+    {
+      "episode": "q1-312010117.npz",
+      "seed": 312010117,
+      "motor_sha256": "f9a7fea8487b1dc2d282fac8ca57bf11e63da14492042821886797bf60b1e03d"
+    },
+    {
+      "episode": "q1-312010118.npz",
+      "seed": 312010118,
+      "motor_sha256": "af6322f1aab6afefce58fb5d605d5ac1b9846841791babf29ab24d2cb21297f4"
+    },
+    {
+      "episode": "q1-312010119.npz",
+      "seed": 312010119,
+      "motor_sha256": "99ae749413ad7f945930b1aba03e13492ed6b3d046532626efdb8d963b711642"
+    },
+    {
+      "episode": "q1-312010120.npz",
+      "seed": 312010120,
+      "motor_sha256": "6cf9bf7d3becfc2790f92eab656034faba32e1cf4c27ec76a9406b5b300791a4"
+    },
+    {
+      "episode": "q1-312010121.npz",
+      "seed": 312010121,
+      "motor_sha256": "585ac3e99637e6cba4e4d15f1c55513d7f03131427f0542985fd0c711852cc23"
+    },
+    {
+      "episode": "q1-312010122.npz",
+      "seed": 312010122,
+      "motor_sha256": "1cf45288f5d703c5adda1765a82c89d193229841e8fe0567995029a663338fd8"
+    },
+    {
+      "episode": "q1-312010124.npz",
+      "seed": 312010124,
+      "motor_sha256": "bf85cbfc0f9a81f8c41630875b79f0087495403cae0e3bfc1f537554544e1a8a"
+    },
+    {
+      "episode": "q1-312010126.npz",
+      "seed": 312010126,
+      "motor_sha256": "495d983866e200164fe4e9992853892d6b9822a215782f0ec105f5e2dc5e5ae2"
+    },
+    {
+      "episode": "q1-312010127.npz",
+      "seed": 312010127,
+      "motor_sha256": "4613e802432c83725c45b938b2dea8261f226cf59bafe8f823db9f2ec4ee3c3e"
+    },
+    {
+      "episode": "q1-312010128.npz",
+      "seed": 312010128,
+      "motor_sha256": "ea407e7a7a1e415a34ffed2e742a17c470fab7c4b178aa3c6eac1a3a214400ac"
+    },
+    {
+      "episode": "q1-312010130.npz",
+      "seed": 312010130,
+      "motor_sha256": "babcebb8c05812be31f7d1479ba1eb70dd7fb8564355a8bc779dda134cad9696"
+    },
+    {
+      "episode": "q1-312010131.npz",
+      "seed": 312010131,
+      "motor_sha256": "dbe8debed7052c156f69702377e404255e7c8e0f86d71ad5e78c5d9e908a2ddf"
+    },
+    {
+      "episode": "q1-312010132.npz",
+      "seed": 312010132,
+      "motor_sha256": "cd07d7161010bb0d6dba4b62e56d78838f35c2d705ecf7d408d967ed64e7d96f"
+    },
+    {
+      "episode": "q1-312010133.npz",
+      "seed": 312010133,
+      "motor_sha256": "6f0450317975bb88ec7d93760e75ff170110c79115d8be34409bb899ccf415ae"
+    },
+    {
+      "episode": "q1-312010134.npz",
+      "seed": 312010134,
+      "motor_sha256": "71daae48a92be890355ea275e1daa3f3f45e0b38972d32d66d5f2317b848a439"
+    },
+    {
+      "episode": "q1-312010135.npz",
+      "seed": 312010135,
+      "motor_sha256": "8382382bd4acdc37914928d5c7472c9c04a115a8155269c4f88347e96f264914"
+    },
+    {
+      "episode": "q1-312010136.npz",
+      "seed": 312010136,
+      "motor_sha256": "46eb4d4d060880a83d2539fe7e0cadd8834ed6801153f19c2868f965c248a72c"
+    },
+    {
+      "episode": "q1-312010137.npz",
+      "seed": 312010137,
+      "motor_sha256": "cb6735e5067b034fa5c333063877cd845900e0cb9fc376220d55d40c011bf872"
+    },
+    {
+      "episode": "q1-312010138.npz",
+      "seed": 312010138,
+      "motor_sha256": "e5e23ec72b982a0ac489b6fb85e66b72d2a182bb370315011c2baee56cbde4e9"
+    },
+    {
+      "episode": "q1-312010139.npz",
+      "seed": 312010139,
+      "motor_sha256": "e2acb3aae5283d07a88ca23f106294cf943c16a7c5bafde3a46a71a4cf82a0b5"
+    },
+    {
+      "episode": "q1-312010141.npz",
+      "seed": 312010141,
+      "motor_sha256": "97cb814e7fd07320cee1962f802d7b76fce5c7ef3f53527e86955160586d3ce5"
+    },
+    {
+      "episode": "q1-312010142.npz",
+      "seed": 312010142,
+      "motor_sha256": "3277cb4804ea611d1f0279d875a1973cd485793c820c3bbcd6dc4f625d37b888"
+    },
+    {
+      "episode": "q1-312010144.npz",
+      "seed": 312010144,
+      "motor_sha256": "71da8cb66546322f32550cbb655c6c5c82b6b1d2453e46f5cdcf8c259e9163f4"
+    },
+    {
+      "episode": "q1-312010145.npz",
+      "seed": 312010145,
+      "motor_sha256": "c1d97e075e03a969770649ff30d9380bfc7c157bb11611b7bb6d95d9f2e8026d"
+    },
+    {
+      "episode": "q1-312010146.npz",
+      "seed": 312010146,
+      "motor_sha256": "51181484b6fd31330591f47eb66e55e574ae9476b42276760cfac1d601adc864"
+    },
+    {
+      "episode": "q1-312010147.npz",
+      "seed": 312010147,
+      "motor_sha256": "c461539188e9e3c476c33f836bdeb7968bf6a2c85812045546ee194d96748929"
+    },
+    {
+      "episode": "q1-312010148.npz",
+      "seed": 312010148,
+      "motor_sha256": "778d41e1eb2caaab50a5e50cf32f5ee7422e5edf1df9e036407416a0bcd39a13"
+    },
+    {
+      "episode": "q1-312010149.npz",
+      "seed": 312010149,
+      "motor_sha256": "1af700d4e2e6d7c2bc728a619bc0baa5745ce0b62d07ce2a0882851c1c02ce30"
+    },
+    {
+      "episode": "q1-312010150.npz",
+      "seed": 312010150,
+      "motor_sha256": "bb0cbf854e9c04bfcc9741c020553fa66a64809a19fa489afe06ba475957a3bd"
+    },
+    {
+      "episode": "q1-312010151.npz",
+      "seed": 312010151,
+      "motor_sha256": "e256e777d083de635d028d3125a9f0a03898c66900c45b041098cf3639c3df44"
+    },
+    {
+      "episode": "q1-312010152.npz",
+      "seed": 312010152,
+      "motor_sha256": "b98ca15a8186fd10f8369562103aca23b9375d0715cf07a3ab0b7d2242cb2218"
+    },
+    {
+      "episode": "q1-312010153.npz",
+      "seed": 312010153,
+      "motor_sha256": "b7b7fc3533827fc6a92ff73c5ea04c40a1d3394b766aa240ab70252cc3579ee3"
+    },
+    {
+      "episode": "q1-312010155.npz",
+      "seed": 312010155,
+      "motor_sha256": "98f6e2b0bc2273c7bdcf085a6711c62b50d6d0d1a956e1a822b3ace60463b3c3"
+    },
+    {
+      "episode": "q1-312010156.npz",
+      "seed": 312010156,
+      "motor_sha256": "1b031b0ffe76dc9f2eb4139fd39314c7d2c17a93f2bffcfbe1cca20566cf1661"
+    },
+    {
+      "episode": "q1-312010158.npz",
+      "seed": 312010158,
+      "motor_sha256": "6b4da5ac6dd5987394ab4edae88dbcffdc471f75f460b72ef2e8397d75ad992c"
+    },
+    {
+      "episode": "q1-312010159.npz",
+      "seed": 312010159,
+      "motor_sha256": "a1d2d486bc9b0c6dc97e69dacc1e50ecfbe2e987ca0c84eec63d34d1e57a4b81"
+    },
+    {
+      "episode": "q1-312010160.npz",
+      "seed": 312010160,
+      "motor_sha256": "63641a177b038fa40af5a50f560bac38346540ee4346381d6fbf7431fbb4d92b"
+    },
+    {
+      "episode": "q1-312010161.npz",
+      "seed": 312010161,
+      "motor_sha256": "84331de9479555dbcec92917164d712a9d7aecd5d2c46bc43b7f338b26dff35d"
+    },
+    {
+      "episode": "q1-312010162.npz",
+      "seed": 312010162,
+      "motor_sha256": "5991aa61c63a022fd96fc2d12302e530a833d45b24a9ec83da28d4dcd54821e9"
+    },
+    {
+      "episode": "q1-312010163.npz",
+      "seed": 312010163,
+      "motor_sha256": "ab07d52d8477e86497b12252246eb4047d09c99846561036cdfb048beafc90d8"
+    },
+    {
+      "episode": "q1-312010164.npz",
+      "seed": 312010164,
+      "motor_sha256": "7e5a823900875ef689e8f8c422d4f47afff5e975041f9a2d983533f0326553e9"
+    },
+    {
+      "episode": "q1-312010165.npz",
+      "seed": 312010165,
+      "motor_sha256": "5401c06172dff55c2cd42e296271d592a9cdf71ff6f067b693b56412442bfd72"
+    },
+    {
+      "episode": "q1-312010166.npz",
+      "seed": 312010166,
+      "motor_sha256": "1cf10925f243ac6a54ed96959ab1d026875156af8f847d2c45805d9874b33282"
+    },
+    {
+      "episode": "q1-312010168.npz",
+      "seed": 312010168,
+      "motor_sha256": "a901d1f7402aef1d008db5045dbc1d2444c7016f1216ddbd24f90a11b308b97a"
+    },
+    {
+      "episode": "q1-312010169.npz",
+      "seed": 312010169,
+      "motor_sha256": "90509b8ccb5828ccd3e327554cfb675fd931c1ac9520a20c84fefccaaa906ac6"
+    },
+    {
+      "episode": "q1-312010170.npz",
+      "seed": 312010170,
+      "motor_sha256": "318bedf814de5e7d223ea8296e5c5a857f6ab087432cc819858da42b8705aa74"
+    },
+    {
+      "episode": "q1-312010171.npz",
+      "seed": 312010171,
+      "motor_sha256": "b047960c1ce955abde7a3ddaf70aa75a90e30134ceeb0124ee607496b3a4ea65"
+    },
+    {
+      "episode": "q1-312010172.npz",
+      "seed": 312010172,
+      "motor_sha256": "fe8409990e9f294fe69f93b10c4cb186cceed27c3323040bbdf76c78fa635ef9"
+    },
+    {
+      "episode": "q1-312010174.npz",
+      "seed": 312010174,
+      "motor_sha256": "5aee6daae5cf5b71b1695a00c3c861af67d40b497bf636ad38d8be1417ececdb"
+    },
+    {
+      "episode": "q1-312010175.npz",
+      "seed": 312010175,
+      "motor_sha256": "3b56e9b6cc309aa6ad353981a27e8fd9d3597f991052956e68dd93e1e481f415"
+    },
+    {
+      "episode": "q1-312010176.npz",
+      "seed": 312010176,
+      "motor_sha256": "3e8c15bd348d551abe2cad99fca9e82a82c3df3131ab5092b50ff6af58ce3543"
+    },
+    {
+      "episode": "q1-312010178.npz",
+      "seed": 312010178,
+      "motor_sha256": "da4c38442ad07d055198ab375a55b96a073c643a5699d0d49f296d8b93826804"
+    },
+    {
+      "episode": "q1-312010179.npz",
+      "seed": 312010179,
+      "motor_sha256": "246c630ee5a396083188cc49a906eb6e63e3a5a5acf39bd6d78f9c2aa1e49969"
+    },
+    {
+      "episode": "q1-312010180.npz",
+      "seed": 312010180,
+      "motor_sha256": "dd378ff708b980e9181a4d54852ef113d985fe9ff2b6ac019944ee7439ed3692"
+    },
+    {
+      "episode": "q1-312010181.npz",
+      "seed": 312010181,
+      "motor_sha256": "6215b2add9d8df6882fe07974f5051dd6a002863fc013c00e5771dbf7103835e"
+    },
+    {
+      "episode": "q1-312010182.npz",
+      "seed": 312010182,
+      "motor_sha256": "e7f09614a0f1c4e2de21809d8fd33f8c7039539b636b44863bb84d0426b5d896"
+    },
+    {
+      "episode": "q1-312010184.npz",
+      "seed": 312010184,
+      "motor_sha256": "f6ba0be87acfb6d64ea2c93dd09a3db5dbc1cc5564795dcf6c829d11d86673f3"
+    },
+    {
+      "episode": "q1-312010185.npz",
+      "seed": 312010185,
+      "motor_sha256": "d1e0596a0f5391398af69b3843d59a8c9a41a76fca7ad1df386d846057b396b8"
+    },
+    {
+      "episode": "q1-312010186.npz",
+      "seed": 312010186,
+      "motor_sha256": "a2597f83bad8dfdebd52f1cec6fe0633f8af71d9657b498cbaa7d9a779211be8"
+    },
+    {
+      "episode": "q1-312010187.npz",
+      "seed": 312010187,
+      "motor_sha256": "15fca27a2f86b6616a15cbdf7fd887dba28376c14c54b711a06ea0e0d691a2ed"
+    },
+    {
+      "episode": "q1-312010188.npz",
+      "seed": 312010188,
+      "motor_sha256": "f3b3980b1bfceb1d4f1acbb8cd2c1e6391792cf13fdd4b8b786c855df842ae79"
+    },
+    {
+      "episode": "q1-312010189.npz",
+      "seed": 312010189,
+      "motor_sha256": "96da0b7b7d07603341970aeffb20c28c5f12a7611ad86056cc187698158f2106"
+    },
+    {
+      "episode": "q1-312010190.npz",
+      "seed": 312010190,
+      "motor_sha256": "b9839feba3259686b75764b0772b7af7dbe3cf95c12264780a334d01b44b9821"
+    },
+    {
+      "episode": "q1-312010191.npz",
+      "seed": 312010191,
+      "motor_sha256": "eb850ee99e310096db4fc203c7ae1116dea251cf5ac938853933dcbcfbd2a5c4"
+    },
+    {
+      "episode": "q1-312010192.npz",
+      "seed": 312010192,
+      "motor_sha256": "09afd7e8d0be4761afce887bac8d997ea1c96ef2a381f34eb34b33fb106c8658"
+    },
+    {
+      "episode": "q1-312010194.npz",
+      "seed": 312010194,
+      "motor_sha256": "330c9e80e378c416f55c06f3467db0b85749712299d626a48f6b6c9a6cd6ee10"
+    },
+    {
+      "episode": "q1-312010195.npz",
+      "seed": 312010195,
+      "motor_sha256": "a5399d0991232250c9d91b76513039973b7885219ccdd5bf30799cc84340d12b"
+    },
+    {
+      "episode": "q1-312010196.npz",
+      "seed": 312010196,
+      "motor_sha256": "fc6a93dce8a418bb313cc74ad8aa0d9c9301525ed04d5613f897e9f5cb649c61"
+    },
+    {
+      "episode": "q1-312010199.npz",
+      "seed": 312010199,
+      "motor_sha256": "2ac1e8b35df143f32cde13bb72540b0c7b90649ce91d0942e8645c848e686a7d"
+    },
+    {
+      "episode": "q1-312010200.npz",
+      "seed": 312010200,
+      "motor_sha256": "e9f6e446678d103b8307331d924aa7ba777a30e2c280abe60e464fd6b1580797"
+    },
+    {
+      "episode": "q1-312010201.npz",
+      "seed": 312010201,
+      "motor_sha256": "7d33ff7b89ae0b6986973b2c58e8d8dd33f07ecdc71d65c53524c23cf23d5276"
+    },
+    {
+      "episode": "q1-312010202.npz",
+      "seed": 312010202,
+      "motor_sha256": "a1005b8643185c9eebd2ce4a534e92f911dd7b3c5833aa68090090364e5aab53"
+    },
+    {
+      "episode": "q1-312010203.npz",
+      "seed": 312010203,
+      "motor_sha256": "895e000ac2e0785b5b8cbe48990c7c1ccc40f952ddbc54a101ba0bce00a97e50"
+    },
+    {
+      "episode": "q1-312010205.npz",
+      "seed": 312010205,
+      "motor_sha256": "6da10c75104ae32bc4c732d0c3a63e36b81ce46cec0172ad80780f5494e473a6"
+    },
+    {
+      "episode": "q1-312010206.npz",
+      "seed": 312010206,
+      "motor_sha256": "c9921b46e281ce9319fc5f823f7475e8ccbf9e8a9f906cc7e1fb612eeeae1ceb"
+    },
+    {
+      "episode": "q1-312010208.npz",
+      "seed": 312010208,
+      "motor_sha256": "e133bca5afa74993e180ef7367504ea65b38ad773b4eed8912d604cb1afa14c0"
+    },
+    {
+      "episode": "q1-312010209.npz",
+      "seed": 312010209,
+      "motor_sha256": "aa8774f234d5803ef9954ccab8af7f0cafc18bba0a49b1bf4041abb7baced630"
+    },
+    {
+      "episode": "q1-312010210.npz",
+      "seed": 312010210,
+      "motor_sha256": "5054794d92494a032f51ce1704ef008eef07208e9147236bdef78aa35b1df490"
+    },
+    {
+      "episode": "q1-312010212.npz",
+      "seed": 312010212,
+      "motor_sha256": "1e7095b990008b84b169f4c47f7ed33b44a2c76ba90c1cc87c21b3daa96484a8"
+    },
+    {
+      "episode": "q1-312010213.npz",
+      "seed": 312010213,
+      "motor_sha256": "dfbd15e2cf724372e03c940cb8beea398ecbfb7c6c0e07add5e328ed97059a98"
+    },
+    {
+      "episode": "q1-312010214.npz",
+      "seed": 312010214,
+      "motor_sha256": "fdadeeeaad8442274409326843e0297dd269624980aa0656eeae4712ca656962"
+    },
+    {
+      "episode": "q1-312010215.npz",
+      "seed": 312010215,
+      "motor_sha256": "c4a15daf379661f02ba660589267e29174e6e331e37eedc618318ee94e789303"
+    },
+    {
+      "episode": "q1-312010216.npz",
+      "seed": 312010216,
+      "motor_sha256": "7e19a0b8531f4a8633bc71ca995c257163669c3de220d8f5ba3c718fc2d0569f"
+    },
+    {
+      "episode": "q1-312010217.npz",
+      "seed": 312010217,
+      "motor_sha256": "a86f6a918e18bd5298222ba4e2f5eb7417b6575617cc862c63efaaccc1fbf5e2"
+    },
+    {
+      "episode": "q1-312010218.npz",
+      "seed": 312010218,
+      "motor_sha256": "562aa43bad43a449861c637a44b3d63c0253705a29dbd868c9da260a606956e4"
+    },
+    {
+      "episode": "q1-312010219.npz",
+      "seed": 312010219,
+      "motor_sha256": "ba9ba3f18352f282de976cb8646aacd9785a41fb37982984ff5be83a398cbb64"
+    },
+    {
+      "episode": "q1-312010220.npz",
+      "seed": 312010220,
+      "motor_sha256": "98e198eddd12e542e38de3e3af10dae26318afd2ef17d2db3161cd5a229cd353"
+    },
+    {
+      "episode": "q1-312010221.npz",
+      "seed": 312010221,
+      "motor_sha256": "167e2d756743f8b76bb82b8a8fd49fc0b78c6b1ac9de495e9b4cb4f00c9ff96a"
+    },
+    {
+      "episode": "q1-312010222.npz",
+      "seed": 312010222,
+      "motor_sha256": "4471a389dce0139350d318d407ef82dced6793f1898aefa4b5bb23150de055cc"
+    },
+    {
+      "episode": "q1-312010224.npz",
+      "seed": 312010224,
+      "motor_sha256": "7b07ee85e51245a39349cfb022b11cad9a2623c8390dc6285ad835f505185d98"
+    },
+    {
+      "episode": "q1-312010226.npz",
+      "seed": 312010226,
+      "motor_sha256": "436e778d74b6b4b803d5071ab0ebc7251ed1249163c08aa6334f8b57bb156bbe"
+    },
+    {
+      "episode": "q1-312010227.npz",
+      "seed": 312010227,
+      "motor_sha256": "db0847d5a97603076672b79641091bbbf9e8b9d74d2eb2d340179d73a6d84c5d"
+    },
+    {
+      "episode": "q1-312010228.npz",
+      "seed": 312010228,
+      "motor_sha256": "244a9b739050b44c4efef485828bf2d299bcba94dd509e205a12fffa322e2ea9"
+    },
+    {
+      "episode": "q1-312010229.npz",
+      "seed": 312010229,
+      "motor_sha256": "d1a940f1f677bae105d853fa062558db9e7cda949dc9863786a1d55b5fc2c361"
+    },
+    {
+      "episode": "q1-312010230.npz",
+      "seed": 312010230,
+      "motor_sha256": "72c3e790fbb74ee699332511c15e643d121748df81e58d1d8c764de3925fc138"
+    },
+    {
+      "episode": "q1-312010231.npz",
+      "seed": 312010231,
+      "motor_sha256": "c27ad018175784dcb80d460bd6276c233b2ed07a77b6cd1b4f54a02a382b2acc"
+    },
+    {
+      "episode": "q1-312010232.npz",
+      "seed": 312010232,
+      "motor_sha256": "22a2d80c27ac5f97be7e4a480da7583305d862bab2e1d4076a10b8f587b4ff0f"
+    },
+    {
+      "episode": "q1-312010233.npz",
+      "seed": 312010233,
+      "motor_sha256": "799b918262efdc04dd42d36af6e4765ed0589a44e28143e0ac324bbf713be1f2"
+    },
+    {
+      "episode": "q1-312010234.npz",
+      "seed": 312010234,
+      "motor_sha256": "dcdf5bc8e1514d6224fedafe8dc9733bd9960af2274a39963f6b812a5de0e549"
+    },
+    {
+      "episode": "q1-312010235.npz",
+      "seed": 312010235,
+      "motor_sha256": "091c0589e25d84a9d29d1416191decab9036b16d3a6d1da2ccf99b31139fb584"
+    },
+    {
+      "episode": "q1-312010236.npz",
+      "seed": 312010236,
+      "motor_sha256": "7737e3e6bd6289ba44890664e8a23f250eea887129a5e3c6c33aa57193b63933"
+    },
+    {
+      "episode": "q1-312010237.npz",
+      "seed": 312010237,
+      "motor_sha256": "a11b62c97b0c5b246011f57c124d015dabeace2c8c2983ac4b52e38b21c56336"
+    },
+    {
+      "episode": "q1-312010238.npz",
+      "seed": 312010238,
+      "motor_sha256": "af430b88537e36912070a43afb335bd19c505ef56103e0eadf643460f83f646c"
+    },
+    {
+      "episode": "q1-312010239.npz",
+      "seed": 312010239,
+      "motor_sha256": "7fcd0935319a931f606e2f1a787d79aa1aa0ef1f31f36bb2a75aeed5a3b07df8"
+    },
+    {
+      "episode": "q1-312010240.npz",
+      "seed": 312010240,
+      "motor_sha256": "0168fc1e266b2fd3afb93e87974cb0479466e854179def6f3097f824e917af5d"
+    },
+    {
+      "episode": "q1-312010241.npz",
+      "seed": 312010241,
+      "motor_sha256": "a38c84459d8cfbeb1c589f87b2cb292f3fe0b7580d5787b527f49623789a3820"
+    },
+    {
+      "episode": "q1-312010244.npz",
+      "seed": 312010244,
+      "motor_sha256": "17f8981d6084734322c32b893162ae97ebc6e4503cb2b53198e9bb2fd0b21569"
+    },
+    {
+      "episode": "q1-312010245.npz",
+      "seed": 312010245,
+      "motor_sha256": "0057f070c1828b3ec45878eb70862d28b421ae385377fc787c84c4648259b019"
+    },
+    {
+      "episode": "q1-312010247.npz",
+      "seed": 312010247,
+      "motor_sha256": "250e9cc13a802051c5394fc37388606b07a8eefc9f688f9e6282d563b848ef7c"
+    },
+    {
+      "episode": "q1-312010248.npz",
+      "seed": 312010248,
+      "motor_sha256": "ba7bd5e399bffe9f7b76e9ac9cdcca55be8ad0f2ff9d26985848a20d406f802b"
+    },
+    {
+      "episode": "q1-312010249.npz",
+      "seed": 312010249,
+      "motor_sha256": "fc38638b9f57e2c1d1e218103dfd0d8bff09b035ffa8816c21b99615d9444c66"
+    },
+    {
+      "episode": "q1-312010250.npz",
+      "seed": 312010250,
+      "motor_sha256": "1630dfc08f972e5d7c84ab67fd850abd89a8bd7cd21524317b693dccec95962f"
+    },
+    {
+      "episode": "q1-312010251.npz",
+      "seed": 312010251,
+      "motor_sha256": "d0e5c91df85837c716d7091e9f27335019a5f40873451b46ee29533fe2ac662f"
+    },
+    {
+      "episode": "q1-312010252.npz",
+      "seed": 312010252,
+      "motor_sha256": "f322328d1d68189b4f6ed9e8b534bb40357501ca4127a70ea2c31bf06ec72f05"
+    },
+    {
+      "episode": "q1-312010254.npz",
+      "seed": 312010254,
+      "motor_sha256": "56748bfdc217494f2be7cdb24ed5b3fe98725c508b39ab6de97edf2343cf6aec"
+    },
+    {
+      "episode": "q1-312010255.npz",
+      "seed": 312010255,
+      "motor_sha256": "fe6c440b9b209bdeb4ec0dc8aab89e0d16049d72db4e84c173e1c04395e1dc5b"
+    },
+    {
+      "episode": "q1-312010256.npz",
+      "seed": 312010256,
+      "motor_sha256": "9106fe0985714dad0c9c76e615c1e54e44a8e727a0bbf375661487a7d4ddebc7"
+    },
+    {
+      "episode": "q1-312010257.npz",
+      "seed": 312010257,
+      "motor_sha256": "c482af3b86c96cc58c1fb25d6aa6f2e5d78d2372a2536121fe30d0244f46531f"
+    },
+    {
+      "episode": "q1-312010258.npz",
+      "seed": 312010258,
+      "motor_sha256": "630352ed78efef75e1b53a7601f343c8a0cce910a2a74cc2285a293e5f283bac"
+    },
+    {
+      "episode": "q1-312010259.npz",
+      "seed": 312010259,
+      "motor_sha256": "d937a71028587ec070907ba71cc3dd532ab456fcf626a95d27b3261a8d4c6b96"
+    },
+    {
+      "episode": "q1-312010260.npz",
+      "seed": 312010260,
+      "motor_sha256": "6f6171af573aa7727e21c04e1259177aabee3388337a91868d98992f8f216dc3"
+    },
+    {
+      "episode": "q1-312010261.npz",
+      "seed": 312010261,
+      "motor_sha256": "442bed8f5cb6fbc3a5862e4d0550daa4073272b7851196fd41b7ceba35b58b14"
+    },
+    {
+      "episode": "q1-312010262.npz",
+      "seed": 312010262,
+      "motor_sha256": "49e9fa2b8fcf821afa03e30e2e0b5e0d7be46f7decd1aaa02642e139e4dddb5f"
+    },
+    {
+      "episode": "q1-312010263.npz",
+      "seed": 312010263,
+      "motor_sha256": "511ad3c3c9f708b6fcc0093e9f20b271847bf3f04363e6327a234233e3f738a8"
+    },
+    {
+      "episode": "q1-312010264.npz",
+      "seed": 312010264,
+      "motor_sha256": "dbcfae9bd4358dc55e79b45850009c4a0e5366269b170716d6239ca09f02506a"
+    },
+    {
+      "episode": "q1-312010266.npz",
+      "seed": 312010266,
+      "motor_sha256": "64697a936449acd15e1b645ee0285c5ea0eea68efe0f0c12c85a0b9787a8f96f"
+    },
+    {
+      "episode": "q1-312010268.npz",
+      "seed": 312010268,
+      "motor_sha256": "b8fadc4b96faae5b377c662ec1f15d250cbba6ddb7868910672cad4e5bcd22fe"
+    },
+    {
+      "episode": "q1-312010270.npz",
+      "seed": 312010270,
+      "motor_sha256": "7494fce8c47a9fd9d918833a97b1184621fb24adffa8eb76bfbac5716017dd00"
+    },
+    {
+      "episode": "q1-312010271.npz",
+      "seed": 312010271,
+      "motor_sha256": "9b1a1e665d26557740d3c4673d8678f8021b4a9ec1433a7bbefbf632756d937e"
+    },
+    {
+      "episode": "q1-312010272.npz",
+      "seed": 312010272,
+      "motor_sha256": "cf8c4a6d23a60f8ebaedce0d8e81532f739fd4cf7570cee8c364b5de4fde107c"
+    },
+    {
+      "episode": "q1-312010274.npz",
+      "seed": 312010274,
+      "motor_sha256": "f6be002252dc59bbca2b4c820cc107677305a90dac44f8c5fa580ff99bad88c6"
+    },
+    {
+      "episode": "q1-312010275.npz",
+      "seed": 312010275,
+      "motor_sha256": "47fa62affa82c82b7cc527d551be02c479aa5fa307d68933aaa886dc51a099b3"
+    },
+    {
+      "episode": "q1-312010276.npz",
+      "seed": 312010276,
+      "motor_sha256": "de6964724f2fb64f785ea83deb8484106f06743a153253680f700bee084350a0"
+    },
+    {
+      "episode": "q1-312010277.npz",
+      "seed": 312010277,
+      "motor_sha256": "a5c49d3ff2ba421c5a2f2f367ea93e10bea04c0bff1c86ae6198dc43637093b1"
+    },
+    {
+      "episode": "q1-312010278.npz",
+      "seed": 312010278,
+      "motor_sha256": "9ec73a92a6928fd20113dcede81f2dd17da6d36fb9eb089b8de3a013281dc7f0"
+    },
+    {
+      "episode": "q1-312010280.npz",
+      "seed": 312010280,
+      "motor_sha256": "b7a039af671eb9cf5e3e4769366261c975af095c02dd743489c88cfb4ab91931"
+    },
+    {
+      "episode": "q1-312010281.npz",
+      "seed": 312010281,
+      "motor_sha256": "a4ba9f517c90d07bc91b0cc61715637590a4b920cd3f0aee26abd8d404f90b74"
+    },
+    {
+      "episode": "q1-312010282.npz",
+      "seed": 312010282,
+      "motor_sha256": "e6ea372204166b9c346909ccd31815e598f180c31f979d2f5933a93b3c7e1124"
+    },
+    {
+      "episode": "q1-312010283.npz",
+      "seed": 312010283,
+      "motor_sha256": "2e3f8acc592172fd097b55e62da1a3c318abc75ff09fefc8e4c9af46d2afef20"
+    },
+    {
+      "episode": "q1-312010284.npz",
+      "seed": 312010284,
+      "motor_sha256": "e5c2055c7c3e27326b011232d5a2c7b210d2cf9b52d6c0834ad5857bb88cc916"
+    },
+    {
+      "episode": "q1-312010287.npz",
+      "seed": 312010287,
+      "motor_sha256": "321b7473e1611ebe4778a0a6686ff74e51759e21f199c6b98d83e2b34e67dcf4"
+    },
+    {
+      "episode": "q1-312010288.npz",
+      "seed": 312010288,
+      "motor_sha256": "6365436e4ae2a708f6834f5b13cb8d0148c293af3d151d12c58bce3619d00e89"
+    },
+    {
+      "episode": "q1-312010289.npz",
+      "seed": 312010289,
+      "motor_sha256": "70534f5769d5df5f59f9715e51aa6b3ed33f0fb9fdff70e44ebeaba1119306e9"
+    },
+    {
+      "episode": "q1-312010290.npz",
+      "seed": 312010290,
+      "motor_sha256": "829449b867f48e5e66430c4c894dc1ea17cc48bc2bb863a3d69557803b857965"
+    },
+    {
+      "episode": "q1-312010291.npz",
+      "seed": 312010291,
+      "motor_sha256": "7a2ab122497f9d7e4e4359eef2ba0309d6b704dec45ade480f3f06fe1e058ade"
+    },
+    {
+      "episode": "q1-312010292.npz",
+      "seed": 312010292,
+      "motor_sha256": "1d45e264e7923d94cd793a341cf3636ecc418153352f5c9cfd00754b3838cd89"
+    },
+    {
+      "episode": "q1-312010293.npz",
+      "seed": 312010293,
+      "motor_sha256": "04b33b0f35f93a1414b88a6be99790079519d47967774ed750832de51c76dfe7"
+    },
+    {
+      "episode": "q1-312010294.npz",
+      "seed": 312010294,
+      "motor_sha256": "7ec4afdb486765336ac4727a492a9e99d84a30051f12019e0287ad96411c7600"
+    },
+    {
+      "episode": "q1-312010295.npz",
+      "seed": 312010295,
+      "motor_sha256": "0de56b738c1e8feb0ed5919657ea552efb271bce21c474166b038fa2c040f858"
+    },
+    {
+      "episode": "q1-312010296.npz",
+      "seed": 312010296,
+      "motor_sha256": "28349b7105bdef9ee7185c43699534b53d65a03a0f85d93d1ff19bc98c82b6fc"
+    },
+    {
+      "episode": "q1-312010297.npz",
+      "seed": 312010297,
+      "motor_sha256": "60ad6fc1682387104e561ee62106726606702c6e0edf89cddf4441b5c7c8cec3"
+    },
+    {
+      "episode": "q1-312010299.npz",
+      "seed": 312010299,
+      "motor_sha256": "17c03e4a2f861463ad4297932ac5c2c7422cf4f95fc2ad9c22097460a8643b0f"
+    },
+    {
+      "episode": "q1-312010300.npz",
+      "seed": 312010300,
+      "motor_sha256": "1366e40c943d15290bd544eb15d398568fe2276201b588e553cb24194f1cea86"
+    },
+    {
+      "episode": "q1-312010302.npz",
+      "seed": 312010302,
+      "motor_sha256": "8212f5b3aec5832e4e205fff3fdab128b9a5b1f48059a9c2838fa43f136cddce"
+    },
+    {
+      "episode": "q1-312010303.npz",
+      "seed": 312010303,
+      "motor_sha256": "1a4d63e3b71a788091c07826352ec2920a3dda6218fb2fa547cb23dc065416fb"
+    },
+    {
+      "episode": "q1-312010304.npz",
+      "seed": 312010304,
+      "motor_sha256": "cfcd560ef9ba43d65d7051fcffa4c5b795927bd06b2caa5a8d7929da9f8210c2"
+    },
+    {
+      "episode": "q1-312010305.npz",
+      "seed": 312010305,
+      "motor_sha256": "b19afc92d7a293d58114f784b087317b758ac56f279bebc1ae2038a1e0460238"
+    },
+    {
+      "episode": "q1-312010306.npz",
+      "seed": 312010306,
+      "motor_sha256": "65b7ba9078cc84ecaabc114d604e64b6e7761d74e693d212a10e2e63da16531a"
+    },
+    {
+      "episode": "q2-312020001.npz",
+      "seed": 312020001,
+      "motor_sha256": "749366aa4e04d3b82d8f1a9be5b106caf0cd1715dc0e8dea2736b9519b14e754"
+    },
+    {
+      "episode": "q2-312020002.npz",
+      "seed": 312020002,
+      "motor_sha256": "b2fd62b18266e68b5fb6c4ee154ac895375c209be8ba735ffc19cd0b3f586a01"
+    },
+    {
+      "episode": "q2-312020003.npz",
+      "seed": 312020003,
+      "motor_sha256": "621094c5d843590970291d047359b30b655fe111b18f6934c27e0ac77ca45063"
+    },
+    {
+      "episode": "q2-312020004.npz",
+      "seed": 312020004,
+      "motor_sha256": "37743a640d69593c713207cf3f8fc5ad1d6dd03aa4d67f8acf5d1ab417fe0e20"
+    },
+    {
+      "episode": "q2-312020005.npz",
+      "seed": 312020005,
+      "motor_sha256": "46faa296c67e9fd3dbe49ae30bdfe317f2d7226d9c904ce4067ef87265b8ca48"
+    },
+    {
+      "episode": "q2-312020006.npz",
+      "seed": 312020006,
+      "motor_sha256": "f0661519f85945ea481b292b48727342403fd54f6bddac186163bdc8d4c570dd"
+    },
+    {
+      "episode": "q2-312020007.npz",
+      "seed": 312020007,
+      "motor_sha256": "7a9bb0cbc5e0aa23df0e2a749cbff9abef1a5f1479364933692ea46907568de1"
+    },
+    {
+      "episode": "q2-312020008.npz",
+      "seed": 312020008,
+      "motor_sha256": "2a03ce2f1a65b5a0d64c2b5656730fd11bf93772f802c2b96e62dae49601c5de"
+    },
+    {
+      "episode": "q2-312020009.npz",
+      "seed": 312020009,
+      "motor_sha256": "30e8100086fda0c17099f2a8463b54fd55abdc5edbf4bf00818093a0311f3bab"
+    },
+    {
+      "episode": "q2-312020012.npz",
+      "seed": 312020012,
+      "motor_sha256": "d03365b15df961f4009edb2ac158c6413b7665d5212d4f1ea211f66d132c521e"
+    },
+    {
+      "episode": "q2-312020013.npz",
+      "seed": 312020013,
+      "motor_sha256": "f84446dd6e1df6a6943c129d6cc261e5052fc4a6deee3c380efcad40b85d46d0"
+    },
+    {
+      "episode": "q2-312020014.npz",
+      "seed": 312020014,
+      "motor_sha256": "a433a5317c9081143244e4a8d4bc22335ccccd1d51ff50ad0cef514160bf9ccb"
+    },
+    {
+      "episode": "q2-312020015.npz",
+      "seed": 312020015,
+      "motor_sha256": "6d83185afc94544e31433e96f483f5f6733e6b5170e93f819d503e5cb72c9603"
+    },
+    {
+      "episode": "q2-312020016.npz",
+      "seed": 312020016,
+      "motor_sha256": "3a93f32392e7b0f307399ebe097eecff81281c3e7bdec1e99e9a32cb29fb8d11"
+    },
+    {
+      "episode": "q2-312020017.npz",
+      "seed": 312020017,
+      "motor_sha256": "aece0fdf04631a872b9441cd368b512df655b0578d8a209cf1e67d6661f1ca1d"
+    },
+    {
+      "episode": "q2-312020018.npz",
+      "seed": 312020018,
+      "motor_sha256": "a7ee94c2842a53662f756bc79579f1d151a0f345b4467b3decc0e67b7f8aca04"
+    },
+    {
+      "episode": "q2-312020019.npz",
+      "seed": 312020019,
+      "motor_sha256": "93d6bc1c1e5fb4368938cc266d40b6ab0b8b8b1c87fe556beee94436711bdbb7"
+    },
+    {
+      "episode": "q2-312020020.npz",
+      "seed": 312020020,
+      "motor_sha256": "b929bacf2860ecc1058a48edfdebac16b7d7f0624eb9ba076b9dda82a7470c9b"
+    },
+    {
+      "episode": "q2-312020021.npz",
+      "seed": 312020021,
+      "motor_sha256": "93f4ca39ac72403a2ce5977d1496d677c48c22fb40633a99685c120fff3560cc"
+    },
+    {
+      "episode": "q2-312020023.npz",
+      "seed": 312020023,
+      "motor_sha256": "4f7c8c3f820cc8becd3048a738e158898b0272ad827aa77f02f6d8909323013c"
+    },
+    {
+      "episode": "q2-312020024.npz",
+      "seed": 312020024,
+      "motor_sha256": "81b710afa74a6917ad7132c7f57b90bd5cb07d44f6c3fa3a67af78ba59d578a5"
+    },
+    {
+      "episode": "q2-312020025.npz",
+      "seed": 312020025,
+      "motor_sha256": "7670ed88e3462b8dcad17ba877501c2a9d38869dc50109c8a8574cb9bde6c6a3"
+    },
+    {
+      "episode": "q2-312020026.npz",
+      "seed": 312020026,
+      "motor_sha256": "f5927a76ab52d4915be15441cc05073bdd06d5fc496b54cf79fceb0f6639d7f4"
+    },
+    {
+      "episode": "q2-312020027.npz",
+      "seed": 312020027,
+      "motor_sha256": "cc60d74577e16371f673de7453411a56e40cd837ddf2b6b136c08928ab5c7412"
+    },
+    {
+      "episode": "q2-312020028.npz",
+      "seed": 312020028,
+      "motor_sha256": "a9b1acf9ba996fd9a2f6584b85df696440e2d4f6e6e1e4d02dfc09d0ad729759"
+    },
+    {
+      "episode": "q2-312020029.npz",
+      "seed": 312020029,
+      "motor_sha256": "6cadbed7ee70a41123ca2b0404d6437800d54e60ba2b66de0c456c97aa8375cc"
+    },
+    {
+      "episode": "q2-312020031.npz",
+      "seed": 312020031,
+      "motor_sha256": "545251faf809da436d36705c202dd08bb2162d2288f6857105c2319b932ba0e4"
+    },
+    {
+      "episode": "q2-312020032.npz",
+      "seed": 312020032,
+      "motor_sha256": "3be8228e06d699fcc395e23b1351541f05a908a2053f7ca9017f350f7412c663"
+    },
+    {
+      "episode": "q2-312020033.npz",
+      "seed": 312020033,
+      "motor_sha256": "06c6639e6d99b211014ebac72627949be84a112f6aeb10d13d6f27c100ebaf97"
+    },
+    {
+      "episode": "q2-312020034.npz",
+      "seed": 312020034,
+      "motor_sha256": "cf032048decb86856b59aa83fb2f3e81a6df9413849537a8fd769526d9242cc9"
+    },
+    {
+      "episode": "q2-312020036.npz",
+      "seed": 312020036,
+      "motor_sha256": "40c5be29cb8b554dcd07f7bc7554ea7959fb2024f7381e6bd817b1b695439419"
+    },
+    {
+      "episode": "q2-312020037.npz",
+      "seed": 312020037,
+      "motor_sha256": "5f9035d8172d75fd7983b1f07a1562347783fc30018d1906ca1cd76169e4a883"
+    },
+    {
+      "episode": "q2-312020038.npz",
+      "seed": 312020038,
+      "motor_sha256": "fdf1d4c0ce0d18b1c1a8aa2c19c163fd53d5832b52324ab8e77b014f60fb4242"
+    },
+    {
+      "episode": "q2-312020039.npz",
+      "seed": 312020039,
+      "motor_sha256": "1c8baba49e72609533342c1e8e90a2f9febf9117a7fc1a69cb3e7f007b7bb99d"
+    },
+    {
+      "episode": "q2-312020040.npz",
+      "seed": 312020040,
+      "motor_sha256": "91413e508de896297cf27adc608a8907f09af43e91653a0b08850712dab96754"
+    },
+    {
+      "episode": "q2-312020041.npz",
+      "seed": 312020041,
+      "motor_sha256": "6a7a8231c6d0135e54174bdb620b5700535844db7adf1e0266ff6d72dccbda17"
+    },
+    {
+      "episode": "q2-312020042.npz",
+      "seed": 312020042,
+      "motor_sha256": "90e4357311bb7ef8b605502a53c1c5b29041a2b7e4941c8e2efc89b83d9612b5"
+    },
+    {
+      "episode": "q2-312020043.npz",
+      "seed": 312020043,
+      "motor_sha256": "19f9612dbd3d2a5ce2545ea9ad98fb579f3fde2c218f52f513b53dd3cfa09633"
+    },
+    {
+      "episode": "q2-312020044.npz",
+      "seed": 312020044,
+      "motor_sha256": "ecbf87528239e787c0567e3e1ca29df91a5eea865359c457e40f893d7ab619c6"
+    },
+    {
+      "episode": "q2-312020045.npz",
+      "seed": 312020045,
+      "motor_sha256": "9ad5d991697e767420b03f4c1dc51475d49ec899028c37f7ef188f5a6d4e15f4"
+    },
+    {
+      "episode": "q2-312020046.npz",
+      "seed": 312020046,
+      "motor_sha256": "ecc6a9f0781b3ef62b05f5928a236b179ab95fd390dbd0645f5bc123cae0f81c"
+    },
+    {
+      "episode": "q2-312020048.npz",
+      "seed": 312020048,
+      "motor_sha256": "f48f65e37f1457f63f7155cf6889b43463714b13ad36c9080c2c49c4442e59eb"
+    },
+    {
+      "episode": "q2-312020050.npz",
+      "seed": 312020050,
+      "motor_sha256": "9c71a11693ffcc37d389bdda1dffc82f3a39cd42b4abac4e7b130b8ea0dc904d"
+    },
+    {
+      "episode": "q2-312020052.npz",
+      "seed": 312020052,
+      "motor_sha256": "40aee1e6d053f1f173595b8ee2a1abe50899e1d90d076c91ae74405b9abe6b35"
+    },
+    {
+      "episode": "q2-312020054.npz",
+      "seed": 312020054,
+      "motor_sha256": "972f33ec394c8b24e39db12918bb6685e2ab988de63d27b92b62ad690844af85"
+    },
+    {
+      "episode": "q2-312020055.npz",
+      "seed": 312020055,
+      "motor_sha256": "6d7b853f927484321f37c3e0646ae86dd488d5d708afc13df6299b7e53fd5f0f"
+    },
+    {
+      "episode": "q2-312020056.npz",
+      "seed": 312020056,
+      "motor_sha256": "0266206808e7278a03a77d454874a841a7672a4dedbc0cdf184c0e29c091a78a"
+    },
+    {
+      "episode": "q2-312020058.npz",
+      "seed": 312020058,
+      "motor_sha256": "7417ed199eca00a970f28f6cc6ead91c056609cf6c92f5e5e4421d494e717721"
+    },
+    {
+      "episode": "q2-312020059.npz",
+      "seed": 312020059,
+      "motor_sha256": "38db0b7c22b5c800c5f3ff0d2a0a8389b6c28cd286a1a660930f13b7c5952306"
+    },
+    {
+      "episode": "q2-312020060.npz",
+      "seed": 312020060,
+      "motor_sha256": "0ed52b833d25c3b79d7d79c2897f96a3bc39338c9ac4c7ddfe07b25cd97195f7"
+    },
+    {
+      "episode": "q2-312020062.npz",
+      "seed": 312020062,
+      "motor_sha256": "6346f787d2a4d21d7a86cf098e4d7b173f07ecd20a8557d0c8bd6747e01b7bce"
+    },
+    {
+      "episode": "q2-312020063.npz",
+      "seed": 312020063,
+      "motor_sha256": "926f1b83a9d1887f898e69e40352d2107bb0d2faa6bddda106c5e0254ac7710a"
+    },
+    {
+      "episode": "q2-312020064.npz",
+      "seed": 312020064,
+      "motor_sha256": "fcfaf89ac34d0d43eebc359c72152a7d10ed9da3e13bdc7862c919f9c7b674eb"
+    },
+    {
+      "episode": "q2-312020066.npz",
+      "seed": 312020066,
+      "motor_sha256": "811d4fb1f8d2362ec584145d20020deb6bf6d5d82083ff2de2955ff43facd278"
+    },
+    {
+      "episode": "q2-312020067.npz",
+      "seed": 312020067,
+      "motor_sha256": "8f4ddf1a5fa31a7425a0ccac097fa217e0ea393eab49272534ad9c300755bd68"
+    },
+    {
+      "episode": "q2-312020069.npz",
+      "seed": 312020069,
+      "motor_sha256": "9785917a1414b523555a7fa93bcaa9d6944385bbbb9227780028ad5311999a09"
+    },
+    {
+      "episode": "q2-312020070.npz",
+      "seed": 312020070,
+      "motor_sha256": "3e138315d44612991395e931094f7747edbb16d6fd47db223de769aff91a8b36"
+    },
+    {
+      "episode": "q2-312020071.npz",
+      "seed": 312020071,
+      "motor_sha256": "ccb96ca05f0398956e042c80211c9e4703806154d081733a57c5ccca01a3bc48"
+    },
+    {
+      "episode": "q2-312020072.npz",
+      "seed": 312020072,
+      "motor_sha256": "a6f7b8195f6a4993e228a9429f3118b7e5c347d39b943fe4098edc2753b7c0e5"
+    },
+    {
+      "episode": "q2-312020073.npz",
+      "seed": 312020073,
+      "motor_sha256": "1e51ab69ea70090ae01cb85a773bd847855839d017d8e33b5ec56c4fb7974a67"
+    },
+    {
+      "episode": "q2-312020074.npz",
+      "seed": 312020074,
+      "motor_sha256": "80748e06bce09987ce42bd87ec7baadf23f9931ebace923710889fb75c4fcfbb"
+    },
+    {
+      "episode": "q2-312020077.npz",
+      "seed": 312020077,
+      "motor_sha256": "cc957da02d667e856692714112fe6826cfe43aba9f466979f66dd3d6acf3af22"
+    },
+    {
+      "episode": "q2-312020078.npz",
+      "seed": 312020078,
+      "motor_sha256": "fb9f03e92bc63014863178917b06d39d5dd282eb17a689a6477af9da2a28154f"
+    },
+    {
+      "episode": "q2-312020079.npz",
+      "seed": 312020079,
+      "motor_sha256": "3508511215f4c69933014ba56c172513c4bfd122eaec42b90aa765600e37b7a7"
+    },
+    {
+      "episode": "q2-312020080.npz",
+      "seed": 312020080,
+      "motor_sha256": "452b84f596a1e97702657b6a45f30df7f54b3aa06d508025a4f186cc12bac7cf"
+    },
+    {
+      "episode": "q2-312020082.npz",
+      "seed": 312020082,
+      "motor_sha256": "b7e89e8d49049d4d19c36053f6fa0995d887c63914ccb7c9fabf0e71be38d0ba"
+    },
+    {
+      "episode": "q2-312020083.npz",
+      "seed": 312020083,
+      "motor_sha256": "acad9e514bfe0dcf1cf55929f076a9e0be233d75cc20e1a8d63fdc798428c551"
+    },
+    {
+      "episode": "q2-312020085.npz",
+      "seed": 312020085,
+      "motor_sha256": "215718b9b6260e6172c74fd1d060802535ad8c7d43f509ee4f0c4e60ad90add0"
+    },
+    {
+      "episode": "q2-312020089.npz",
+      "seed": 312020089,
+      "motor_sha256": "8ab900d8e9602aaf72e9007e24a2a85af020299f4cc217af81cfda0d96ee8a06"
+    },
+    {
+      "episode": "q2-312020090.npz",
+      "seed": 312020090,
+      "motor_sha256": "1ac26632e434bc78506338a0f1b90da8ce7d8793946153c5199da35cc4c9c59a"
+    },
+    {
+      "episode": "q2-312020091.npz",
+      "seed": 312020091,
+      "motor_sha256": "753afaf40102aea7f36f2bdd8d730570e7dadb47f98793b2cf16cac93f87b011"
+    },
+    {
+      "episode": "q2-312020092.npz",
+      "seed": 312020092,
+      "motor_sha256": "dd2c0a6f16e0bfc92807292e3bac6a849161d4aba2b7bea551a677f23c5fed45"
+    },
+    {
+      "episode": "q2-312020095.npz",
+      "seed": 312020095,
+      "motor_sha256": "7b2c4dd322d2ae3c932af5c72e14b3f5e92b2122be4068795d0fee40435b66eb"
+    },
+    {
+      "episode": "q2-312020096.npz",
+      "seed": 312020096,
+      "motor_sha256": "d0fee65c7e1180c3a6011ed70dd9f794de2ce259e0f50a589dd06bf44980f3d7"
+    },
+    {
+      "episode": "q2-312020098.npz",
+      "seed": 312020098,
+      "motor_sha256": "e3499a068e3acd55b4aed0d526fadd57501358d5f45bede1da230a8cdfa2971b"
+    },
+    {
+      "episode": "q2-312020099.npz",
+      "seed": 312020099,
+      "motor_sha256": "5b210b9b8a99ae669574c3ffed93edeb947df1ea42012539a510fe5582a15320"
+    },
+    {
+      "episode": "q2-312020100.npz",
+      "seed": 312020100,
+      "motor_sha256": "61954971b056d2170462a7481a94647ca5417aeacf7c103143be7f190239f86c"
+    },
+    {
+      "episode": "q2-312020101.npz",
+      "seed": 312020101,
+      "motor_sha256": "3a32cffd2d52eb4f0e88e7a704e5f2574222f05bfd2b23622d26a8d422499609"
+    },
+    {
+      "episode": "q2-312020102.npz",
+      "seed": 312020102,
+      "motor_sha256": "b5038b318fded56c812c3fb877c8fdca20c539ee97bb104ceeeeacb9288b3264"
+    },
+    {
+      "episode": "q2-312020103.npz",
+      "seed": 312020103,
+      "motor_sha256": "fc569dc1aa3c808de765a6da111ef3d059de5315c20fe58b12000df43c83b972"
+    },
+    {
+      "episode": "q2-312020104.npz",
+      "seed": 312020104,
+      "motor_sha256": "baf63ba547801e62b3a44c52d743bb44d8a87b38fc61ab0b7de1f1e64a2d4a02"
+    },
+    {
+      "episode": "q2-312020105.npz",
+      "seed": 312020105,
+      "motor_sha256": "6d7b16edc54708510c74c073bf66b5ddf30e87a1a3df73abf980195b0f97706c"
+    },
+    {
+      "episode": "q2-312020106.npz",
+      "seed": 312020106,
+      "motor_sha256": "882dee586bb7d449de0e027193e63e68d6b739c9d7c3457662ac1beaf5c9aa2e"
+    },
+    {
+      "episode": "q2-312020107.npz",
+      "seed": 312020107,
+      "motor_sha256": "763132ace6a35d7534edd333b5f739ab036a01a4d89c40286c93ba7c220b750a"
+    },
+    {
+      "episode": "q2-312020108.npz",
+      "seed": 312020108,
+      "motor_sha256": "49b8fe06f24dfd175203da08d875227e2bea76314552043195ef7ee9b9e0eb11"
+    },
+    {
+      "episode": "q2-312020109.npz",
+      "seed": 312020109,
+      "motor_sha256": "060f791a9da7e8233b6aa410bd9b357474b694bc4f43f6577dc054dbd0906725"
+    },
+    {
+      "episode": "q2-312020110.npz",
+      "seed": 312020110,
+      "motor_sha256": "c2e74134122a2dc6175a13daba28dcfd7a70541734109950bd73b68f73b9fe7e"
+    },
+    {
+      "episode": "q2-312020111.npz",
+      "seed": 312020111,
+      "motor_sha256": "7ff57b1f0cbd678dc73cb45a448c8db45e414256973b01ee11c538c027c81c3c"
+    },
+    {
+      "episode": "q2-312020112.npz",
+      "seed": 312020112,
+      "motor_sha256": "1961d7ec8d133975a00912424f807e8af74eb2e1e9b2fc8e9b4a4390196a8e9a"
+    },
+    {
+      "episode": "q2-312020113.npz",
+      "seed": 312020113,
+      "motor_sha256": "8525882068ffbe3d86415c7b69c64696439233f2cef5dc16e245148892751b79"
+    },
+    {
+      "episode": "q2-312020115.npz",
+      "seed": 312020115,
+      "motor_sha256": "957de7fceb551aab2a26d6ddb54d3f0c0f2011d75879216c06d253dca959c497"
+    },
+    {
+      "episode": "q2-312020117.npz",
+      "seed": 312020117,
+      "motor_sha256": "13dd749bb4074b3c562d79d448e9c600a49de2ab4876410d4797cf186a03385d"
+    },
+    {
+      "episode": "q2-312020118.npz",
+      "seed": 312020118,
+      "motor_sha256": "5aa3f7cbdfe2a854277b9d1f4477606bc34ac3d5ad23b52f25b0fcbab49fab39"
+    },
+    {
+      "episode": "q2-312020119.npz",
+      "seed": 312020119,
+      "motor_sha256": "39d726df51ac6c26f53e5e49189c2712c3c3a6d690ca5155bbd8c4aa9d98580f"
+    },
+    {
+      "episode": "q2-312020120.npz",
+      "seed": 312020120,
+      "motor_sha256": "2247341e0b03f166509d85d9521caf6f9b14f181ba2f39dd9860d223eb74903e"
+    },
+    {
+      "episode": "q2-312020121.npz",
+      "seed": 312020121,
+      "motor_sha256": "c4a45aae50774087dbc5a8876d1af996859c3f03d57f84ccc689ea68c8b76d4a"
+    },
+    {
+      "episode": "q2-312020122.npz",
+      "seed": 312020122,
+      "motor_sha256": "4843531407f12923a7ba14fbbd24cdeeb233c064c81063ddf9b4068f5a0c2ad6"
+    },
+    {
+      "episode": "q2-312020125.npz",
+      "seed": 312020125,
+      "motor_sha256": "b764d877f3be435d4eec700e3b8f980738582abe14ea33e084029ffb5dacc85a"
+    },
+    {
+      "episode": "q2-312020126.npz",
+      "seed": 312020126,
+      "motor_sha256": "b76283952d39148411d4b3480aea70ac01518c9557e15ab7ac424c8ab8d48954"
+    },
+    {
+      "episode": "q2-312020127.npz",
+      "seed": 312020127,
+      "motor_sha256": "0d06db866fb6de39ddb146104f173e2ba7b5e5b3c24003fae9867e65823bae6d"
+    },
+    {
+      "episode": "q2-312020129.npz",
+      "seed": 312020129,
+      "motor_sha256": "fad0d39ea96f2708a7e99a9759aa56470c8ae3bbdab892869472992f8794363d"
+    },
+    {
+      "episode": "q2-312020130.npz",
+      "seed": 312020130,
+      "motor_sha256": "b1f2b3632d8db5dcfef5979f4d33c245caa2ebade4e696e8401d5d419b6b7e33"
+    },
+    {
+      "episode": "q2-312020131.npz",
+      "seed": 312020131,
+      "motor_sha256": "a872676e8caf3ec34ea688da574926165392ab5a1d4acb7c75e45597e051853e"
+    },
+    {
+      "episode": "q2-312020132.npz",
+      "seed": 312020132,
+      "motor_sha256": "38065a79c05f4d0b88125ae16386aa54a13e5c505ed1160ea0699dbb98c3555a"
+    },
+    {
+      "episode": "q2-312020134.npz",
+      "seed": 312020134,
+      "motor_sha256": "28a0e81c0fab5321a20448d26a126b3c07e8389b9919cc6152089adff21f5484"
+    },
+    {
+      "episode": "q2-312020135.npz",
+      "seed": 312020135,
+      "motor_sha256": "658f7d49da80adb476e1a327be2d061a1e525d2a9efe264dcc78275bfdfc0773"
+    },
+    {
+      "episode": "q2-312020137.npz",
+      "seed": 312020137,
+      "motor_sha256": "aa76ef16dc64a9ce8f26c8dbbf9088b68a45c15321b1cc088291c1962716cea0"
+    },
+    {
+      "episode": "q2-312020138.npz",
+      "seed": 312020138,
+      "motor_sha256": "51dcd1f4cbfc1eacae1e8637d67338442931c4e910be8a72e67d04e9da94de7d"
+    },
+    {
+      "episode": "q2-312020139.npz",
+      "seed": 312020139,
+      "motor_sha256": "45d60b7a3eb54d288f1ad59e677e57a0176cc1942f45dba34b7cb3d63087bc98"
+    },
+    {
+      "episode": "q2-312020140.npz",
+      "seed": 312020140,
+      "motor_sha256": "0dbbdce62c78263a99e4114614f3b1f8d3604798c9f8e02374d448ef480303e0"
+    },
+    {
+      "episode": "q2-312020141.npz",
+      "seed": 312020141,
+      "motor_sha256": "d196828f4f2030fa0b72746de812545e8c102cd82313b2cbf0e006613384940f"
+    },
+    {
+      "episode": "q2-312020142.npz",
+      "seed": 312020142,
+      "motor_sha256": "7e7ecd8807d0f32140faf31b9c35a94d4549d1edb24e7e16c9622c1f7631c986"
+    },
+    {
+      "episode": "q2-312020143.npz",
+      "seed": 312020143,
+      "motor_sha256": "c3bdac922e702b85bb58379583b98585fa9ba84cd664754d3ad75cfd18039324"
+    },
+    {
+      "episode": "q2-312020144.npz",
+      "seed": 312020144,
+      "motor_sha256": "cdf615b59a542603bc0b9b3fc4b1a15a7904ba5a3771f10d1c2cc956915c90fd"
+    },
+    {
+      "episode": "q2-312020146.npz",
+      "seed": 312020146,
+      "motor_sha256": "bc3d40a22748e5815dd4699393b231dca4ec5200b78b68a2992554811ec3debe"
+    },
+    {
+      "episode": "q2-312020147.npz",
+      "seed": 312020147,
+      "motor_sha256": "8456123ee7597cc01cdd1aca390b840a7b77cb2eae640470537fb9dfec40ca58"
+    },
+    {
+      "episode": "q2-312020148.npz",
+      "seed": 312020148,
+      "motor_sha256": "79735cefea73d2707e7f4d3b56c3aea251997231db053da868c92255906ecbe4"
+    },
+    {
+      "episode": "q2-312020149.npz",
+      "seed": 312020149,
+      "motor_sha256": "84a3da03e592609f72b19896db296b71289aebfff9d59e47db84f784ece170e9"
+    },
+    {
+      "episode": "q2-312020150.npz",
+      "seed": 312020150,
+      "motor_sha256": "b33e96166ec90b599c30a784c702afd2e86858bf6a80465cb3530d4a4b29b48c"
+    },
+    {
+      "episode": "q2-312020151.npz",
+      "seed": 312020151,
+      "motor_sha256": "4b0f7eb95ddae46ef99f17e98495b9acd5f60c2b8fcff1a5a5bf5047caa215fc"
+    },
+    {
+      "episode": "q2-312020152.npz",
+      "seed": 312020152,
+      "motor_sha256": "d9e528632092e1e9f5c7f436804dd63bf16361d9d54e4d3ec46aaf8fdfa6d407"
+    },
+    {
+      "episode": "q2-312020153.npz",
+      "seed": 312020153,
+      "motor_sha256": "9f3e1e1bfb5a0be2def08a7cc4be6b49b4609a15e629e94233213815002431dc"
+    },
+    {
+      "episode": "q2-312020154.npz",
+      "seed": 312020154,
+      "motor_sha256": "60b6f50f526d25939f9efaecc8e4c206c4c93dd3895f7631f1740e6c162c5af1"
+    },
+    {
+      "episode": "q2-312020155.npz",
+      "seed": 312020155,
+      "motor_sha256": "820699637209577bf154348cf5fb62877a9934e09481ee009ad7ec43d2e9c7d1"
+    },
+    {
+      "episode": "q2-312020156.npz",
+      "seed": 312020156,
+      "motor_sha256": "c1aa32e97b582ca388300d10f59f030c31ca5341f8a7b1a0163fcd87bf089e3d"
+    },
+    {
+      "episode": "q2-312020157.npz",
+      "seed": 312020157,
+      "motor_sha256": "7e3749d554143ca549fdb19b50ac77314c055830e72598b295780beae37549ce"
+    },
+    {
+      "episode": "q2-312020158.npz",
+      "seed": 312020158,
+      "motor_sha256": "d49998a141b1044a10b5a26dcea1669ebf59487fb1963fb454da43ac43ea5658"
+    },
+    {
+      "episode": "q2-312020159.npz",
+      "seed": 312020159,
+      "motor_sha256": "13ee5dbd1b1923f05e46e0959053425dc20ef4f165051766f1802a64112e8456"
+    },
+    {
+      "episode": "q2-312020160.npz",
+      "seed": 312020160,
+      "motor_sha256": "bf71f467fb3ebb6f513de340f1c21bea49fa85c2dc599a912c92d447815ebaec"
+    },
+    {
+      "episode": "q2-312020161.npz",
+      "seed": 312020161,
+      "motor_sha256": "dda2d4ab6906c3802f533071f071478f0a9c8acfb6d31587fd58ecd0dae8b712"
+    },
+    {
+      "episode": "q2-312020162.npz",
+      "seed": 312020162,
+      "motor_sha256": "bdec06beeecfc0b92fbcc80644306ed493c5f9f6a0106d1b74eaa2793ccf59c6"
+    },
+    {
+      "episode": "q2-312020163.npz",
+      "seed": 312020163,
+      "motor_sha256": "fc3a552e048c6d316c9201a8ccee25d6f57d640d74361b045bd93ad7348e63bc"
+    },
+    {
+      "episode": "q2-312020164.npz",
+      "seed": 312020164,
+      "motor_sha256": "dcd30b99516e83b2a777a5df504f1d7956d970317d9a1d349ead3e11efd2bc2c"
+    },
+    {
+      "episode": "q2-312020165.npz",
+      "seed": 312020165,
+      "motor_sha256": "7562320978080c2958577e64499a6e58bbc39f1c68d43599176f331222f6d86c"
+    },
+    {
+      "episode": "q2-312020167.npz",
+      "seed": 312020167,
+      "motor_sha256": "8b970aa1585749e7e814d635ba984c82c846e9032a3c25083783893f5feceec9"
+    },
+    {
+      "episode": "q2-312020168.npz",
+      "seed": 312020168,
+      "motor_sha256": "d1814d91fc3c6399f82a364a7de3582d4c9c513f2924f655c1ddd5dac8cf5aa6"
+    },
+    {
+      "episode": "q2-312020169.npz",
+      "seed": 312020169,
+      "motor_sha256": "4ed430a97fb1b5343d92e773860f2008128531468465740a1aa37b6dc50005e8"
+    },
+    {
+      "episode": "q2-312020170.npz",
+      "seed": 312020170,
+      "motor_sha256": "110955d5bf6e49b791b52ed594169b2d3b264624e943c91d9ff33b4dcd118db7"
+    },
+    {
+      "episode": "q2-312020171.npz",
+      "seed": 312020171,
+      "motor_sha256": "474ba16eab47b2d248c1ef1b89dc4fec8828b56ff65867f4665332d1d0961efe"
+    },
+    {
+      "episode": "q2-312020172.npz",
+      "seed": 312020172,
+      "motor_sha256": "8f0b4a449c96abf54de55652360f16909cc77c90a2e7d69c219d3f24223e82f7"
+    },
+    {
+      "episode": "q2-312020173.npz",
+      "seed": 312020173,
+      "motor_sha256": "dbc67d5af7ffbe627eaa30afe15f537b4bc98aa2aeeabc2384ce7addc9f51275"
+    },
+    {
+      "episode": "q2-312020174.npz",
+      "seed": 312020174,
+      "motor_sha256": "198b5da7ecbb0b258b7676babe3e966e1e5921d8234d2c3bfa8af5c26fa7885d"
+    },
+    {
+      "episode": "q2-312020176.npz",
+      "seed": 312020176,
+      "motor_sha256": "cbb1c0d030dd4d91fa3580917f97510257d6ed5c42dac8a394ffa8fc8d1b0932"
+    },
+    {
+      "episode": "q2-312020177.npz",
+      "seed": 312020177,
+      "motor_sha256": "53ac428761964b7e5e751df15874286abb152a1942893b948f42d0faed9c0b3c"
+    },
+    {
+      "episode": "q2-312020179.npz",
+      "seed": 312020179,
+      "motor_sha256": "6836e70d2add60d2a480f6d44640dd63a2ab66b4fdae6f1704a55ba8e278ed0c"
+    },
+    {
+      "episode": "q2-312020180.npz",
+      "seed": 312020180,
+      "motor_sha256": "cccbe2af42d7787eb673ccca58be50c79026cb15ff1c1d345b1df2894b5fa5b4"
+    },
+    {
+      "episode": "q2-312020181.npz",
+      "seed": 312020181,
+      "motor_sha256": "1b808709ff3e0b026a27bfd2afdfc8457ddf187962ce6ebed3776f1a7b5a6208"
+    },
+    {
+      "episode": "q2-312020182.npz",
+      "seed": 312020182,
+      "motor_sha256": "6d9bbfdb54ec4a0b262f12208cab3142c709de5abe829a70678920d10250aa86"
+    },
+    {
+      "episode": "q2-312020183.npz",
+      "seed": 312020183,
+      "motor_sha256": "f99a8fa280fb2259f0e93c48ce8f4294268a2e742138eadf60634f238d79037d"
+    },
+    {
+      "episode": "q2-312020184.npz",
+      "seed": 312020184,
+      "motor_sha256": "fffeaaac0d16d4bef45dac1aa5088c9f392532ad1dc2db819176a33a522949b8"
+    },
+    {
+      "episode": "q2-312020185.npz",
+      "seed": 312020185,
+      "motor_sha256": "f337a38601f7753854473bf24a971ce63e72b9f7a1b7ad463888ec4d712f8539"
+    },
+    {
+      "episode": "q2-312020186.npz",
+      "seed": 312020186,
+      "motor_sha256": "1fc32f5337593759ece02eef8818700ce5c7fe6e278794579b8d0b12e3ebd563"
+    },
+    {
+      "episode": "q2-312020187.npz",
+      "seed": 312020187,
+      "motor_sha256": "bc10a11a3039e581a5170d991f91f6d757f26c58639f9eab3c7390f6584fc4ea"
+    },
+    {
+      "episode": "q2-312020188.npz",
+      "seed": 312020188,
+      "motor_sha256": "6e3cfc2684dcb333e37aae785b74f41133daf4f6a5337f9e8c4e72aff76c8b30"
+    },
+    {
+      "episode": "q2-312020189.npz",
+      "seed": 312020189,
+      "motor_sha256": "fc5d754d2dc508f7453f465bff8febb8a62a00e7f0956749e467777503a213f8"
+    },
+    {
+      "episode": "q2-312020190.npz",
+      "seed": 312020190,
+      "motor_sha256": "6b052c79ba5538149461c3d92b5e0648b55c613e16c89a13687939f1d01821d7"
+    },
+    {
+      "episode": "q2-312020191.npz",
+      "seed": 312020191,
+      "motor_sha256": "f18af947a0ef3ebc183c69342e8abb310d26709525dc9d2718ac89faaee2e012"
+    },
+    {
+      "episode": "q2-312020192.npz",
+      "seed": 312020192,
+      "motor_sha256": "4ea08fc9feca2a6ec1423abab5e0c1c9441985f382cfbeae1c76b1cf6e12d3be"
+    },
+    {
+      "episode": "q2-312020194.npz",
+      "seed": 312020194,
+      "motor_sha256": "68c755338834697358aaedfcd5015c8d140b82f776e357484d03e87cd87821a2"
+    },
+    {
+      "episode": "q2-312020195.npz",
+      "seed": 312020195,
+      "motor_sha256": "78b354eec5ef9c870ba259e369303dc1f56f009baa9d8704c8d8799c1ef26255"
+    },
+    {
+      "episode": "q2-312020196.npz",
+      "seed": 312020196,
+      "motor_sha256": "716b44b1724f9b6c4f503ec962e2d110c0ebadd3127de8f6ff2c4c50ef0a3a37"
+    },
+    {
+      "episode": "q2-312020197.npz",
+      "seed": 312020197,
+      "motor_sha256": "c4527ed0150f88864d30037c65592d029f4064b90c023a82f84343c17748bb4a"
+    },
+    {
+      "episode": "q2-312020198.npz",
+      "seed": 312020198,
+      "motor_sha256": "7e0138faa35b42f163bd8e012e6f4465eb699d11e1750fd0e71348b75f1dd6d1"
+    },
+    {
+      "episode": "q2-312020199.npz",
+      "seed": 312020199,
+      "motor_sha256": "99f6bf765cd8ca4fe1768a24910f8a81415a80e2355f46dcb128fdca4ab235a2"
+    },
+    {
+      "episode": "q2-312020202.npz",
+      "seed": 312020202,
+      "motor_sha256": "92eadef7c3c12c93838e32f6ebb1a92d7e1f1b7b14caac479397d05d1fa0ba74"
+    },
+    {
+      "episode": "q2-312020203.npz",
+      "seed": 312020203,
+      "motor_sha256": "f43f570ab9a3bdce7fcaa50193534b0647dcaf394c68c4e9fb4d090394d8b736"
+    },
+    {
+      "episode": "q2-312020204.npz",
+      "seed": 312020204,
+      "motor_sha256": "4ea20cfbe8f2fa5f846d7df969ba46d4b5332bfeb588298dcc75643e3b4e1b18"
+    },
+    {
+      "episode": "q2-312020205.npz",
+      "seed": 312020205,
+      "motor_sha256": "50103a09cf0dd2bb66283dedfedfd1984c37b357df086255509bc341ba2eb794"
+    },
+    {
+      "episode": "q2-312020206.npz",
+      "seed": 312020206,
+      "motor_sha256": "cf129e7efefe6c0808850dcb2b27cb13d6ffded8d16a80261a3350c3cdabe322"
+    },
+    {
+      "episode": "q2-312020207.npz",
+      "seed": 312020207,
+      "motor_sha256": "f1b8db1864e70ff2f15a020b8a30b45c580421bca40199b38f717935c5e17d05"
+    },
+    {
+      "episode": "q2-312020208.npz",
+      "seed": 312020208,
+      "motor_sha256": "049ba1ce8be16150f451da17b6b6d7cf89898ee1692f29411fbc79ea9831c731"
+    },
+    {
+      "episode": "q2-312020210.npz",
+      "seed": 312020210,
+      "motor_sha256": "bce9464e4f0193b5624bf2f2cc1534a41352bf8913fda3248fdc0176fa4f1cdb"
+    },
+    {
+      "episode": "q2-312020211.npz",
+      "seed": 312020211,
+      "motor_sha256": "759eb0fba264cd972015e86e8e078b4a9fb00a70edea5c3b11461858615ea9b4"
+    },
+    {
+      "episode": "q2-312020212.npz",
+      "seed": 312020212,
+      "motor_sha256": "cc6459ab95f703827e20f2117265536c5b75bc69a63268b1922ed05dc32b63a8"
+    },
+    {
+      "episode": "q2-312020213.npz",
+      "seed": 312020213,
+      "motor_sha256": "d3c67c7513c3380cc34e92124f2fa52c1d1b05d51f832b4a70d37f2287ea5cf3"
+    },
+    {
+      "episode": "q2-312020214.npz",
+      "seed": 312020214,
+      "motor_sha256": "9b480666e1825b644a6e3e1e3e340504a25a5f83d048befcd1e5b3040a2f3386"
+    },
+    {
+      "episode": "q2-312020216.npz",
+      "seed": 312020216,
+      "motor_sha256": "3a01e478ff02a42b7185c6783e8448c88862e650483ae823fb9424952a325a48"
+    },
+    {
+      "episode": "q2-312020217.npz",
+      "seed": 312020217,
+      "motor_sha256": "d17396afd831624a673541cf9657e294a0187dab20c5306327d8f8befdad71da"
+    },
+    {
+      "episode": "q2-312020218.npz",
+      "seed": 312020218,
+      "motor_sha256": "05ee4253172faa4a6be2ed16c41d012ae0826ee7dd6146d593ff0c90c1f9b3db"
+    },
+    {
+      "episode": "q2-312020219.npz",
+      "seed": 312020219,
+      "motor_sha256": "9a8a75cef3ddc9a3a58f250cf0931bc5706b555cb88f39a689833fbc70d2e63c"
+    },
+    {
+      "episode": "q2-312020220.npz",
+      "seed": 312020220,
+      "motor_sha256": "176574800a1336f20fee1090693e938e33d49116e5633ba375d2de787834ad1e"
+    },
+    {
+      "episode": "q2-312020222.npz",
+      "seed": 312020222,
+      "motor_sha256": "6f6cf801c2e339f89669bf8b69205108971d53ea758913131194cfff961fdc47"
+    },
+    {
+      "episode": "q2-312020223.npz",
+      "seed": 312020223,
+      "motor_sha256": "4d039be70e671d906a05e6e1d424b12b824144ee248185dcacb541a327050f92"
+    },
+    {
+      "episode": "q2-312020224.npz",
+      "seed": 312020224,
+      "motor_sha256": "703649941988d82e5149507c9ddca36784c178f99c86cc279b404a7c02e52d6a"
+    },
+    {
+      "episode": "q2-312020225.npz",
+      "seed": 312020225,
+      "motor_sha256": "ba482e01904be828c81d0e3e900184ca16dc9f78d49b2d52cb43436fcb13de53"
+    },
+    {
+      "episode": "q2-312020226.npz",
+      "seed": 312020226,
+      "motor_sha256": "63574eb337e9be9ba622c23d738930bd24922b25a56f9c6c482b04f220a87987"
+    },
+    {
+      "episode": "q2-312020227.npz",
+      "seed": 312020227,
+      "motor_sha256": "7df8fbe3fcc35e559ec8780717f59d6aa8ac8408391fe54d66039e8b114195e1"
+    },
+    {
+      "episode": "q2-312020229.npz",
+      "seed": 312020229,
+      "motor_sha256": "f4a30c7aa56358233aba613c094e5b5c8da7239a77a11a89024d1016170eb2df"
+    },
+    {
+      "episode": "q2-312020233.npz",
+      "seed": 312020233,
+      "motor_sha256": "d12143d4a961b0890f4cb13d61bfd41a38b50d41c1b8381d0a2b33951d328844"
+    },
+    {
+      "episode": "q2-312020234.npz",
+      "seed": 312020234,
+      "motor_sha256": "176619bb439831521740500674a2cb6e498acba72cb1f9b8a2fd56afc9ec5281"
+    },
+    {
+      "episode": "q2-312020235.npz",
+      "seed": 312020235,
+      "motor_sha256": "49b1ef32abca957176a38d4d8d7d2da8104281dddf5df50639ce69d80712cce5"
+    },
+    {
+      "episode": "q2-312020236.npz",
+      "seed": 312020236,
+      "motor_sha256": "4260fd4b84ed2b6bd1cde7491e3925eacb91388507f16a02dad1375f11e7f5be"
+    },
+    {
+      "episode": "q2-312020237.npz",
+      "seed": 312020237,
+      "motor_sha256": "706f554e2bace683144c138e5b610d2b86afdab9adadd96dae9ffb99b0bdc336"
+    },
+    {
+      "episode": "q2-312020238.npz",
+      "seed": 312020238,
+      "motor_sha256": "b86162afc269d19156f2e708ddac9245adaf555c80eefb02b974f0b791e20659"
+    },
+    {
+      "episode": "q2-312020239.npz",
+      "seed": 312020239,
+      "motor_sha256": "0b506ac892b2418868c146d66d31753bb0ff5dfef68236f59f1d75f054164076"
+    },
+    {
+      "episode": "q2-312020241.npz",
+      "seed": 312020241,
+      "motor_sha256": "6cfbb219878b9f0185301d7b55249834d295b09db59b56ac799c256dc19629fa"
+    },
+    {
+      "episode": "q2-312020242.npz",
+      "seed": 312020242,
+      "motor_sha256": "a08d4d43cd3000a7fcad132163cf5901519bd9549b3a8dd81d0cfaddc2965c79"
+    },
+    {
+      "episode": "q2-312020243.npz",
+      "seed": 312020243,
+      "motor_sha256": "cd77481a197944e15b36c43be4a7ace6810bbaff152e2c2f16646c988da74579"
+    },
+    {
+      "episode": "q2-312020244.npz",
+      "seed": 312020244,
+      "motor_sha256": "e0d0f5db4ad22d6dcf44f44662114b4ebff3ef18a547f22951562aa364deee32"
+    },
+    {
+      "episode": "q2-312020245.npz",
+      "seed": 312020245,
+      "motor_sha256": "52f742c5a3ea297dc2440d65b0240fabe57a130d54abe2d8f5c4822221f2f02c"
+    },
+    {
+      "episode": "q2-312020246.npz",
+      "seed": 312020246,
+      "motor_sha256": "335fc8009cd8fd30f16315ffd7dcc1b8fb38e4df62b54526c86621d778d0e4b1"
+    },
+    {
+      "episode": "q2-312020248.npz",
+      "seed": 312020248,
+      "motor_sha256": "5d4a67cdbdfd985de54d5ae870743bd373bd9e1802641d7ff01b70455a58c5a0"
+    },
+    {
+      "episode": "q2-312020249.npz",
+      "seed": 312020249,
+      "motor_sha256": "64928b523ca11e179aa0e884a5358d917857709e1fd62052f353e57b12154c4a"
+    },
+    {
+      "episode": "q2-312020250.npz",
+      "seed": 312020250,
+      "motor_sha256": "86137f62cbb285a439cbd525f325b3a009ea626aba0722f2150313378eba9059"
+    },
+    {
+      "episode": "q2-312020252.npz",
+      "seed": 312020252,
+      "motor_sha256": "c35ae505b0d7c52f940188caecb3a84b627d50b53721b20cb7619eea972a7c7f"
+    },
+    {
+      "episode": "q2-312020253.npz",
+      "seed": 312020253,
+      "motor_sha256": "de992e4157fbb801efa01db317554047cf7c0e2f5a9c0d4afd952ef53f47a24f"
+    },
+    {
+      "episode": "q2-312020254.npz",
+      "seed": 312020254,
+      "motor_sha256": "ac5b1f2dd536820d95644d67b5e7d8b3bb0c3c97d671856f36b0bad670ccd082"
+    },
+    {
+      "episode": "q2-312020255.npz",
+      "seed": 312020255,
+      "motor_sha256": "36849c32b7da660f5be9e94dbe5830ee2501c2bc26504851d36039e375179f18"
+    },
+    {
+      "episode": "q2-312020256.npz",
+      "seed": 312020256,
+      "motor_sha256": "753e0b704f2a8a8c56e4dc524faa33ed12420b78d0aa05d47a5ffb567b93d960"
+    },
+    {
+      "episode": "q2-312020257.npz",
+      "seed": 312020257,
+      "motor_sha256": "b143be2727687e9edbaf913e7e0a8ca4de927d901b6db62a05cddc2fe10c9331"
+    },
+    {
+      "episode": "q2-312020258.npz",
+      "seed": 312020258,
+      "motor_sha256": "a9933cd962c19a91133a74f71e9ae1e59caf7c62d4e8cef07fa499a35e9111bd"
+    },
+    {
+      "episode": "q2-312020259.npz",
+      "seed": 312020259,
+      "motor_sha256": "50da927dece052e1a68ce26debf90ba7ba2f6032a2f98d03f4e86790b4b6bae9"
+    },
+    {
+      "episode": "q2-312020261.npz",
+      "seed": 312020261,
+      "motor_sha256": "b52aaa7e2b645409436bd07517c134205be2d328f8bbe8b09c85a54d67204963"
+    },
+    {
+      "episode": "q2-312020262.npz",
+      "seed": 312020262,
+      "motor_sha256": "442a5c2a55e5e01af6471117bcf59a1cf2789e8c04a2b9d75c2a0550c3a0ce2b"
+    },
+    {
+      "episode": "q2-312020263.npz",
+      "seed": 312020263,
+      "motor_sha256": "6c8cac7a8e2f338dbb39155e2cca1309c94582a2890d2ae835217a680f0dfd09"
+    },
+    {
+      "episode": "q2-312020266.npz",
+      "seed": 312020266,
+      "motor_sha256": "f950052114599deefa43dadafc6f448ed87523977fed4e91e95435abd2cf3043"
+    },
+    {
+      "episode": "q2-312020267.npz",
+      "seed": 312020267,
+      "motor_sha256": "e5ee60caacfde79e4ff91c104a94444b1f857698cb489c19e82b1b9d3a78c85b"
+    },
+    {
+      "episode": "q2-312020269.npz",
+      "seed": 312020269,
+      "motor_sha256": "977d1df2ba4bf7c32119899e08f963cc438b155b60c05b51b680c0d43065d1a9"
+    },
+    {
+      "episode": "q2-312020271.npz",
+      "seed": 312020271,
+      "motor_sha256": "24a1623c684c21e72b91c3f8f1231244150d0dd2e419196ebd5c3cfc45950083"
+    },
+    {
+      "episode": "q2-312020273.npz",
+      "seed": 312020273,
+      "motor_sha256": "693aeb3d095cf7cb1f60755d2410890441e2c7f210cbcc56e7353b0543e9bd80"
+    },
+    {
+      "episode": "q2-312020274.npz",
+      "seed": 312020274,
+      "motor_sha256": "f4562ef09186b2d92b1e9078681a010d18903cca0b4f62cab32c80edf5026d18"
+    },
+    {
+      "episode": "q2-312020275.npz",
+      "seed": 312020275,
+      "motor_sha256": "1d38df1268185332162532a443a002fe40478f338558c140bb1a885a10638f54"
+    },
+    {
+      "episode": "q2-312020276.npz",
+      "seed": 312020276,
+      "motor_sha256": "fa5fc7800cc5e8cbf1425527e30f19a32cfde8ba8c093874348a333ec962a7c0"
+    },
+    {
+      "episode": "q2-312020278.npz",
+      "seed": 312020278,
+      "motor_sha256": "c6e5e093934e077e4eeee6df56fbd188c5a6294f9f06c25f7a05abd877a520d9"
+    },
+    {
+      "episode": "q2-312020279.npz",
+      "seed": 312020279,
+      "motor_sha256": "52270a3e2adb8cfcd2a688a7ead98ebb06f928a163f9ab26b11d68a4003f8582"
+    },
+    {
+      "episode": "q2-312020280.npz",
+      "seed": 312020280,
+      "motor_sha256": "23534ae18276a3646885f2aaf18b2a29823426b5ea9d63bfa46bb0e8efe82faa"
+    },
+    {
+      "episode": "q2-312020281.npz",
+      "seed": 312020281,
+      "motor_sha256": "4b4d656d4d2147c2165062dbd491aa82b1c25575bb1431e919d07cc0126cedc0"
+    },
+    {
+      "episode": "q2-312020282.npz",
+      "seed": 312020282,
+      "motor_sha256": "9320a245dc1f3723185b651d62562a608a52f6cffbc4bd9c20b4f25ec0ae0eaa"
+    },
+    {
+      "episode": "q2-312020283.npz",
+      "seed": 312020283,
+      "motor_sha256": "2f37022fd33e126acb8f59d1455cf8e8b9e85ac3aa3bc9c6c1184f6295dd5bf4"
+    },
+    {
+      "episode": "q2-312020284.npz",
+      "seed": 312020284,
+      "motor_sha256": "48a7f413804a183cd52b37052468c349dd445a709b893dd0a4cb876632a2ce5a"
+    },
+    {
+      "episode": "q2-312020285.npz",
+      "seed": 312020285,
+      "motor_sha256": "b14b19033681a7d99de364821265f8a547c22d97d679ddf4e16abe50468e8dc9"
+    },
+    {
+      "episode": "q2-312020286.npz",
+      "seed": 312020286,
+      "motor_sha256": "5a114bdc73562c66db67ed2438a1bfcf86830e6685033817b7c3e365aa588116"
+    },
+    {
+      "episode": "q2-312020287.npz",
+      "seed": 312020287,
+      "motor_sha256": "a1aab6e0535643c14f045680c8bf63bfc150b595facc78b09c3c377f68b086d3"
+    },
+    {
+      "episode": "q2-312020288.npz",
+      "seed": 312020288,
+      "motor_sha256": "e4b801a4781899e435b961197c1c31ad9879b0ba6ec9a957c3345239eefe7cc9"
+    },
+    {
+      "episode": "q2-312020289.npz",
+      "seed": 312020289,
+      "motor_sha256": "88d216ef64171e67be72e8d2d1b99b32ffc24d95007ff7af1d63c141f7eec076"
+    },
+    {
+      "episode": "q2-312020290.npz",
+      "seed": 312020290,
+      "motor_sha256": "401eb51402d39bd2eee97015f5dd7804155a12bf8d2e2d13223d9dc0f8dc19e0"
+    },
+    {
+      "episode": "q2-312020291.npz",
+      "seed": 312020291,
+      "motor_sha256": "6f8bbe9a21280b597bca17ebe1e4bca41a3f2c12e3efc59a3f26c42041400208"
+    },
+    {
+      "episode": "q2-312020292.npz",
+      "seed": 312020292,
+      "motor_sha256": "b1c9b9932b1340da5916f622a3e40d9c897f9f8b2ac1b8f5fd653b8917e7b5a9"
+    },
+    {
+      "episode": "q2-312020293.npz",
+      "seed": 312020293,
+      "motor_sha256": "5a2ebee452162df0fbc5266a42aa2045dc0e6934736eebd4d44170a53d2dc548"
+    },
+    {
+      "episode": "q2-312020294.npz",
+      "seed": 312020294,
+      "motor_sha256": "35c4cf119bbeac9cceb78c049a12bb915eb08572b536fd3c24d7b958db08394a"
+    },
+    {
+      "episode": "q2-312020295.npz",
+      "seed": 312020295,
+      "motor_sha256": "7c0c07c2db0e11b122ab1c2075f029d2eaebc653240909d22c2f801d191b8619"
+    },
+    {
+      "episode": "q2-312020298.npz",
+      "seed": 312020298,
+      "motor_sha256": "302ddf90db645d1bb161961b1ad98ff7c8058935fde0f25ccdc2c7b3dc040bf6"
+    },
+    {
+      "episode": "q2-312020299.npz",
+      "seed": 312020299,
+      "motor_sha256": "dddb3fef5515d7659dda0ddfec11bd6ca2a6303db80268cd7334edea8e522848"
+    },
+    {
+      "episode": "q2-312020300.npz",
+      "seed": 312020300,
+      "motor_sha256": "f4c901a766bfd526dae94fe3b89d7e99a3f81e48e09303b6ea6ad3a58c260741"
+    },
+    {
+      "episode": "q2-312020301.npz",
+      "seed": 312020301,
+      "motor_sha256": "d76c4a616bff59e15eaeba150aabbfd62df4d3e6619731acd7c66ecdea7c2544"
+    },
+    {
+      "episode": "q2-312020302.npz",
+      "seed": 312020302,
+      "motor_sha256": "0b494cf4fb6de1ddda53f7793fdf4212e03e7ce3c8d05c4b0fca90476b2ed176"
+    },
+    {
+      "episode": "q2-312020304.npz",
+      "seed": 312020304,
+      "motor_sha256": "c859978f26ee27d3f855e2e86b32be2c1666828dadcb0ecb93e2f879ba1d30d1"
+    },
+    {
+      "episode": "q2-312020305.npz",
+      "seed": 312020305,
+      "motor_sha256": "278f8473eec6e2f80e5db9050bbf5e1ce0e3e711acd496fc6ec38b268e0bc254"
+    },
+    {
+      "episode": "q2-312020306.npz",
+      "seed": 312020306,
+      "motor_sha256": "cd43c1e209edef5940b9abc5357e792c566194fb8abc9965800b5804e3a00b95"
+    },
+    {
+      "episode": "q2-312020307.npz",
+      "seed": 312020307,
+      "motor_sha256": "4294c50a145cd0651079a30844761bcc9705f3e2eab7554acffa216d658867b1"
+    },
+    {
+      "episode": "q2-312020308.npz",
+      "seed": 312020308,
+      "motor_sha256": "102b0b613e3869eccd183ee0d0af87ae8ba6a8dbffc1a49d18c349f06f2118ae"
+    },
+    {
+      "episode": "q2-312020310.npz",
+      "seed": 312020310,
+      "motor_sha256": "f247ff50283227aacd3dbfc537ed97cef397b65486a7999f62503eb97222d78b"
+    },
+    {
+      "episode": "q2-312020312.npz",
+      "seed": 312020312,
+      "motor_sha256": "0c114473cdc1b4e710039dd5fe2e996bce6a4f569de1023e914613e1f137e47d"
+    },
+    {
+      "episode": "q2-312020314.npz",
+      "seed": 312020314,
+      "motor_sha256": "8457112a8e2325cae02f4bbbcfda363d39d895d77b0d1b2fac6d407d4b922f74"
+    },
+    {
+      "episode": "q2-312020316.npz",
+      "seed": 312020316,
+      "motor_sha256": "d83c21a2c065cdfc20d78052a3dc8035015b302430fb30ce0a305b27bbd7c0cc"
+    },
+    {
+      "episode": "q2-312020317.npz",
+      "seed": 312020317,
+      "motor_sha256": "94a0e46ae7843aebc7f316470d55201e680eb1e75bcca846331b976b8c9fd2b6"
+    },
+    {
+      "episode": "q3-312030001.npz",
+      "seed": 312030001,
+      "motor_sha256": "c8a492f82285654a99ec31bf0befb788a631626ae75c735749926873e9ff19e4"
+    },
+    {
+      "episode": "q3-312030003.npz",
+      "seed": 312030003,
+      "motor_sha256": "cf908a55b9fa86d8eab64de2a6f9d687eb939979557f79b79d8391b3b16b1a5b"
+    },
+    {
+      "episode": "q3-312030005.npz",
+      "seed": 312030005,
+      "motor_sha256": "1be15a9e6b658fb5e8a6de6dc0c4656484e3191f83ef837e2f31e3e0a78cab02"
+    },
+    {
+      "episode": "q3-312030006.npz",
+      "seed": 312030006,
+      "motor_sha256": "db6f5d8d4e4455b672aa4db631bf5383ccfbe163ce3c346cb6244c58e07894fe"
+    },
+    {
+      "episode": "q3-312030007.npz",
+      "seed": 312030007,
+      "motor_sha256": "6fa23db51bdc3ac19991f775fe82fa13c7d9ee8d0619ca39d3515db4723b319b"
+    },
+    {
+      "episode": "q3-312030008.npz",
+      "seed": 312030008,
+      "motor_sha256": "8cd49e224233ad37046422e5516bec6ca5713101470b75dab6fa75d34b2eac6d"
+    },
+    {
+      "episode": "q3-312030010.npz",
+      "seed": 312030010,
+      "motor_sha256": "1a7c3534cfd90e89f119c8fe3ed9019c74731d5219485d8b117ec916dfe5c466"
+    },
+    {
+      "episode": "q3-312030012.npz",
+      "seed": 312030012,
+      "motor_sha256": "3b0d7efebee697847a3124346259db5d9ff700e14feedf689dcde99a97cc4031"
+    },
+    {
+      "episode": "q3-312030013.npz",
+      "seed": 312030013,
+      "motor_sha256": "0465bd3afcd5fb12a3b685e73711fc813408d4d2d2727a50f61b2883b815fb47"
+    },
+    {
+      "episode": "q3-312030014.npz",
+      "seed": 312030014,
+      "motor_sha256": "16dcb39417949393fc90f25fa44112629480c024d9f37da489e2962cf266d7e6"
+    },
+    {
+      "episode": "q3-312030016.npz",
+      "seed": 312030016,
+      "motor_sha256": "4cd861019dfd3e18e8fef5493460a5790d4c395a46d07163d4216da99c4c3619"
+    },
+    {
+      "episode": "q3-312030017.npz",
+      "seed": 312030017,
+      "motor_sha256": "9b01ce998ac6b7b461cd7f3efa12d38c7f6e6f1bc09a345e17a3ed97b5f5960e"
+    },
+    {
+      "episode": "q3-312030018.npz",
+      "seed": 312030018,
+      "motor_sha256": "28ba11dc721af0ce612bf1f4ba1f7b36f2b1d672861dc73d7b6c514c20138926"
+    },
+    {
+      "episode": "q3-312030019.npz",
+      "seed": 312030019,
+      "motor_sha256": "a2f65a806b1512d19f3b6c18030202032a5435a7f25d391e1062609d2758e113"
+    },
+    {
+      "episode": "q3-312030020.npz",
+      "seed": 312030020,
+      "motor_sha256": "8e6864d2392d4eed209d8a06d01555baf5746b0952c1c1db7541d4f872b8cfe5"
+    },
+    {
+      "episode": "q3-312030021.npz",
+      "seed": 312030021,
+      "motor_sha256": "4ec0fa602036a5b63ea508961b5ee795e4e44f31652887f33ad380cf2e7b4eff"
+    },
+    {
+      "episode": "q3-312030023.npz",
+      "seed": 312030023,
+      "motor_sha256": "7b14441eb65254894ca8fbea66bcd971b7d885a719db6158e68ad04a3459e805"
+    },
+    {
+      "episode": "q3-312030024.npz",
+      "seed": 312030024,
+      "motor_sha256": "17cfd036c3243e80763b2c9ceee3d78b376077d79a1111ad46e417e615988d21"
+    },
+    {
+      "episode": "q3-312030025.npz",
+      "seed": 312030025,
+      "motor_sha256": "0c0cc1fa91b9a85b08c5e1e979fc870aee011339f9dbbf9fe4e2dd886867d987"
+    },
+    {
+      "episode": "q3-312030026.npz",
+      "seed": 312030026,
+      "motor_sha256": "ad9d79da8ef578ba43bd22ed765a9dce071064e540532f0302b01c913ca729f7"
+    },
+    {
+      "episode": "q3-312030027.npz",
+      "seed": 312030027,
+      "motor_sha256": "0f5bbcb8e6e10befb92d4cfceb4ee4d89aa3ef64d10d0d0ceb32148dcd0607a8"
+    },
+    {
+      "episode": "q3-312030028.npz",
+      "seed": 312030028,
+      "motor_sha256": "0516811c74cd12c88234261eec9e2c733603706d4cc2efb958a37d524fda8978"
+    },
+    {
+      "episode": "q3-312030029.npz",
+      "seed": 312030029,
+      "motor_sha256": "cdc78fbebe3ae8005d8c58474644873829ffa2622af70ba53994a3b44c58380f"
+    },
+    {
+      "episode": "q3-312030030.npz",
+      "seed": 312030030,
+      "motor_sha256": "9bb0a1e75f59c93f8f1047c29401cd6f2a6bc72fa60f9c656b3055a8d6c52e3f"
+    },
+    {
+      "episode": "q3-312030031.npz",
+      "seed": 312030031,
+      "motor_sha256": "32af27ca47d63e0abe810df5f8c88b04f31023462d54422fb0dff4c5ae07f163"
+    },
+    {
+      "episode": "q3-312030032.npz",
+      "seed": 312030032,
+      "motor_sha256": "2dcf9326b11ad415d2c01ab98bd0f374bf09c5c9c3d7188fbfc462758c44ef45"
+    },
+    {
+      "episode": "q3-312030033.npz",
+      "seed": 312030033,
+      "motor_sha256": "2ccfd091fa6b6eb13b2da3d087d7d307cc5c04e4544fef450d0bf8c758b7c0c0"
+    },
+    {
+      "episode": "q3-312030034.npz",
+      "seed": 312030034,
+      "motor_sha256": "f20b7416957cc23d760d5d929a3a5c1a0610f31c51b9fd5de48b976120f137d2"
+    },
+    {
+      "episode": "q3-312030036.npz",
+      "seed": 312030036,
+      "motor_sha256": "b833815b391eab0c8b2eaa45c4517e10d2f09d483fb0e9c00acb9e7765aa55fd"
+    },
+    {
+      "episode": "q3-312030038.npz",
+      "seed": 312030038,
+      "motor_sha256": "7b843750ce4e735ec3061de0069d5c1768bb78801df4d4e006fc8cf577af0e50"
+    },
+    {
+      "episode": "q3-312030039.npz",
+      "seed": 312030039,
+      "motor_sha256": "b617d52570d38c8be6c2e8059fcad59c7a15d6066e05c03fdbea697e2b54d0ed"
+    },
+    {
+      "episode": "q3-312030040.npz",
+      "seed": 312030040,
+      "motor_sha256": "64d46d0355d36c3c49f0c99a0af1882f4376ce90a4644174bb38be5d1f723263"
+    },
+    {
+      "episode": "q3-312030041.npz",
+      "seed": 312030041,
+      "motor_sha256": "bbd98bc93936be92110e4d2ab3fb19b63faad3449b71f9cb97b05d218efeeb9b"
+    },
+    {
+      "episode": "q3-312030043.npz",
+      "seed": 312030043,
+      "motor_sha256": "6e155f56e0832f3780356abafef5d3ccf27f0740009881cbc1e45fc22232b59a"
+    },
+    {
+      "episode": "q3-312030046.npz",
+      "seed": 312030046,
+      "motor_sha256": "f752010f3f81db768150f080bbb3c9810305867c13505fd9969900cf0b7b0a79"
+    },
+    {
+      "episode": "q3-312030047.npz",
+      "seed": 312030047,
+      "motor_sha256": "9974ac4efb99c3294d55e70c8539a0b40b2ae075fa49b557e9de9de6c3cc1259"
+    },
+    {
+      "episode": "q3-312030048.npz",
+      "seed": 312030048,
+      "motor_sha256": "255bd4a384340fd13b0d095de0cac812f04ece74a7b8b79136e1e60589092731"
+    },
+    {
+      "episode": "q3-312030049.npz",
+      "seed": 312030049,
+      "motor_sha256": "4c33655779e884c5ce6aab39667c786650a0bd4c3230de2d8429f58e49181d22"
+    },
+    {
+      "episode": "q3-312030050.npz",
+      "seed": 312030050,
+      "motor_sha256": "2c88d570275dc8b530b1d77973d400987b35a5d8af36c77249527696c8fc3b0d"
+    },
+    {
+      "episode": "q3-312030051.npz",
+      "seed": 312030051,
+      "motor_sha256": "5e7c4618210b1190c37605e81e049b5320bee0c6f5b29dba877c5753fc5fea8e"
+    },
+    {
+      "episode": "q3-312030053.npz",
+      "seed": 312030053,
+      "motor_sha256": "1eab66a806a2acc405ede872a916ffc2b39dd6d6dcb16c72af86bff694960c81"
+    },
+    {
+      "episode": "q3-312030054.npz",
+      "seed": 312030054,
+      "motor_sha256": "73cc9f20f25da15b5d42122960e6af758a174755383016604330d7a0d73bfdff"
+    },
+    {
+      "episode": "q3-312030055.npz",
+      "seed": 312030055,
+      "motor_sha256": "f5f1c394e32853d7cb0231fb79d4d938ba946baae3d58119b3a826e339919255"
+    },
+    {
+      "episode": "q3-312030056.npz",
+      "seed": 312030056,
+      "motor_sha256": "ec238f854bfbdc1d7f9f12a7c6091ec0e7f28fa01c9da2ca052bb0d7beb42c0a"
+    },
+    {
+      "episode": "q3-312030057.npz",
+      "seed": 312030057,
+      "motor_sha256": "f187fa115bb134f6aface82d0dbb5836b9dcad7541cdebfce39ea87c1738215d"
+    },
+    {
+      "episode": "q3-312030059.npz",
+      "seed": 312030059,
+      "motor_sha256": "dc9336e25e6ed136757d68edffa3044063c22f8fb5d463fdc03d34ea5bfbe817"
+    },
+    {
+      "episode": "q3-312030061.npz",
+      "seed": 312030061,
+      "motor_sha256": "b7085e4b08900881eab2f3bb0b9a87bd9fc5749795ccb61e18bef54b928a7a69"
+    },
+    {
+      "episode": "q3-312030062.npz",
+      "seed": 312030062,
+      "motor_sha256": "ba221725bd28a9807744d3c11e0e0e01fa836f98beb2b72b58531c3168398bea"
+    },
+    {
+      "episode": "q3-312030063.npz",
+      "seed": 312030063,
+      "motor_sha256": "3c723e62897d2b2fe4fde1ed5acc3b6f317db4025c8e4498b6a51661969ec136"
+    },
+    {
+      "episode": "q3-312030064.npz",
+      "seed": 312030064,
+      "motor_sha256": "fb7ee93eebb6f848ca8452355d3da64ba9f3cb3ac16ed069a364aca4608211bf"
+    },
+    {
+      "episode": "q3-312030066.npz",
+      "seed": 312030066,
+      "motor_sha256": "4a10d8a1ac6afdf930bafe92b26c7d03dbc76fd3ba566fdf846a3f246130eca4"
+    },
+    {
+      "episode": "q3-312030067.npz",
+      "seed": 312030067,
+      "motor_sha256": "77700b20c5b401f88bbcd207210b5c7279df097dfceae23ea4d615513a6a5a91"
+    },
+    {
+      "episode": "q3-312030068.npz",
+      "seed": 312030068,
+      "motor_sha256": "b832f3b0ddd19c21518bf3a473a45f256479ecf0ea1a9d77774c0eb539bf84a4"
+    },
+    {
+      "episode": "q3-312030069.npz",
+      "seed": 312030069,
+      "motor_sha256": "c53eaa8adc65dea6d7d1dd66211ea8c25cc6dda9730edd324d502ffa51751cd0"
+    },
+    {
+      "episode": "q3-312030071.npz",
+      "seed": 312030071,
+      "motor_sha256": "c2b4cf12af869c154b79e1936640b46de1351bae535264debcf9ab2151ea59c7"
+    },
+    {
+      "episode": "q3-312030074.npz",
+      "seed": 312030074,
+      "motor_sha256": "ba863c15d5a1c3ce026e7ff06221eba4944d878eaf34e40aed4455547a0ac48e"
+    },
+    {
+      "episode": "q3-312030075.npz",
+      "seed": 312030075,
+      "motor_sha256": "de2391748396245f4043583e9736a56220ac347a8fad81ae1d7b98c5f56ab74e"
+    },
+    {
+      "episode": "q3-312030076.npz",
+      "seed": 312030076,
+      "motor_sha256": "bb9606989f4516c06555421a3f90833589c984d36b15d4421f089ba82ed0e8d7"
+    },
+    {
+      "episode": "q3-312030077.npz",
+      "seed": 312030077,
+      "motor_sha256": "0f04664372c6a179b1255c6098e7f61554108a0d2138568108912e69131945ea"
+    },
+    {
+      "episode": "q3-312030078.npz",
+      "seed": 312030078,
+      "motor_sha256": "036818e826fb689d3b142bb2721a06651173a7ca4ad4b6cecf8fbbe9c2044ffa"
+    },
+    {
+      "episode": "q3-312030079.npz",
+      "seed": 312030079,
+      "motor_sha256": "73e9a4d594dd15a9d851b11532ebbcd5f1385b942901e6c0aefe6712f13428b3"
+    },
+    {
+      "episode": "q3-312030080.npz",
+      "seed": 312030080,
+      "motor_sha256": "18e361dc7abd2de9a472ca3de1089a4aba7ab253544deddde62041799763f3ee"
+    },
+    {
+      "episode": "q3-312030081.npz",
+      "seed": 312030081,
+      "motor_sha256": "875e01e554d1b5771b97f38ec7d6be19989fc0e2eb07b12bc68a5761088b844d"
+    },
+    {
+      "episode": "q3-312030083.npz",
+      "seed": 312030083,
+      "motor_sha256": "8a6572b10227bcf822c5963b79b228117ea8316a0dab6d104e469b2c160bc62e"
+    },
+    {
+      "episode": "q3-312030085.npz",
+      "seed": 312030085,
+      "motor_sha256": "bf3454688062f19d74ea12a4245612aaa0cff68b7191d8cfc126c93f7ae0d454"
+    },
+    {
+      "episode": "q3-312030086.npz",
+      "seed": 312030086,
+      "motor_sha256": "8c5a7af1fc1387a0e924a25562d76e0a8692ccc1b9e232540de4104e98c8f3f5"
+    },
+    {
+      "episode": "q3-312030087.npz",
+      "seed": 312030087,
+      "motor_sha256": "e2d080fac879dece66eb805d8b3890dbd0562e26843e25e44c52a550c3151059"
+    },
+    {
+      "episode": "q3-312030088.npz",
+      "seed": 312030088,
+      "motor_sha256": "bf54f088efe2453cf2194c10907a224f445fb466b4dd5908207fa2408066438c"
+    },
+    {
+      "episode": "q3-312030089.npz",
+      "seed": 312030089,
+      "motor_sha256": "2bfcf0bc73f28f4a8c0fde5ba89af36ad50e503c2ec9d0a0a43a94064b9a0c80"
+    },
+    {
+      "episode": "q3-312030090.npz",
+      "seed": 312030090,
+      "motor_sha256": "6462be4c7e598d0cd5eec22d221820a3527d83ff28c5e462b90a80f0a25b0d96"
+    },
+    {
+      "episode": "q3-312030091.npz",
+      "seed": 312030091,
+      "motor_sha256": "3dc6c61f83b2128a2eaca709444008c27b401d6548afdbc65dc3286f469260a1"
+    },
+    {
+      "episode": "q3-312030092.npz",
+      "seed": 312030092,
+      "motor_sha256": "2922dd9428fd34a9ca5a02af3c00f1356d3c5166ee3915bcacc82714e24cbb55"
+    },
+    {
+      "episode": "q3-312030093.npz",
+      "seed": 312030093,
+      "motor_sha256": "82d5cbcde95a8b1d8cbfab82b24e03969442f4936ff2341c8b7fe0d632f18d46"
+    },
+    {
+      "episode": "q3-312030094.npz",
+      "seed": 312030094,
+      "motor_sha256": "1b861e08f8d5a46c00d72b800d1c48dcddf24cf56d060ad6facc8867e8a9caf3"
+    },
+    {
+      "episode": "q3-312030096.npz",
+      "seed": 312030096,
+      "motor_sha256": "84c5c1c8e126c7473ad758219f8a6928e15185c257c5fae80982b6c9ed76654c"
+    },
+    {
+      "episode": "q3-312030097.npz",
+      "seed": 312030097,
+      "motor_sha256": "59a364f7d67ac4c77548ae82da9ff34947b9a5d3d06443553bceae2a0d1650b1"
+    },
+    {
+      "episode": "q3-312030100.npz",
+      "seed": 312030100,
+      "motor_sha256": "0570ccaddb690fc93563b2e38c8a679aec7a7bb6ed9eb426001d7b2240ddfec9"
+    },
+    {
+      "episode": "q3-312030101.npz",
+      "seed": 312030101,
+      "motor_sha256": "c35c5f7678cc16a64a99b6f5a58ed858cce50254f8d8eb8468d5117fddf9e7b0"
+    },
+    {
+      "episode": "q3-312030102.npz",
+      "seed": 312030102,
+      "motor_sha256": "54d5d93cde3eb2191157b4debf6fc9fab894c11a3c4380d6974e949924700c10"
+    },
+    {
+      "episode": "q3-312030103.npz",
+      "seed": 312030103,
+      "motor_sha256": "01ed52546440a5b77bf10dd910f12a1c404f37da34ad21f7d10dae92dc01501d"
+    },
+    {
+      "episode": "q3-312030104.npz",
+      "seed": 312030104,
+      "motor_sha256": "91bd31c088ef0a29e6a5790dc2b8240569f0c7df1dfeeea1c3791dfdecb94a02"
+    },
+    {
+      "episode": "q3-312030105.npz",
+      "seed": 312030105,
+      "motor_sha256": "c606ca8b7d1b2e5f01efa07581f590cd439f0b0aca90011571927ad560f10239"
+    },
+    {
+      "episode": "q3-312030106.npz",
+      "seed": 312030106,
+      "motor_sha256": "b21c61b7d3e7c2ef63f7e6fe0049c6a6c1a3379a05d4f0af182be73c5a7db444"
+    },
+    {
+      "episode": "q3-312030109.npz",
+      "seed": 312030109,
+      "motor_sha256": "8b362e9c843cb75ab83a2b37a7acd63d4eb1883531734f7e8e04781c2ce9c6c2"
+    },
+    {
+      "episode": "q3-312030110.npz",
+      "seed": 312030110,
+      "motor_sha256": "8fa94d2c72029ad62c9e0b71fe05c412f6e57eebb155f748bb0116d2fa434e4e"
+    },
+    {
+      "episode": "q3-312030111.npz",
+      "seed": 312030111,
+      "motor_sha256": "cc29ad3f00e1ad22d8a090327b31e9ec80d032c1d1bd6c2b4b73f23a00abe650"
+    },
+    {
+      "episode": "q3-312030112.npz",
+      "seed": 312030112,
+      "motor_sha256": "87e7185e508e12c54ca59b204f6db4d32e437290497e9b3749f61e2bf8af6126"
+    },
+    {
+      "episode": "q3-312030114.npz",
+      "seed": 312030114,
+      "motor_sha256": "774fd3ae8094efbc875741b8b103d63e37480eae3254e1849036bd70d99ca829"
+    },
+    {
+      "episode": "q3-312030115.npz",
+      "seed": 312030115,
+      "motor_sha256": "ba9953be9cf941ff8ea897e38b55d6c335632e628a46f26ef9e167587b503e65"
+    },
+    {
+      "episode": "q3-312030116.npz",
+      "seed": 312030116,
+      "motor_sha256": "9268a1543ebbd7997316d7115a25b1a23dd8119e22ab0e0a1b8eea0d3d74a5d3"
+    },
+    {
+      "episode": "q3-312030117.npz",
+      "seed": 312030117,
+      "motor_sha256": "504d6d1174f3db81b12478a500d8acd744a9fc6cb74c200d46d60311ae073431"
+    },
+    {
+      "episode": "q3-312030118.npz",
+      "seed": 312030118,
+      "motor_sha256": "d1fbcc9c3b671cd042484d7adff7e04788f4d7994790e8897ff6db10291b9df3"
+    },
+    {
+      "episode": "q3-312030119.npz",
+      "seed": 312030119,
+      "motor_sha256": "bb427b6e31fb231c9664e84ba7384467de1496c8081315dce93d89d59def7458"
+    },
+    {
+      "episode": "q3-312030120.npz",
+      "seed": 312030120,
+      "motor_sha256": "fc3858fff64bbe73e7fe36f55ef026c44cabb841daaafe1801ea070ae0714737"
+    },
+    {
+      "episode": "q3-312030121.npz",
+      "seed": 312030121,
+      "motor_sha256": "bac936ff31fc85e9376a2debb51e67c632161a718c033c348a5e32883824f131"
+    },
+    {
+      "episode": "q3-312030122.npz",
+      "seed": 312030122,
+      "motor_sha256": "ae9542d171e6de45b64c5953df49906e9429cbba6771f4d456e338272c0a2e88"
+    },
+    {
+      "episode": "q3-312030123.npz",
+      "seed": 312030123,
+      "motor_sha256": "c8f329c0cd7cc6307af20e7b13ea65462f026ac7ce9fab75e12c3a289c8d87fe"
+    },
+    {
+      "episode": "q3-312030124.npz",
+      "seed": 312030124,
+      "motor_sha256": "ea076b3cdbee7b5a714f55262bcc5c00171bfdd329f717efe7c2cd8000919b77"
+    },
+    {
+      "episode": "q3-312030125.npz",
+      "seed": 312030125,
+      "motor_sha256": "5fd22dbe837736b2348c69e77b27fc46809f7269875e2824f79c020265b73bfa"
+    },
+    {
+      "episode": "q3-312030126.npz",
+      "seed": 312030126,
+      "motor_sha256": "79a8e108af8f8f0321c9206177a2ce46f4ef575f08b93f7789416fab0b224d7e"
+    },
+    {
+      "episode": "q3-312030127.npz",
+      "seed": 312030127,
+      "motor_sha256": "9e3e8e7852d39196fbf5d533460050227a57fc9148fe282a0a3a72328ef640d0"
+    },
+    {
+      "episode": "q3-312030128.npz",
+      "seed": 312030128,
+      "motor_sha256": "e87a59b5e66e07e62a2ff6d4cf71187df27313e98f7709b3bb7938d9fba9daf9"
+    },
+    {
+      "episode": "q3-312030129.npz",
+      "seed": 312030129,
+      "motor_sha256": "4b7603e813030ac6b99bd9d230eac1a93d7770643246131e8dcd0b2d7a80368f"
+    },
+    {
+      "episode": "q3-312030131.npz",
+      "seed": 312030131,
+      "motor_sha256": "67e02c2a238b9ba56e19c9d387ea9223042d7b4cb1f2abac3925e5915d87c339"
+    },
+    {
+      "episode": "q3-312030132.npz",
+      "seed": 312030132,
+      "motor_sha256": "1377f58d8e3e94712c3474fe511c15c052aa23b4d30fbe8d7e33096cc5233dd5"
+    },
+    {
+      "episode": "q3-312030133.npz",
+      "seed": 312030133,
+      "motor_sha256": "caa1be1704e75e13a0347f247bab1fffb4359843164ebb044c90a38b9931baa7"
+    },
+    {
+      "episode": "q3-312030134.npz",
+      "seed": 312030134,
+      "motor_sha256": "bcf0d9415e0514302be6bfc82e7b48f095f5db8a89345e1d8a211f9cb455340d"
+    },
+    {
+      "episode": "q3-312030135.npz",
+      "seed": 312030135,
+      "motor_sha256": "7c22a598ed845284d346c5dd0614f3d2320cdbbf8232facb3a28b2e0428592b6"
+    },
+    {
+      "episode": "q3-312030136.npz",
+      "seed": 312030136,
+      "motor_sha256": "41443f138e0ff619fd4fa66e77cb448ec8b0d7de7b1dbad544a81b5509fd235d"
+    },
+    {
+      "episode": "q3-312030137.npz",
+      "seed": 312030137,
+      "motor_sha256": "f474d179a98f0d06463a7b23d0b6595f9557d43157a526f3284450a92b19e3f3"
+    },
+    {
+      "episode": "q3-312030138.npz",
+      "seed": 312030138,
+      "motor_sha256": "dcbfc8729e6efc232fa9820f7e616fe15713130c80b64e701b963c5d854ef57f"
+    },
+    {
+      "episode": "q3-312030139.npz",
+      "seed": 312030139,
+      "motor_sha256": "f230bc87c0ea28a5073265f673c64b289e0d0489b8373f213b9f2635a71d743e"
+    },
+    {
+      "episode": "q3-312030140.npz",
+      "seed": 312030140,
+      "motor_sha256": "8f81cb29beb22570713d4b671cc121fc67d63506ae2b90549bbf8574226aa3dd"
+    },
+    {
+      "episode": "q3-312030141.npz",
+      "seed": 312030141,
+      "motor_sha256": "24031eadcc1af8f26ab25f5b008e458d3eb0d93559e82df2617413cdc40db2ed"
+    },
+    {
+      "episode": "q3-312030142.npz",
+      "seed": 312030142,
+      "motor_sha256": "64b05b3e57ae09de45e3958b661d16ab729e1f005d8bd2bff7101d83d19874e1"
+    },
+    {
+      "episode": "q3-312030144.npz",
+      "seed": 312030144,
+      "motor_sha256": "eb285eba3d259287b6771d42f4029dcc3f781406387436cc05aa46addef2d530"
+    },
+    {
+      "episode": "q3-312030146.npz",
+      "seed": 312030146,
+      "motor_sha256": "c422ada6078aeb29b11d1cd300dce4e61d278e323ef165fea52e8f74ece76925"
+    },
+    {
+      "episode": "q3-312030147.npz",
+      "seed": 312030147,
+      "motor_sha256": "77dfd3d8721607208fb5ddde643301502777c457a30bef750c4849ab0eaf34b0"
+    },
+    {
+      "episode": "q3-312030148.npz",
+      "seed": 312030148,
+      "motor_sha256": "4d9956198fbe266db4cb990a4851456beca0986c2bbd6885b996b970cdf9f30e"
+    },
+    {
+      "episode": "q3-312030149.npz",
+      "seed": 312030149,
+      "motor_sha256": "81dca7eef2a23fef748f638b3418e6a2829ed4e14fa1bfafcfd7abd29b95c70a"
+    },
+    {
+      "episode": "q3-312030151.npz",
+      "seed": 312030151,
+      "motor_sha256": "0259db11d0f8281bc0fcac2b723fa3697908e4d00017543899d320d9a2d5ff65"
+    },
+    {
+      "episode": "q3-312030153.npz",
+      "seed": 312030153,
+      "motor_sha256": "772f658a36a371a5d8d8ac325be37c0085b8cbfca55eac173c61e0ec2d440933"
+    },
+    {
+      "episode": "q3-312030154.npz",
+      "seed": 312030154,
+      "motor_sha256": "30eac69c307f56df81f26121ee40a923c709fc7f32432ae78a7ea206f72d0591"
+    },
+    {
+      "episode": "q3-312030155.npz",
+      "seed": 312030155,
+      "motor_sha256": "e6bcc69e02125c828097f2e95e1720e824f5c5833e837c34abfd0f84ebda284a"
+    },
+    {
+      "episode": "q3-312030156.npz",
+      "seed": 312030156,
+      "motor_sha256": "7678115420cf0a1e36df95eea7960ccd3aecb9e62165f9443bee3758a0d3f049"
+    },
+    {
+      "episode": "q3-312030157.npz",
+      "seed": 312030157,
+      "motor_sha256": "1721d39213f3baa4ab2c8681d2a8e30933ecb5c768e34acc545edbd28b9ad22f"
+    },
+    {
+      "episode": "q3-312030158.npz",
+      "seed": 312030158,
+      "motor_sha256": "4780f384cd52505939c4c21726cc83fef6b9b57ba93e55f480dff51b964e1b40"
+    },
+    {
+      "episode": "q3-312030159.npz",
+      "seed": 312030159,
+      "motor_sha256": "ece74046e0974d0b0a9ce2ff040313604fd2cc417adadcb8f5f74991989b891f"
+    },
+    {
+      "episode": "q3-312030160.npz",
+      "seed": 312030160,
+      "motor_sha256": "433f69ae5efe68584230d2487126ca0c38f4139e2e0278d3aba8c917f066768f"
+    },
+    {
+      "episode": "q3-312030161.npz",
+      "seed": 312030161,
+      "motor_sha256": "91ee65ef0381536463575ca27a213ea4a8e2f2fb3ac273dfad4aae933adfca80"
+    },
+    {
+      "episode": "q3-312030162.npz",
+      "seed": 312030162,
+      "motor_sha256": "4452c6913134fd92a2b560e1e9122ca3a4a4252edaf667f31ff91cf280166f5d"
+    },
+    {
+      "episode": "q3-312030163.npz",
+      "seed": 312030163,
+      "motor_sha256": "e8a804f79d4f1ae66c62de33aea173e7e30102bfff71e1b7ea8e77a118a27bf9"
+    },
+    {
+      "episode": "q3-312030164.npz",
+      "seed": 312030164,
+      "motor_sha256": "6061b9f64d1c704586ef1868a3ce2558d9d6996683ced264f8705727e3ae6200"
+    },
+    {
+      "episode": "q3-312030165.npz",
+      "seed": 312030165,
+      "motor_sha256": "a828a10238c3709589130673579a4efa7586e6bdfe91fb05067087f4f8d45179"
+    },
+    {
+      "episode": "q3-312030166.npz",
+      "seed": 312030166,
+      "motor_sha256": "6cb28e879705b0891fd69c29e1fb38a3491b1605fec27c95e50f130389f1e7da"
+    },
+    {
+      "episode": "q3-312030167.npz",
+      "seed": 312030167,
+      "motor_sha256": "d18b443412aa5520b3f9033154df269a6ff6e91c8d74d32e7ced2a37307cac9e"
+    },
+    {
+      "episode": "q3-312030168.npz",
+      "seed": 312030168,
+      "motor_sha256": "be6cd9d0434ca29e5da29c6225a74dd4b3dec91fe2cc26de293363d61bf8f680"
+    },
+    {
+      "episode": "q3-312030169.npz",
+      "seed": 312030169,
+      "motor_sha256": "0e642c1b6c84d5b8062ce6eaab086576db77d586f8c5862aa7546f0e9d3e5b96"
+    },
+    {
+      "episode": "q3-312030171.npz",
+      "seed": 312030171,
+      "motor_sha256": "d971554997873faab676d964c5141b192530c42b0c10427be0a3bde6d0e3abeb"
+    },
+    {
+      "episode": "q3-312030173.npz",
+      "seed": 312030173,
+      "motor_sha256": "08beadc89709cb016339f545306bd1158960b84066ef19656a4c4e0c6ae6279f"
+    },
+    {
+      "episode": "q3-312030174.npz",
+      "seed": 312030174,
+      "motor_sha256": "332b5978a790c3938cb103d18b4247da8c171b40c385418253e761000ffe4b30"
+    },
+    {
+      "episode": "q3-312030176.npz",
+      "seed": 312030176,
+      "motor_sha256": "e504c068b03cbfcfdab4ff82f4d44a208fa14571fd3c7a18a65fb2551c1f327d"
+    },
+    {
+      "episode": "q3-312030177.npz",
+      "seed": 312030177,
+      "motor_sha256": "aebfb73250569a582db7a19e63832d8144586379b5bf5ad92fceecc5eb0851a5"
+    },
+    {
+      "episode": "q3-312030178.npz",
+      "seed": 312030178,
+      "motor_sha256": "e35c1ce28a2487a52cb147ef560912a95212661606e8855f64dec83b94103991"
+    },
+    {
+      "episode": "q3-312030179.npz",
+      "seed": 312030179,
+      "motor_sha256": "d8b12ce4f477c26342ce5d44ee2c72cdc3a1a9ca788283a3d4ed1a3b12d22aef"
+    },
+    {
+      "episode": "q3-312030181.npz",
+      "seed": 312030181,
+      "motor_sha256": "7f978f7782e427f9304e6ac211fa20900cd38490b8773e4c2f25ea265e646990"
+    },
+    {
+      "episode": "q3-312030182.npz",
+      "seed": 312030182,
+      "motor_sha256": "456de0a826da923a5148ab0de7c540841fc6d36c034cd0448320c5ba066f71d2"
+    },
+    {
+      "episode": "q3-312030183.npz",
+      "seed": 312030183,
+      "motor_sha256": "e055c364398a7eaf3af2d01d52782c3f538daf34959f6a1e70e5cf233076e2ee"
+    },
+    {
+      "episode": "q3-312030184.npz",
+      "seed": 312030184,
+      "motor_sha256": "491564d5cdc1b003e07249320da484e8839ef8bc49350709808b466be1815952"
+    },
+    {
+      "episode": "q3-312030185.npz",
+      "seed": 312030185,
+      "motor_sha256": "3d71eb98ab38425257f42c955b869df475a6c2c33e9e2a321e805a0ae545a00e"
+    },
+    {
+      "episode": "q3-312030186.npz",
+      "seed": 312030186,
+      "motor_sha256": "3984567ff1068cf15e397bda945385cf9701af72103292e41c148689bf89121d"
+    },
+    {
+      "episode": "q3-312030189.npz",
+      "seed": 312030189,
+      "motor_sha256": "79a97b888b2d96556f618117080cf5fd3fadbd5df9cef01403e1e580cccac8bf"
+    },
+    {
+      "episode": "q3-312030190.npz",
+      "seed": 312030190,
+      "motor_sha256": "3951e41aa9ce66a7e270e84cc2a25e6068a36edb753bb077c268dfe30e6e8156"
+    },
+    {
+      "episode": "q3-312030191.npz",
+      "seed": 312030191,
+      "motor_sha256": "e452af4b9b2563b137e681dbd1324cb29e84887332cc143bd1142b158a7d7814"
+    },
+    {
+      "episode": "q3-312030192.npz",
+      "seed": 312030192,
+      "motor_sha256": "6446959737bb61b77190c8a030f2bef1d59598f436af77ef0de08818c26e5058"
+    },
+    {
+      "episode": "q3-312030193.npz",
+      "seed": 312030193,
+      "motor_sha256": "122b937749df916be8d781ef683bf17f89db8f7218f103f402e45c7fb1cc02ea"
+    },
+    {
+      "episode": "q3-312030194.npz",
+      "seed": 312030194,
+      "motor_sha256": "463af273d3d9f5c21cf63438eee2a766a17293f49e744f8ab1bbc405b7f4c319"
+    },
+    {
+      "episode": "q3-312030195.npz",
+      "seed": 312030195,
+      "motor_sha256": "60993e541765762de8a1fc35489c8fd59b85698bc67589df78b6b94e3666691b"
+    },
+    {
+      "episode": "q3-312030196.npz",
+      "seed": 312030196,
+      "motor_sha256": "20faba2263ded668e1ebf525be57472b93faf604bc72ae70190b8537f843e3d9"
+    },
+    {
+      "episode": "q3-312030197.npz",
+      "seed": 312030197,
+      "motor_sha256": "c66f2dc94f0cf58f84f2eeacb7e9969b56223a49e3bf1d8773fdef15b1905030"
+    },
+    {
+      "episode": "q3-312030198.npz",
+      "seed": 312030198,
+      "motor_sha256": "795e5cf97ba86bbca708064291b1187f65428965e6839024e15a39df326f6d55"
+    },
+    {
+      "episode": "q3-312030199.npz",
+      "seed": 312030199,
+      "motor_sha256": "6fedf211e836d1f931f9fad3bd1d0c6aebe2f104c0dd70e42dc830ad33c3a95c"
+    },
+    {
+      "episode": "q3-312030200.npz",
+      "seed": 312030200,
+      "motor_sha256": "0a8f5fbee6e01d5dc7e15fe19d3e8620e2ee26649ddb2ae574fbb1cbc50916e9"
+    },
+    {
+      "episode": "q3-312030201.npz",
+      "seed": 312030201,
+      "motor_sha256": "8caf69533742b45023edc1d74a682ea9fda298f4294f5107d92931f5c63b68e7"
+    },
+    {
+      "episode": "q3-312030202.npz",
+      "seed": 312030202,
+      "motor_sha256": "f64b46960b72da470e5ab5f8a613cda9c37ac483ffb6cf4eb714a30505336956"
+    },
+    {
+      "episode": "q3-312030203.npz",
+      "seed": 312030203,
+      "motor_sha256": "f6199e12a7ee2743e5f68d1776da582d4340a12a8ba456edcfb4d78d7b1b1a23"
+    },
+    {
+      "episode": "q3-312030204.npz",
+      "seed": 312030204,
+      "motor_sha256": "f9bf14e25a9a5f07f34bf5b6bc3fe40637f8969de9f4f7023947a978632b5055"
+    },
+    {
+      "episode": "q3-312030205.npz",
+      "seed": 312030205,
+      "motor_sha256": "2673288e920eea959a2b05b697815292de5f7b091abf405498d9fe7f6e67f6b0"
+    },
+    {
+      "episode": "q3-312030206.npz",
+      "seed": 312030206,
+      "motor_sha256": "b2e488613d35ecb8154f4e1a38e7a8014da7b46a2f54c670fad6f3a9c9d38a11"
+    },
+    {
+      "episode": "q3-312030207.npz",
+      "seed": 312030207,
+      "motor_sha256": "639ac2fe83e99e080b77f1ae376059188d9c78785bba2dc14e0631a3484c8af3"
+    },
+    {
+      "episode": "q3-312030208.npz",
+      "seed": 312030208,
+      "motor_sha256": "4c23abe3bb9c57004d6dae6798d18ba0559172e11c12a488e94c0f1d3913103c"
+    },
+    {
+      "episode": "q3-312030209.npz",
+      "seed": 312030209,
+      "motor_sha256": "14fe543757c15b35a4281b5af0a7f003372fa7a350cb2d190b77bcc2af94ab00"
+    },
+    {
+      "episode": "q3-312030210.npz",
+      "seed": 312030210,
+      "motor_sha256": "89eb027edc9863d23e2d332ea8c311648774b255a42513dad893165a2babd528"
+    },
+    {
+      "episode": "q3-312030211.npz",
+      "seed": 312030211,
+      "motor_sha256": "8a46f11bf9692937e52ee9c8dc2bb12d82c7db2b545ed8146ba605f8d7b493ee"
+    },
+    {
+      "episode": "q3-312030212.npz",
+      "seed": 312030212,
+      "motor_sha256": "c4627847d8d4b4fa4a7de64ee622fbd7f0e75d89e0217232210ef5fde1e077ba"
+    },
+    {
+      "episode": "q3-312030213.npz",
+      "seed": 312030213,
+      "motor_sha256": "725cd9fdeacb8df630a60d47fad725c0c731fad05fcbb72a123b49449b75eba9"
+    },
+    {
+      "episode": "q3-312030215.npz",
+      "seed": 312030215,
+      "motor_sha256": "1d08d0b005d0023fbe2ca538be46ae359a59dd738a0e861c770ca37a0d6fb781"
+    },
+    {
+      "episode": "q3-312030216.npz",
+      "seed": 312030216,
+      "motor_sha256": "ecf913726ee86db308f82ff976a873aa95df4c93512f7e78ccc9ae8305effe7f"
+    },
+    {
+      "episode": "q3-312030218.npz",
+      "seed": 312030218,
+      "motor_sha256": "63ca0cba22f731ce2cded50854154b77b17f7cf94e7e4801096bb71a86b68341"
+    },
+    {
+      "episode": "q3-312030219.npz",
+      "seed": 312030219,
+      "motor_sha256": "8c4a603fa418e0735761ec009b2c60f6d6210a26ce148407961e2f6dc4cd483c"
+    },
+    {
+      "episode": "q3-312030220.npz",
+      "seed": 312030220,
+      "motor_sha256": "a8bf3e62873b00fd19ce89c8036caeb2f6473b22f43fc7f2f2037d88f7a45907"
+    },
+    {
+      "episode": "q3-312030221.npz",
+      "seed": 312030221,
+      "motor_sha256": "86932030decf6781a581090c18085d5c903c59bf2057fc5978762348ff30af5c"
+    },
+    {
+      "episode": "q3-312030223.npz",
+      "seed": 312030223,
+      "motor_sha256": "7754b0b8b999a14babed077745262a29121c61f1a7b4c374accf25977005106e"
+    },
+    {
+      "episode": "q3-312030224.npz",
+      "seed": 312030224,
+      "motor_sha256": "d208c5e590b1fd238dc3e1b2c43a1dfea0c83536a243e9d84c3c0c5015b0e104"
+    },
+    {
+      "episode": "q3-312030225.npz",
+      "seed": 312030225,
+      "motor_sha256": "87f138ee6e3451878c9ea05acc191eaef4b7f8e9781f83b75d2670384a8c90ee"
+    },
+    {
+      "episode": "q3-312030226.npz",
+      "seed": 312030226,
+      "motor_sha256": "ff864d4edc0bf64a162f44ab47998aa9bb55f72f08c476c9be5b9f36b4a74d7f"
+    },
+    {
+      "episode": "q3-312030227.npz",
+      "seed": 312030227,
+      "motor_sha256": "35f09ff0a86b82635c690fc20e91a66c09046f9b81f76c7a281145664daa36bd"
+    },
+    {
+      "episode": "q3-312030229.npz",
+      "seed": 312030229,
+      "motor_sha256": "48a2a2e32caf779778b48c22d8879a93112c96085808b5360ea2161cf915fd9a"
+    },
+    {
+      "episode": "q3-312030230.npz",
+      "seed": 312030230,
+      "motor_sha256": "63793de4db17473a507d552ed8d6ea94435b7e69ed0adab533256ac0fa2c7068"
+    },
+    {
+      "episode": "q3-312030231.npz",
+      "seed": 312030231,
+      "motor_sha256": "75c21a7702d75b6cd36f732edce1768023f959682e757a66e791040b558087b3"
+    },
+    {
+      "episode": "q3-312030232.npz",
+      "seed": 312030232,
+      "motor_sha256": "deecf8a6b8d6f3d7a33a9c13907136ba27f0f52d412c2b4d9894be22306e0a3a"
+    },
+    {
+      "episode": "q3-312030233.npz",
+      "seed": 312030233,
+      "motor_sha256": "e28d66e940942f13c2d6f9a9774c44ba4f3f9426f72f628a5fcde53510b8f1eb"
+    },
+    {
+      "episode": "q3-312030236.npz",
+      "seed": 312030236,
+      "motor_sha256": "f6d966f6a78832c61f98571c03bb774c9dcb98151094f788127469d45e3ae5ed"
+    },
+    {
+      "episode": "q3-312030237.npz",
+      "seed": 312030237,
+      "motor_sha256": "72184007104deac8b72b46d5b89cbcc17ca6e7419f83ac75b4cef73edfec0844"
+    },
+    {
+      "episode": "q3-312030238.npz",
+      "seed": 312030238,
+      "motor_sha256": "6ca692960a3ee8500ab5a29285f7f1d75e8c5fa3277a8bebbb1d2bb46557ff21"
+    },
+    {
+      "episode": "q3-312030239.npz",
+      "seed": 312030239,
+      "motor_sha256": "b5cbe19e6332be518f6019c801756ca9ad5c0cda086c7f289879aaeaf51f63cd"
+    },
+    {
+      "episode": "q3-312030240.npz",
+      "seed": 312030240,
+      "motor_sha256": "295f0168c28cd945ca59a852b71c86bd129c36124dc33dc31ff39bcc198d2b81"
+    },
+    {
+      "episode": "q3-312030242.npz",
+      "seed": 312030242,
+      "motor_sha256": "7b16796998bbb6fe1523a800c5225db832625a9baae428f2d9fee18e6b19150f"
+    },
+    {
+      "episode": "q3-312030243.npz",
+      "seed": 312030243,
+      "motor_sha256": "4fb92c2b88ccb8763925e2ad1ac43311cbd5f6f5fc9c4268c655438c6b662982"
+    },
+    {
+      "episode": "q3-312030244.npz",
+      "seed": 312030244,
+      "motor_sha256": "bec00b149ac1f4a657f77a7eee2e058ddc9b0fa527bb69ae5c086cd23d5f216a"
+    },
+    {
+      "episode": "q3-312030245.npz",
+      "seed": 312030245,
+      "motor_sha256": "7a877c63ad7b2a75a1ef5dc07d7d2a33ac22173d6e81f3b7f8685f5b07c2f66f"
+    },
+    {
+      "episode": "q3-312030246.npz",
+      "seed": 312030246,
+      "motor_sha256": "4f872e1e5d565300c7c6d089247fbfdbbe0d81a6f7b0e5c9bb2ac8e3171b0503"
+    },
+    {
+      "episode": "q3-312030247.npz",
+      "seed": 312030247,
+      "motor_sha256": "c3e6b382821327025a77c4994e3db749e51d1898bb60001cb3776d8da69972cb"
+    },
+    {
+      "episode": "q3-312030249.npz",
+      "seed": 312030249,
+      "motor_sha256": "676e1f166e4c452e8370dd145cca55d9f835e7436ab96ddf49551fbc4710cba9"
+    },
+    {
+      "episode": "q3-312030250.npz",
+      "seed": 312030250,
+      "motor_sha256": "aa3d0e98655fb8ed626ed7ff986b09f399ae15ac22befdc01344892e3d2e39a4"
+    },
+    {
+      "episode": "q3-312030251.npz",
+      "seed": 312030251,
+      "motor_sha256": "b482b2fd06405dd16282d9f96d32fc0c3b3eed3a64c2ba985b4de3fa29addc3d"
+    },
+    {
+      "episode": "q3-312030253.npz",
+      "seed": 312030253,
+      "motor_sha256": "8ba76674869ccc62495c3b0f1ead783717c152f41a8ad60c5ff8a55973aaa562"
+    },
+    {
+      "episode": "q3-312030254.npz",
+      "seed": 312030254,
+      "motor_sha256": "f2e2d0870aa16a577b9b046779fd5cde5513a88fa9d3dbf36273e6ad12a5b742"
+    },
+    {
+      "episode": "q3-312030255.npz",
+      "seed": 312030255,
+      "motor_sha256": "cfa2fa8f3fadd56ab91b4994911951e95f5312dc8bdee9dfe7a992bafafade87"
+    },
+    {
+      "episode": "q3-312030257.npz",
+      "seed": 312030257,
+      "motor_sha256": "4c679634325ea76789bc748a51ec5a2eb1e4cf5c2776b5e58e7b41ba7737e177"
+    },
+    {
+      "episode": "q3-312030258.npz",
+      "seed": 312030258,
+      "motor_sha256": "e3b68e3e2bffc67dea6b878fbac4ab5816d1ab8931aa158aec8e8943b65e7057"
+    },
+    {
+      "episode": "q3-312030259.npz",
+      "seed": 312030259,
+      "motor_sha256": "3ca992356c55ef42770484bd7a297b6c71d33dcc487225059ac16a57a2b3a533"
+    },
+    {
+      "episode": "q3-312030260.npz",
+      "seed": 312030260,
+      "motor_sha256": "0c0875c2eea9c8c9db93b85c848b699c228d06a9699ba2b2d909ae2e65f9c7c1"
+    },
+    {
+      "episode": "q3-312030261.npz",
+      "seed": 312030261,
+      "motor_sha256": "f69c02624d3350daee7883888141e9c3ed7e692bc7b92a22b5aa3a90500b4649"
+    },
+    {
+      "episode": "q3-312030263.npz",
+      "seed": 312030263,
+      "motor_sha256": "218354c5548d9d4d620a6563720d87d228a456635cdc4f805755b89853e61e9a"
+    },
+    {
+      "episode": "q3-312030264.npz",
+      "seed": 312030264,
+      "motor_sha256": "ca35577d5c0eebd03111649e0ed1be394d1720f0c29d73267afd4b0c212321e1"
+    },
+    {
+      "episode": "q3-312030267.npz",
+      "seed": 312030267,
+      "motor_sha256": "7adc47449dba1017dcea0efc212f2246b6217eedc5c5d87ffc1eb362e4e3a310"
+    },
+    {
+      "episode": "q3-312030268.npz",
+      "seed": 312030268,
+      "motor_sha256": "39bc67215bcf13019e9b39e35ec1bdc4a2b110d861c708b25508646026f71ed1"
+    },
+    {
+      "episode": "q3-312030269.npz",
+      "seed": 312030269,
+      "motor_sha256": "425954bb2bfb469e646d5e22930e0b756c2edc0372b907302db959e408b4c23f"
+    },
+    {
+      "episode": "q3-312030270.npz",
+      "seed": 312030270,
+      "motor_sha256": "d47fd6a4e724bf1d0383e8978ad5c74ef4f3a911fee698bb6e24df9a5f379f61"
+    },
+    {
+      "episode": "q3-312030271.npz",
+      "seed": 312030271,
+      "motor_sha256": "40aa7a555a32800635037f282902153045f3e13ffa271a9dbf428576951fd050"
+    },
+    {
+      "episode": "q3-312030272.npz",
+      "seed": 312030272,
+      "motor_sha256": "785be28c7a849c0b839ec2b7d3d51d6dc3ad29598aa8938df0d0276f2cdfe8d7"
+    },
+    {
+      "episode": "q3-312030273.npz",
+      "seed": 312030273,
+      "motor_sha256": "43fd1dd92f4b2439ba2444c9872ecefa9604e838718a74318a1ae5111970bd49"
+    },
+    {
+      "episode": "q3-312030274.npz",
+      "seed": 312030274,
+      "motor_sha256": "e4f81f442e347ed324d8b80c69474be53769b74affc043d7bc3f1107cd6d25c0"
+    },
+    {
+      "episode": "q3-312030276.npz",
+      "seed": 312030276,
+      "motor_sha256": "a6d5a13fde6c69110a445ebde1f160b832d76b5607b35a22d29190706d8e5b81"
+    },
+    {
+      "episode": "q3-312030277.npz",
+      "seed": 312030277,
+      "motor_sha256": "1ae0083fb45b8bb45084562b677b895f8a445cc9df48b3bf87bf78600cdb4518"
+    },
+    {
+      "episode": "q3-312030278.npz",
+      "seed": 312030278,
+      "motor_sha256": "095e22f7df9d5f2110a65fbf0fefb35940a2a04882fc7af4a71fb47c8888ddc7"
+    },
+    {
+      "episode": "q3-312030279.npz",
+      "seed": 312030279,
+      "motor_sha256": "56473945d54630b769d84ab026ce6393948610ef1d61eb5e5d0df5bb45a63ee8"
+    },
+    {
+      "episode": "q3-312030280.npz",
+      "seed": 312030280,
+      "motor_sha256": "c087b618b24ccb0aa80628d70f58a97941c4fecb1e992966fb5d81de0845a6dc"
+    },
+    {
+      "episode": "q3-312030282.npz",
+      "seed": 312030282,
+      "motor_sha256": "acca3b1d770eab884f2e0160a760934b7fc9ed1294fff04d5d617190fa5fac88"
+    },
+    {
+      "episode": "q3-312030283.npz",
+      "seed": 312030283,
+      "motor_sha256": "59b5d2fbec7a7482272a08e1915fbde0ac668ffa66bf839e375ed764a13fbd2a"
+    },
+    {
+      "episode": "q3-312030284.npz",
+      "seed": 312030284,
+      "motor_sha256": "f29e0eafcf54a4250396236acbf6e988e109d96126ecc28fe5020650d2f56690"
+    },
+    {
+      "episode": "q3-312030285.npz",
+      "seed": 312030285,
+      "motor_sha256": "254ef3868e7e28338357570ba114bd39e0f7a5c54c3222e9010a5f5518867a44"
+    },
+    {
+      "episode": "q3-312030286.npz",
+      "seed": 312030286,
+      "motor_sha256": "a82b4265b1ee8a4bcbac10f1d5bcf8bff807192bf6110a997a3c36c27f6f7055"
+    },
+    {
+      "episode": "q3-312030288.npz",
+      "seed": 312030288,
+      "motor_sha256": "1dbc104137902557d41317b9fdb0194de730607699af6e5722fbe9ff48d358f1"
+    },
+    {
+      "episode": "q3-312030289.npz",
+      "seed": 312030289,
+      "motor_sha256": "349163d9a6963f430c6602df3303176d2a9834838f5acd8869da3c6a0c8b306c"
+    },
+    {
+      "episode": "q3-312030290.npz",
+      "seed": 312030290,
+      "motor_sha256": "8ee57050fcaef84a5c14f504e6c09ff7b64bbbbe5616b4b8358cf374410a34b9"
+    },
+    {
+      "episode": "q3-312030291.npz",
+      "seed": 312030291,
+      "motor_sha256": "f8cecc19faf3a47668b16da68482862165f3ec0e7db0299f5675625846c0292b"
+    },
+    {
+      "episode": "q3-312030292.npz",
+      "seed": 312030292,
+      "motor_sha256": "711044d5e6a75da7329d0b0daa5fc5d100a248fbf47a16b5c37f1ba3f4af8f81"
+    },
+    {
+      "episode": "q3-312030293.npz",
+      "seed": 312030293,
+      "motor_sha256": "d08294921f0344cf7da737a4160ab2566b5961b2292f40022208cd6a745298c7"
+    },
+    {
+      "episode": "q3-312030294.npz",
+      "seed": 312030294,
+      "motor_sha256": "99e9e782c08c980f523ecc54335a5fd01ba16e3e2ff19c14209d5efda8262d43"
+    },
+    {
+      "episode": "q3-312030295.npz",
+      "seed": 312030295,
+      "motor_sha256": "81c4f82783eb2716954f9cd31b6d0f719fddb9f7a437a99eb75f6e54e8eb8c96"
+    },
+    {
+      "episode": "q3-312030296.npz",
+      "seed": 312030296,
+      "motor_sha256": "95a6029acec0031827456e317b1ef0bb6dbb138dff58bd08b1956766a18b0298"
+    },
+    {
+      "episode": "q3-312030297.npz",
+      "seed": 312030297,
+      "motor_sha256": "69dce8082d4a56d3abba34e493fe45b057bd5de90601cd83c00537e0f3123e4e"
+    },
+    {
+      "episode": "q3-312030300.npz",
+      "seed": 312030300,
+      "motor_sha256": "8cba8381ed852c4ca2f916de8c66908fa4e8d980203a554f52d7b352976a763e"
+    },
+    {
+      "episode": "q3-312030302.npz",
+      "seed": 312030302,
+      "motor_sha256": "7d2c23da18f197e4e57c3c44239acbf23b4b0ff80437b6a9ff0826e65b0f98fe"
+    },
+    {
+      "episode": "q3-312030303.npz",
+      "seed": 312030303,
+      "motor_sha256": "9cfa8a1bb31f4153832240e65ede7452fb043bd8dc49544059cf162b50299f0d"
+    },
+    {
+      "episode": "q3-312030304.npz",
+      "seed": 312030304,
+      "motor_sha256": "ff359e7dab42ff858c28a43651374b2e033afb5dc22ce8d13306cc64bc17ff75"
+    },
+    {
+      "episode": "q3-312030305.npz",
+      "seed": 312030305,
+      "motor_sha256": "e493704f1c5f5bee647058f5230e0b110e89398a9ae68dba25569d2808488936"
+    },
+    {
+      "episode": "q3-312030306.npz",
+      "seed": 312030306,
+      "motor_sha256": "5575515b8509a6166d278c324957aa8d602b04b520755f5669cc24b49ea6a2b4"
+    },
+    {
+      "episode": "q3-312030307.npz",
+      "seed": 312030307,
+      "motor_sha256": "c09839ff036838295dca8e1754c3be445dbe9dc6b6d062c13f4273b8bef76ac2"
+    },
+    {
+      "episode": "q3-312030308.npz",
+      "seed": 312030308,
+      "motor_sha256": "db28ca528163ec247796472229cbec72996f4333eb56ee00c3b02b4de68012ed"
+    },
+    {
+      "episode": "q3-312030309.npz",
+      "seed": 312030309,
+      "motor_sha256": "3c682dce40098149f61bddbad011e48cc5ed07ef0fe959a5209230fc89ff3200"
+    },
+    {
+      "episode": "q3-312030310.npz",
+      "seed": 312030310,
+      "motor_sha256": "dc1fc3a5f7cb20fbf43c6943f46efa5f5364c851d6c3a14e3533f966a32ae659"
+    },
+    {
+      "episode": "q3-312030311.npz",
+      "seed": 312030311,
+      "motor_sha256": "5eee5c125d1bf38be2666878d7f99cb58a6b322fac05363174b8368391c7156f"
+    },
+    {
+      "episode": "q3-312030313.npz",
+      "seed": 312030313,
+      "motor_sha256": "4c885f897a39a57b6673b289c79af5c942d503067adc6e27159348fa01af03cf"
+    },
+    {
+      "episode": "q4-312040000.npz",
+      "seed": 312040000,
+      "motor_sha256": "3e5bd7a8b8b6733ceaa73b6f0ecee1e0e4038ae481ebf866de03c6a73d93bfc3"
+    },
+    {
+      "episode": "q4-312040001.npz",
+      "seed": 312040001,
+      "motor_sha256": "d6eac8193eef5bba6e48cea3cd4956f747ab2108a8dc20cd63558a2400978120"
+    },
+    {
+      "episode": "q4-312040002.npz",
+      "seed": 312040002,
+      "motor_sha256": "bc2a7ef7da6a32fedb03d5a95e62874741b11c43f659f0b1dba2b18503300d28"
+    },
+    {
+      "episode": "q4-312040003.npz",
+      "seed": 312040003,
+      "motor_sha256": "4f912839433cf63189830e71af145ae3bbd5d4184808c38e549f61a68335e460"
+    },
+    {
+      "episode": "q4-312040004.npz",
+      "seed": 312040004,
+      "motor_sha256": "1c7b01ef86838bb08d77656341eb8f107f7cbe9e5f1af68887c6274db5d15bd3"
+    },
+    {
+      "episode": "q4-312040005.npz",
+      "seed": 312040005,
+      "motor_sha256": "dc3f8c035f32933f247f34b076ce8d71d780b9a7d2368c8d4ee5bf5edb81d656"
+    },
+    {
+      "episode": "q4-312040007.npz",
+      "seed": 312040007,
+      "motor_sha256": "ab1adad7020061ea68a4e8a37d8fe421259ba793929fdee10fe5a2ec02fe07bc"
+    },
+    {
+      "episode": "q4-312040008.npz",
+      "seed": 312040008,
+      "motor_sha256": "c1524213ef1a7c64725faee559a7e8891c281ae6b3927b08a5e6483c0baa1774"
+    },
+    {
+      "episode": "q4-312040009.npz",
+      "seed": 312040009,
+      "motor_sha256": "7055bd785960677eaaeafba276df25d0e5401f17793a32c043a213c09c3673da"
+    },
+    {
+      "episode": "q4-312040011.npz",
+      "seed": 312040011,
+      "motor_sha256": "8e4ad941acd2621615ca60c750628ec7fd246b9605d3271a44c1db40befdc389"
+    },
+    {
+      "episode": "q4-312040013.npz",
+      "seed": 312040013,
+      "motor_sha256": "ea79f60e9c20d651e679216d8540d98d18b4d6788990887b7f736727fdbc5ef3"
+    },
+    {
+      "episode": "q4-312040014.npz",
+      "seed": 312040014,
+      "motor_sha256": "a5456d1a7338347f85f5a1e957f271431f3a73133625fb236d26903f0d5f3877"
+    },
+    {
+      "episode": "q4-312040017.npz",
+      "seed": 312040017,
+      "motor_sha256": "e603e288b4e3968ec0ef6c2fc08c2f78218c9b9cfafd8f8de6c76e3bd48d6bef"
+    },
+    {
+      "episode": "q4-312040018.npz",
+      "seed": 312040018,
+      "motor_sha256": "5c3d90d3530d74a9fca6b968b63630992dc1174982f1ef81d6e5e2c78d1c842e"
+    },
+    {
+      "episode": "q4-312040019.npz",
+      "seed": 312040019,
+      "motor_sha256": "8124338d8a94285a0bfb0bc638becbee6d72000e2ad412eeaa16eb3fcfffb658"
+    },
+    {
+      "episode": "q4-312040021.npz",
+      "seed": 312040021,
+      "motor_sha256": "a9e30c48636661dffdd3acae28fefa1b06bffdb84c4bb9a8d7c1afc96faa51ec"
+    },
+    {
+      "episode": "q4-312040022.npz",
+      "seed": 312040022,
+      "motor_sha256": "57475bed4dba2ac0f08f530fb6c06ba2c87c376a3f5c2772b43900cba171c8b5"
+    },
+    {
+      "episode": "q4-312040023.npz",
+      "seed": 312040023,
+      "motor_sha256": "2ce349cbef091bff16d09986710d33b8dbb0f18710d06b96116336a83faf89ed"
+    },
+    {
+      "episode": "q4-312040024.npz",
+      "seed": 312040024,
+      "motor_sha256": "4eb30fd449d05f91a5c20558850ff34de27e758c5cd181c5a09551181b380ca6"
+    },
+    {
+      "episode": "q4-312040025.npz",
+      "seed": 312040025,
+      "motor_sha256": "89f9fc77973e00e22ab20dc5eb062e0030de5dfbdcb93582c4920e8a6a0f4ca9"
+    },
+    {
+      "episode": "q4-312040028.npz",
+      "seed": 312040028,
+      "motor_sha256": "d0261d7ead338efd599b72ea67b5e8f34321b0fbb21133f464c110cbb7ad2c6d"
+    },
+    {
+      "episode": "q4-312040030.npz",
+      "seed": 312040030,
+      "motor_sha256": "22cec76f9479fa89c50bf25e4eeeb8d37551cf5c26186e7ff59854c1e3c3c6da"
+    },
+    {
+      "episode": "q4-312040031.npz",
+      "seed": 312040031,
+      "motor_sha256": "ffa7962ac1b83c6af62f1a5d2fcd1011adf4138cc86cb8e9ad135e85069124ad"
+    },
+    {
+      "episode": "q4-312040032.npz",
+      "seed": 312040032,
+      "motor_sha256": "546e2098b62a2e78357ce7bec3ad0952579d3a0c360d4cc364a972267c56a342"
+    },
+    {
+      "episode": "q4-312040033.npz",
+      "seed": 312040033,
+      "motor_sha256": "1791133071114ddea66727dd7c0c533bcb1e2ca8ef3a903de7c1ae45a25f27c6"
+    },
+    {
+      "episode": "q4-312040036.npz",
+      "seed": 312040036,
+      "motor_sha256": "ceb42e6430d881cad054eb6aeb6a5266fbe035993be56acc77cd4aae6ccabbf7"
+    },
+    {
+      "episode": "q4-312040037.npz",
+      "seed": 312040037,
+      "motor_sha256": "e1758ae3bfe799c689102600d17dc9e832bfde711940ae6bb3ef85219c820e08"
+    },
+    {
+      "episode": "q4-312040038.npz",
+      "seed": 312040038,
+      "motor_sha256": "1220697e295955e9a8eb451537369862b25f7844865c82d64867d8ab17eba7df"
+    },
+    {
+      "episode": "q4-312040039.npz",
+      "seed": 312040039,
+      "motor_sha256": "c62ae277a048734f9550c3b148fd0f71eba58b9c6f8906ed7a42a58eb8e2a6dc"
+    },
+    {
+      "episode": "q4-312040040.npz",
+      "seed": 312040040,
+      "motor_sha256": "65241d64cd5d04d695eedc6532bdbc07033e21f92221e8b2474016197f682cc3"
+    },
+    {
+      "episode": "q4-312040041.npz",
+      "seed": 312040041,
+      "motor_sha256": "9eac98a5931e35840dc7e5f80938906087f42b5c80e5f76460d7c6e82382d42e"
+    },
+    {
+      "episode": "q4-312040043.npz",
+      "seed": 312040043,
+      "motor_sha256": "cae87aae5e76fa3021835023923a4d331cefe447d7e07c3e53e955da2e7b49d4"
+    },
+    {
+      "episode": "q4-312040044.npz",
+      "seed": 312040044,
+      "motor_sha256": "54bf61a014034fd7434a32128f5bbec2bfb643d63b29d3a8ed0b90e6042fa9f3"
+    },
+    {
+      "episode": "q4-312040045.npz",
+      "seed": 312040045,
+      "motor_sha256": "ee5c4e942736276d2829db278eb849754a37aef2a41b61ceb6a5e8d1206e0ce2"
+    },
+    {
+      "episode": "q4-312040046.npz",
+      "seed": 312040046,
+      "motor_sha256": "c6cbdb8b1487cacfb4d031832dae55ef5cc14268975144376b7fbf9868f0d9a1"
+    },
+    {
+      "episode": "q4-312040047.npz",
+      "seed": 312040047,
+      "motor_sha256": "fe42577bd9e118a55798c21b2171bc4f83034b9de7d51daf0e2ad7560e6946ee"
+    },
+    {
+      "episode": "q4-312040048.npz",
+      "seed": 312040048,
+      "motor_sha256": "36f96c7133cf116d2ba6f8b0c4355f97900396d40a1b457b99d1590c560b517d"
+    },
+    {
+      "episode": "q4-312040049.npz",
+      "seed": 312040049,
+      "motor_sha256": "cc62eb45f97093acebe94fc0af61e02a8c5032282ea8c7cef6e6c32a9b78f6f4"
+    },
+    {
+      "episode": "q4-312040050.npz",
+      "seed": 312040050,
+      "motor_sha256": "abf948dc80a588276479cc060bc963c9eb17a8b5b0d5137d5ee726aa74dfc30d"
+    },
+    {
+      "episode": "q4-312040051.npz",
+      "seed": 312040051,
+      "motor_sha256": "5d94b0370b0622fe2cb5cf3bbaa2fa3a131fec9b7ce061f1257870b23209cdf7"
+    },
+    {
+      "episode": "q4-312040053.npz",
+      "seed": 312040053,
+      "motor_sha256": "1d2622298b7a96a7154305798e894698e4962424aac90d7e063196b333f36d6b"
+    },
+    {
+      "episode": "q4-312040054.npz",
+      "seed": 312040054,
+      "motor_sha256": "a93d8a9bd41b6604e76d972676d3bc925a230344c007ab9ef9fb281699b0b7b7"
+    },
+    {
+      "episode": "q4-312040055.npz",
+      "seed": 312040055,
+      "motor_sha256": "6f361596edd9d3f76eecabfd1c13064e4b9f79442a5dfe72f1aa1b39bcce1702"
+    },
+    {
+      "episode": "q4-312040056.npz",
+      "seed": 312040056,
+      "motor_sha256": "f7af8ba3f8f399ac5f8f72d9c1f45825ab536fe5073668369394a60d219e9f74"
+    },
+    {
+      "episode": "q4-312040057.npz",
+      "seed": 312040057,
+      "motor_sha256": "2e59096f9f1359659846bffadabb59460a2a2c8a8ee4f57acb41df8015301981"
+    },
+    {
+      "episode": "q4-312040058.npz",
+      "seed": 312040058,
+      "motor_sha256": "b26a2365a400b69a4db2449aa9fffdd39f5f3cc6120efbfac4b77d717b962df6"
+    },
+    {
+      "episode": "q4-312040059.npz",
+      "seed": 312040059,
+      "motor_sha256": "ad44effa930a6bdab939100f9e73120f323097151bca860b6c7c27871e6771bd"
+    },
+    {
+      "episode": "q4-312040060.npz",
+      "seed": 312040060,
+      "motor_sha256": "e6056e3d3e5b184e630c35ccadf3981234b133c75c22b13e98309cde8e2c4392"
+    },
+    {
+      "episode": "q4-312040061.npz",
+      "seed": 312040061,
+      "motor_sha256": "c437216ce6706a75f66092db9f9556ba544e2ec94207071760d5d5a8c8053eef"
+    },
+    {
+      "episode": "q4-312040062.npz",
+      "seed": 312040062,
+      "motor_sha256": "36f842fdb77ecfd5ab39e56d7ed417d03b65b55daf604942a9e53d1c02a8e8ad"
+    },
+    {
+      "episode": "q4-312040063.npz",
+      "seed": 312040063,
+      "motor_sha256": "7a2bafebf4823d383efc4a2435bc17748ddeb1be30147abd4289f9856c2a1159"
+    },
+    {
+      "episode": "q4-312040064.npz",
+      "seed": 312040064,
+      "motor_sha256": "387f6823aab15514caa03212cc04c8b84bed6d5c72dc2b75201cf857df34fbaa"
+    },
+    {
+      "episode": "q4-312040065.npz",
+      "seed": 312040065,
+      "motor_sha256": "f56e41f9a3a2dc294177964c8792a27e973e3bf27b16004dd72e66f4965a064d"
+    },
+    {
+      "episode": "q4-312040067.npz",
+      "seed": 312040067,
+      "motor_sha256": "cd7bdad7659695f039cd80ae712b93c0fc4e05845cbb7f99ec288972605d4473"
+    },
+    {
+      "episode": "q4-312040068.npz",
+      "seed": 312040068,
+      "motor_sha256": "aceabdd3446678d4b1fd4e5887a3a4a82fd1c7935f2e0ce5d699ee90d5fe2c94"
+    },
+    {
+      "episode": "q4-312040069.npz",
+      "seed": 312040069,
+      "motor_sha256": "b77a4530ec2e0018fa96d5abdee4fa982363070f5c1dbe6dcb9e35d83afe4bec"
+    },
+    {
+      "episode": "q4-312040070.npz",
+      "seed": 312040070,
+      "motor_sha256": "bdbf4c601a3b1305e6ee3ae1ceb345f0bcf55f6349673937fc66ee067a7bbefb"
+    },
+    {
+      "episode": "q4-312040071.npz",
+      "seed": 312040071,
+      "motor_sha256": "58e6b8b19ddd33a21a896b5ded938a8e3276300e360f7991bdeacf384e9c8a9e"
+    },
+    {
+      "episode": "q4-312040072.npz",
+      "seed": 312040072,
+      "motor_sha256": "5e70351fe070037bc334e3be6fe09f094ad4c08f49d9a89f0b47f3199645425b"
+    },
+    {
+      "episode": "q4-312040074.npz",
+      "seed": 312040074,
+      "motor_sha256": "028f3e391d095e2b8c1473ffe5245244d9918c6064b43b2b84945505a225d27e"
+    },
+    {
+      "episode": "q4-312040076.npz",
+      "seed": 312040076,
+      "motor_sha256": "d16858c04ea7e291793c3b5edbef64d92700ddfefa0cbeb026c42542547f90e1"
+    },
+    {
+      "episode": "q4-312040077.npz",
+      "seed": 312040077,
+      "motor_sha256": "1e3f91f3dbd4c9d27521bbfe63ff84485de9c17f8466c0790b4ecf5a19ed5fe4"
+    },
+    {
+      "episode": "q4-312040078.npz",
+      "seed": 312040078,
+      "motor_sha256": "4d3bd1ea107d5b7b873bd13b6fdc47a71f2bdd465d820fb755bb97af5ffc0000"
+    },
+    {
+      "episode": "q4-312040079.npz",
+      "seed": 312040079,
+      "motor_sha256": "20706434fd944bb0074eb67918ee49a8324f737d10bf6554e03fec8a2475a134"
+    },
+    {
+      "episode": "q4-312040080.npz",
+      "seed": 312040080,
+      "motor_sha256": "a2ad43e4dde2842669d62e454a99b18a4c80210e4c4129ecedb6c26d276fa4ce"
+    },
+    {
+      "episode": "q4-312040081.npz",
+      "seed": 312040081,
+      "motor_sha256": "1be7fb69a4bc8b00aa052bce8714baec83d520d310b2ed5ff91418bb500677ac"
+    },
+    {
+      "episode": "q4-312040083.npz",
+      "seed": 312040083,
+      "motor_sha256": "662c1ee40d45dd082a60027fcbcdd5335d141e0103aa7b36ede61410b02f1ac1"
+    },
+    {
+      "episode": "q4-312040084.npz",
+      "seed": 312040084,
+      "motor_sha256": "fa2d76cadf9ac7d2a23b23f10e1b77f0c7f43ba84edfa5fefd98f4f04d348fde"
+    },
+    {
+      "episode": "q4-312040086.npz",
+      "seed": 312040086,
+      "motor_sha256": "a0519a7b1525fdf671001be1c539e8826cd194a06e0f2cbb370ef87391da6b6b"
+    },
+    {
+      "episode": "q4-312040087.npz",
+      "seed": 312040087,
+      "motor_sha256": "8d1cb9f8e07a56aba7cdf0bba3ab37bb4f265e6f5fb4b76ff8733b41cbdee79b"
+    },
+    {
+      "episode": "q4-312040089.npz",
+      "seed": 312040089,
+      "motor_sha256": "280f33d8493c2773b1843c982582b922e2d4daf45afaa8b7dc47493cdad18e6b"
+    },
+    {
+      "episode": "q4-312040090.npz",
+      "seed": 312040090,
+      "motor_sha256": "a98c1602f2390795de942a23e1a26e7df7fda9b795c41eee52d0b516d2e910dc"
+    },
+    {
+      "episode": "q4-312040091.npz",
+      "seed": 312040091,
+      "motor_sha256": "5640df65f1ab13cbb3e0a01dc6f9f19ae12f35ce00972aa2832983d50df7571d"
+    },
+    {
+      "episode": "q4-312040092.npz",
+      "seed": 312040092,
+      "motor_sha256": "ee7bf837486558b61d5c1f4ef0ca8d97cb0299109a2187362b3c9367d30552fa"
+    },
+    {
+      "episode": "q4-312040093.npz",
+      "seed": 312040093,
+      "motor_sha256": "ccd6a738943b66e345454c3503d375732406ce7f8db1ad97b5b41b94ae6c8261"
+    },
+    {
+      "episode": "q4-312040094.npz",
+      "seed": 312040094,
+      "motor_sha256": "985a0425e31feab229fe9cf17d6fadd46eea8e3b2f105de9c40045202f2e5af6"
+    },
+    {
+      "episode": "q4-312040095.npz",
+      "seed": 312040095,
+      "motor_sha256": "b43b6afd13e3be36d21413e62411468ada401283943c0aab58be5a018a4163e6"
+    },
+    {
+      "episode": "q4-312040096.npz",
+      "seed": 312040096,
+      "motor_sha256": "6c34fc750d6389b24fff5aa5d759cbbdf4b65af4fdc019cdc25ce9386b73d379"
+    },
+    {
+      "episode": "q4-312040097.npz",
+      "seed": 312040097,
+      "motor_sha256": "4a1abf54810bbb07ddee9dc7d04d617cf2897c8a50f5d850350dfd67de389755"
+    },
+    {
+      "episode": "q4-312040098.npz",
+      "seed": 312040098,
+      "motor_sha256": "a956fbb4bc2703c0289f531daa0d0fd615f2bc490d30e2cedebcbbe34becb6ed"
+    },
+    {
+      "episode": "q4-312040099.npz",
+      "seed": 312040099,
+      "motor_sha256": "d7d0df61f1c88c97bd3c56df87f74cfa073ac89e4c1baa0cbc8c534207f60a87"
+    },
+    {
+      "episode": "q4-312040100.npz",
+      "seed": 312040100,
+      "motor_sha256": "aae621f224b04e3c01034dd5b76f89bb48e133dafb3248287ddd8dd6dc545235"
+    },
+    {
+      "episode": "q4-312040101.npz",
+      "seed": 312040101,
+      "motor_sha256": "b50f409f98b8b62f0532cf16a3ccf4b47300946de9d8d54b22c6b15753b8a53c"
+    },
+    {
+      "episode": "q4-312040102.npz",
+      "seed": 312040102,
+      "motor_sha256": "9d02e3a5b5366d2eae7c2c10f2e9684e6209d6f2b51306882386ba449a7c817d"
+    },
+    {
+      "episode": "q4-312040103.npz",
+      "seed": 312040103,
+      "motor_sha256": "06c4b8dd079e62cd39140f4be6e5068217cddc1ad2d60b819f81c6db07968c47"
+    },
+    {
+      "episode": "q4-312040104.npz",
+      "seed": 312040104,
+      "motor_sha256": "5e15be1cbb1fa9b795760eee5efd1a5ba8e7a8688a173aa342f5ce32fcd76e62"
+    },
+    {
+      "episode": "q4-312040105.npz",
+      "seed": 312040105,
+      "motor_sha256": "78f03f17d519c4e0324aa5bbecef65253f281636d32d51b7ff7c7d6238ed1af7"
+    },
+    {
+      "episode": "q4-312040106.npz",
+      "seed": 312040106,
+      "motor_sha256": "13fef6051020d5f1af97033a9b084aebf896152340acee33f098beec7d89df9c"
+    },
+    {
+      "episode": "q4-312040107.npz",
+      "seed": 312040107,
+      "motor_sha256": "a2d5746db8da22ec50e94122f14353e8b93bbf9750a65d77ce46f0f565349ce8"
+    },
+    {
+      "episode": "q4-312040108.npz",
+      "seed": 312040108,
+      "motor_sha256": "aa1babe4ac76249ad9a72266940ddd6e923b1303a9ad7185cba4bd669ebaf266"
+    },
+    {
+      "episode": "q4-312040110.npz",
+      "seed": 312040110,
+      "motor_sha256": "e80c473ffda7ed8ccb4542698e2b56ad7efe3369bddf64c9676d0795b721f72b"
+    },
+    {
+      "episode": "q4-312040111.npz",
+      "seed": 312040111,
+      "motor_sha256": "0913d780ea90473c0f7d5eb89e3175d9d2cbb1eb6bcd5d99c0d53fe38013cc4a"
+    },
+    {
+      "episode": "q4-312040112.npz",
+      "seed": 312040112,
+      "motor_sha256": "16695aca991a10a675dffc14d4a23a3fa5d8cd5910a173404673405271912dd0"
+    },
+    {
+      "episode": "q4-312040113.npz",
+      "seed": 312040113,
+      "motor_sha256": "09cef8665ffb9c22f1438577a8ae8c23dee215ca7fe71dd600156658a5365fe3"
+    },
+    {
+      "episode": "q4-312040114.npz",
+      "seed": 312040114,
+      "motor_sha256": "ce02533f675b939179facd14b68f61a97e455627af0fec38ae326d4734a3d1f1"
+    },
+    {
+      "episode": "q4-312040115.npz",
+      "seed": 312040115,
+      "motor_sha256": "0f92c97b551c1391e4cd410f31d1333bb0d4dc7a72d14d1d1ab07a60b658e28d"
+    },
+    {
+      "episode": "q4-312040116.npz",
+      "seed": 312040116,
+      "motor_sha256": "8628f23cd68b8d676b16f4ba793e5f99807a0072bba265a3ca62011872bedafe"
+    },
+    {
+      "episode": "q4-312040117.npz",
+      "seed": 312040117,
+      "motor_sha256": "93336cd2aa2ed832f070dded788afd965f60ef9b32fc8f4e06424ff3a69e42bc"
+    },
+    {
+      "episode": "q4-312040118.npz",
+      "seed": 312040118,
+      "motor_sha256": "ae26a30395de717372cf62f760e9cd9515a90d0da053fe76e4a79e4c2c254c0d"
+    },
+    {
+      "episode": "q4-312040119.npz",
+      "seed": 312040119,
+      "motor_sha256": "7d877b08f11631943932f45439da42b272ba2841f335a8fa9c04cee28ce78148"
+    },
+    {
+      "episode": "q4-312040120.npz",
+      "seed": 312040120,
+      "motor_sha256": "8cfdf5bca1d24ed0daa7ea431079db52860e2f2bf999520f87887ba7973756a5"
+    },
+    {
+      "episode": "q4-312040121.npz",
+      "seed": 312040121,
+      "motor_sha256": "1514485247b97aa45a6371e4292f1f1336bb30b736c6b8f9b7a035a90ba70b6b"
+    },
+    {
+      "episode": "q4-312040124.npz",
+      "seed": 312040124,
+      "motor_sha256": "77dbcb471f2c7e3b0986f4b92a7b4a39e398fe6a8fbe1be4a0f068a0ea7c2c24"
+    },
+    {
+      "episode": "q4-312040125.npz",
+      "seed": 312040125,
+      "motor_sha256": "20821630d628f37c4652f25fc16bd0e23ebc9dd0c7587a20bd869f2ef76c0e6e"
+    },
+    {
+      "episode": "q4-312040126.npz",
+      "seed": 312040126,
+      "motor_sha256": "4821f759f7a0febc54f46d6091c4dd59860b35c6d5a4fee2bf7705a5f0f71b04"
+    },
+    {
+      "episode": "q4-312040127.npz",
+      "seed": 312040127,
+      "motor_sha256": "1fdeffadc664276de596ec203a64d099da77567936c0c23d49fe9f958660a053"
+    },
+    {
+      "episode": "q4-312040128.npz",
+      "seed": 312040128,
+      "motor_sha256": "83de175cf1c9c8afd5bb818b6a092e81f11e2f251d9a4243f474057122517d19"
+    },
+    {
+      "episode": "q4-312040129.npz",
+      "seed": 312040129,
+      "motor_sha256": "41c51246e85537b81fc5a5befa62f0414bd82e3dd052d8c3d5671653bbaaa5b7"
+    },
+    {
+      "episode": "q4-312040130.npz",
+      "seed": 312040130,
+      "motor_sha256": "994d9c947b1829695be79987d173dbac456feb7fa9ab32f442fd466b26acf32a"
+    },
+    {
+      "episode": "q4-312040132.npz",
+      "seed": 312040132,
+      "motor_sha256": "de920015357bfeccf4213f19cd0f7fe01d284cc3d78040c2b6215ef22ecb66fb"
+    },
+    {
+      "episode": "q4-312040134.npz",
+      "seed": 312040134,
+      "motor_sha256": "26bb0f75f3c46e7d0e5abd9939aa5ac108abd1116852cf2877f0195d07140dfc"
+    },
+    {
+      "episode": "q4-312040135.npz",
+      "seed": 312040135,
+      "motor_sha256": "bbc0c2289a1cfaf1462bef52b3e64bbf05460e6d26a068cd191d264b3fe2e391"
+    },
+    {
+      "episode": "q4-312040136.npz",
+      "seed": 312040136,
+      "motor_sha256": "4e3dbb33e63baa7ce39eb368c7442d1d64e163f164d59fffde7d6059bcd7ad81"
+    },
+    {
+      "episode": "q4-312040137.npz",
+      "seed": 312040137,
+      "motor_sha256": "264823b86bb83daa2841a3912200d8391cb7a5519ab2190bd352872c77782bad"
+    },
+    {
+      "episode": "q4-312040138.npz",
+      "seed": 312040138,
+      "motor_sha256": "444c4dd0189bbf5ed47b1ffdbb24a9f877bad8cab7deed2700132251ef52501c"
+    },
+    {
+      "episode": "q4-312040139.npz",
+      "seed": 312040139,
+      "motor_sha256": "296033b18a0d7ba833a6ed680fb96be6122078f325688ee0063656ba943cdd41"
+    },
+    {
+      "episode": "q4-312040140.npz",
+      "seed": 312040140,
+      "motor_sha256": "cbe01bd12c3cbf25a78a19e5c642867adb179dbb55ec4b703ffa02be6630b05b"
+    },
+    {
+      "episode": "q4-312040141.npz",
+      "seed": 312040141,
+      "motor_sha256": "f4fc42c56864792c5bd7bfbfa5abbab558f9fd9ba23f0c39abc595f2dea35f40"
+    },
+    {
+      "episode": "q4-312040144.npz",
+      "seed": 312040144,
+      "motor_sha256": "1ae7dd6938d1c90e2a8d3130f9a519d250770e15959b04563e16574851b08c8e"
+    },
+    {
+      "episode": "q4-312040145.npz",
+      "seed": 312040145,
+      "motor_sha256": "3ed5c6480abbe274e7b71b5ab45ce18e4e653bd3acb07deaf61e429cd2f1eaaf"
+    },
+    {
+      "episode": "q4-312040146.npz",
+      "seed": 312040146,
+      "motor_sha256": "e3f5c301dd6768f34fe64ad4a02a599c9b65f162d9b6b536a7ae8239db4b0942"
+    },
+    {
+      "episode": "q4-312040147.npz",
+      "seed": 312040147,
+      "motor_sha256": "09427c8f242984068572725097bfe52707fb138648c649d862681d7bd69b3fcf"
+    },
+    {
+      "episode": "q4-312040149.npz",
+      "seed": 312040149,
+      "motor_sha256": "bd9e9d8a6cd15e138d5599824ab2488bf2b160c558f5522a0e943e11ab846f01"
+    },
+    {
+      "episode": "q4-312040150.npz",
+      "seed": 312040150,
+      "motor_sha256": "7d19c44ed815ca45e1ea0369386293cd4cd57bde6632def27c2bc159065c4ba1"
+    },
+    {
+      "episode": "q4-312040151.npz",
+      "seed": 312040151,
+      "motor_sha256": "12c033d08e1f7bf3913876fc1ef404cfc77f531d521c272d86897eca50b17761"
+    },
+    {
+      "episode": "q4-312040152.npz",
+      "seed": 312040152,
+      "motor_sha256": "3ccca6cd2a32c53c921eaf2ee1b71179e526fa02be29f9e9ed4e478874a2bced"
+    },
+    {
+      "episode": "q4-312040153.npz",
+      "seed": 312040153,
+      "motor_sha256": "2f5b076e86f5dd45ad08a108059b780fb6e00de394105bfc7ddf1bc7527a8252"
+    },
+    {
+      "episode": "q4-312040154.npz",
+      "seed": 312040154,
+      "motor_sha256": "258974d3fafbabfe4c4c9d5fb2d1ed97ae4c72a61cdd16b902514a0fc23f202e"
+    },
+    {
+      "episode": "q4-312040155.npz",
+      "seed": 312040155,
+      "motor_sha256": "b755a029517c9257441d790b3b3374ea2be197dcd4cb41da05742ae38a0d6b0c"
+    },
+    {
+      "episode": "q4-312040156.npz",
+      "seed": 312040156,
+      "motor_sha256": "d9ed1d9919de57f43797c540bb2e9d13d406ea9feb9cb505321ff837632940d4"
+    },
+    {
+      "episode": "q4-312040157.npz",
+      "seed": 312040157,
+      "motor_sha256": "73c9adb8185fc5366cef3481881daff892d947640437f86759654fb4a9877077"
+    },
+    {
+      "episode": "q4-312040159.npz",
+      "seed": 312040159,
+      "motor_sha256": "cb2ba9085174586b04140fa7dc9b518c70119d1f2fc0b1b2cf1d82edc2d8b8af"
+    },
+    {
+      "episode": "q4-312040161.npz",
+      "seed": 312040161,
+      "motor_sha256": "302d7bbf2a675a3e2cdf2238208c83e5e1fbb9f35bcabc9b1bdb807943c7f292"
+    },
+    {
+      "episode": "q4-312040162.npz",
+      "seed": 312040162,
+      "motor_sha256": "e79e96cde085ef12e5ac46f72be6787efc9f4b03ede682372bd9c54250709d22"
+    },
+    {
+      "episode": "q4-312040165.npz",
+      "seed": 312040165,
+      "motor_sha256": "2255fbd7a58410b7142e8399758b174714fecbab782bfad0c85c2482565df4d9"
+    },
+    {
+      "episode": "q4-312040166.npz",
+      "seed": 312040166,
+      "motor_sha256": "18a501dece005d4cff96eda6491f79be8143ba9ca9c515cb990139f58d362932"
+    },
+    {
+      "episode": "q4-312040167.npz",
+      "seed": 312040167,
+      "motor_sha256": "d4527585cb4403a6acf56f525d4d9530821dc3313cf36e1a95d190eb9a22ab8d"
+    },
+    {
+      "episode": "q4-312040168.npz",
+      "seed": 312040168,
+      "motor_sha256": "9df31f1bc79622de9453d69f0144219d0bd8f6f2f87648856f811d1de5f8829a"
+    },
+    {
+      "episode": "q4-312040169.npz",
+      "seed": 312040169,
+      "motor_sha256": "2e80050abc19742ceb464231c4dcac6889d98535052c671bfc9765893bdc42ff"
+    },
+    {
+      "episode": "q4-312040170.npz",
+      "seed": 312040170,
+      "motor_sha256": "0a81ab6f5973d624cfd8c91f0dbfcaf6106312ff27e7cdbe9ed90ee8b7a438f6"
+    },
+    {
+      "episode": "q4-312040171.npz",
+      "seed": 312040171,
+      "motor_sha256": "9605eb584fe9421ab2dfcc44e21471bc88d7cdca3721c42dfe21c6f7b395c07f"
+    },
+    {
+      "episode": "q4-312040172.npz",
+      "seed": 312040172,
+      "motor_sha256": "a4a98a8b80db162bd42d33dc63973cb48771b8ccb04c72014b986716ab843cab"
+    },
+    {
+      "episode": "q4-312040173.npz",
+      "seed": 312040173,
+      "motor_sha256": "77a1c1d4f77b90dc393997098f33eaf9c8b554d4434eb0f29faff58eb5e37837"
+    },
+    {
+      "episode": "q4-312040174.npz",
+      "seed": 312040174,
+      "motor_sha256": "cde77783fd6150e7fb016f6972e1a54402640bb235773ad687e583bbffcf8524"
+    },
+    {
+      "episode": "q4-312040175.npz",
+      "seed": 312040175,
+      "motor_sha256": "64ea9fb40fcad2727b96763241b6a4db7f4125070905827e327a0a2a951a8e49"
+    },
+    {
+      "episode": "q4-312040176.npz",
+      "seed": 312040176,
+      "motor_sha256": "d12fc841acaaf2d3ed38d504bccc016e75270af3212a01c077e8d50846983b00"
+    },
+    {
+      "episode": "q4-312040179.npz",
+      "seed": 312040179,
+      "motor_sha256": "bffb7d737ad87d2d67f10ca727ebefb96a448d6284642e8bbaac911c51d2101d"
+    },
+    {
+      "episode": "q4-312040180.npz",
+      "seed": 312040180,
+      "motor_sha256": "5b320b1afc0621464b7cc49c6aeecf2047cc87b04cd9b0a53fe2fa1529866e96"
+    },
+    {
+      "episode": "q4-312040181.npz",
+      "seed": 312040181,
+      "motor_sha256": "029cb335e6daa2361d17e1ddb16b394e249ecdc27894d5dfdb56e6d40c1f9333"
+    },
+    {
+      "episode": "q4-312040182.npz",
+      "seed": 312040182,
+      "motor_sha256": "38cb675a95466c165cc31b0c546cf73eac79b44717f736525e2b44182a83216e"
+    },
+    {
+      "episode": "q4-312040183.npz",
+      "seed": 312040183,
+      "motor_sha256": "ee17a2c5c9e63483753298fc0747b0bf5cdab07135a043479ac4b874084ad935"
+    },
+    {
+      "episode": "q4-312040184.npz",
+      "seed": 312040184,
+      "motor_sha256": "96f6bea900c6f1dd66834a52652611d91ff7adda50342cd2ffe0fe3304b672ee"
+    },
+    {
+      "episode": "q4-312040186.npz",
+      "seed": 312040186,
+      "motor_sha256": "40215ceea0ab9dac07dcabc27ef6e78ae51c8d8b78f8d97095616b6185b450f9"
+    },
+    {
+      "episode": "q4-312040187.npz",
+      "seed": 312040187,
+      "motor_sha256": "e995094d1dda60768785e86415d6e36a7f497e413ce7b3fd85684237d514b95d"
+    },
+    {
+      "episode": "q4-312040188.npz",
+      "seed": 312040188,
+      "motor_sha256": "8fc6456454bc6bc077ef68b1617111a983587e3056b2a7b8eb48523501aa5e56"
+    },
+    {
+      "episode": "q4-312040189.npz",
+      "seed": 312040189,
+      "motor_sha256": "746b00e15ad64ca5af767b4699f1be8a516d265646370a9950d8f09ea66dbdbb"
+    },
+    {
+      "episode": "q4-312040190.npz",
+      "seed": 312040190,
+      "motor_sha256": "f581665d711cd3611ec5bbc1a96c58946f946093bf1c1421cf1fcc25d45e2267"
+    },
+    {
+      "episode": "q4-312040191.npz",
+      "seed": 312040191,
+      "motor_sha256": "2bdff72378f9e78ff55bf6e0f5e88d9f2e18c3f8fba6eec2bd948978dd119d8d"
+    },
+    {
+      "episode": "q4-312040192.npz",
+      "seed": 312040192,
+      "motor_sha256": "e2a0d3a89dd4b642fc1f346dd0ec3776b4cf0ee0295dd4e79c463d5b629f6ec0"
+    },
+    {
+      "episode": "q4-312040193.npz",
+      "seed": 312040193,
+      "motor_sha256": "4370185c6436319de7ef8a3c98a4f675300820a98c5e45b43bdb77fb38ae8440"
+    },
+    {
+      "episode": "q4-312040195.npz",
+      "seed": 312040195,
+      "motor_sha256": "afead42c61d6efd125a453f39b88563924b42a576229b667251ab03d6aa39a89"
+    },
+    {
+      "episode": "q4-312040196.npz",
+      "seed": 312040196,
+      "motor_sha256": "94119a551c62a0af9ceb05a9a67435f03c7ecea208b24b59ed4126c4e1e0d1b6"
+    },
+    {
+      "episode": "q4-312040197.npz",
+      "seed": 312040197,
+      "motor_sha256": "00a9e41b6f40f4e880a9d1243f33de42c329778a5146e5c8e4374596dfc0667a"
+    },
+    {
+      "episode": "q4-312040198.npz",
+      "seed": 312040198,
+      "motor_sha256": "26f722f3398e831e44aeb3b6433e1e8d565887eaad8dbb39b86e1ca6477273ae"
+    },
+    {
+      "episode": "q4-312040200.npz",
+      "seed": 312040200,
+      "motor_sha256": "0e5bc0cff7eb48dd060b0a14c8896a5303a437cbfe533ab21c17290899584e8c"
+    },
+    {
+      "episode": "q4-312040201.npz",
+      "seed": 312040201,
+      "motor_sha256": "30eb5c111a75e7db6225d6f8857f034fa47e41bbd229d6c5325c0443e4661310"
+    },
+    {
+      "episode": "q4-312040202.npz",
+      "seed": 312040202,
+      "motor_sha256": "4ac11fab9340606166f9b85deecb55e08ed8c61b048333c12dbc079c0cfe29d0"
+    },
+    {
+      "episode": "q4-312040203.npz",
+      "seed": 312040203,
+      "motor_sha256": "ba6109a20020b82fb1550f3be549146fbe99f6b08c6ccfff936ea92d58e4c1ad"
+    },
+    {
+      "episode": "q4-312040205.npz",
+      "seed": 312040205,
+      "motor_sha256": "568427f4286be046fd5d87fcd61df7f1b0fce6ddd34a5fb4184b7e1246a68e22"
+    },
+    {
+      "episode": "q4-312040206.npz",
+      "seed": 312040206,
+      "motor_sha256": "8738248613c837f0f645a4a1df52649c91a9e60aa338f6d1c4742b8c74aa56c9"
+    },
+    {
+      "episode": "q4-312040207.npz",
+      "seed": 312040207,
+      "motor_sha256": "76eac2253ac304eca4511f54d0e63cb29156fcee43ee6c8eef4a735b04710dd9"
+    },
+    {
+      "episode": "q4-312040208.npz",
+      "seed": 312040208,
+      "motor_sha256": "4a591b1ecf04c24ebc74605915d2ba8ed86c6489ef368fb8606fc07a6a334db3"
+    },
+    {
+      "episode": "q4-312040209.npz",
+      "seed": 312040209,
+      "motor_sha256": "513a404a60a4b795f19152a90f20ceed7d6a9051034402bbb06e1ff21eca41e5"
+    },
+    {
+      "episode": "q4-312040212.npz",
+      "seed": 312040212,
+      "motor_sha256": "7fdcc95c38fd433dae3a089bf698e90f699c8c65393e3b8e237ce506f2fab3fe"
+    },
+    {
+      "episode": "q4-312040213.npz",
+      "seed": 312040213,
+      "motor_sha256": "a890700c969bd0a5f0b1b89caea2c88e7b90b448f090ace527e9aed4723250d1"
+    },
+    {
+      "episode": "q4-312040214.npz",
+      "seed": 312040214,
+      "motor_sha256": "4932513fe06c938d1f8f4315c423c0235b561bfb92a3d90b4ee5d07fe8cbf055"
+    },
+    {
+      "episode": "q4-312040215.npz",
+      "seed": 312040215,
+      "motor_sha256": "e7e46245e267a1acc714a38e5482e80b3fde4297f24c66dd330ad5d3e8968a12"
+    },
+    {
+      "episode": "q4-312040217.npz",
+      "seed": 312040217,
+      "motor_sha256": "c5cd6b2f3dc5aa4321cb38651a49025bc5f5bbc5a3b9cda13d3e6efb7119bfec"
+    },
+    {
+      "episode": "q4-312040218.npz",
+      "seed": 312040218,
+      "motor_sha256": "3730ea35e45c023db0f71a86e8aebebd822f46916224bb5aa7a7b4f1970df189"
+    },
+    {
+      "episode": "q4-312040219.npz",
+      "seed": 312040219,
+      "motor_sha256": "e1e8039db81ccae6d336d70db312a6d9d1924e594ce5ef19724ccaa72a990d92"
+    },
+    {
+      "episode": "q4-312040221.npz",
+      "seed": 312040221,
+      "motor_sha256": "450e85476ba8e148144de8597662b48f32bb90789796fa8752587a28736291e9"
+    },
+    {
+      "episode": "q4-312040222.npz",
+      "seed": 312040222,
+      "motor_sha256": "bb8465bd0cb8dc06d88f45e9cdd38cf054c015e15f7a7c89b534142f6ea0150d"
+    },
+    {
+      "episode": "q4-312040223.npz",
+      "seed": 312040223,
+      "motor_sha256": "c3848e78a61ae8535caa1b6989f51137116b3265e294decfec8352d80510bdbd"
+    },
+    {
+      "episode": "q4-312040224.npz",
+      "seed": 312040224,
+      "motor_sha256": "4d93cb25b724f84838e62e704354a566c860b7e51e3d5d95bc68c6a1accdfd09"
+    },
+    {
+      "episode": "q4-312040225.npz",
+      "seed": 312040225,
+      "motor_sha256": "3ad768a4c9bf72ece113259c0f6bb378b7bfaef925d812883c65857559d8ed78"
+    },
+    {
+      "episode": "q4-312040226.npz",
+      "seed": 312040226,
+      "motor_sha256": "81781acc51ffa32e9964c5cb7760288b4eecfa5902bc5c15d82ac959ab281809"
+    },
+    {
+      "episode": "q4-312040227.npz",
+      "seed": 312040227,
+      "motor_sha256": "41ea7eed9fc380bd74787071140323abcf16eb81f3739d09b152ca2a93a94a49"
+    },
+    {
+      "episode": "q4-312040229.npz",
+      "seed": 312040229,
+      "motor_sha256": "aed4ccb35cf932c675aeadb3441892d1b25c0858352e55f1f4d97a221808b91e"
+    },
+    {
+      "episode": "q4-312040230.npz",
+      "seed": 312040230,
+      "motor_sha256": "a89dd01bc47a1afd3a8f82cdbc8ac195d3751c0a65572fc9a2edae19f4aacf19"
+    },
+    {
+      "episode": "q4-312040231.npz",
+      "seed": 312040231,
+      "motor_sha256": "1b3168955d933f4377392aa9bbcc36026336f1616cad47b8a90ebebffda4e951"
+    },
+    {
+      "episode": "q4-312040232.npz",
+      "seed": 312040232,
+      "motor_sha256": "408bf5f63d82cca6c77dc6021ce142930166908cf17cbfaad22d53d17c632005"
+    },
+    {
+      "episode": "q4-312040233.npz",
+      "seed": 312040233,
+      "motor_sha256": "c2d3979fb33b4a7b28fa413c40417bf919592b63ea43497431ad2c3fbb05d68d"
+    },
+    {
+      "episode": "q4-312040234.npz",
+      "seed": 312040234,
+      "motor_sha256": "d2f79de9d4a568fdc80eefc576dd0b40ab191c6fd851139b81ff512c17e0acd6"
+    },
+    {
+      "episode": "q4-312040235.npz",
+      "seed": 312040235,
+      "motor_sha256": "13afdf9b581acb80759cffb15f82c6341f6bf950c107d43141d4a30cdd4494e8"
+    },
+    {
+      "episode": "q4-312040236.npz",
+      "seed": 312040236,
+      "motor_sha256": "1f17401b4375051c7b1c23016bb89c184b4dd71196f15f142006d51f4a0b3052"
+    },
+    {
+      "episode": "q4-312040237.npz",
+      "seed": 312040237,
+      "motor_sha256": "265a4a88dcaba95ed48717bd2c88a2d5670eac63eae0c6b5ec95b98253c08f25"
+    },
+    {
+      "episode": "q4-312040238.npz",
+      "seed": 312040238,
+      "motor_sha256": "82486e70d389efd80475ab800384a9a169e545f233d913d7aa8f4fdd0d8e2cdb"
+    },
+    {
+      "episode": "q4-312040239.npz",
+      "seed": 312040239,
+      "motor_sha256": "892fc2804f5df8b37f06e08b7904d001c41c742a997c00e92cbf6cc43515f85e"
+    },
+    {
+      "episode": "q4-312040240.npz",
+      "seed": 312040240,
+      "motor_sha256": "c420a30f7e3291c6e737456b70c41c4b3c868d2f3b9bad412e0c16df1e2d4014"
+    },
+    {
+      "episode": "q4-312040241.npz",
+      "seed": 312040241,
+      "motor_sha256": "3d83b6c41868b743f94aa86f6b93d759b265e5d4b3cf995f3ef9349517a5e1e2"
+    },
+    {
+      "episode": "q4-312040242.npz",
+      "seed": 312040242,
+      "motor_sha256": "f330753a6ecc736d456880dc7c724605778375b59f4e71b36715c1e71bc80b2a"
+    },
+    {
+      "episode": "q4-312040243.npz",
+      "seed": 312040243,
+      "motor_sha256": "def30aa1e7f182620aa4a532bd3c4bb9170b3449a457fda59e82e318f9773f84"
+    },
+    {
+      "episode": "q4-312040244.npz",
+      "seed": 312040244,
+      "motor_sha256": "fa92aa190db4871ea83c08df49ba78bbba711d1fb91cd32a77a845d4517bbec8"
+    },
+    {
+      "episode": "q4-312040245.npz",
+      "seed": 312040245,
+      "motor_sha256": "31140db29ebe3ae26daf5f13ca1196e79cdf1cdafa9a7e0c8f6fa2dca86fb1e1"
+    },
+    {
+      "episode": "q4-312040247.npz",
+      "seed": 312040247,
+      "motor_sha256": "196d6cc4464fad3864e7036eaf3fba3654b33e30246f805b4fc34f24454a09d8"
+    },
+    {
+      "episode": "q4-312040248.npz",
+      "seed": 312040248,
+      "motor_sha256": "2d30abda441be34761730ccf544287d9ee3a747203c30bffe4a0266c7392fdf0"
+    },
+    {
+      "episode": "q4-312040249.npz",
+      "seed": 312040249,
+      "motor_sha256": "89e9c80d2db509ff6969dbfe83c4a5d4b545fa291ddaf6107114bde33b78f559"
+    },
+    {
+      "episode": "q4-312040251.npz",
+      "seed": 312040251,
+      "motor_sha256": "99dd1ed582db427b3c05eb445eaca9a4b17237fcad4473d19c779972c9fda136"
+    },
+    {
+      "episode": "q4-312040254.npz",
+      "seed": 312040254,
+      "motor_sha256": "ae6fe3be9babee721fcea849dd829ba4daa09ed8d3703331848511ae5edf2630"
+    },
+    {
+      "episode": "q4-312040255.npz",
+      "seed": 312040255,
+      "motor_sha256": "b8208a34421a3d142c23ac458a07aae8b899e027aacc98cfb6bca6526e9c1bfd"
+    },
+    {
+      "episode": "q4-312040256.npz",
+      "seed": 312040256,
+      "motor_sha256": "cc66a397aea48d05f795f4d267cda48370eec0509b45b08967e74769c4ab43e1"
+    },
+    {
+      "episode": "q4-312040258.npz",
+      "seed": 312040258,
+      "motor_sha256": "689ef0fe1db49b95dcb9aae771a31a25e3451d1e253ad37a4fe4e80fa4c5fa8f"
+    },
+    {
+      "episode": "q4-312040259.npz",
+      "seed": 312040259,
+      "motor_sha256": "049f4aed9fee5a29071eb78f90dfbf5c8b614d96960b54bbe1c11e86a6d89a28"
+    },
+    {
+      "episode": "q4-312040260.npz",
+      "seed": 312040260,
+      "motor_sha256": "f22b1bf612913a018ddbdee211b5c44e71c55ae84945f0f33f827a4c41f8a351"
+    },
+    {
+      "episode": "q4-312040261.npz",
+      "seed": 312040261,
+      "motor_sha256": "a46b30b631c9d414a0e77a358e3efaa9a883aac111e275b6f69bea2fab840b32"
+    },
+    {
+      "episode": "q4-312040263.npz",
+      "seed": 312040263,
+      "motor_sha256": "e9723a9b4e4ccec894c88d850ba94ae6d60e84c9b236507b984472fb0e86b3d6"
+    },
+    {
+      "episode": "q4-312040264.npz",
+      "seed": 312040264,
+      "motor_sha256": "28f99aa733241b553d3bf719c3883228380ac46c8acded43612cbc6aef623db9"
+    },
+    {
+      "episode": "q4-312040267.npz",
+      "seed": 312040267,
+      "motor_sha256": "38da91e824a9f62a8291a45500ee1a10103fedc6ba34dfc8a746bed1b87d7799"
+    },
+    {
+      "episode": "q4-312040268.npz",
+      "seed": 312040268,
+      "motor_sha256": "2cc281e71bde030f85770a471491cb083cbf79bba9182916f28c1d89d46be8f0"
+    },
+    {
+      "episode": "q4-312040269.npz",
+      "seed": 312040269,
+      "motor_sha256": "996e25a468a0832340b249036d609f0a66ea53932d62ebd1085c55497b685c7a"
+    },
+    {
+      "episode": "q4-312040270.npz",
+      "seed": 312040270,
+      "motor_sha256": "208e73c20b9806cb52f7816f2176a3dfbbfcb68948f42d71dc4581bcadb960bd"
+    },
+    {
+      "episode": "q4-312040271.npz",
+      "seed": 312040271,
+      "motor_sha256": "3d860b1d171cf428a384d14696b4074b02c6a6e87843e4cfddadb9c2e3b4c4ec"
+    },
+    {
+      "episode": "q4-312040272.npz",
+      "seed": 312040272,
+      "motor_sha256": "4ef8ba73ed3d40da33bdcc38122cc4e87777a3ca99c53a07651818ed8ac07d60"
+    },
+    {
+      "episode": "q4-312040273.npz",
+      "seed": 312040273,
+      "motor_sha256": "3bd62cbdb7dc6c1d7010baadb0af660b06902a2f1b0544489fc81c9507d6af25"
+    },
+    {
+      "episode": "q4-312040275.npz",
+      "seed": 312040275,
+      "motor_sha256": "30ec372376273882fca8dcadc772dee438c4f92c1ba43f79726001972c6dc0d4"
+    },
+    {
+      "episode": "q4-312040276.npz",
+      "seed": 312040276,
+      "motor_sha256": "7d00fcc2356a03cc38a4ca9c53e2ff999ea96625367182576c321c5bceacb125"
+    },
+    {
+      "episode": "q4-312040277.npz",
+      "seed": 312040277,
+      "motor_sha256": "5eaca9b98654159f6b9d3de8e9aa2cb4fb037cceb79818929640d908e7fc652b"
+    },
+    {
+      "episode": "q4-312040278.npz",
+      "seed": 312040278,
+      "motor_sha256": "ee6f8b4e42519e1fe224f6912cf7b776c7274f6d7013bd5beec420c6850d2857"
+    },
+    {
+      "episode": "q4-312040279.npz",
+      "seed": 312040279,
+      "motor_sha256": "62664d67af779842b206c6e8fba707c533f54d2966df6a6dc62add9cc5467737"
+    },
+    {
+      "episode": "q4-312040280.npz",
+      "seed": 312040280,
+      "motor_sha256": "a08694532c9f86bae242622f520e509fe24a424d25e9c7ebdc19000b97b80563"
+    },
+    {
+      "episode": "q4-312040281.npz",
+      "seed": 312040281,
+      "motor_sha256": "2606f7c425dfcf29e89b3d53c5e7130c67b03cde14f188c9390b363ae6b63f0e"
+    },
+    {
+      "episode": "q4-312040282.npz",
+      "seed": 312040282,
+      "motor_sha256": "ce57e009c8dae34a5132a41f68ed4adda0b22646dc099ea62288943c3f1224df"
+    },
+    {
+      "episode": "q4-312040283.npz",
+      "seed": 312040283,
+      "motor_sha256": "f03453863245e03ca811226484a7026dab1183e78014a2d524906f54fbe4d69d"
+    },
+    {
+      "episode": "q4-312040285.npz",
+      "seed": 312040285,
+      "motor_sha256": "eec2ea3079abe99a57faf4a166ad148d151c17d01b9bf040be3d9731d5caa6f6"
+    },
+    {
+      "episode": "q4-312040286.npz",
+      "seed": 312040286,
+      "motor_sha256": "e1c81f748a7bb06a33272b5135c23f8772d2a4a4a57854c800d7d55cff7d3dbe"
+    },
+    {
+      "episode": "q4-312040287.npz",
+      "seed": 312040287,
+      "motor_sha256": "635917c576de231e9cc701d5ad43cb4547fb234d0ee5ecacd4a074c1a4a542eb"
+    },
+    {
+      "episode": "q4-312040288.npz",
+      "seed": 312040288,
+      "motor_sha256": "14c409a215e0822c5e4204d991457d315556861442484a0d6d0098c29d745502"
+    },
+    {
+      "episode": "q4-312040289.npz",
+      "seed": 312040289,
+      "motor_sha256": "ce015bfaad04d24c5083efb78239177c38400a5723f0ca5acae14cc3bf293a02"
+    },
+    {
+      "episode": "q4-312040290.npz",
+      "seed": 312040290,
+      "motor_sha256": "2d611afd73aeefb98ea15fcdfd7b243f17e70a4e23cd40134db0c5b07b955bd5"
+    },
+    {
+      "episode": "q4-312040291.npz",
+      "seed": 312040291,
+      "motor_sha256": "e6ef53c2a5201517605bc49638abe2de639ab0f2aa16c6cc3e95d02e6a2c6d39"
+    },
+    {
+      "episode": "q4-312040292.npz",
+      "seed": 312040292,
+      "motor_sha256": "ea3e1f5706d51f5db7bb62d2eb14531b84edcfc3aba06fcd523cab8071056f12"
+    },
+    {
+      "episode": "q4-312040296.npz",
+      "seed": 312040296,
+      "motor_sha256": "07f23cc1a7eaf3530dfceefca598d69760bbc8df4db187588ce9e21caa0aed11"
+    },
+    {
+      "episode": "q4-312040297.npz",
+      "seed": 312040297,
+      "motor_sha256": "e9741f03c0b6784c15e952f63c4c99eb782931c1a4ba3195852338aaae1c2d3c"
+    },
+    {
+      "episode": "q4-312040299.npz",
+      "seed": 312040299,
+      "motor_sha256": "575f6aaeda2eeefffa6133344eb107a9ed1291810143a5dd4366375888445efe"
+    },
+    {
+      "episode": "q4-312040301.npz",
+      "seed": 312040301,
+      "motor_sha256": "3cd12f65c5c2aa48fda436d4853f9801f22f4057e488c1e7ede156f76a351f56"
+    },
+    {
+      "episode": "q4-312040302.npz",
+      "seed": 312040302,
+      "motor_sha256": "584e84d0a16de21ed5b61538dac759a3aa4693c518f1df4a463946dbbaa38953"
+    },
+    {
+      "episode": "q4-312040303.npz",
+      "seed": 312040303,
+      "motor_sha256": "f53b84b773bd851cb5c608a996542279804b08853858ff3ca61e624607c3193d"
+    },
+    {
+      "episode": "q4-312040304.npz",
+      "seed": 312040304,
+      "motor_sha256": "6f7b085f0a3fe36600211d72b1e1912bb59703cf21faf52f181f3b88e64f1a4d"
+    },
+    {
+      "episode": "q4-312040305.npz",
+      "seed": 312040305,
+      "motor_sha256": "e1120fdbb9df49bc2f16c911960907791bf19a13b5bd4ecdfd9d99db6f66d92c"
+    },
+    {
+      "episode": "q4-312040306.npz",
+      "seed": 312040306,
+      "motor_sha256": "eebf217fccc1e564361cca5aed1d1fb79b78c8f1fad7afaeb36a3d7ec5cdb814"
+    },
+    {
+      "episode": "q4-312040307.npz",
+      "seed": 312040307,
+      "motor_sha256": "302943a042e3d0172322cac589a12fca09f13cccdbcb8e15879d0cd5370c312b"
+    },
+    {
+      "episode": "q4-312040308.npz",
+      "seed": 312040308,
+      "motor_sha256": "e426dc64ac40f109c2c3e36eeee778920658c13e799bd8d563e9f422e038b23a"
+    },
+    {
+      "episode": "q4-312040309.npz",
+      "seed": 312040309,
+      "motor_sha256": "830440dad2034a11d985df01340ea963a5e16738b0d6a78d1f27cc01e4ee11de"
+    },
+    {
+      "episode": "q4-312040310.npz",
+      "seed": 312040310,
+      "motor_sha256": "1813b56e7bfb49eaff3fb99dc0444315a5a1677cd5087a914189412c791e8562"
+    },
+    {
+      "episode": "q4-312040312.npz",
+      "seed": 312040312,
+      "motor_sha256": "5fd64a0977c6798651c38214925d0bb50b8bc979cc54510848c6acd817217899"
+    },
+    {
+      "episode": "q4-312040313.npz",
+      "seed": 312040313,
+      "motor_sha256": "0d7997774850dce47469db1c44cd60a26211185aacd4761fc3d6f5f5e4c86f08"
+    }
+  ]
+}

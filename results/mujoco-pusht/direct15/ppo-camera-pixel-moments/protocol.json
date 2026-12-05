@@ -1,0 +1,32 @@
+{
+  "training_seed": 1310030000,
+  "development_seed": 1320000000,
+  "heldout_seed": 1330000000,
+  "development_candidates": [
+    76800,
+    153600,
+    307200,
+    614400,
+    1228800
+  ],
+  "development_per_quadrant": 3,
+  "heldout_per_quadrant": 10,
+  "minimum_development_finishes": 9,
+  "strong_heldout_finishes": 32,
+  "rollout_length": 300,
+  "observation": [
+    "96x96 target-hidden overhead RGB",
+    "16 robot proprioceptive scalars",
+    "teacher goal XY"
+  ],
+  "action": "2 cm tip-relative XY per axis and signed lift, at 10 Hz for 150 decisions",
+  "initialization": "Step 38400 original CNN and optimizer, zero initial image-moment projection",
+  "demonstration_count": 0,
+  "curriculum": "natural resets throughout",
+  "reward": "DirectTeacherEnv signed approach/footprint progress, contact and on-goal/deadline bonuses",
+  "renderer": "stock camera geometry for all runs; shadows, reflections and MSAA disabled only in training",
+  "exploration": "generalized state-dependent exploration, resampled every 10 decisions",
+  "parent_sha256": "92db8f7f4f1dfab6b8d8168931b562da6339ef9db4ce4be87d6afed43f0af381",
+  "image_features": "11 red-silhouette statistics computed solely from each current RGB frame",
+  "qualification": "First 9/12 nominee across both registered branches opens the common sealed starts"
+}

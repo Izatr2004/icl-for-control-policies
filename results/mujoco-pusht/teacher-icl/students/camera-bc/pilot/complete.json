@@ -1,0 +1,5 @@
+{
+  "steps": 500,
+  "criterion": "lowest correct-context validation action MSE",
+  "checkpoint_sha256": "b3e352d638669f09fc756874e4d5677710e58e8829f7ab49dacfc1235b0a0cf7"
+}

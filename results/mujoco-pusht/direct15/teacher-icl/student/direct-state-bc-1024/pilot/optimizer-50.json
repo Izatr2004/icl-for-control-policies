@@ -1,0 +1,7 @@
+{
+  "update": 50,
+  "device": "cuda",
+  "updates_this_chunk": 50,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "validation_loss": 0.4769437437256177
+}

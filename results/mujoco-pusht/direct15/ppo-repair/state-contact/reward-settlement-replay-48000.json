@@ -1,0 +1,174 @@
+{
+  "checkpoint": "candidate-48000.zip",
+  "gamma": 0.995,
+  "rows": [
+    {
+      "seed": 1320010000,
+      "kind": "policy",
+      "previous_return": 0.6664241113087478,
+      "settled_return": -33.786620824044334,
+      "shaping_sum": -7.771561172376096e-16
+    },
+    {
+      "seed": 1320010000,
+      "kind": "stationary",
+      "previous_return": -0.5391067487832844,
+      "settled_return": -2.1596211414620647e-05,
+      "shaping_sum": 0.0
+    },
+    {
+      "seed": 1320010001,
+      "kind": "policy",
+      "previous_return": -2.3257983729853824,
+      "settled_return": -54.90291943365683,
+      "shaping_sum": -5.329070518200751e-15
+    },
+    {
+      "seed": 1320010001,
+      "kind": "stationary",
+      "previous_return": 0.038659234026580926,
+      "settled_return": -0.00015128606473627237,
+      "shaping_sum": -5.551115123125783e-17
+    },
+    {
+      "seed": 1320010002,
+      "kind": "policy",
+      "previous_return": 2.6049447549354006,
+      "settled_return": -8.408517226951954,
+      "shaping_sum": 1.1102230246251565e-16
+    },
+    {
+      "seed": 1320010002,
+      "kind": "stationary",
+      "previous_return": 1.140496686198427,
+      "settled_return": -0.00010729006439902378,
+      "shaping_sum": 0.0
+    },
+    {
+      "seed": 1320020000,
+      "kind": "policy",
+      "previous_return": 0.7102800060911962,
+      "settled_return": -23.216811963054937,
+      "shaping_sum": -1.1102230246251565e-16
+    },
+    {
+      "seed": 1320020000,
+      "kind": "stationary",
+      "previous_return": -0.31251326947190844,
+      "settled_return": -0.00010954657250439315,
+      "shaping_sum": 5.551115123125783e-17
+    },
+    {
+      "seed": 1320020001,
+      "kind": "policy",
+      "previous_return": -1.3382855029049814,
+      "settled_return": -43.744211993120615,
+      "shaping_sum": 6.661338147750939e-16
+    },
+    {
+      "seed": 1320020001,
+      "kind": "stationary",
+      "previous_return": -0.2303147182747684,
+      "settled_return": -0.00012905527896145408,
+      "shaping_sum": 1.6653345369377348e-16
+    },
+    {
+      "seed": 1320020002,
+      "kind": "policy",
+      "previous_return": -0.484932665108288,
+      "settled_return": -30.546222323773677,
+      "shaping_sum": -8.881784197001252e-16
+    },
+    {
+      "seed": 1320020002,
+      "kind": "stationary",
+      "previous_return": -0.10485266879355641,
+      "settled_return": 6.417556460985852e-05,
+      "shaping_sum": 0.0
+    },
+    {
+      "seed": 1320030000,
+      "kind": "policy",
+      "previous_return": 0.21325523894483742,
+      "settled_return": -29.066500154054108,
+      "shaping_sum": -2.220446049250313e-16
+    },
+    {
+      "seed": 1320030000,
+      "kind": "stationary",
+      "previous_return": -0.6900588399247929,
+      "settled_return": -7.649924231223348e-05,
+      "shaping_sum": 3.3306690738754696e-16
+    },
+    {
+      "seed": 1320030001,
+      "kind": "policy",
+      "previous_return": 0.24183276044339222,
+      "settled_return": -27.252613649536382,
+      "shaping_sum": 1.0547118733938987e-15
+    },
+    {
+      "seed": 1320030001,
+      "kind": "stationary",
+      "previous_return": 0.2591561743599901,
+      "settled_return": -6.086828789626797e-05,
+      "shaping_sum": -4.163336342344337e-17
+    },
+    {
+      "seed": 1320030002,
+      "kind": "policy",
+      "previous_return": 2.6450689633405537,
+      "settled_return": -2.55252342313257,
+      "shaping_sum": 1.2212453270876722e-15
+    },
+    {
+      "seed": 1320030002,
+      "kind": "stationary",
+      "previous_return": 1.1169665751693638,
+      "settled_return": -0.00018542624889794634,
+      "shaping_sum": 0.0
+    },
+    {
+      "seed": 1320040000,
+      "kind": "policy",
+      "previous_return": -0.48401858526448505,
+      "settled_return": -38.80564083326959,
+      "shaping_sum": -1.3322676295501878e-15
+    },
+    {
+      "seed": 1320040000,
+      "kind": "stationary",
+      "previous_return": -0.8652853912101648,
+      "settled_return": -0.0001375055738654929,
+      "shaping_sum": -6.661338147750939e-16
+    },
+    {
+      "seed": 1320040001,
+      "kind": "policy",
+      "previous_return": 26.02068260858252,
+      "settled_return": 21.52008208562607,
+      "shaping_sum": -3.552713678800501e-15
+    },
+    {
+      "seed": 1320040001,
+      "kind": "stationary",
+      "previous_return": -0.7340266662923037,
+      "settled_return": -2.4431081365627882e-05,
+      "shaping_sum": 1.6653345369377348e-16
+    },
+    {
+      "seed": 1320040002,
+      "kind": "policy",
+      "previous_return": 1.1757388994473477,
+      "settled_return": -19.07250051016226,
+      "shaping_sum": -6.765421556309548e-17
+    },
+    {
+      "seed": 1320040002,
+      "kind": "stationary",
+      "previous_return": -0.8416841893480322,
+      "settled_return": 3.927547492832417e-05,
+      "shaping_sum": -1.1102230246251565e-16
+    }
+  ]
+}

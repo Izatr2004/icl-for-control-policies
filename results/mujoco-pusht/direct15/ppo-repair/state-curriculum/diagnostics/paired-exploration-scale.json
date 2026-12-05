@@ -1,0 +1,583 @@
+{
+  "checkpoint": "candidate-1603200.zip",
+  "sha256": "327eb2f7eca2a2d5bb41079fff82a30e46982995672e7bbd2b70c8e77c05ffd1",
+  "episodes_per_group": 8,
+  "settings": [
+    {
+      "level": 0,
+      "xy_temperature": 1.0,
+      "lift_temperature": 1.0,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.45671458215841826,
+          "peak": 0.8845997919798374,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 132,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.37903239675567096,
+          "peak": 0.5639131118201597,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 146,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.3067740211648081,
+          "peak": 0.5083729739039183,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 143,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.6870385717245485,
+          "peak": 0.9502482983803897,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 6,
+          "lower": 122,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.7462990905995702,
+          "peak": 0.9791948299264533,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 18,
+          "lower": 137,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.8263932497471774,
+          "peak": 0.9879130716853288,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 25,
+          "lower": 134,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.8921949277207442,
+          "peak": 0.9693095652084516,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 25,
+          "lower": 136,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.5288761476033013,
+          "peak": 0.8588244282255185,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 124,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.6029153734342799,
+        "peak": 0.8377970088912572,
+        "good_ticks": 9.25,
+        "lower": 134.25,
+        "contact": 8,
+        "reached": 4,
+        "finished": 0
+      }
+    },
+    {
+      "level": 0,
+      "xy_temperature": 0.4,
+      "lift_temperature": 1.0,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.8864041527658967,
+          "peak": 0.9842795419659808,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 66,
+          "lower": 138,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.7426720537180093,
+          "peak": 0.8710669636670288,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 117,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.4677591753097997,
+          "peak": 0.5794034113549259,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 141,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.1751227866576235,
+          "peak": 0.9586231776023186,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 4,
+          "lower": 104,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.7270343864500203,
+          "peak": 0.9064512014079678,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 0,
+          "lower": 141,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.800496710143393,
+          "peak": 0.990694568337582,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 39,
+          "lower": 137,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.7244393096706782,
+          "peak": 0.9145951653190572,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 3,
+          "lower": 103,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.5912659690333694,
+          "peak": 0.9057041134093955,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 1,
+          "lower": 117,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.6393993179685987,
+        "peak": 0.8888522678830321,
+        "good_ticks": 14.125,
+        "lower": 124.75,
+        "contact": 8,
+        "reached": 6,
+        "finished": 0
+      }
+    },
+    {
+      "level": 0,
+      "xy_temperature": 0.4,
+      "lift_temperature": 0.5,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.8213880320596679,
+          "peak": 0.8785625227310617,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 142,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.870133969803421,
+          "peak": 0.964847780299567,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 30,
+          "lower": 143,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.592988080652308,
+          "peak": 0.8890499670181415,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 140,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.6582320292918276,
+          "peak": 0.9938817447290125,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 52,
+          "lower": 142,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.8892166042061894,
+          "peak": 0.9075931926254135,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 2,
+          "lower": 148,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.8040112936280313,
+          "peak": 0.9648913350507494,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 2,
+          "lower": 140,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.16346401100691893,
+          "peak": 0.9045699644473573,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 3,
+          "lower": 112,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.42009741702827175,
+          "peak": 0.9756376343497616,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 10,
+          "lower": 129,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.6524414297095795,
+        "peak": 0.9348792676563831,
+        "good_ticks": 12.375,
+        "lower": 137.0,
+        "contact": 8,
+        "reached": 6,
+        "finished": 0
+      }
+    },
+    {
+      "level": 1,
+      "xy_temperature": 1.0,
+      "lift_temperature": 1.0,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.48077087818248215,
+          "peak": 0.8079749577876518,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 133,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.37627232475065153,
+          "peak": 0.6480113891265881,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 144,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.42093687539784913,
+          "peak": 0.6817545577915701,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 82,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.5878258429753469,
+          "peak": 0.8013746996917732,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 107,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.9399509709646492,
+          "peak": 0.9457614284499339,
+          "finished": true,
+          "reached": true,
+          "good_ticks": 7,
+          "lower": 118,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.2043182969879393,
+          "peak": 0.46405148469119123,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 147,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.6447418794391526,
+          "peak": 0.7975461211659459,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 120,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.9097798450462293,
+          "peak": 0.9782363641970379,
+          "finished": true,
+          "reached": true,
+          "good_ticks": 33,
+          "lower": 135,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.5705746142180376,
+        "peak": 0.7655888753627116,
+        "good_ticks": 5.0,
+        "lower": 123.25,
+        "contact": 8,
+        "reached": 2,
+        "finished": 2
+      }
+    },
+    {
+      "level": 1,
+      "xy_temperature": 0.4,
+      "lift_temperature": 1.0,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.8816813159441886,
+          "peak": 0.9224152716830748,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 27,
+          "lower": 139,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.21940036941904714,
+          "peak": 0.4749377324168939,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 141,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.4715160472725511,
+          "peak": 0.7305412988050272,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 89,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.5410460440251662,
+          "peak": 0.7294167589521735,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 138,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.606894644511138,
+          "peak": 0.747942178183472,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 132,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.20984698801934104,
+          "peak": 0.4768976466647863,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 147,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.7680325271845774,
+          "peak": 0.8937432720654919,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 107,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.6956388831780944,
+          "peak": 0.9629731674680264,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 8,
+          "lower": 127,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.549257102444263,
+        "peak": 0.7423584157798683,
+        "good_ticks": 4.375,
+        "lower": 127.5,
+        "contact": 8,
+        "reached": 2,
+        "finished": 0
+      }
+    },
+    {
+      "level": 1,
+      "xy_temperature": 0.4,
+      "lift_temperature": 0.5,
+      "rows": [
+        {
+          "seed": 1328410000,
+          "final": 0.7519411841353421,
+          "peak": 0.8208251015695582,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 140,
+          "contact": true
+        },
+        {
+          "seed": 1328420000,
+          "final": 0.5840024606861669,
+          "peak": 0.8155778230792339,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 132,
+          "contact": true
+        },
+        {
+          "seed": 1328430000,
+          "final": 0.6343814243031838,
+          "peak": 0.6716702841662867,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 107,
+          "contact": true
+        },
+        {
+          "seed": 1328440000,
+          "final": 0.5410460440251699,
+          "peak": 0.7294167589521735,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 139,
+          "contact": true
+        },
+        {
+          "seed": 1328410001,
+          "final": 0.6988459217487426,
+          "peak": 0.7492563727042452,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 138,
+          "contact": true
+        },
+        {
+          "seed": 1328420001,
+          "final": 0.5912163126063373,
+          "peak": 0.625134920556636,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 150,
+          "contact": true
+        },
+        {
+          "seed": 1328430001,
+          "final": 0.6276812613650178,
+          "peak": 0.8953813894613762,
+          "finished": false,
+          "reached": false,
+          "good_ticks": 0,
+          "lower": 128,
+          "contact": true
+        },
+        {
+          "seed": 1328440001,
+          "final": 0.8992783558959228,
+          "peak": 0.9381798588243545,
+          "finished": false,
+          "reached": true,
+          "good_ticks": 112,
+          "lower": 139,
+          "contact": true
+        }
+      ],
+      "summary": {
+        "final": 0.6660491205957354,
+        "peak": 0.7806803136642331,
+        "good_ticks": 14.0,
+        "lower": 134.125,
+        "contact": 8,
+        "reached": 1,
+        "finished": 0
+      }
+    }
+  ]
+}

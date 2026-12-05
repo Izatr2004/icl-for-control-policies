@@ -1,0 +1,96 @@
+{
+  "teacher": "camera-ppo",
+  "checkpoint_sha256": "159e750808335294831ff9ee1106e047523647d1cf6c79a67b5042917a07f9e8",
+  "seed": 8241,
+  "train_groups": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "validation_groups": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "support_ticks": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    31,
+    37,
+    43,
+    49,
+    55,
+    62,
+    68,
+    74,
+    80,
+    86,
+    93,
+    99,
+    105,
+    111,
+    117,
+    124,
+    130,
+    136,
+    142,
+    149
+  ],
+  "history": 4,
+  "steps": 500,
+  "selection": "action-error",
+  "batch": 16,
+  "student_input": [
+    "target-hidden RGB",
+    "16 robot proprioceptive channels"
+  ],
+  "output": "normalized absolute XY and lift",
+  "width": 64,
+  "layers": 2,
+  "heads": 4
+}

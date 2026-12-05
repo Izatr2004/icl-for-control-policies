@@ -1,0 +1,181 @@
+{
+  "label": "diagnostic pose interventions only; no training and no qualification",
+  "rows": [
+    {
+      "condition": "at_goal",
+      "seed": 1326010100,
+      "initial": 1.0,
+      "ticks_on": 18,
+      "contact_ticks": 133,
+      "lower": 150,
+      "final": 0.0,
+      "finish": false,
+      "peak": 0.9999983162924794
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326010100,
+      "initial": 0.6400982755856297,
+      "ticks_on": 0,
+      "contact_ticks": 128,
+      "lower": 150,
+      "final": 0.1838133562024747,
+      "finish": false,
+      "peak": 0.6401122474877967
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326010001,
+      "initial": 1.0,
+      "ticks_on": 12,
+      "contact_ticks": 139,
+      "lower": 150,
+      "final": 0.0,
+      "finish": false,
+      "peak": 0.9999983162924789
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326010001,
+      "initial": 0.7201566527231085,
+      "ticks_on": 0,
+      "contact_ticks": 33,
+      "lower": 150,
+      "final": 0.4304732345957351,
+      "finish": false,
+      "peak": 0.7719696045491511
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326020000,
+      "initial": 1.0,
+      "ticks_on": 5,
+      "contact_ticks": 4,
+      "lower": 112,
+      "final": 0.4843150580893312,
+      "finish": false,
+      "peak": 0.9999983162924789
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326020000,
+      "initial": 0.6400982755856297,
+      "ticks_on": 0,
+      "contact_ticks": 0,
+      "lower": 129,
+      "final": 0.6400845954327086,
+      "finish": false,
+      "peak": 0.6400968783160277
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326020101,
+      "initial": 0.9999999999999998,
+      "ticks_on": 32,
+      "contact_ticks": 119,
+      "lower": 150,
+      "final": 0.6330275300969835,
+      "finish": false,
+      "peak": 0.9999983162924789
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326020101,
+      "initial": 0.6427879107321123,
+      "ticks_on": 0,
+      "contact_ticks": 2,
+      "lower": 129,
+      "final": 0.7489689546075827,
+      "finish": false,
+      "peak": 0.7513942657894443
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326030000,
+      "initial": 1.0,
+      "ticks_on": 150,
+      "contact_ticks": 3,
+      "lower": 148,
+      "final": 0.9364445903706703,
+      "finish": true,
+      "peak": 0.9999983162924794
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326030000,
+      "initial": 0.717368723424736,
+      "ticks_on": 0,
+      "contact_ticks": 12,
+      "lower": 143,
+      "final": 0.47290532370190586,
+      "finish": false,
+      "peak": 0.7460308985979638
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326030001,
+      "initial": 1.0000000000000002,
+      "ticks_on": 19,
+      "contact_ticks": 4,
+      "lower": 148,
+      "final": 0.7787902996273659,
+      "finish": false,
+      "peak": 0.9999983162924794
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326030001,
+      "initial": 0.6427879107321128,
+      "ticks_on": 0,
+      "contact_ticks": 3,
+      "lower": 150,
+      "final": 0.6549850847426881,
+      "finish": false,
+      "peak": 0.6549850901087718
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326040100,
+      "initial": 1.0,
+      "ticks_on": 27,
+      "contact_ticks": 5,
+      "lower": 150,
+      "final": 0.7728365806310231,
+      "finish": false,
+      "peak": 0.9999983162924792
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326040100,
+      "initial": 0.7169143053030798,
+      "ticks_on": 0,
+      "contact_ticks": 79,
+      "lower": 150,
+      "final": 0.0,
+      "finish": false,
+      "peak": 0.7169283702888627
+    },
+    {
+      "condition": "at_goal",
+      "seed": 1326040001,
+      "initial": 1.0000000000000002,
+      "ticks_on": 15,
+      "contact_ticks": 5,
+      "lower": 150,
+      "final": 0.6774404250517029,
+      "finish": false,
+      "peak": 0.9999983162924786
+    },
+    {
+      "condition": "near_goal",
+      "seed": 1326040001,
+      "initial": 0.7184122918540996,
+      "ticks_on": 0,
+      "contact_ticks": 13,
+      "lower": 150,
+      "final": 0.5320850162634708,
+      "finish": false,
+      "peak": 0.7449249317452965
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "activated": true,
+  "parent": "runs/mujoco-pusht/direct15/ppo-camera-reward/step-000038400.zip",
+  "sha256": "92db8f7f4f1dfab6b8d8168931b562da6339ef9db4ce4be87d6afed43f0af381",
+  "development_sha256": "18b9d511d3cb496785aee92e6baa936c647e35e434f75dadc54d543dd160d20e",
+  "probe_sha256": "19265eea313469fb3de4081268b8cc17213bac224bb08970e5a3221ce1a4f2c2",
+  "mean_probe_error_px": 13.746688477277317,
+  "dev_finished": 0,
+  "dev_mean_peak": 0.11445098604923871,
+  "holdout_opened": false
+}

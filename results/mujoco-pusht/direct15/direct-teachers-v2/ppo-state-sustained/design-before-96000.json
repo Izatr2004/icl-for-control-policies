@@ -1,0 +1,10 @@
+{
+  "trigger_original_steps": 96000,
+  "trigger_original_development_finishes": 0,
+  "trigger_original_mean_peak_overlap_below": 0.35,
+  "parent": "../ppo-state/candidate-96000.zip",
+  "changed": "Each 10 Hz training reward adds 0.075 times the realized landmark-and-overlap potential minus its value on that same episode's initial state.",
+  "evaluation": "Full natural 15-second DeltaXY. 12 matched development starts. One selected checkpoint with at least 9/12 development finishes may be evaluated on the sealed 40-start qualification set.",
+  "management": "The state continuation uses the state trainer's existing CPU slot. Earlier reward checkpoints are retained. No unobserved contact is prescribed.",
+  "post_resume_development_steps": [108000, 120000, 144000, 192000, 384000, 600000, 900000, 1200000, 1800000, 2400000]
+}

@@ -1,0 +1,9 @@
+{
+  "state_features": 9,
+  "altered_marker_and_goal_xy_max_input_change": 0,
+  "cached_vs_uncached_action_max_abs_difference": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "teacher_sha256": "a836354d04556d6a67a9d3b6d07490082dda54a1431b78274b869ebaf26cbdca",
+  "rounds": 4,
+  "goals": 72,
+  "trajectories": 1080,
+  "commands": 162000,
+  "finished": 773,
+  "descents": 6840,
+  "unique_training_seeds": 1080,
+  "overlap_with_original_evaluation_seeds": 0
+}

@@ -1,0 +1,7 @@
+{
+  "steps": 24000,
+  "continuation": "contact",
+  "parent": "candidate-24000.zip",
+  "parent_sha256": "4921c79494838d8ce66ed74dd002448ab05f54215b026a172dde9ff2ea10d695",
+  "qualification_opened": false
+}

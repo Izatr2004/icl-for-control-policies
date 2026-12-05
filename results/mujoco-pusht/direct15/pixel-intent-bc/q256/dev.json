@@ -1,0 +1,142 @@
+{
+  "manifest_sha256": "816e08756afe57d1a6fdd17ab686526086d329689c3f16bde8df1292232e0e25",
+  "rows": [
+    {
+      "seed": 1320010000,
+      "quadrant": 1,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.9918347007476013,
+      "final": 0.9671718470267905,
+      "finished": true,
+      "reached": true,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320020000,
+      "quadrant": 2,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.2952236047344651,
+      "final": 0.25703726987106523,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320030000,
+      "quadrant": 3,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.08017271299459994,
+      "final": 0.034422590791645793,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320040000,
+      "quadrant": 4,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.7869737750693581,
+      "final": 0.4979005719490838,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320010001,
+      "quadrant": 1,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.7806030302942336,
+      "final": 0.6852536277369942,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320020001,
+      "quadrant": 2,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.8617575804084775,
+      "final": 0.8106254249691641,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320030001,
+      "quadrant": 3,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.36449840459811716,
+      "final": 0.3484715568762767,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320040001,
+      "quadrant": 4,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.8560160337283775,
+      "final": 0.8560160336389819,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320010002,
+      "quadrant": 1,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.937715235945397,
+      "final": 0.9375001772712395,
+      "finished": true,
+      "reached": true,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320020002,
+      "quadrant": 2,
+      "renderer": "NVIDIA EGL 00000000:D6:00.0",
+      "peak": 0.9614324864657061,
+      "final": 0.961402991307459,
+      "finished": true,
+      "reached": true,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320030002,
+      "quadrant": 3,
+      "renderer": "NVIDIA EGL 00000000:D5:00.0",
+      "peak": 0.883018150780843,
+      "final": 0.8803075455753699,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    },
+    {
+      "seed": 1320040002,
+      "quadrant": 4,
+      "renderer": "NVIDIA EGL 00000000:D5:00.0",
+      "peak": 0.8997245466865733,
+      "final": 0.816511380615627,
+      "finished": false,
+      "reached": false,
+      "moved": true,
+      "contact": true
+    }
+  ],
+  "n": 12,
+  "finished": 3,
+  "reached": 3,
+  "moved": 12,
+  "contact": 12
+}

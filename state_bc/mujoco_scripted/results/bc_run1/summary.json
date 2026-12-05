@@ -1,0 +1,125 @@
+{
+  "script (reference)": {
+    "policy": "script",
+    "checkpoint": null,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 134.1,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.886
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 23,
+        "success_once": 24,
+        "mean_final_overlap": 0.869
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.884
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.876
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 95,
+      "success_once": 96,
+      "mean_final_overlap": 0.879
+    }
+  },
+  "BC best.pt": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run1/best.pt",
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 108.8,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.084
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.148
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.149
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.113
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 0,
+      "mean_final_overlap": 0.123
+    }
+  },
+  "BC last.pt": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run1/last.pt",
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 104.7,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.077
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.123
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.096
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.16
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 0,
+      "mean_final_overlap": 0.114
+    }
+  }
+}

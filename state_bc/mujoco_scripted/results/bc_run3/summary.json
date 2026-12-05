@@ -1,0 +1,296 @@
+{
+  "script (reference)": {
+    "policy": "script",
+    "checkpoint": null,
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 133.2,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.886
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 23,
+        "success_once": 24,
+        "mean_final_overlap": 0.869
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.884
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 24,
+        "success_once": 24,
+        "mean_final_overlap": 0.876
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 95,
+      "success_once": 96,
+      "mean_final_overlap": 0.879
+    }
+  },
+  "dart_trim best": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim/best.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 110.6,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.174
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.124
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 3,
+        "mean_final_overlap": 0.22
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.193
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 3,
+      "mean_final_overlap": 0.178
+    }
+  },
+  "dart_trim last": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim/last.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 112.0,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.174
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.124
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 3,
+        "mean_final_overlap": 0.22
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.193
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 3,
+      "mean_final_overlap": 0.178
+    }
+  },
+  "dart_trim_hist8 best": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim_hist8/best.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 118.1,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 1,
+        "success_once": 1,
+        "mean_final_overlap": 0.146
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 1,
+        "mean_final_overlap": 0.147
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.131
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.07
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 1,
+      "success_once": 2,
+      "mean_final_overlap": 0.124
+    }
+  },
+  "dart_trim_hist8 last": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim_hist8/last.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 118.1,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.126
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 1,
+        "mean_final_overlap": 0.123
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.121
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.111
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 1,
+      "mean_final_overlap": 0.12
+    }
+  },
+  "dart_trim_hist8_chunk8x4 best": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim_hist8_chunk8x4/best.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 103.0,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.052
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.102
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.07
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.079
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 0,
+      "mean_final_overlap": 0.076
+    }
+  },
+  "dart_trim_hist8_chunk8x4 last": {
+    "policy": "bc",
+    "checkpoint": "/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc/runs/bc_run3/dart_trim_hist8_chunk8x4/last.pt",
+    "execute": 0,
+    "seed_base": 1111000,
+    "per_quadrant": 25,
+    "horizon_steps": 750,
+    "control_hz": 50,
+    "seconds": 103.0,
+    "quadrants": {
+      "1": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.053
+      },
+      "2": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.038
+      },
+      "3": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.081
+      },
+      "4": {
+        "episodes": 25,
+        "success_end": 0,
+        "success_once": 0,
+        "mean_final_overlap": 0.053
+      }
+    },
+    "overall": {
+      "episodes": 100,
+      "success_end": 0,
+      "success_once": 0,
+      "mean_final_overlap": 0.056
+    }
+  }
+}

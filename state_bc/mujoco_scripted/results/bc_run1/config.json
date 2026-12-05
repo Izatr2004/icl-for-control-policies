@@ -1,0 +1,20 @@
+{
+  "cmd": "train",
+  "train": "/content/mujoco_bc/data/scripted15_train.npz",
+  "val": "/content/mujoco_bc/data/scripted15_val.npz",
+  "out": "/content/mujoco_bc/run",
+  "selection": "success_end",
+  "hidden": [
+    256,
+    256
+  ],
+  "iters": 200000,
+  "batch": 1024,
+  "lr": 0.0003,
+  "std_floor": 0.01,
+  "eval_every": 5000,
+  "seed": 0,
+  "train_episodes": 4364,
+  "train_transitions": 3273000,
+  "val_episodes": 275
+}

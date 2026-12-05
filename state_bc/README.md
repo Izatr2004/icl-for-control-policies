@@ -1661,3 +1661,90 @@ examples many w fit the data, and the best predictor averages over them. For pol
 - **2026-12-04: Fixed a notebook crash on CPU runtimes.** On a Colab runtime without a GPU, `nvidia-smi` does not exist
   and the first cell raised `FileNotFoundError`. Both `nvidia-smi` calls now check `shutil.which` first. The settings
   cell prints a warning to switch to a GPU runtime, and the install cell falls back to CPU torch.
+- **2026-12-04: MuJoCo scripted BC run 3 (DART data) results: still ~0/100.** These are the same 100 starts as before;
+  the script scores 95/100.
+
+  | variant | best: success end / once / overlap | last: end / once / overlap | val MSE |
+  |---|---|---|---|
+  | dart_trim | 0 / 3 / 0.18 | 0 / 3 / 0.18 | 0.0108 |
+  | dart_trim_hist8 | 1 / 2 / 0.12 | 0 / 1 / 0.12 | 0.0092 |
+  | dart_trim_hist8_chunk8x4 | 0 / 0 / 0.08 | 0 / 0 / 0.06 | 0.0109 |
+
+  - **Same failure as run 2.** Open loop, R² is 0.90–0.92. With BC driving, its disagreement with the script's label
+    on the same states is 0.04–0.75 MSE in steps 0–50, and the tip is 1–7 cm off the script's path by step 10. DART
+    noise up to std 0.3 did not cover the states BC reaches.
+  - **Step trace (Q1, `dart_trim`):**
+    - Already at t = 0, from the same state, BC is off: dim 1 is −0.85 vs the script's −0.66, and dim 5 is 0.70 vs 1.0.
+    - When BC drives, its dim 5 falls to −0.07 by t = 2 and −0.84 by t = 6, while the script would output 0.5–1.0.
+    - The tip differs by only millimetres at t = 1–2, so BC's output is very sensitive to small state changes.
+  - **Likely root cause: the action space.**
+    - `FeedbackPushT.act` returns `env.joint_position_action(waypoint, wrist_yaw, .8)`, i.e. an IK solve to a
+      Cartesian tip waypoint, minus the current joint angles, normalized.
+    - The waypoint comes from the script's hidden plan (stage, subgoal, spline phase). `wrist_yaw` is drawn at random
+      per episode, uniform in ±0.25 rad, and the observation does not show it.
+    - So BC has to learn IK and the hidden plan at once, in a joint-delta space where small errors move the tip
+      centimetres.
+  - **Proposed next step (not started):**
+    - Log the script's waypoint and wrist yaw. Collection is deterministic per seed, so this means re-running with the
+      same seeds and logging extra fields.
+    - Train BC to predict the waypoint (tip-relative) plus the yaw, and at test time convert it with the env's own
+      `joint_position_action`, as the script does.
+    - The alternative is DAgger with the script as the labeller, but its labels on BC states depend on its stale
+      internal plan.
+  - Diagnostic scripts: scratchpad `diag_run2.py` and `diag_steps.py`, not committed.
+- **2026-12-05: Reviewed Izat's commit 5dd458f** on `izat/mujoco-push-t`, "direct MuJoCo PPO checkpoints and
+  scripted-demonstration ICL results". It is directly relevant to our scripted-BC failure. (The transformer work is
+  Izat's; Jimmy's branch is unchanged since 11-24.) Sources: `experiments/mujoco_push_t/direct15/README.md` and
+  `results/mujoco-pusht/direct15/`.
+  - **A new action interface ("direct15").** Each step chooses a tip-relative XY displacement (at most 2 cm per axis)
+    and lift/lower. There are 150 decisions at 10 Hz, and the robot's IK converts each to joint commands. It comes with
+    a new motion script for this interface. This is the action-space change proposed after our run 3.
+  - **Plain neural BC still fails on it.** State MLP BC (`bc-state`) finished 0–1 of 12 development starts with 2–256
+    demonstrations per quadrant. Diffusion BC finished 0, and camera BC finished 0.
+  - **BC with extra structure partly works.** `bc-state-rest` adds a learned "parking" (lift) gate, two motor heads,
+    sensor history, the future tip target as an auxiliary label, and 5-step chunks that commit 2. With 1,024
+    demonstrations it finished 6/12.
+  - **The qualified teacher is not a neural network.** `intent-bc` is a nearest-neighbour clone that retrieves
+    demonstrated command sequences, with hand-designed lift-cycle segments. It finished 32/40 and 28/40 on two
+    independent cohorts; the script finished 35/40 and 32/40.
+  - **ICL transformers on direct15**, goal hidden, trained on Q1–Q3, with two correct demonstrations:
+
+    | demonstrations from | new Q1–Q3 goals | held-out Q4 goals |
+    |---|---|---|
+    | script | 5/24 | 3/24 |
+    | BC teacher | 4/24 | 4/24 |
+
+    Both scored 0 with wrong-goal or empty prompts, while the source teachers with the true goal finished 15–22 of 24.
+  - **Direct PPO:** 0/12 finished.
+  - **Takeaway:** even with the easier action space, a goal-conditioned neural policy that imitates the script is the
+    hard part. Izat's working teacher relies on retrieval and hand-made segments. This supports the hidden-plan
+    diagnosis from our runs 1–3.
+- **2026-12-05: Read the code of Izat's "state BC" teacher (`intent-bc/frozen-1024`): it has no learned parameters.**
+  Files: `direct15/validate_intent.py`, `intent_memory.py`, `sequence_memory.py` and `memory_bc.py` at 5dd458f.
+  - **The "checkpoint" is a list of demonstration files.** `frozen-1024.json` lists 1,024 successful script
+    demonstrations plus source-file hashes. `load_frozen` rebuilds the actor from the demonstrations at load time.
+    Nothing is trained by gradient descent.
+  - **"Fitting" builds lookup tables.** SciPy KD-trees are built over every demonstration state, using hand-designed
+    features: tip and goal in the T's frame, T yaw, recent tip movement and the previous command, each with a
+    hand-chosen scale. Each entry stores the next 3 recorded script commands.
+  - **Rest gate:** a 17-nearest-neighbour vote, with a hand-set threshold of 0.60, decides whether the pusher should
+    stay parked (the final lifted interval of a demonstration).
+  - **Intent:** demonstrations are cut into lift/press cycles using the recorded lift command. At each new cycle the
+    actor picks the nearest demonstrated cycle start and keeps its descriptor (press location in the T frame and mean
+    push direction) for that cycle's recorded duration.
+  - **Acting:** the actor takes the single nearest neighbour, preferring to continue the same demonstration when it is
+    within 0.6 of the best match. It replays that demonstration's 3 recorded commands, rotated into the world frame.
+    Each XY command is averaged with a step toward the demonstration's commanded tip target in the T frame.
+  - **Conclusion:** this is non-parametric retrieval that stitches together pieces of the script's recorded
+    trajectories, with hand-designed features and rules. It is not a learned policy in the sense of our ManiSkill
+    neural BC teacher, and its demonstrations are close to re-sequenced script demonstrations.
+- **2026-12-05: MuJoCo scripted BC outputs added to the repo** under `state_bc/mujoco_scripted/results/bc_run{1,2,3}/`
+  (5.7 MB), copied from Drive `mujoco_scripted_bc/runs/`. Each run folder has:
+  - `summary.json`, with per-quadrant success for every checkpoint and for the script reference
+  - `eval_script.json`
+  - `code/`: the exact `scripted_bc.py` used, plus Izat's `env.py` and `scripted.py` at 10139d7
+  - for each variant, `config.json`, `history.json` (training curves), `eval_best.json`, `eval_last.json`, and the
+    `best.pt` / `last.pt` checkpoints (about 0.3 MB each)
+
+  Results at a glance (success at end on Izat's 100 four-teacher test starts; the script scores 95/100): run 1 0/100,
+  run 2 0/100 for all variants, run 3 (DART) 0–1/100.

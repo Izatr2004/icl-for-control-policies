@@ -17,10 +17,17 @@ the goal). Those come from the script's internal plan, which the state does
 not contain. The ManiSkill PPO teacher is memoryless, which is why ICL on
 PPO demos works.
 
-**15 s (team focus):** not tested yet. Use `Robust`, `--horizon 750`
-(50 Hz). Expect the same problem or worse (more decisions per episode).
-Context: 750 steps at stride 4 = 375 tokens/demo, so k=8 needs stride ~30,
-k <= 2, chunked tokens, or a longer position limit.
+**15 s full run (Kaggle `train-bc-script-15s`, 3.3 h): still fails.**
+
+| | Success-once | At end | Final overlap |
+|---|---|---|---|
+| `Robust` script, 200 eval goals | 95.5% | 95.5% | |
+| Goal-seeing BC, 9,600 demos (1,200 goals x 8; noise 0/0/.05/.1) | 3.5% | 0.0% | 0.12 |
+
+BC fit the actions well (val MSE 0.0048 vs action variance 0.045), so this is
+not underfitting: 4x more data and the longer horizon did not help. The
+script's hidden plan state is the bottleneck. 15 s context note: 750 steps at
+stride 4 = 375 tokens/demo, so k=8 would also need stride ~30 or chunked tokens.
 
 Next steps, if pursued: ~10x data (v1 used ~20k demos), then rerun the BC
 check; launch the ICL run only if BC > ~50%. Or make the script replan from

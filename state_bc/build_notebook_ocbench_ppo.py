@@ -59,20 +59,21 @@ Each attempt (config, `history.jsonl`, checkpoints, code) goes to
 """)
 
 code(f"""
-RUN_NAME = "ppo_run1"
+RUN_NAME = "ppo_run2"           # run1 (1024 worlds) crashed on a physics blow-up at 2M steps
 # Tried in order; an attempt that fails the gate hands over to the next. The last attempt runs ungated.
 ATTEMPTS = [
     ("a_base", []),                                           # defaults: shaping weights reach 1 / goal 2, init std 0.61
     ("b_calm_reach", ["--seed", 1, "--init-log-std", -1.0,    # smaller initial noise (std 0.37): fewer cubes knocked off
                       "--w-reach", 3.0, "--ent-coef", 0.001]),  # stronger pull toward the cube
     ("c_big_long", ["--seed", 2, "--init-log-std", -1.0, "--w-reach", 3.0,
-                    "--hidden", 512, "--num-steps", 64, "--gamma", 0.995]),  # bigger net, longer rollouts / horizon
+                    "--hidden", 512, "--num-steps", 32, "--gamma", 0.995]),  # bigger net, longer rollouts / horizon
 ]
 TOTAL_STEPS = 200_000_000     # environment steps (all worlds); resumable, so stopping early is fine
-NWORLD = 1024
-NUM_STEPS = 32                # rollout length per world per update
-EVAL_EVERY = 25               # updates between evaluations (1 update = NWORLD * NUM_STEPS steps)
+NWORLD = 4096                 # run1 used 1024 (~4.3k steps/s on an L4); more worlds should use the GPU better
+NUM_STEPS = 16                # rollout length per world per update (batch = NWORLD * NUM_STEPS = 65k)
+EVAL_EVERY = 50               # updates between evaluations (~3.3M steps); one eval = 200 steps of every world
 SAVE_EVERY = 25
+MAX_CRASH_RESUMES = 3         # per attempt: if training crashes, resume from last.pt this many times
 GATE_STEPS = 25_000_000       # at the first eval past this, stop if eval success < GATE_SUCCESS (0 = never stop early)
 GATE_SUCCESS = 0.02
 
@@ -177,10 +178,17 @@ for i, (name, extra) in enumerate(ATTEMPTS):
     args = [PY, WORK / "ppo.py", "--out", RUN, "--nworld", NWORLD, "--num-steps", NUM_STEPS,
             "--total-steps", TOTAL_STEPS, "--eval-every", EVAL_EVERY, "--save-every", SAVE_EVERY,
             "--gate-steps", gate, "--gate-success", GATE_SUCCESS, *extra]  # later flags override defaults
-    if (RUN / "last.pt").exists():
-        args += ["--resume", RUN / "last.pt"]
-        print("resuming from", RUN / "last.pt")
-    run(args, show=r'^\\{|EARLY STOP|Error|error|Traceback')
+    for tries in range(MAX_CRASH_RESUMES + 1):
+        resume = ["--resume", RUN / "last.pt"] if (RUN / "last.pt").exists() else []
+        if resume:
+            print("resuming from", RUN / "last.pt", flush=True)
+        try:
+            run(args + resume, show=r'^\\{|EARLY STOP|Error|error|Traceback')
+            break
+        except RuntimeError as err:
+            print(f"[{name}] crashed (try {tries + 1}/{MAX_CRASH_RESUMES + 1}): {str(err).splitlines()[-1]}", flush=True)
+            if tries == MAX_CRASH_RESUMES:
+                raise
     if (RUN / "early_stop.txt").exists():
         print(f"[{name}] failed the gate; moving to the next attempt", flush=True); continue
     FINAL = RUN

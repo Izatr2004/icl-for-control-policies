@@ -1952,3 +1952,29 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - new flags `--w-reach`, `--w-goal`, `--init-log-std`
     - writes `done.txt` when it finishes
   - Smoke-tested on CPU Warp with attempt c's flags: the overrides take effect and `done.txt` is written.
+
+- **2026-12-05: PPO run 1 (L4, 1,024 worlds) crashed at 2.0M steps; fixes for run 2.**
+  - **Crash:** at update 63 the policy mean became NaN for every world.
+    - Cause: one world's physics blew up. Its state values were huge but not flagged by OCBench's
+      `numerical_failure` check, and they went straight into the running observation normalizer, which turned NaN
+      for all worlds.
+    - Before the crash: eval success 0.3% at 0.8M and 1.6M steps, so it was too early to judge learning.
+  - **Speed:**
+    - The logged `sps` was a cumulative average including the GPU compile at startup, so it under-reported.
+    - From update deltas, training ran at about 4.3k env steps/s. Each evaluation (200 steps × 1,024 worlds) took
+      about 50 s.
+    - Effective rate: about 3.3k steps/s, i.e. about 2 h to the 25M gate and about 17 h for 200M. Too slow for one
+      night.
+  - **Fixes in `ppo.py`:**
+    - A world whose observation is non-finite or exceeds 1e3, or that OCBench flags as a numerical failure, ends as a
+      failed episode with zero reward and is reset. The count is logged as `blowups`.
+    - Observations are cleaned and clipped before the normalizer.
+    - Minibatches with a non-finite loss are skipped and logged as `skipped_minibatches`.
+    - `sps` is now per update, and `wall_min` gives elapsed time.
+    - Tested on CPU Warp by injecting NaN and 1e30 into two worlds: both ended with zero reward and were reset,
+      and the other worlds were unaffected.
+  - **Notebook changes for run 2 (`ppo_run2`):**
+    - 4,096 worlds × 16-step rollouts (65k batch, up from 32k), aiming for better GPU use. The speed-up is not measured yet.
+    - Evaluation every 50 updates.
+    - On a crash, each attempt resumes from `last.pt` up to 3 times.
+    - Attempt c now uses 32-step rollouts.

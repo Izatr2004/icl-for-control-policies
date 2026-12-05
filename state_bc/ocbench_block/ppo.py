@@ -28,6 +28,7 @@ CENTER = np.array([0.425, 0.0])
 LO, HI = np.array([0.20, -0.55]), np.array([0.62, 0.55])
 CUBE = 0.03
 T_MAX = 200
+OBS_LIMIT = 1e3  # |raw obs| above this (or non-finite) = physics blow-up; treated as a failed episode
 
 
 def quadrant(xy):
@@ -47,6 +48,7 @@ class GoalBlockEnv:
         self.goal = np.zeros((nworld, 2))
         self.t = np.zeros(nworld, int)
         self._mid = None
+        self.blowups = 0  # worlds reset because the physics blew up
 
     # ----- goals -----
     def _draw_goals(self, block_xy):
@@ -72,7 +74,9 @@ class GoalBlockEnv:
     def _obs(self, ob, info):
         bxy = info['privileged/block_0_pos'][:, :2]
         extra = np.c_[(self.goal - CENTER) * 10, (self.goal - bxy) * 10]
-        return np.c_[ob, extra].astype(np.float32)
+        o = np.c_[ob, extra].astype(np.float32)
+        # last-line guard: a blown-up world must never reach the running normalizer
+        return np.clip(np.nan_to_num(o, nan=0.0, posinf=0.0, neginf=0.0), -OBS_LIMIT, OBS_LIMIT)
 
     def _phi(self, info):
         b = info['privileged/block_0_pos']
@@ -97,11 +101,13 @@ class GoalBlockEnv:
     def step(self, action):
         ob, _, term, _, info = self.env.step(np.clip(action, -1, 1))
         self.t += 1
-        success = info['success'].astype(bool)
+        bad = (np.asarray(info['numerical_failure'], bool) | ~np.isfinite(ob).all(1) | (np.abs(ob) > OBS_LIMIT).any(1))
+        self.blowups += int(bad.sum())
+        success = info['success'].astype(bool) & ~bad
         phi = self._phi(info)
         reward = self.shaping * (phi - self._last_phi) + self.success_bonus * success
-        reward = np.where(info['numerical_failure'], 0.0, reward)
-        term = term.astype(bool)
+        reward = np.where(bad | ~np.isfinite(reward), 0.0, reward)
+        term = term.astype(bool) | bad
         trunc = (self.t >= T_MAX) & ~term
         done = term | trunc
         final_obs = self._obs(ob, info)
@@ -259,6 +265,7 @@ def main():
     t0 = time.time()
     o = torch.as_tensor(obs, device=dev)
     for upd in range(start_update, updates):
+        t_upd = time.time()
         frac = 1.0 - upd / updates
         opt.param_groups[0]['lr'] = a.lr * frac
         for t in range(T):
@@ -291,7 +298,7 @@ def main():
                 adv[t] = last
             ret = adv + buf_v
         bo, ba, blp, badv, bret, bv = (x.reshape(batch, *x.shape[2:]) for x in (buf_o, buf_a, buf_lp, adv, ret, buf_v))
-        stats = []
+        stats, skipped = [], 0
         for _ in range(a.epochs):
             perm = torch.randperm(batch, device=dev)
             for s in range(0, batch, mb):
@@ -306,17 +313,21 @@ def main():
                 vl = 0.5 * torch.max((v - bret[i]) ** 2, (v_clip - bret[i]) ** 2).mean()
                 ent = d.entropy().sum(-1).mean()
                 loss = pg + a.vf_coef * vl - a.ent_coef * ent
+                if not torch.isfinite(loss):
+                    skipped += 1
+                    continue
                 opt.zero_grad(); loss.backward()
                 nn.utils.clip_grad_norm_(agent.parameters(), a.max_grad_norm); opt.step()
                 with torch.no_grad():
                     stats.append([pg.item(), vl.item(), ent.item(), ((ratio - 1).abs() > a.clip).float().mean().item()])
         steps = (upd + 1) * batch
-        st = np.mean(stats, 0)
-        row = dict(update=upd + 1, steps=steps, sps=int((upd + 1 - start_update) * batch / (time.time() - t0)),
+        st = np.mean(stats, 0) if stats else np.full(4, np.nan)
+        row = dict(update=upd + 1, steps=steps, sps=int(batch / (time.time() - t_upd)), wall_min=round((time.time() - t0) / 60, 1),
                    train_success=float(np.mean(recent_s)) if recent_s else None,
                    train_len=float(np.mean(recent_l)) if recent_l else None, episodes=len(recent_s),
                    pg_loss=st[0], v_loss=st[1], entropy=st[2], clipfrac=st[3], std=agent.log_std.exp().mean().item(),
-                   reward=buf_r.mean().item())
+                   reward=buf_r.mean().item(), blowups=env.blowups, skipped_minibatches=skipped)
+        env.blowups = 0
         recent_s, recent_l = [], []
         if (upd + 1) % a.eval_every == 0 or upd + 1 == updates:
             row['eval'] = evaluate(env, agent, dev, seed=12345)

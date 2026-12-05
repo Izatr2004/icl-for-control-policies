@@ -47,19 +47,28 @@ episodes that end in success. That is about 11× the 400 demonstrations of Izat'
 10–25 steps. 75% of the training steps came after first success, and the script's actions depend on its internal plan
 (which push, where along its spline), which the state does not show.
 
-**Run 2 (`bc_run2`) trains three variants, each a fix for run 1:**
-- `trim`: train only on steps up to first success + 50 (1 s), which keeps about 31% of the steps.
-- `trim_hist8`: also input the 8 previously executed actions (0.16 s), so the policy can tell where it is in a push.
-- `trim_hist8_chunk8x4`: also predict the next 8 actions and execute 4 before predicting again.
+**Run 2 (`bc_run2`): 0/100 for all three variants**: trim (steps up to first success + 50), trim + the 8 previously
+executed actions as input, and trim + history + chunks of 8 actions (execute 4). Open loop, BC matches the script
+well (R² 0.94 on the script's own states). With BC driving, its actions differ from the script's label on the same
+state by 30–100× the training error within the first 50 steps. This is compounding error: the clean demonstrations
+never leave the script's narrow path, so BC never sees how to recover.
+
+**Run 3 (`bc_run3`): DART data.** 4,736 new episodes in which the executed action is the script's action plus Gaussian
+noise (std cycling 0 / 0.1 / 0.2 / 0.3 by episode). The label is always the script's clean action, and the script
+replans from wherever the block is, so the labels show how to recover from drift. The noisy runs succeed 94% / 93% /
+42% / 8% of the time by noise level. Training therefore keeps **all** episodes (`SELECTION = "all"`): failed noisy
+episodes still have correct labels. Validation stays on the clean validation set's successful episodes, so validation
+MSE is comparable to run 2. The variants mirror run 2: `dart_trim`, `dart_trim_hist8` and `dart_trim_hist8_chunk8x4`.
 
 **Evaluation:** Izat's four-teacher test starts (seed base 1111000, 25 per quadrant, 100 episodes), so the result is
 directly comparable to his BC (1/100) and PPO (0/100). The script itself is also run on the same starts as a reference.
 Both the best-validation and the last checkpoint of each variant are evaluated.
 
 **How to run**
-1. **Data on Drive:** `scripted15_train.npz` (472 MB) and `scripted15_val.npz` (29 MB) in
-   `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`. They were repacked on 2026-12-04 with the per-step
-   overlap that trimming needs; the earlier 419 MB / 25 MB files don't have it.
+1. **Data on Drive:** `dart15_train.npz` (646 MB, run 3) and `scripted15_val.npz` (29 MB) in
+   `MyDrive/182_final_project/state_bc/mujoco_scripted_bc/data/`. Runs 1–2 used `scripted15_train.npz` (472 MB). It
+   was repacked on 2026-12-04 with the per-step overlap that trimming needs; the earlier 419 MB / 25 MB files don't
+   have it.
 2. **Runtime → Change runtime type → GPU** (T4 is enough; the network is small). Then **Run all**.
 3. Expect a few minutes of setup, about 10 min of training per variant on a GPU, and a few minutes per 100-episode
    evaluation (MuJoCo runs on the CPU, one worker per core; about 1.7 s per episode per core). About 1 h in total.
@@ -69,16 +78,19 @@ Everything (checkpoints, training history, evaluations, log, code) is saved to
 """)
 
 code(f"""
-RUN_NAME = "bc_run2"            # a new name per run; an existing variant folder is reused (training skipped)
+RUN_NAME = "bc_run3"            # a new name per run; an existing variant folder is reused (training skipped)
 VARIANTS = {{                    # variant name -> extra training arguments
-    "trim": ["--trim-margin", 50],
-    "trim_hist8": ["--trim-margin", 50, "--history", 8],
-    "trim_hist8_chunk8x4": ["--trim-margin", 50, "--history", 8, "--chunk", 8, "--execute", 4],
+    "dart_trim": ["--trim-margin", 50],
+    "dart_trim_hist8": ["--trim-margin", 50, "--history", 8],
+    "dart_trim_hist8_chunk8x4": ["--trim-margin", 50, "--history", 8, "--chunk", 8, "--execute", 4],
 }}
+TRAIN_FILE = "dart15_train.npz"   # run 3: DART data; runs 1-2: "scripted15_train.npz"
+VAL_FILE = "scripted15_val.npz"   # clean validation set
 EVAL_LAST = True                # also evaluate last.pt (not only the best-validation checkpoint)
 ITERATIONS = 200_000
 HIDDEN = "256,256"              # MLP hidden sizes
-SELECTION = "success_end"       # training episodes: "success_end", "success_once" or "all"
+SELECTION = "all"               # training episodes: "success_end", "success_once" or "all" (runs 1-2: "success_end")
+VAL_SELECTION = "success_end"   # validation episodes
 EVAL_SEED = 1111000             # Izat's four-teacher test starts
 EVAL_PER_QUADRANT = 25
 EVAL_SCRIPT_REFERENCE = True    # also run Izat's script on the same starts
@@ -186,14 +198,14 @@ md("## 4. Data: copy from Drive to the local disk")
 code("""
 local = WORK / "data"
 local.mkdir(exist_ok=True)
-for name in ("scripted15_train.npz", "scripted15_val.npz"):
+for name in (TRAIN_FILE, VAL_FILE):
     src = DATA / name
     if not src.exists():
         raise FileNotFoundError(f"Upload {name} to {DATA} first (see the top of the notebook).")
     if not (local / name).exists() or (local / name).stat().st_size != src.stat().st_size:
         shutil.copy2(src, local / name)
     print(name, f"{(local / name).stat().st_size / 1e6:.0f} MB")
-TRAIN_NPZ, VAL_NPZ = local / "scripted15_train.npz", local / "scripted15_val.npz"
+TRAIN_NPZ, VAL_NPZ = local / TRAIN_FILE, local / VAL_FILE
 run([PY, "-c", f"import numpy as np; d = np.load('{TRAIN_NPZ}'); assert 'overlap' in d.files, "
      "'old pack without per-step overlap: upload the repacked files'; print('train episodes', len(d['ep_success_end']), "
      "'successful', int(d['ep_success_end'].sum()), 'transitions', len(d['actions']))"])
@@ -214,7 +226,7 @@ for variant, extra in VARIANTS.items():
         continue
     print(f"\\n=== training {variant}: {extra}")
     run([PY, BC_PY, "train", "--train", TRAIN_NPZ, "--val", VAL_NPZ, "--out", WORK / "run" / variant,
-         "--iters", ITERATIONS, "--hidden", HIDDEN, "--selection", SELECTION, *extra],
+         "--iters", ITERATIONS, "--hidden", HIDDEN, "--selection", SELECTION, "--val-selection", VAL_SELECTION, *extra],
         show=r"^(train:|iter +\\d*0000 )")
     for name in ("best.pt", "last.pt", "history.json", "config.json"):
         shutil.copy2(WORK / "run" / variant / name, vdir / name)

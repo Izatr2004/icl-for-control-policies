@@ -1603,3 +1603,58 @@ examples many w fit the data, and the best predictor averages over them. For pol
     a few minutes at the user's request. Its partial output in `data/mujoco-pusht/scripted-15s-dart/` is unused. A
     16-episode check at noise up to 0.2 succeeded 13/16.
   - Update: the repacked data (which includes overlap) was pushed via Git LFS in the run 2 setup commit, so GitHub and Drive now match.
+- **2026-12-04: MuJoCo scripted BC run 2 results: all variants fail (0/100).** These are the same 100 test starts as run 1;
+  the script scores 95/100 (success at end) with mean final overlap 0.88.
+
+  | variant | best: success end / once / overlap | last: end / once / overlap | val MSE (next action) |
+  |---|---|---|---|
+  | trim (margin 50) | 0 / 1 / 0.15 | 0 / 0 / 0.13 | 0.0071 |
+  | trim + history 8 | 0 / 4 / 0.13 | 0 / 0 / 0.13 | 0.0066 |
+  | trim + history 8 + chunk 8, execute 4 | 0 / 1 / 0.08 | 0 / 0 / 0.09 | 0.0081 |
+
+  - **Not an eval bug.** For a validation episode, the live observation equals the packed observation exactly at step 0.
+  - **Open loop is fine.** BC fits well on the script's own states: R² is 0.93–0.94 on the trimmed data (action
+    variance 0.111), and per-step MSE is 0.002–0.018.
+  - **Closed loop fails from the start.** With BC driving, its disagreement with the script's label on the same states
+    is 0.06–1.07 MSE, 30–100× the open-loop error, already in steps 0–50. The tip is 1–7 cm off the script's path by
+    step 10 (0.2 s) and 4–13 cm off by step 25.
+  - **Diagnosis:** compounding error (covariate shift) from deterministic, narrow demonstrations. Trimming, history and
+    chunking slightly lower validation MSE but do nothing for this.
+  - **Next:** the planned noise step. Collect DART data (`collect_noisy.py`), or DAgger-style data, since the script is
+    closed-loop and can label any state: when queried on BC-visited states it gives large corrective actions.
+  - Diagnostic script: a scratchpad `diag_run2.py`, not committed.
+- **2026-12-04: DART data collection started**, after the run 2 failure.
+  - **Command:** `data/mujoco-pusht/scripted-15s-dart/run_collect.sh`, with 8 workers.
+  - **Seeds:** worker k uses seed 4,000,000 + 100,000·k and runs 148 episodes per quadrant, 4,736 episodes in total.
+  - **Noise:** the executed action is the clean script action plus N(0, std). Std cycles 0 / 0.1 / 0.2 / 0.3 by episode
+    index, and the label is always the clean action.
+  - **Validation:** reuses the clean validation set.
+  - **Earlier partial data:** the output of the run that was stopped earlier was moved to
+    `scripted-15s-dart-stopped-partial/`, not deleted.
+- **2026-12-04: DART collection finished.** All 4,736 episodes were written, 592 per worker, with no errors (827 MB, in
+  `data/mujoco-pusht/scripted-15s-dart/train/`). Success of the noisy execution by noise level, 1,184 episodes each:
+
+  | noise std | success at end | ever reached success |
+  |---|---|---|
+  | 0.0 | 94.0% | 95.5% |
+  | 0.1 | 92.6% | 95.3% |
+  | 0.2 | 42.2% | 72.4% |
+  | 0.3 | 7.7% | 31.5% |
+
+  - **Noise 0.2 and 0.3 often break the task.** At 0.3 the noisy run rarely finishes.
+  - **Labels stay valid:** they are the script's clean actions, which correct the drift even in episodes that fail.
+  - **Consequence for training:** filtering to `success_end` episodes would throw away most of the 0.2–0.3 data, which is
+    the recovery data. Run 3 should either keep all episodes or filter on the clean 0/0.1 episodes only.
+- **2026-12-04: Set up MuJoCo scripted BC run 3, on DART data.**
+  - **Packed data:** `data/mujoco-pusht/scripted-15s-dart/packed/dart15_train.npz` holds 4,736 episodes (2,800 of
+    them succeed at the end), 3,552,000 steps and 646 MB. It has 1,184 episodes per noise level. The mean gap between
+    the executed action and its label is 0 / 0.079 / 0.156 / 0.230 for std 0 / 0.1 / 0.2 / 0.3.
+  - **New `--val-selection` option in `scripted_bc.py train`:** training uses `--selection all`, so failed noisy
+    episodes are kept (their clean labels still show recovery), while validation stays on the clean validation set's
+    successful episodes. Those are 275 episodes and 64,718 steps after trimming, the same as run 2, so validation MSE
+    is comparable. Episodes that never succeed keep all 750 steps under trimming. With margin 50, 1,984,968 of 3,552,000
+    training steps are kept.
+  - **Notebook:** `RUN_NAME = "bc_run3"`, with new `TRAIN_FILE` / `VAL_FILE` / `VAL_SELECTION` settings. The variants
+    mirror run 2: `dart_trim`, `dart_trim_hist8` and `dart_trim_hist8_chunk8x4`.
+  - **Checks:** a 400-iteration local smoke train ran, and the notebook cells parse with the SHA check passing.
+  - **Drive:** `dart15_train.npz` was copied to `mujoco_scripted_bc/data/`.

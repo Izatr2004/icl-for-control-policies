@@ -13,6 +13,10 @@ Run 2 options (defaults reproduce run 1):
   --trim-margin M   train only on steps up to first success + M (run 1: -1 = keep all 750 steps)
   --history K       also input the K previously executed actions, most recent first (zeros before the episode start)
   --chunk H         predict the next H actions; at test time execute the first --execute E, then predict again
+
+Run 3 (DART data from collect_noisy.py): --selection all keeps noisy episodes that failed (their clean labels still
+show how to recover); --val-selection success_end keeps validation on the clean successful episodes, as in run 2.
+Episodes that never reach success keep all their steps when trimming.
 """
 import argparse
 import json
@@ -160,7 +164,7 @@ def train(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     tr = Split(args.train, args.selection, args.trim_margin, dev)
-    va = Split(args.val, args.selection, args.trim_margin, dev)
+    va = Split(args.val, args.val_selection or args.selection, args.trim_margin, dev)
     print(f"train: {tr.episodes} episodes, {tr.keep_count} of {tr.total_count} transitions kept "
           f"(trim margin {args.trim_margin}) | val: {va.episodes} episodes, {va.keep_count} transitions | "
           f"history {args.history}, chunk {args.chunk} (execute {args.execute}) | {dev}", flush=True)
@@ -309,6 +313,8 @@ def main():
     a.add_argument("--val", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--selection", choices=("success_end", "success_once", "all"), default="success_end")
+    a.add_argument("--val-selection", choices=("success_end", "success_once", "all"), default=None,
+                   help="episodes used for validation MSE (default: same as --selection)")
     a.add_argument("--trim-margin", type=int, default=-1, help="keep steps <= first success + this; -1 keeps all")
     a.add_argument("--history", type=int, default=0, help="number of previous executed actions as input")
     a.add_argument("--chunk", type=int, default=1, help="number of future actions predicted")

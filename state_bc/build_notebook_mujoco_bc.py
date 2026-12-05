@@ -102,7 +102,11 @@ WORK = Path("/content/mujoco_bc")
 WORK.mkdir(parents=True, exist_ok=True)
 DRIVE_ROOT = Path("/content/drive/MyDrive/182_final_project/state_bc/mujoco_scripted_bc")
 SESSION = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + RUN_NAME
-subprocess.run(["nvidia-smi", "-L"])
+if shutil.which("nvidia-smi"):
+    subprocess.run(["nvidia-smi", "-L"])
+else:
+    print("WARNING: no GPU. Runtime -> Change runtime type -> GPU (T4 is enough), then Run all again. "
+          "On CPU, training takes several hours per variant.")
 print("CPU cores:", os.cpu_count())
 """)
 
@@ -155,7 +159,7 @@ VENV = WORK / "python311"
 PY = VENV / "bin/python"
 if not PY.exists():
     run([sys.executable, "-m", "uv", "venv", "--python", "3.11", "--seed", VENV])
-cuda = subprocess.run(["nvidia-smi"], capture_output=True).returncode == 0
+cuda = shutil.which("nvidia-smi") is not None and subprocess.run(["nvidia-smi"], capture_output=True).returncode == 0
 run([sys.executable, "-m", "uv", "pip", "install", "-q", "--python", PY, "torch==2.6.0", "--index-url",
      "https://download.pytorch.org/whl/" + ("cu124" if cuda else "cpu")])
 run([sys.executable, "-m", "uv", "pip", "install", "-q", "--python", PY,

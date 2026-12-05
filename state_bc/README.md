@@ -1658,3 +1658,6 @@ examples many w fit the data, and the best predictor averages over them. For pol
     mirror run 2: `dart_trim`, `dart_trim_hist8` and `dart_trim_hist8_chunk8x4`.
   - **Checks:** a 400-iteration local smoke train ran, and the notebook cells parse with the SHA check passing.
   - **Drive:** `dart15_train.npz` was copied to `mujoco_scripted_bc/data/`.
+- **2026-12-04: Fixed a notebook crash on CPU runtimes.** On a Colab runtime without a GPU, `nvidia-smi` does not exist
+  and the first cell raised `FileNotFoundError`. Both `nvidia-smi` calls now check `shutil.which` first. The settings
+  cell prints a warning to switch to a GPU runtime, and the install cell falls back to CPU torch.

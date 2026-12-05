@@ -1748,3 +1748,177 @@ examples many w fit the data, and the best predictor averages over them. For pol
 
   Results at a glance (success at end on Izat's 100 four-teacher test starts; the script scores 95/100): run 1 0/100,
   run 2 0/100 for all variants, run 3 (DART) 0–1/100.
+- **2026-12-05 (idea, not started): a stateless version of Izat's script as a clean ICL teacher.**
+  - **Why:** with a teacher whose action depends only on (state, goal), the goal is the student's only hidden
+    variable. Izat's direct15 teacher is `FeedbackPushT` (`scripted.py`, unchanged) behind `shared_xy/control.py`'s
+    `Script`, which outputs an absolute tip XY target and a lift bit at 10 Hz, with `wrist_yaw = 0`, a fixed height and
+    no spline.
+  - **Easy to remove:**
+    - per-episode random `bend` and `speed_scale` (fix them)
+    - the previous block pose (use the observed velocity)
+    - `lift_start` (use the current tip)
+    - `settle_steps` and the withdraw position (derive them from success or overlap)
+  - **Hard to remove:**
+    - the stage machine (pick / lift / travel / lower / push / withdraw)
+    - the chosen contact and subgoal, which are held for a whole stroke
+    - the failure `penalty` and the `losses` stall detector
+    - the `phase_steps` timeouts
+    - the `tracking_bias` / `side_bias` running corrections
+
+    Replanning from scratch every tick risks switching between contacts and losing stall recovery.
+  - **Plan if pursued:** remove the easy items first, check that success holds, then replace the stroke memory with rules
+    computed from the state (the current contact is the model point nearest a pressing tip; lifted vs pressing comes
+    from tip height). Measure success on Izat's 40-start cohort after each step.
+- **2026-12-05: Read Izat's direct15 ICL student** (`direct15/icl_chunk_policy.py`, `icl_chunk_train.py`, and
+  `context-motor-chunks/protocol.json` for the script teacher). It is not the 12 × 256 GPT reference; it is a small
+  custom model in two parts.
+  - **Demonstration encoder:** a GPT with width 48 and 2 layers. It reads 2 demonstrations, each subsampled to 25
+    state/action points, and outputs a 2-D goal estimate (the "anchor"). An earlier probe measured 0.47 cm mean error.
+  - **Motor transformer:** width 96 and 2 layers. It reads 9 physical sensors at lags 0 / 2 / 6 ticks (0.6 s) plus
+    previous commands, and the goal enters only through the anchor.
+  - **Output head:** a park gate plus 5 candidate 6-command chunks per park state, trained winner-take-all with a
+    scorer, and a 2-D intent.
+  - **Training:** oversamples lift transitions, presses and travel, and drops the query action history 25% of the time.
+  - **Selected checkpoint (script teacher):** update 10,000, executing 1 command per tick at 10 Hz.
+  - **Implication:** it already has short chunks (0.6 s), a head that can represent several actions, and short
+    history, so the "ACT-style" changes are partly in place.
+  - **Evidence the motor part, not goal inference, is the bottleneck:**
+    - the encoder's goal error is under a centimetre
+    - Izat's hybrid (this encoder plus a retrieval motor) finished 7/24 and 5/24, against 16/24 and 15/24 for the
+      teacher with the true goal
+  - **Proposed first experiment (not started):**
+    1. Reproduce the published script student (5/24 Q1–Q3, 3/24 Q4).
+    2. Evaluate the same frozen student with the true goal fed in as the anchor, on the same starts.
+    - If the score barely changes, the remaining gap is motor imitation of the script, the same problem as our runs
+      1–3, and later student experiments should be iterated with the true goal first.
+    - If it jumps, improve the demonstration encoder instead.
+- **2026-12-05: Reproduced Izat's direct15 script student and tested it with the true goal. The motor is the main
+  bottleneck.**
+  - **Setup:** Izat's branch at 5dd458f, in a scratch git worktree with LF line endings so his source-hash checks pass.
+    His collector-runtime path points at our local venv, which has the same pins: torch 2.6.0 CPU, mujoco 4.0.1,
+    shapely 2.1.2 and OCBench ab6a2c2. `transformers==4.49.0` was added for his demonstration encoder, and a no-op
+    `fcntl` stand-in is used on Windows. His published `direct-script.zip` dataset and the step-10,000 student were
+    run with his replay procedure. Same 24 + 24 fresh starts.
+  - **Reproduction:** with correct demonstrations, 4/24 on Q1–Q3 (published 5/24) and 3/24 on Q4 (published 3/24).
+    Wrong and empty prompts give 0 everywhere, as published. 43/72 and 38/72 episodes match his final overlap to
+    1e-6; the rest differ slightly, presumably from Windows vs Linux numerics. One Q1–Q3 finish flipped (seed
+    2040030603: 0.937 published, 0.847 here).
+  - **True goal:** the same frozen student, with its goal estimate (the anchor, in table-centred coordinates
+    `goal_xy − (0.44, 0)`) replaced by the true goal. In this model the demonstrations reach the motor only through
+    that anchor, so this is perfect in-context goal inference. Script: `scratchpad/oracle_goal.py`.
+
+    | | Q1–Q3 | Q4 | total |
+    |---|---|---|---|
+    | wrong or empty demonstrations | 0/24 | 0/24 | 0/48 |
+    | correct demonstrations (published) | 5/24 | 3/24 | 8/48 |
+    | **true goal** | **8/24** | **6/24** | **14/48** |
+    | script teacher with the true goal | 21/24 | 22/24 | 43/48 |
+
+    The encoder's goal error was 0.46 cm on average on Q1–Q3 (max 1.48 cm) and 1.22 cm on Q4 (max 15.9 cm, one
+    outlier).
+  - **Conclusion:** perfect goal inference closes only about 6 of the 35 finishes between student and teacher. The
+    other ~29 are lost in the motor part, i.e. imitating the script's commands with the goal known. That is the same
+    problem as our runs 1–3. With 24 starts per split these counts are noisy (±3 or so), but the split is lopsided
+    enough to hold.
+  - **Next (proposed):** iterate on the motor with the true goal fed in (faster and free of goal-inference noise):
+    longer chunks (6 → about 15 ticks), longer history (0.6 s → 1–2 s) and more data, at matched model size. Then
+    reattach the encoder and rerun the correct / wrong / empty comparison.
+- **2026-12-05: Motor tests on Izat's direct15 student: longer history and longer executed chunks help 2–3×
+  relative to our retrained baseline, but our retrained models are weaker than his published student.**
+  - **Setup:** scratchpad `motor/motor_variants.py` wraps Izat's `ChunkStudent`, `Dataset` and `loss` without editing
+    them. Chunk length (`PREDICT`) and history lags (`PAST`) are set per run, and the motor is trained with the
+    **true goal** as its anchor.
+    - Training: all 1,080 training episodes from the start, batch 96, 10,000 updates, AdamW 4e-4, seed 95381,
+      346k trainable parameters, about 4–6 minutes on CPU.
+    - Development cohort: 60 new starts, 15 per quadrant, goal seeds 2,090,000,000+ and reset seeds 2,091,000,000+,
+      separate from Izat's confirmation starts. The script finishes **48/60** on it.
+  - **Development results** (finishes out of 60, true goal, at 3k / 6k / 10k updates):
+
+    | variant | 3k | 6k | 10k |
+    |---|---|---|---|
+    | baseline: 6-step chunks, lags 0/2/6 (0.6 s), execute 1 | 3 | 8 | 6 |
+    | 1.8 s history (lags 0/2/4/8/12/18), execute 1 | 11 | 12 | 11 |
+    | 15-step chunks, execute 1 | 0 | 15 | 5 |
+    | 15-step chunks, execute 5 | 13 | 11 | 14 |
+    | 15-step chunks + 1.8 s history, execute 1 | 1 | 8 | 11 |
+    | 15-step chunks + 1.8 s history, execute 5 | 10 | 17 | 16 |
+
+  - **Confirmation** (Izat's 48 fresh starts, 24 + 24; the script finishes 43/48). Each motor was scored with the true
+    goal and with Izat's published step-10,000 demonstration encoder attached:
+
+    | model | true goal | correct demos | wrong | empty |
+    |---|---|---|---|---|
+    | Izat's published student | 14/48 | 8/48 | 0 | 0 |
+    | our retrained baseline (6k, execute 1) | 3/48 | 5/48 | 0 | 0 |
+    | our best variant (15-step chunks + 1.8 s history, 6k, execute 5) | 7/48 | 3/48 | 0 | 0 |
+
+  - **Reading:**
+    1. **Relative gains:** the history and executed-chunk changes roughly double to triple finishes over our own
+       baseline, on both cohorts (6 → 17/60 on development, 3 → 7/48 on confirmation with the true goal).
+    2. **Weaker retraining:** our retrained baseline is well below Izat's published student (3 vs 14/48 with the true
+       goal). Possible causes:
+       - his student was trained with its own noisy encoder estimate as the anchor, not the true goal; noise in the
+         goal may act as useful augmentation, and it also matches what the motor sees at test time
+       - his staged data schedule
+       - seed-to-seed luck
+    3. **Variance:** single seeds and 48–60 starts give swings of ±4 or more.
+    4. **Still far from the script:** every model is far below the script (43/48).
+  - **Next (proposed):**
+    - run 3 seeds each of the baseline and the best variant, to measure seed variance
+    - train with Izat's own recipe (encoder anchor, staged data) plus the two changes, so the comparison against his
+      published student is like for like
+
+- **2026-12-05: Reproduction on an OCBench-native task, block-lite-single (task 1) with random goals.**
+  - **Why:** our Push-T script was adapted from OCBench to a new task, so its quirks (stateful feedback script,
+    50 Hz, 750 steps) may explain the poor BC and ICL results. We redo the pipeline on a task OCBench supports out
+    of the box: scripted demos → PPO teacher → BC / ICL transformers trained on the scripted demos.
+  - **Task:** `block-cpu-lite-single-task1-v0` (CPU) and `block-lite-single-task1-v0` (MuJoCo Warp).
+    - UR5e with a gripper moves one 6 cm cube to a target.
+    - 10 Hz, at most 200 steps.
+    - Actions: 7 normalized joint/gripper deltas in [−1, 1].
+    - Observation: 28-D state (joints, joint velocities, gripper pose, cube position and orientation). The goal is not
+      in it.
+    - Success: cube centre within 4 cm of the target; the episode ends on success.
+  - **Random goals:**
+    - The stock task always puts the target at (0.425, 0).
+    - Here each episode draws the target uniformly over x 0.20–0.62, y −0.55 to 0.55. Quadrants are taken around
+      (0.425, 0).
+    - CPU: passed through `env.reset(options={'task_info': ...})`, which OCBench supports natively.
+    - GPU: written into each world's target mocap after reset, then success is recomputed. Checked: each world's
+      target matches its goal, and moving one world's goal onto its cube flips only that world to success.
+    - No OCBench patch needed.
+  - **Scripted expert:** `ocbench.oracles.BlockController` with its default `p_mistake=0.1`. About 10% of episodes
+    start by moving the cube to a wrong place, then correct. A per-step `mistake` flag is saved so BC can mask or
+    drop these.
+  - **Collector:** `state_bc/ocbench_block/collect.py`. Each goal gets 4 demos with different reset seeds (cube start,
+    arm start, expert speed), so ICL can use 2–3 as support demos and one as the query for the same goal.
+  - **Data** (`data/ocbench-block/raw/`, copied to `MyDrive/182_final_project/state_bc/ocbench_block/data/`):
+
+    | split | goals × demos | episodes | steps | expert success | per quadrant Q1/Q2/Q3/Q4 | mean length |
+    |---|---|---|---|---|---|---|
+    | train (seed 0, 4 shards) | 1000 × 4 | 4,000 | 322,992 | 96.2% | 95.3 / 96.9 / 96.7 / 95.9% | 80.7 |
+    | val (seed 1) | 100 × 4 | 400 | 31,503 | 97.0% | 95.2 / 95.0 / 100 / 97.2% | 78.8 |
+
+    - Episodes with a mistake: 10.2% of train. They succeed only about 70% of the time, against 99% for clean
+      episodes, so most expert failures come from the deliberate mistakes.
+    - Each npz holds:
+      - per-step `obs` (one extra row per episode), `act`, `block`, `eff` and `mistake`
+      - per-episode `goal`, `goal_id`, `demo`, `seed`, `quadrant`, `success`, `success_step` and `speed`
+      - `ep_start` / `ep_obs_start` / `ep_len` index arrays
+  - **PPO** (`state_bc/ocbench_block/ppo.py`, notebook `notebooks/Train_OCBench_Block_PPO.ipynb`, built by
+    `state_bc/build_notebook_ocbench_ppo.py`):
+    - Env: 1,024 MuJoCo Warp worlds on a Colab GPU, with per-world random goals and auto-reset.
+    - Input: the 28-D observation + (goal − centre)·10 + (goal − cube)·10, 32-D in total.
+    - Output: the same 7-D action as the demos.
+    - Reward: 10 on success, plus 10·ΔΦ with Φ = −(|gripper − cube| + 2|cube_xy − goal|). Time-limit truncations are
+      bootstrapped.
+    - Network: MLP 3×256, tanh, Gaussian with learned std, running observation normalization.
+    - Optimization: 32-step rollouts (32k transitions per update), 5 epochs × 8 minibatches, lr 3e-4 with linear
+      decay, γ 0.99, λ 0.95, clip 0.2.
+    - Evaluation: deterministic policy on 1,024 fixed starts and goals, reported overall and per quadrant.
+    - Resumable from `last.pt` on Drive.
+    - Smoke-tested end to end locally on Warp's CPU device (8 worlds); no training numbers yet.
+  - **Version pins:** mujoco 4.0.1 with **mujoco-warp 4.0.1**. 4.1.0 renamed `Data.site_xmat`, which OCBench reads, and
+    3.5.0 does not import against mujoco 4.0.1.
+  - **Next:** run the PPO notebook on a Colab GPU; then BC (goal-conditioned) and ICL transformers (goal inferred from
+    support demos) on the scripted data, evaluated on the same random-goal starts.

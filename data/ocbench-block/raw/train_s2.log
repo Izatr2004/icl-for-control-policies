@@ -1,0 +1,6 @@
+shard 2: 50/250 goals, success 0.975, 67s
+shard 2: 100/250 goals, success 0.960, 135s
+shard 2: 150/250 goals, success 0.962, 197s
+shard 2: 200/250 goals, success 0.960, 260s
+shard 2: 250/250 goals, success 0.959, 327s
+saved data/ocbench-block/raw/train_s2.npz: 1000 episodes, 81442 steps, success 0.959

@@ -2364,3 +2364,37 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - multimodal chunk heads
 
     Revisit them if closed-loop success lags the goal estimate.
+- **2026-12-06: ICL transformer aligned to the team spec** (`PushT_ICL_Transformer_Spec.md` on `origin/main`).
+  The first version (above) used its own size, optimizer and prompt; it now follows the spec like the other
+  transformers. `icl.py`, `build_notebook_ocbench_icl.py` → `Train_OCBench_Block_ICL.ipynb` (`RUN_NAME = icl_spec`).
+  - **Now as in the spec:**
+    - GPT2Model 12 × 256 × 8 heads, n_inner 1024, gelu_new, no dropout, n_positions 1024, vocab 1 with frozen word
+      embedding; 9.75M parameters. Linear state encoder, action encoder and action head, normal(0, 0.02) weights,
+      zero biases.
+    - Tokens `[s1, A1, ..., sN, AN, s_q]`, where `A_i` is the chunk of H actions from step i (encoder input H × 5).
+    - Query-only MSE on the H × 5 prediction before clipping (the old code clamped before the loss); clip to [-1, 1]
+      only when executing.
+    - State normalization with training mean and max(std, 1e-6).
+    - k ∈ {0, 1, 2, 4, 8} (was 0–3); same k within a batch, varied across batches.
+    - Anchors (query and support) need H valid future actions in the same episode; no loss masking.
+    - H = 1 primary run and H = 8 chunking experiment, both evaluated executing 1 action before replanning
+      (was chunk 3, all executed).
+    - Wrong-goal control, offline test action MSE (new `icl.py offline`) and closed-loop success.
+    - Optimizer as our Push-T v1: AdamW lr 1e-4, warmup 1,000, cosine to 0.1×, no weight decay, clip 1.0, bf16.
+  - **Removed from the default** (kept as labelled flags, off): the final-state token (`--final-state`) and the
+    goal head (`--goal-aux`), both from Izat's work.
+  - **New data, 9 demos per goal** (needed for k = 8 plus a separate query episode): `data/ocbench-block/icl9/`,
+    train seed 4 (2,000 goals), val seed 5 (100 goals), test seed 6 (200 goals). New seeds, so no overlap with the
+    earlier raw_ee sets (seeds 0–3).
+    - Checked: 9 demos for every goal; expert success 95.8% (train), 96.6% (val), 95.8% (test); no start state
+      shared between any two splits or with raw_ee; a test goal is a median 0.7 cm from the nearest training goal.
+    - 31% of goals have at least one failed demo among their 9. The query is always a successful demo; at k = 8 a
+      failed demo can then be in the support (27% of k = 8 prompts).
+    - 246 MB in 28 files, tracked with Git LFS (`.gitattributes`).
+  - **Choices the spec leaves open** (recorded in `config.json`): one snippet = one whole demo at 16 evenly spaced
+    anchors (k = 8 → 257 tokens); batch 256; 100k steps per config; `best.pt` = lowest validation MSE at k = 8 with
+    correct demos; query anchors skip the expert's deliberate-mistake segments; the query is a successful demo and the
+    remaining successful demos fill the support first.
+  - **Checks:** 9,750,277 parameters at H = 1; cached prefix vs full forward pass agree to 5e-7 (H = 1 and 8);
+    wrong-goal batches share queries and labels with correct-goal ones; k = 0 gives an empty prefix; a CPU smoke run
+    of train (with resume checkpoints), `offline` and `eval` (expert 2/2) completes.

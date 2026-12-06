@@ -1,32 +1,43 @@
-"""In-context imitation (ICL) transformer for OCBench block-lite-single (task 1) with random goals.
+"""In-context imitation (ICL) transformer for OCBench block-lite-single (task 1) with random goals, following the
+team specification (PushT_ICL_Transformer_Spec.md, origin/main).
 
-A GPT-2-style transformer sees k scripted demonstrations of moving the cube to one hidden goal, then controls the
-robot from a new start. It never sees the goal: its states are the plain 28-D OCBench observation, which contains
-no goal (checked: two resets with the same seed and different goals give identical observations). The goal can only
-be inferred from where the cube ends up in the demonstrations.
+A GPT-2 transformer sees k scripted demonstrations of moving the cube to one hidden goal, then controls the robot
+from a new start. It never sees the goal: its states are the plain 28-D OCBench observation, which contains no goal
+(two resets with the same seed and different goals give identical observations). The goal can only be inferred from
+the demonstrations.
 
-Data: collect.py episodes with gripper-space actions (`ee_act`), grouped by goal (4 demos per goal, different
-starts). Train: train_s*.npz (16K episodes, 4,000 goals). Validation: valfresh_s*.npz (seed 2, 100 goals; the old
-val.npz duplicates training episodes). Test: test_s*.npz (seed 3, 200 goals), used only for the final evaluation.
+Spec-defined (sections 2-7):
+  - backbone: GPT2Model, 12 layers x 256 x 8 heads, n_inner 1024, gelu_new, no dropout, 1024 positions, vocab 1
+    with the word embedding frozen; linear state/action encoders and action head with normal(0, 0.02) weights and
+    zero biases; native GPT-2 initialization for the backbone
+  - tokens [E_s(s_1), E_a(A_1), ..., E_s(s_N), E_a(A_N), E_s(s_q)]; A_i is the chunk of H actions from step i
+    (H = 1 primary; H = 8 is the spec's separate chunking experiment); no BOS/EOS/separators; same N in a batch
+  - query-only MSE on the H x 5 prediction, before clipping; predictions clipped to [-1, 1] when executed
+  - states normalized with training-split mean / max(std, 1e-6); actions are the expert's normalized
+    gripper-space commands (`ee_act`, already in [-1, 1]), not normalized again
+  - k = 0, 1, 2, 4, 8 support snippets per prompt, varied across batches (including zero context)
+  - query and support anchors have at least H valid future actions, within one episode
+  - H = 8 is evaluated executing 1 predicted action before replanning (spec section 9)
+Choices the spec leaves to us (section 9; recorded in config.json): a snippet is one whole demonstration sampled at
+P = 16 evenly spaced anchors from its first to its last valid anchor (k = 8 -> 257 tokens); AdamW lr 1e-4, no weight
+decay, 1,000 warmup steps, cosine decay to 0.1x, gradient clipping 1.0, bf16 autocast (as in our Push-T v1); batch
+and step count; best.pt = lowest validation MSE at k = 8 with correct-goal demos. Query anchors skip the expert's
+deliberate-mistake segments: those detours are driven by the oracle's hidden state, not by the observation (spec
+section 7). The query episode is a successful demo; the support order puts the remaining successful demos first.
+Departures, off by default and labelled when used: --final-state (add each demo's final state, cube at the goal,
+with a zero action token) and --goal-aux (auxiliary goal-estimate head; training signal only). Both come from Izat's
+MuJoCo Push-T ICL work. Closed-loop evaluation encodes the fixed support once per episode (KV cache); this gives the
+same outputs as the full forward pass (checked to ~1e-7) and only saves time.
 
-Prompt: [s_1, a_1, ..., s_N, a_N, s_q] -> the next `chunk` actions from s_q. Each support demo contributes P
-(state, action) pairs at evenly spaced steps from its first state to its final state (after the last action, cube
-at the goal; its action token is zero), so N = k * P. Auxiliary goal head (training signal only, never an input):
-predicts the goal from the query token for k >= 1 (weight --goal-aux); validation reports the goal error in cm.
-Both follow Izat's MuJoCo Push-T ICL work (izat/mujoco-push-t, experiments/mujoco_push_t/direct15), whose student
-estimates the goal from the demos' end states. Support demos are
-successful episodes of the query's goal; the query state comes from a different successful episode of that goal.
-Loss: MSE on the chunk, masked past the episode end and on the expert's deliberate-mistake steps.
-
-Closed-loop evaluation (CPU MuJoCo, block-cpu-lite-single-task1-v0): for each test goal, new starts drawn with a
-fixed seed. The support prefix is encoded once per episode (KV cache); a chunk is predicted every `execute` steps
-and run through the expert's IK (ee_actions.ee_to_joint). Conditions: k = 0..4 correct-goal demos, wrong-goal demos
-(success still measured against the true goal), the goal-conditioned BC teacher (upper reference, it sees the goal)
-and the scripted expert, all on the same starts.
+Data (collect.py, 9 demos per goal from different starts, gripper-space actions):
+  data/ocbench-block/icl9/train_s*.npz  seed 4, 2,000 goals
+  data/ocbench-block/icl9/val_s*.npz    seed 5, 100 goals (checkpoint selection)
+  data/ocbench-block/icl9/test_s*.npz   seed 6, 200 goals (final offline and closed-loop evaluation only)
 
 Usage:
-  python icl.py train --out runs/icl_v1 [--iters 200000 --batch 256 --chunk 3 --device cuda]
-  python icl.py eval --ckpt runs/icl_v1/best.pt --out runs/icl_v1/closed_loop.json [--bc-ckpt BC.pt --expert]
+  python icl.py train --out runs/icl_h1 --horizon 1
+  python icl.py offline --ckpt runs/icl_h1/best.pt --out runs/icl_h1/offline_test.json
+  python icl.py eval --ckpt runs/icl_h1/best.pt --out runs/icl_h1/closed_loop_test.json [--bc-ckpt BC.pt --expert]
 """
 import argparse
 import json
@@ -41,7 +52,7 @@ import torch.nn as nn
 
 from ppo import CENTER, CUBE, T_MAX
 
-DATA = Path(__file__).resolve().parents[2] / 'data' / 'ocbench-block' / 'raw_ee'
+DATA = Path(__file__).resolve().parents[2] / 'data' / 'ocbench-block' / 'icl9'
 ENV_ID = 'block-cpu-lite-single-task1-v0'
 D_S, D_A = 28, 5
 EVAL_SEED_BASE = 9_000_000
@@ -54,16 +65,16 @@ def quadrant(xy):
 
 # ----------------------------------------------------------------------------- data
 class Demos:
-    """Episodes grouped by goal, padded to T_MAX steps.
+    """Episodes grouped by goal and padded to T_MAX steps (+ the final state).
 
-    obs [G, E, T+1, 28] (state before each action, then the final state), act [G, E, T+1, 5] (zero after the end) (normalized gripper-space command),
-    valid [G, E, T] (step exists and is not inside a deliberate mistake), length [G, E], ok [G, E] (successful),
-    goal [G, 2], quad [G].
+    obs [G, E, T+1, 28], act [G, E, T+1, 5] (zero past the end), mistake [G, E, T+1], length [G, E], ok [G, E]
+    (successful), goal [G, 2], quad [G]. prepare(H) adds the anchor tables for horizon H.
     """
 
-    def __init__(self, obs, act, valid, length, ok, goal, quad):
-        self.obs, self.act, self.valid, self.length, self.ok, self.goal, self.quad = obs, act, valid, length, ok, goal, quad
-        self.G, self.E, self.T = obs.shape[:3]
+    def __init__(self, obs, act, mistake, length, ok, goal, quad):
+        self.obs, self.act, self.mistake, self.length, self.ok, self.goal, self.quad = obs, act, mistake, length, ok, goal, quad
+        self.G, self.E = obs.shape[:2]
+        self.H = None
 
     @classmethod
     def load(cls, files):
@@ -81,90 +92,124 @@ class Demos:
         keys = sorted(groups)
         G, E = len(keys), max(len(v) for v in groups.values())
         obs = np.zeros((G, E, T_MAX + 1, D_S), np.float32); act = np.zeros((G, E, T_MAX + 1, D_A), np.float32)
-        valid = np.zeros((G, E, T_MAX + 1), bool); length = np.ones((G, E), np.int64); ok = np.zeros((G, E), bool)
+        mistake = np.ones((G, E, T_MAX + 1), bool); length = np.ones((G, E), np.int64); ok = np.zeros((G, E), bool)
         goal = np.zeros((G, 2), np.float32)
         for g, key in enumerate(keys):
             for e, ep in enumerate(groups[key]):
                 L = ep['L']
-                obs[g, e, :L + 1], act[g, e, :L] = ep['obs'], ep['act']
-                valid[g, e, :L] = ~ep['mistake']; length[g, e] = L; ok[g, e] = ep['ok']
+                obs[g, e, :L + 1], act[g, e, :L], mistake[g, e, :L] = ep['obs'], ep['act'], ep['mistake']
+                length[g, e] = L; ok[g, e] = ep['ok']
             goal[g] = groups[key][0]['goal']
         quad = np.array([quadrant(x) for x in goal])
-        return cls(*(torch.as_tensor(x) for x in (obs, act, valid, length, ok, goal, quad)))
+        return cls(*(torch.as_tensor(x) for x in (obs, act, mistake, length, ok, goal, quad)))
 
     def to(self, device):
-        return Demos(*(x.to(device) for x in (self.obs, self.act, self.valid, self.length, self.ok, self.goal, self.quad)))
+        d = Demos(*(x.to(device) for x in (self.obs, self.act, self.mistake, self.length, self.ok, self.goal, self.quad)))
+        if self.H is not None:
+            d.prepare(self.H)
+        return d
+
+    def prepare(self, H):
+        """Anchor tables for horizon H: a query anchor t has t + H <= L and no mistake step in [t, t + H)."""
+        self.H = H
+        T1 = self.obs.shape[2]
+        t = torch.arange(T1, device=self.obs.device)
+        clean = ~self.mistake
+        win = torch.ones_like(clean)
+        for j in range(H):  # all of t..t+H-1 clean
+            win &= torch.cat([clean[..., j:], torch.zeros_like(clean[..., :j])], -1)
+        self.anchor_ok = win & ((t + H) <= self.length[..., None])
+        self.anchor_cum = self.anchor_ok.long().cumsum(-1)
+        self.n_anchor = self.anchor_cum[..., -1]
+        return self
 
     def state_stats(self):
-        m = self.valid & self.ok[:, :, None]
-        x = self.obs[m]
-        return x.mean(0), x.std(0).clamp_min(1e-3)
+        """Training-split statistics over all states the learner can see (spec section 7)."""
+        t = torch.arange(self.obs.shape[2], device=self.obs.device)
+        x = self.obs[t <= self.length[..., None]]
+        return x.mean(0), x.std(0).clamp_min(1e-6)
 
-    def support_steps(self, length, P):
-        """[..., P] evenly spaced step indices from 0 to length (first state and final state always included)."""
-        frac = torch.linspace(0, 1, P, device=length.device)
-        return (length[..., None].float() * frac).round().long()
+    def support_steps(self, gi, episodes, P, final_state=False):
+        """[B, k, P] evenly spaced support anchors from 0 to L - H (the last anchor with H future actions);
+        with final_state the last point is the final state L instead."""
+        L = self.length[gi[:, None], episodes]
+        last = L if final_state else (L - self.H).clamp_min(0)
+        frac = torch.linspace(0, 1, P, device=L.device)
+        return (last[..., None].float() * frac).round().long()
 
-    def support(self, gi, episodes, P):
-        """States/actions of episodes [B, k] of goals gi [B], P points each -> [B, k*P, d]."""
+    def chunks(self, gi, episodes, steps):
+        """Action chunks [B, k, P, H*5] for steps [B, k, P] (zero past the episode end, i.e. only at the final state)."""
+        H, T1 = self.H, self.obs.shape[2]
+        idx = (steps[..., None] + torch.arange(H, device=steps.device)).clamp_max(T1 - 1)
+        a = self.act[gi[:, None, None, None], episodes[:, :, None, None], idx]
+        return a.flatten(-2)
+
+    def support(self, gi, episodes, P, final_state=False):
+        """States [B, k*P, 28] and action chunks [B, k*P, H*5] of episodes [B, k] of goals gi [B]."""
         B, k = episodes.shape
+        dev = self.obs.device
         if k == 0:
-            dev = self.obs.device
-            return torch.zeros(B, 0, D_S, device=dev), torch.zeros(B, 0, D_A, device=dev)
-        steps = self.support_steps(self.length[gi[:, None], episodes], P)  # [B, k, P]
-        idx = (gi[:, None, None], episodes[:, :, None], steps)
-        return self.obs[idx].reshape(B, k * P, D_S), self.act[idx].reshape(B, k * P, D_A)
+            return torch.zeros(B, 0, D_S, device=dev), torch.zeros(B, 0, self.H * D_A, device=dev)
+        steps = self.support_steps(gi, episodes, P, final_state)
+        s = self.obs[gi[:, None, None], episodes[:, :, None], steps]
+        a = self.chunks(gi, episodes, steps)
+        return s.reshape(B, k * P, D_S), a.reshape(B, k * P, self.H * D_A)
 
     def order(self, gi, generator):
-        """[B, E] episode order per goal: successful episodes first, random within."""
+        """[B, E] episode order per goal: successful episodes first, random within each group."""
         r = torch.rand(len(gi), self.E, generator=generator, device=self.obs.device)
         return (r + 2 * self.ok[gi].float()).argsort(dim=1, descending=True)
 
-    def eligible(self, k):
-        """Goals with at least k + 1 successful demos (k support + 1 query)."""
-        return torch.nonzero(self.ok.sum(1) >= k + 1).squeeze(1)
-
-    def sample(self, batch, k, P, chunk, generator, wrong_goal=False):
-        """Prompts with k support demos. With wrong_goal=True the support comes from another goal and the
-        query/labels are identical to the wrong_goal=False draw from the same generator state."""
+    def sample(self, batch, k, P, generator, wrong_goal=False, final_state=False):
+        """One batch with k support demos. The query is a different, successful episode of the same goal at a random
+        valid anchor (31% of goals have a failed demo among their 9; at k = 8 it lands in the support, not the query).
+        With wrong_goal=True the support comes from another goal; query and labels are identical to the
+        wrong_goal=False draw from the same generator state."""
         dev = self.obs.device
-        pool = self.eligible(k)
-        gi = pool[torch.randint(len(pool), (batch,), generator=generator, device=dev)]
+        gi = torch.randint(self.G, (batch,), generator=generator, device=dev)
         order = self.order(gi, generator)
-        gw = pool[torch.randint(len(pool), (batch,), generator=generator, device=dev)]
-        gw = torch.where(gw == gi, pool[(torch.searchsorted(pool, gi) + 1) % len(pool)], gw)
+        gw = (gi + torch.randint(1, self.G, (batch,), generator=generator, device=dev)) % self.G
         order_w = self.order(gw, generator)
-        qe = order[:, k]
-        L = self.length[gi, qe]
-        t = (torch.rand(batch, generator=generator, device=dev) * L).long()
-        steps = (t[:, None] + torch.arange(chunk, device=dev)).clamp_max(self.T - 1)
-        within = (t[:, None] + torch.arange(chunk, device=dev)) < L[:, None]
-        labels = self.act[gi[:, None], qe[:, None], steps]                       # [B, chunk, 5]
-        mask = (self.valid[gi[:, None], qe[:, None], steps] & within).float()   # [B, chunk]
+        qe, order = order[:, 0], order[:, 1:]  # query: a successful demo (if any); support: the others, successful first
+        n = self.n_anchor[gi, qe].clamp_min(1)
+        r = (torch.rand(batch, generator=generator, device=dev) * n).long() + 1           # rank among valid anchors
+        t = torch.searchsorted(self.anchor_cum[gi, qe], r[:, None]).squeeze(1)          # step of the r-th anchor
+        t = t.clamp_max(self.obs.shape[2] - 1)
+        labels = self.chunks(gi, qe[:, None], t[:, None, None]).reshape(batch, self.H, D_A)
         query = self.obs[gi, qe, t]
         sg, so = (gw, order_w) if wrong_goal else (gi, order)
-        s, a = self.support(sg, so[:, :k], P)
-        return s, a, query, labels, mask, (self.goal[gi] - torch.as_tensor(CENTER, dtype=torch.float32, device=dev)) * 10
+        s, a = self.support(sg, so[:, :k], P, final_state)
+        goal_t = (self.goal[gi] - torch.as_tensor(CENTER, dtype=torch.float32, device=dev)) * 10
+        return s, a, query, labels, goal_t
 
 
 # ----------------------------------------------------------------------------- model
 class ICLTransformer(nn.Module):
-    """GPT-2 backbone with linear state/action encoders and a chunk head read at the query token."""
+    """Spec section 5: GPT2Model backbone + linear state encoder, action(-chunk) encoder and action head."""
 
-    def __init__(self, state_mean, state_scale, chunk=3, n_layer=8, n_embd=256, n_head=8, n_positions=512, dropout=0.0):
+    def __init__(self, state_mean, state_scale, horizon=1, goal_aux=False, n_layer=12, n_embd=256, n_head=8,
+                 n_positions=1024):
         super().__init__()
         from transformers import GPT2Config, GPT2Model
-        self.hparams = dict(chunk=chunk, n_layer=n_layer, n_embd=n_embd, n_head=n_head, n_positions=n_positions,
-                            dropout=dropout)
+        self.hparams = dict(horizon=horizon, goal_aux=goal_aux, n_layer=n_layer, n_embd=n_embd, n_head=n_head,
+                            n_positions=n_positions)
         cfg = GPT2Config(vocab_size=1, n_positions=n_positions, n_embd=n_embd, n_layer=n_layer, n_head=n_head,
-                         n_inner=4 * n_embd, activation_function='gelu_new', resid_pdrop=dropout, embd_pdrop=dropout,
-                         attn_pdrop=dropout, layer_norm_epsilon=1e-5, initializer_range=0.02, use_cache=False,
-                         bos_token_id=None, eos_token_id=None)
+                         n_inner=4 * n_embd, activation_function='gelu_new', resid_pdrop=0.0, embd_pdrop=0.0,
+                         attn_pdrop=0.0, layer_norm_epsilon=1e-5, initializer_range=0.02, scale_attn_weights=True,
+                         scale_attn_by_inverse_layer_idx=False, reorder_and_upcast_attn=False,
+                         add_cross_attention=False, use_cache=False, bos_token_id=None, eos_token_id=None)
         self.backbone = GPT2Model(cfg)
+        self.backbone.wte.weight.requires_grad_(False)
         self.state_encoder = nn.Linear(D_S, n_embd)
-        self.action_encoder = nn.Linear(D_A, n_embd)
-        self.head = nn.Linear(n_embd, chunk * D_A)
-        self.goal_head = nn.Linear(n_embd, 2)  # auxiliary: (goal - centre) * 10, training signal only
+        self.action_encoder = nn.Linear(horizon * D_A, n_embd)
+        self.action_head = nn.Linear(n_embd, horizon * D_A)
+        layers = [self.state_encoder, self.action_encoder, self.action_head]
+        if goal_aux:  # departure from the spec (labelled variant only)
+            self.goal_head = nn.Linear(n_embd, 2)
+            layers.append(self.goal_head)
+        for layer in layers:
+            nn.init.normal_(layer.weight, mean=0.0, std=0.02)
+            nn.init.zeros_(layer.bias)
         self.register_buffer('state_mean', torch.as_tensor(state_mean, dtype=torch.float32))
         self.register_buffer('state_scale', torch.as_tensor(state_scale, dtype=torch.float32))
 
@@ -176,20 +221,21 @@ class ICLTransformer(nn.Module):
         return torch.stack([self._s(support_s), self.action_encoder(support_a)], 2).reshape(B, 2 * N, self.hparams['n_embd'])
 
     def forward(self, support_s, support_a, query_s, with_goal=False):
-        """support [B, N, d] (N may be 0), query_s [B, 28] -> [B, chunk * 5] (and the goal estimate [B, 2])."""
+        """support_s [B, N, 28], support_a [B, N, H*5] (N may be 0), query_s [B, 28] -> [B, H*5] (+ goal [B, 2])."""
         x = torch.cat([self._prompt(support_s, support_a), self._s(query_s)[:, None]], 1)
         if x.shape[1] > self.hparams['n_positions']:
             raise ValueError(f'prompt of {x.shape[1]} tokens exceeds n_positions')
         h = self.backbone(inputs_embeds=x).last_hidden_state[:, -1]
-        return (self.head(h), self.goal_head(h)) if with_goal else self.head(h)
+        if with_goal:
+            return self.action_head(h), (self.goal_head(h) if self.hparams['goal_aux'] else None)
+        return self.action_head(h)
 
     @torch.no_grad()
     def prefix(self, support_s, support_a):
-        """Encode the support once; returns (past_key_values, n_tokens) for query()."""
+        """Encode a fixed support once (evaluation speed-up); returns (past_key_values, n_tokens)."""
         if support_s.shape[1] == 0:
             return None, 0
-        out = self.backbone(inputs_embeds=self._prompt(support_s, support_a), use_cache=True)
-        past = out.past_key_values
+        past = self.backbone(inputs_embeds=self._prompt(support_s, support_a), use_cache=True).past_key_values
         if hasattr(past, 'to_legacy_cache'):
             past = past.to_legacy_cache()
         return tuple(tuple(t for t in layer) for layer in past), 2 * support_s.shape[1]
@@ -200,11 +246,10 @@ class ICLTransformer(nn.Module):
         past, n = prefix
         x = self._s(query_s)[:, None]
         if past is None:
-            h = self.backbone(inputs_embeds=x).last_hidden_state[:, -1]
-        else:
-            pos = torch.full((x.shape[0], 1), n, dtype=torch.long, device=x.device)
-            h = self.backbone(inputs_embeds=x, past_key_values=past, position_ids=pos, use_cache=True).last_hidden_state[:, -1]
-        return self.head(h)
+            return self.action_head(self.backbone(inputs_embeds=x).last_hidden_state[:, -1])
+        pos = torch.full((x.shape[0], 1), n, dtype=torch.long, device=x.device)
+        h = self.backbone(inputs_embeds=x, past_key_values=past, position_ids=pos, use_cache=True).last_hidden_state[:, -1]
+        return self.action_head(h)
 
 
 def save_ckpt(path, model, extra=None):
@@ -222,14 +267,9 @@ def load_model(path, device='cpu'):
 
 
 # ----------------------------------------------------------------------------- training
-def masked_mse(pred, labels, mask):
-    e = ((pred.float().clamp(-1, 1).reshape(labels.shape) - labels) ** 2).mean(-1)
-    return (e * mask).sum() / mask.sum().clamp_min(1)
-
-
 @torch.no_grad()
-def offline_eval(model, demos, ks, P, chunk, batches=4, batch=512, seed=0):
-    """Teacher-forced chunk MSE per k: correct-goal vs wrong-goal support on the same queries."""
+def offline_eval(model, demos, ks, P, batches=4, batch=512, seed=0, final_state=False):
+    """Teacher-forced query MSE per k: correct-goal vs wrong-goal support on identical queries (spec section 8)."""
     model.eval()
     dev = demos.obs.device
     out = {}
@@ -237,15 +277,17 @@ def offline_eval(model, demos, ks, P, chunk, batches=4, batch=512, seed=0):
         row = {}
         for cond in (('none',) if k == 0 else ('correct', 'wrong')):
             g = torch.Generator(device=dev).manual_seed(seed + 1000 * k)
-            tot = gerr = 0.0
+            tot, gerr = 0.0, []
             for _ in range(batches):
-                s, a, q, y, m, gt = demos.sample(batch, k, P, chunk, g, wrong_goal=cond == 'wrong')
+                s, a, q, y, gt = demos.sample(batch, k, P, g, wrong_goal=cond == 'wrong', final_state=final_state)
                 with torch.autocast('cuda', dtype=torch.bfloat16, enabled=dev.type == 'cuda'):
                     pred, gp = model(s, a, q, with_goal=True)
-                tot += masked_mse(pred, y, m).item()
-                gerr += ((gp.float() - gt).norm(dim=-1) * 10).median().item()  # cm (targets are scaled by 10/m)
+                tot += nn.functional.mse_loss(pred.float(), y.flatten(1)).item()
+                if gp is not None:
+                    gerr.append(((gp.float() - gt).norm(dim=-1) * 10).median().item())  # cm (targets are 10/m)
             row[cond] = tot / batches
-            row[cond + '_goal_cm'] = gerr / batches
+            if gerr:
+                row[cond + '_goal_cm'] = float(np.mean(gerr))
         out[str(k)] = row
     model.train()
     return out
@@ -258,21 +300,22 @@ def train(a):
     torch.manual_seed(a.seed)
     t0 = time.time()
     data = Path(a.data)
-    tr = Demos.load(sorted(data.glob(a.train_glob)))
-    va = Demos.load(sorted(data.glob(a.val_glob)))
+    tr = Demos.load(sorted(data.glob(a.train_glob))).prepare(a.horizon)
+    va = Demos.load(sorted(data.glob(a.val_glob))).prepare(a.horizon)
     mean, scale = tr.state_stats()
     tr, va = tr.to(dev), va.to(dev)
-    print(f'train {tr.G} goals x {tr.E} demos ({int(tr.ok.sum())} successful), val {va.G} goals; '
+    print(f'train {tr.G} goals x {tr.E} demos ({int(tr.ok.sum())} successful), val {va.G} goals; H={a.horizon}; '
           f'prompt up to {2 * max(a.ks) * a.points + 1} tokens; device {dev}; {time.time() - t0:.0f}s', flush=True)
-    model = ICLTransformer(mean, scale, a.chunk, a.n_layer, a.n_embd, a.n_head, a.n_positions, a.dropout).to(dev)
-    print(f'{sum(p.numel() for p in model.parameters()) / 1e6:.2f}M parameters', flush=True)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
+    model = ICLTransformer(mean, scale, a.horizon, a.goal_aux > 0).to(dev)
+    n_all = sum(p.numel() for p in model.parameters()); n_tr = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print(f'{n_all / 1e6:.2f}M parameters ({n_tr / 1e6:.2f}M trainable)', flush=True)
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=a.weight_decay)
 
     def lr_at(it):
         if it < a.warmup:
             return a.lr * (it + 1) / a.warmup
         p = min(1.0, (it - a.warmup) / max(1, a.iters - a.warmup))
-        return a.lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * p)))
+        return a.lr * (a.lr_min_frac + (1 - a.lr_min_frac) * 0.5 * (1 + math.cos(math.pi * p)))
 
     start, best, hist = 1, float('inf'), []
     if (out / 'last.pt').exists():
@@ -283,39 +326,52 @@ def train(a):
             hist = json.loads((out / 'history.json').read_text()) if (out / 'history.json').exists() else []
             print(f'resumed from iter {ck["iter"]}', flush=True)
     gen = torch.Generator(device=dev).manual_seed(a.seed * 7919 + start)
-    ks, run = list(a.ks), 0.0
+    ks, run, nrun = list(a.ks), 0.0, 0
+    kmax = str(max(ks))
+    extra = dict(points=a.points, final_state=a.final_state)
     for it in range(start, a.iters + 1):
         for grp in opt.param_groups:
             grp['lr'] = lr_at(it)
-        k = ks[it % len(ks)]
-        s, ac, q, y, m, gt = tr.sample(a.batch, k, a.points, a.chunk, gen)
+        k = ks[it % len(ks)]  # same k within a batch, varied across batches (spec section 4)
+        s, ac, q, y, gt = tr.sample(a.batch, k, a.points, gen, final_state=a.final_state)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=dev.type == 'cuda'):
             pred, gp = model(s, ac, q, with_goal=True)
-        loss = masked_mse(pred, y, m)
-        if k > 0 and a.goal_aux > 0:
+        loss = nn.functional.mse_loss(pred.float(), y.flatten(1))  # query-only MSE before clipping (spec section 6)
+        if gp is not None and k > 0:
             loss = loss + a.goal_aux * ((gp.float() - gt) ** 2).mean()
         opt.zero_grad(set_to_none=True); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
-        run += loss.item() if it % 50 == 0 else 0.0
+        if it % 50 == 0:
+            run += loss.item(); nrun += 1
         if it % a.log_every == 0 or it == a.iters:
-            ev = offline_eval(model, va, [0] + [x for x in ks if x], a.points, a.chunk)
-            kmax = str(max(ks))
-            row = dict(iter=it, train_mse=run / max(1, a.log_every // 50), val=ev, lr=lr_at(it), sec=round(time.time() - t0))
-            run = 0.0
+            ev = offline_eval(model, va, [0] + [x for x in ks if x], a.points, final_state=a.final_state)
+            row = dict(iter=it, train_loss=run / max(1, nrun), val=ev, lr=lr_at(it), sec=round(time.time() - t0))
+            run, nrun = 0.0, 0
             hist.append(row)
             vk = ev[kmax]['correct'] if kmax != '0' else ev['0']['none']
             if vk < best:
                 best = vk
-                save_ckpt(out / 'best.pt', model, dict(iter=it, val=ev, points=a.points))
-            print(json.dumps(dict(iter=it, train=round(row['train_mse'], 5), sec=row['sec'],
+                save_ckpt(out / 'best.pt', model, dict(iter=it, val=ev, **extra))
+            print(json.dumps(dict(iter=it, train=round(row['train_loss'], 5), sec=row['sec'],
                                   **{f'val_k{kk}': {c: round(v, 5) for c, v in r.items()} for kk, r in ev.items()})), flush=True)
             (out / 'history.json').write_text(json.dumps(hist, indent=1))
         if a.save_every and it % a.save_every == 0 and it < a.iters:
-            ck = dict(iter=it, best=best, opt=opt.state_dict(), points=a.points)
-            save_ckpt(out / 'last.pt', model, ck)
-    save_ckpt(out / 'last.pt', model, dict(iter=a.iters, best=best, points=a.points))
+            save_ckpt(out / 'last.pt', model, dict(iter=it, best=best, opt=opt.state_dict(), **extra))
+    save_ckpt(out / 'last.pt', model, dict(iter=a.iters, best=best, **extra))
     print(f'done in {time.time() - t0:.0f}s', flush=True)
+
+
+def offline(a):
+    """Teacher-forced action error on the test split (spec section 8: report action error alongside success)."""
+    model, ck = load_model(a.ckpt, 'cuda' if torch.cuda.is_available() and a.device != 'cpu' else 'cpu')
+    dev = next(model.parameters()).device
+    te = Demos.load(sorted(Path(a.data).glob(a.test_glob))).prepare(model.hparams['horizon']).to(dev)
+    ev = offline_eval(model, te, a.ks, ck.get('points', 16), batches=a.batches, final_state=ck.get('final_state', False))
+    for k, r in ev.items():
+        print(f'k={k}: ' + '  '.join(f'{c} {v:.5f}' for c, v in r.items()), flush=True)
+    if a.out:
+        Path(a.out).write_text(json.dumps(dict(test_mse=ev, ckpt=a.ckpt, iter=ck.get('iter')), indent=1))
 
 
 # ----------------------------------------------------------------------------- closed-loop evaluation
@@ -331,6 +387,7 @@ def _eval_init(cfg):
     _W['test'] = Demos.load([Path(f) for f in cfg['test_files']])
     if cfg.get('ckpt'):
         _W['icl'], _ = load_model(cfg['ckpt'])
+        _W['test'].prepare(_W['icl'].hparams['horizon'])
     if cfg.get('bc_ckpt'):
         import bc
         ck = torch.load(cfg['bc_ckpt'], map_location='cpu', weights_only=False)
@@ -353,6 +410,12 @@ def start_state(env, goal, g, j):
     raise RuntimeError('no valid start')
 
 
+def support_episodes(test, g, k):
+    """Deterministic support for test goal g: successful demos first, in collection order."""
+    order = torch.argsort((~test.ok[g]).long(), stable=True)
+    return order[:k]
+
+
 def _episode(item):
     cond, g, j = item
     from ee_actions import ee_to_joint
@@ -365,10 +428,10 @@ def _episode(item):
     if kind == 'icl':
         model = _W['icl']
         gs = g if cond['support'] == 'correct' else (g + 1 + j % (test.G - 1)) % test.G
-        okeps = torch.nonzero(test.ok[gs]).squeeze(1)[:cond['k']]
-        s, a = test.support(torch.tensor([gs]), okeps[None], cfg['points'])
+        s, a = test.support(torch.tensor([gs]), support_episodes(test, gs, cond['k'])[None], cfg['points'],
+                            cfg['final_state'])
         prefix = model.prefix(s, a)
-        C = model.hparams['chunk']
+        C = model.hparams['horizon']
     elif kind == 'bc':
         fwd, ck = _W['bc']
         C = ck.get('chunk', 1)
@@ -376,7 +439,8 @@ def _episode(item):
         ctrl = _W['expert']
         np.random.seed(EVAL_SEED_BASE + g * 1000 + j)
         ctrl.reset(ob, info)
-    E = cond.get('execute') or (C if kind != 'expert' else 1)
+        C = 1
+    E = cond.get('execute') or (1 if kind == 'icl' else C)  # spec: execute 1 predicted action before replanning
     for t in range(T_MAX):
         if kind == 'expert':
             act = ctrl.select_action(ob, info)
@@ -412,28 +476,28 @@ def evaluate(a):
     data = Path(a.data)
     test_files = [str(p) for p in sorted(data.glob(a.test_glob))]
     conds = []
+    cfg = dict(test_files=test_files, ckpt=a.ckpt, bc_ckpt=a.bc_ckpt, expert=a.expert, points=16, final_state=False)
     if a.ckpt:
+        _, ck = load_model(a.ckpt)
+        cfg.update(points=ck.get('points', 16), final_state=ck.get('final_state', False))
+        tag = f'_exec{a.execute}' if a.execute else ''
         for k in a.ks:
-            conds.append(dict(name=f'icl_k{k}', kind='icl', k=k, support='correct', execute=a.execute))
+            conds.append(dict(name=f'icl_k{k}{tag}', kind='icl', k=k, support='correct', execute=a.execute))
             if k > 0 and a.wrong_goal:
-                conds.append(dict(name=f'icl_k{k}_wronggoal', kind='icl', k=k, support='wrong', execute=a.execute))
+                conds.append(dict(name=f'icl_k{k}_wronggoal{tag}', kind='icl', k=k, support='wrong', execute=a.execute))
     if a.bc_ckpt:
         conds.append(dict(name='bc_goal_given', kind='bc'))
     if a.expert:
         conds.append(dict(name='expert', kind='expert'))
     G = Demos.load([Path(f) for f in test_files]).G
     goals = list(range(min(a.goals, G)))
-    cfg = dict(test_files=test_files, ckpt=a.ckpt, bc_ckpt=a.bc_ckpt, expert=a.expert, points=a.points)
-    if a.ckpt:
-        _, ck = load_model(a.ckpt)
-        cfg['points'] = ck.get('points', a.points)
     items = [(c, g, j) for c in conds for g in goals for j in range(a.starts)]
     t0 = time.time()
     with mp.get_context('spawn').Pool(a.workers, initializer=_eval_init, initargs=(cfg,)) as pool:
         rows = pool.map(_episode, items, chunksize=4)
     res = {c['name']: summarize([r for r in rows if r['cond'] == c['name']]) for c in conds}
     for name, r in res.items():
-        print(f"{name:22s} success {r['success']:6.1%}  Q {' / '.join(f'{v:.0%}' for v in r['per_quadrant'].values())}  "
+        print(f"{name:26s} success {r['success']:6.1%}  Q {' / '.join(f'{v:.0%}' for v in r['per_quadrant'].values())}  "
               f"lifted {r['lifted']:5.1%}  median final {r['median_final_cm']:5.1f} cm  (n={r['n']})", flush=True)
     out = dict(results=res, goals=len(goals), starts=a.starts, seconds=round(time.time() - t0), ckpt=a.ckpt,
                bc_ckpt=a.bc_ckpt, rows=rows)
@@ -450,41 +514,45 @@ def main():
     t.add_argument('--out', required=True)
     t.add_argument('--data', default=str(DATA))
     t.add_argument('--train-glob', default='train_s*.npz')
-    t.add_argument('--val-glob', default='valfresh_s*.npz')
-    t.add_argument('--ks', type=int, nargs='+', default=[0, 1, 2, 3], help='support demos per prompt (cycled per batch)')
-    t.add_argument('--points', type=int, default=16, help='(state, action) pairs kept per support demo')
-    t.add_argument('--chunk', type=int, default=3)
-    t.add_argument('--n-layer', type=int, default=8)
-    t.add_argument('--n-embd', type=int, default=256)
-    t.add_argument('--n-head', type=int, default=8)
-    t.add_argument('--n-positions', type=int, default=512)
-    t.add_argument('--dropout', type=float, default=0.0)
-    t.add_argument('--goal-aux', type=float, default=0.1, help='weight of the auxiliary goal-prediction loss (k >= 1)')
-    t.add_argument('--iters', type=int, default=200_000)
+    t.add_argument('--val-glob', default='val_s*.npz')
+    t.add_argument('--horizon', type=int, default=1, help='H: actions per token and per prediction (spec: 1 primary, 8 chunking)')
+    t.add_argument('--ks', type=int, nargs='+', default=[0, 1, 2, 4, 8], help='support snippets per prompt (spec)')
+    t.add_argument('--points', type=int, default=16, help='(state, action-chunk) pairs per snippet (one whole demo)')
+    t.add_argument('--final-state', action='store_true', help='DEPARTURE: end each snippet at its final state (zero action)')
+    t.add_argument('--goal-aux', type=float, default=0.0, help='DEPARTURE: weight of an auxiliary goal-estimate head')
+    t.add_argument('--iters', type=int, default=150_000)
     t.add_argument('--batch', type=int, default=256)
-    t.add_argument('--lr', type=float, default=3e-4)
-    t.add_argument('--weight-decay', type=float, default=0.01)
-    t.add_argument('--warmup', type=int, default=2000)
+    t.add_argument('--lr', type=float, default=1e-4)
+    t.add_argument('--lr-min-frac', type=float, default=0.1)
+    t.add_argument('--weight-decay', type=float, default=0.0)
+    t.add_argument('--warmup', type=int, default=1000)
     t.add_argument('--log-every', type=int, default=2500)
     t.add_argument('--save-every', type=int, default=5000)
     t.add_argument('--device', default='auto')
     t.add_argument('--seed', type=int, default=0)
+    o = sub.add_parser('offline')
+    o.add_argument('--ckpt', required=True)
+    o.add_argument('--data', default=str(DATA))
+    o.add_argument('--test-glob', default='test_s*.npz')
+    o.add_argument('--ks', type=int, nargs='+', default=[0, 1, 2, 4, 8])
+    o.add_argument('--batches', type=int, default=16)
+    o.add_argument('--device', default='auto')
+    o.add_argument('--out', default='')
     e = sub.add_parser('eval')
     e.add_argument('--ckpt', default='', help='ICL checkpoint (omit to evaluate only --bc-ckpt / --expert)')
     e.add_argument('--bc-ckpt', default='', help='goal-conditioned bc.py checkpoint, evaluated on the same starts')
     e.add_argument('--expert', action='store_true')
     e.add_argument('--data', default=str(DATA))
     e.add_argument('--test-glob', default='test_s*.npz')
-    e.add_argument('--ks', type=int, nargs='+', default=[0, 1, 2, 3, 4])
+    e.add_argument('--ks', type=int, nargs='+', default=[0, 1, 2, 4, 8])
     e.add_argument('--wrong-goal', action=argparse.BooleanOptionalAction, default=True)
-    e.add_argument('--points', type=int, default=16)
-    e.add_argument('--execute', type=int, default=None, help='actions run per predicted chunk (default: all)')
+    e.add_argument('--execute', type=int, default=None, help='actions run per prediction (default 1, the spec setting)')
     e.add_argument('--goals', type=int, default=200)
     e.add_argument('--starts', type=int, default=2, help='closed-loop episodes per test goal and condition')
     e.add_argument('--workers', type=int, default=8)
     e.add_argument('--out', default='')
     a = p.parse_args()
-    train(a) if a.cmd == 'train' else evaluate(a)
+    {'train': train, 'offline': offline, 'eval': evaluate}[a.cmd](a)
 
 
 if __name__ == '__main__':

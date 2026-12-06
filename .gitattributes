@@ -1,3 +1,4 @@
 data/mujoco-pusht/scripted-15s/packed/*.npz filter=lfs diff=lfs merge=lfs -text
 data/ocbench-block/raw/*.npz filter=lfs diff=lfs merge=lfs -text
 data/ocbench-block/raw_ee/*.npz filter=lfs diff=lfs merge=lfs -text
+data/ocbench-block/icl9/*.npz filter=lfs diff=lfs merge=lfs -text

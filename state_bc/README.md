@@ -2269,3 +2269,37 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - Output goes to `runs/bc_run5_scaled_<config>/`, resumable.
   - **Local check:** a 40-step smoke run on the full 16K-episode data with the 8.46M-parameter network runs end to end
     (training, periodic evaluation, `best.pt`, final evaluation).
+- **2026-12-06: BC run 5 (paper-scale BC on Colab L4): 93.8%, close to the expert's 95.8% on the same starts.**
+  - **Setup:** 16K random-goal demos, resmlp 8 × 1024, 1M steps each. Final evaluation: 500 episodes, seed 2026,
+    quadrant-balanced random goals. `best.pt` was chosen by the 200-episode checks on separate starts (seed 2027),
+    so the final numbers do not leak.
+  - **Results** (`results/bc/run5_scaled/summary.json`, `notebook.log`):
+
+    | config | checkpoint | success | Q1 / Q2 / Q3 / Q4 | lifted | median final |
+    |---|---|---|---|---|---|
+    | `a_paper_c3` (paper recipe) | last | 87.6% | 87 / 79 / 91 / 93 | 91.8% | 1.75 cm |
+    | | best (500k) | 87.2% | 90 / 86 / 86 / 87 | 92.2% | 1.59 cm |
+    | `b_paper_c10x5` | last | 92.2% | 93 / 91 / 94 / 91 | 95.2% | 1.66 cm |
+    | | best (700k) | 92.2% | 89 / 91 / 94 / 94 | 95.2% | 1.67 cm |
+    | `c_paper_c3_do` (+ dropout 0.1) | last | 92.2% | 97 / 92 / 87 / 93 | 95.4% | 1.38 cm |
+    | | **best (700k)** | **93.8%** | 95 / 94 / 95 / 91 | 97.4% | 1.34 cm |
+    | scripted expert, same 500 starts | | 95.8% | 97 / 97 / 94 / 95 | | |
+    | run 4 BC (3 × 256, dropout), 200 starts | | 67.5% | | 74.0% | 2.8 cm |
+
+  - **Reading:**
+    1. Scale was the missing piece: the same data and actions with a 30× larger network trained 20× longer went from
+       67.5% to 88–94%.
+    2. On random goals we match the paper's fixed-goal BC (93%) and are within 2 points of our own expert.
+    3. Dropout still helps with chunk 3. Chunk 10 / execute 5 matches it without dropout.
+    4. The periodic checks show `a` peaking around 500k steps, so more steps alone would not fix it.
+  - **Time:** about 2 h 40 min per config (9,520–9,578 s), so about 8 h for all three. That is longer than my
+    5.5–7 h estimate. Training ran at about 9.5 ms per step on the L4, against the 4–6 ms I had assumed; the
+    simulator checks add about 4% on top.
+  - **Best teacher:** `runs/bc_run5_scaled_c_paper_c3_do/best.pt` on Drive (8.46M parameters, gripper-space
+    actions, chunk 3, run with `bc.py eval`).
+  - **Decision (2026-12-06), not BC-initialized PPO:** the PPO teacher stays trained from scratch.
+    - Starting PPO from BC weights would make it a tuned copy of the BC teacher. That is the same coupling as our
+      earlier BC-from-PPO teacher, in reverse.
+    - It would break both the BC vs PPO comparison and the independence of the ICL policy population.
+    - If PPO needs help, the fair lever is giving it the same gripper-space action space (OCBench's IK, no demos).
+    - BC-initialized PPO may only appear as a separately labeled "demos + RL" result.

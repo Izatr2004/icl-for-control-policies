@@ -1,0 +1,115 @@
+{
+ "a_paper_c3": {
+  "last": {
+   "n": 500,
+   "success": 0.876,
+   "per_quadrant": {
+    "1": 0.872,
+    "2": 0.792,
+    "3": 0.912,
+    "4": 0.928
+   },
+   "mean_length": 104.35,
+   "lifted": 0.918,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.7519910264441934,
+   "closer_than_start": 0.952
+  },
+  "best": {
+   "n": 500,
+   "success": 0.872,
+   "per_quadrant": {
+    "1": 0.896,
+    "2": 0.864,
+    "3": 0.856,
+    "4": 0.872
+   },
+   "mean_length": 107.93,
+   "lifted": 0.922,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.5938611518263743,
+   "closer_than_start": 0.956,
+   "iter": 500000
+  },
+  "seconds": 9578
+ },
+ "b_paper_c10x5": {
+  "last": {
+   "n": 500,
+   "success": 0.922,
+   "per_quadrant": {
+    "1": 0.928,
+    "2": 0.912,
+    "3": 0.936,
+    "4": 0.912
+   },
+   "mean_length": 100.464,
+   "lifted": 0.952,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.6579424218001804,
+   "closer_than_start": 0.968
+  },
+  "best": {
+   "n": 500,
+   "success": 0.922,
+   "per_quadrant": {
+    "1": 0.888,
+    "2": 0.912,
+    "3": 0.944,
+    "4": 0.944
+   },
+   "mean_length": 99.912,
+   "lifted": 0.952,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.671096186292124,
+   "closer_than_start": 0.968,
+   "iter": 700000
+  },
+  "seconds": 9520
+ },
+ "c_paper_c3_do": {
+  "last": {
+   "n": 500,
+   "success": 0.922,
+   "per_quadrant": {
+    "1": 0.968,
+    "2": 0.92,
+    "3": 0.872,
+    "4": 0.928
+   },
+   "mean_length": 101.13,
+   "lifted": 0.954,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.3763318073970388,
+   "closer_than_start": 0.97
+  },
+  "best": {
+   "n": 500,
+   "success": 0.938,
+   "per_quadrant": {
+    "1": 0.952,
+    "2": 0.936,
+    "3": 0.952,
+    "4": 0.912
+   },
+   "mean_length": 98.772,
+   "lifted": 0.974,
+   "median_start_cm": 36.6191919248429,
+   "median_final_cm": 1.3412377690841963,
+   "closer_than_start": 0.98,
+   "iter": 700000
+  },
+  "seconds": 9573
+ },
+ "expert_same_starts": {
+  "n": 500,
+  "success": 0.958,
+  "per_quadrant": {
+   "1": 0.968,
+   "2": 0.968,
+   "3": 0.944,
+   "4": 0.952
+  },
+  "mean_length": 77.58
+ }
+}

@@ -17,8 +17,8 @@ SHA-256 `430807142173472f7721a2c11768bb793b00e92c7178abb1d6ae811265ffe917`). Run
 
 ```python
 import pusht_state_bc as bc
-bc_teacher = bc.load_policy("state_bc/teachers/bc_vargoal_run4.pt", device="cpu")      # BCPolicy; .act(state[31]) -> action[7]
-ppo = bc.load_released_ppo("state_bc/teachers/ppo_run3b_own_env.pt", 31, 7)             # ManiSkill ppo.py actor mean
+bc_teacher = bc.load_policy("state_bc/pusht_maniskill/teachers/bc_vargoal_run4.pt", device="cpu")      # BCPolicy; .act(state[31]) -> action[7]
+ppo = bc.load_released_ppo("state_bc/pusht_maniskill/teachers/ppo_run3b_own_env.pt", 31, 7)             # ManiSkill ppo.py actor mean
 ```
 
 All of them take the full 31-number state, goal included (`obs_mode="state"`), and output 7 `pd_joint_delta_pos` actions in [-1, 1].
@@ -32,7 +32,7 @@ BC checkpoints store their own normalization statistics and training config (`co
 
 ```python
 import pusht_icl as icl
-model = icl.load_model("state_bc/teachers/icl_transformer_v1.pt", device="cpu")   # ICLTransformer; forward(support_s, support_a, query_s)
+model = icl.load_model("state_bc/pusht_maniskill/teachers/icl_transformer_v1.pt", device="cpu")   # ICLTransformer; forward(support_s, support_a, query_s)
 ```
 
 Its input is the 31-number state with the goal (indices 21:24) removed (`icl.hide_goal`), so 28 numbers. It outputs 7

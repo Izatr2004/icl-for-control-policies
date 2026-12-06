@@ -1,9 +1,9 @@
-"""Build notebooks/Generate_PushT_MPPI_Demos.ipynb: sharded, resumable generation of MPPI demonstrations for the BC teacher.
+"""Build notebooks/pusht_maniskill/Generate_PushT_MPPI_Demos.ipynb: sharded, resumable generation of MPPI demonstrations for the BC teacher.
 
 Each teammate runs one or more shards (set SHARDS in the first cell) on their own Colab account; batches are saved to Drive as they
 finish and skipped on restart. When all shards are done, anyone runs the notebook with MODE = "merge" to produce the
 training files. Rerun after changing scripted_pusher/mppi/*.py or the cells below:
-    python state_bc/build_notebook_mppi_demos.py
+    python state_bc/pusht_maniskill/build_notebook_mppi_demos.py
 """
 
 import base64
@@ -15,8 +15,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-OUT = REPO / "notebooks" / "Generate_PushT_MPPI_Demos.ipynb"
+REPO = HERE.parents[1]
+OUT = REPO / "notebooks" / "pusht_maniskill" / "Generate_PushT_MPPI_Demos.ipynb"
 JIMMY_COMMIT = "c87d8ae3669c10894d765df2d0dd4b61c010e272"
 MPPI_DIR = HERE / "scripted_pusher" / "mppi"
 
@@ -168,7 +168,7 @@ else:
 md(f"""
 ## 3. Write the modules
 
-`mppi_gpu.py` and `generate_demos.py` are this repo's `state_bc/scripted_pusher/mppi/` files. `pusht_vargoal.py` and its
+`mppi_gpu.py` and `generate_demos.py` are this repo's `state_bc/pusht_maniskill/scripted_pusher/mppi/` files. `pusht_vargoal.py` and its
 arm-pose library are copied unchanged from Jimmy's branch at `{JIMMY_COMMIT[:7]}`, checked by SHA-256.
 """)
 for name in ("mppi_gpu.py", "generate_demos.py"):

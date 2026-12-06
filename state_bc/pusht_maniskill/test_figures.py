@@ -1,6 +1,6 @@
 """Tests for make_figures.py (needs only numpy and matplotlib).
 
-Run: python -m unittest state_bc/test_figures.py -v
+Run: python -m unittest state_bc/pusht_maniskill/test_figures.py -v
 """
 
 import sys
@@ -12,7 +12,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_figures as mf  # noqa: E402
 
-RUN = Path(__file__).resolve().parent / "results" / "transformer_v1_seed0"
+RUN = Path(__file__).resolve().parent / "results" / "icl" / "transformer_v1_seed0"
 
 
 class WilsonTest(unittest.TestCase):

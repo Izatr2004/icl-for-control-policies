@@ -1,11 +1,11 @@
-"""Build notebooks/Train_PushT_VariableGoal_PPO_BC.ipynb (run 3b: warm-started PPO) from the state_bc modules.
+"""Build notebooks/pusht_maniskill/Train_PushT_VariableGoal_PPO_BC.ipynb (run 3b: warm-started PPO) from the state_bc modules.
 
 The notebook embeds pusht_state_bc.py and variable_goal_env.py with %%writefile so it stays
 self-contained in Colab. Edit those files or the cell text below, then rerun:
-    python state_bc/build_notebook.py
+    python state_bc/pusht_maniskill/build_notebook.py
 
 Earlier notebooks are kept as run and no longer rebuilt:
-run 1 = notebooks/Train_PushT_State_BC.ipynb, run 2 = notebooks/Train_PushT_State_BC_DAgger.ipynb.
+run 1 = notebooks/pusht_maniskill/Train_PushT_State_BC.ipynb, run 2 = notebooks/pusht_maniskill/Train_PushT_State_BC_DAgger.ipynb.
 """
 
 from pathlib import Path
@@ -15,7 +15,7 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
 MODULES = ["pusht_state_bc.py", "variable_goal_env.py"]
-OUT = HERE.parent / "notebooks" / "Train_PushT_VariableGoal_PPO_BC.ipynb"
+OUT = HERE.parents[1] / "notebooks" / "pusht_maniskill" / "Train_PushT_VariableGoal_PPO_BC.ipynb"
 
 cells = []
 md = lambda s: cells.append(new_markdown_cell(s.strip()))  # noqa: E731
@@ -196,7 +196,7 @@ md("""
 
 `variable_goal_env.py` defines `PushT-VariableGoal-v1`. `pusht_state_bc.py` holds everything else
 (`ppo`, `audit`, `check-env`, `collect`, `train`, `eval`). Repo copies live in `state_bc/`; this notebook is generated
-from them by `state_bc/build_notebook.py`.
+from them by `state_bc/pusht_maniskill/build_notebook.py`.
 """)
 for name in MODULES:
     source = (HERE / name).read_text(encoding="utf-8").rstrip()

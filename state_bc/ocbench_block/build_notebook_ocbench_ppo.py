@@ -1,7 +1,7 @@
-"""Build notebooks/Train_OCBench_Block_PPO.ipynb: PPO on OCBench block-lite-single (task 1) with random goals.
+"""Build notebooks/ocbench_block/Train_OCBench_Block_PPO.ipynb: PPO on OCBench block-lite-single (task 1) with random goals.
 
 Embeds state_bc/ocbench_block/ppo.py. Rerun after changing it or the cells below:
-    python state_bc/build_notebook_ocbench_ppo.py
+    python state_bc/ocbench_block/build_notebook_ocbench_ppo.py
 """
 
 from pathlib import Path
@@ -10,8 +10,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-OUT = REPO / "notebooks" / "Train_OCBench_Block_PPO.ipynb"
+REPO = HERE.parents[1]
+OUT = REPO / "notebooks" / "ocbench_block" / "Train_OCBench_Block_PPO.ipynb"
 OCBENCH_COMMIT = "ab6a2c2602b9ac2196e786aea7b7fab2fe779d98"
 
 cells = []
@@ -153,7 +153,7 @@ run([PY, "-c", "import torch, mujoco, mujoco_warp, warp as wp, ocbench; wp.init(
 """)
 
 md("## 3. Write the code (`state_bc/ocbench_block/ppo.py`)")
-ppo_text = (HERE / "ocbench_block" / "ppo.py").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip() + "\n"
+ppo_text = (HERE / "ppo.py").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip() + "\n"
 cells.append(new_code_cell(f"%%writefile /content/ocbench_ppo/ppo.py\n{ppo_text}"))
 
 md("""

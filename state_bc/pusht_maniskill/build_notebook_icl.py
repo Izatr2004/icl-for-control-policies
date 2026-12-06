@@ -1,10 +1,10 @@
-"""Build notebooks/Train_PushT_ICL_Transformer.ipynb from the state_bc modules.
+"""Build notebooks/pusht_maniskill/Train_PushT_ICL_Transformer.ipynb from the state_bc modules.
 
 Trains the v1 in-context learner (CODEX_CONTEXT.md, PushT_ICL_Transformer_Spec.md) on demonstrations from the two
 frozen full-state teachers (Jimmy's PPO and the run 4 BC) in PushTVarGoal-v1. Jimmy's environment file and arm-pose
 library are embedded from his branch (private repo); the teachers are read from the run 4 folder on Drive.
 Rerun after changing pusht_icl.py, pusht_state_bc.py or the cells below:
-    python state_bc/build_notebook_icl.py
+    python state_bc/pusht_maniskill/build_notebook_icl.py
 """
 
 import base64
@@ -16,8 +16,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-OUT = REPO / "notebooks" / "Train_PushT_ICL_Transformer.ipynb"
+REPO = HERE.parents[1]
+OUT = REPO / "notebooks" / "pusht_maniskill" / "Train_PushT_ICL_Transformer.ipynb"
 JIMMY_COMMIT = "c87d8ae3669c10894d765df2d0dd4b61c010e272"
 
 

@@ -1,8 +1,8 @@
 """Regenerate every figure and table for the ICL transformer v1 results from the committed result files.
 
 Usage (from the repo root; needs only numpy and matplotlib, no GPU, no simulator):
-    python state_bc/make_figures.py
-    python state_bc/make_figures.py --run state_bc/results/transformer_v1_seed0 --out state_bc/results/transformer_v1_seed0/figures
+    python state_bc/pusht_maniskill/make_figures.py
+    python state_bc/pusht_maniskill/make_figures.py --run state_bc/pusht_maniskill/results/icl/transformer_v1_seed0 --out state_bc/pusht_maniskill/results/icl/transformer_v1_seed0/figures
 
 Inputs (all in --run, copied from the Colab run's Drive folder):
     train_log.jsonl   validation action MSE every 2,500 steps (written by `pusht_icl.py train`)
@@ -336,7 +336,7 @@ def tables(cl, ae, cfg, train_loss, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--run", type=Path, default=HERE / "results" / "transformer_v1_seed0")
+    ap.add_argument("--run", type=Path, default=HERE / "results" / "icl" / "transformer_v1_seed0")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
     out = args.out or args.run / "figures"

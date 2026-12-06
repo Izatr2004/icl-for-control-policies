@@ -1,6 +1,6 @@
 """Offline tests for pusht_icl.py (no ManiSkill or GPU; needs torch, numpy, transformers).
 
-Run: python -m unittest state_bc/test_icl_offline.py -v
+Run: python -m unittest state_bc/pusht_maniskill/test_icl_offline.py -v
 """
 
 import json

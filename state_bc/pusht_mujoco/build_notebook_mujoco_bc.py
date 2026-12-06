@@ -1,8 +1,8 @@
-"""Build notebooks/Train_PushT_MuJoCo_Scripted_BC.ipynb: BC teacher trained on Izat's scripted MuJoCo Push-T demos.
+"""Build notebooks/pusht_mujoco/Train_PushT_MuJoCo_Scripted_BC.ipynb: BC teacher trained on Izat's scripted MuJoCo Push-T demos.
 
-Embeds state_bc/mujoco_scripted/scripted_bc.py and, unchanged, Izat's env.py and scripted.py from izat/mujoco-push-t.
+Embeds state_bc/pusht_mujoco/scripted_bc.py and, unchanged, Izat's env.py and scripted.py from izat/mujoco-push-t.
 Rerun after changing scripted_bc.py or the cells below:
-    python state_bc/build_notebook_mujoco_bc.py
+    python state_bc/pusht_mujoco/build_notebook_mujoco_bc.py
 """
 
 import hashlib
@@ -13,8 +13,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-OUT = REPO / "notebooks" / "Train_PushT_MuJoCo_Scripted_BC.ipynb"
+REPO = HERE.parents[1]
+OUT = REPO / "notebooks" / "pusht_mujoco" / "Train_PushT_MuJoCo_Scripted_BC.ipynb"
 IZAT_COMMIT = "10139d7"
 OCBENCH_COMMIT = "ab6a2c2602b9ac2196e786aea7b7fab2fe779d98"
 
@@ -173,10 +173,10 @@ run([PY, "-c", "import torch, mujoco, ocbench, shapely; print('torch', torch.__v
 md(f"""
 ## 3. Write the code
 
-`scripted_bc.py` is this repo's `state_bc/mujoco_scripted/scripted_bc.py`. `env.py` and `scripted.py` are copied
+`scripted_bc.py` is this repo's `state_bc/pusht_mujoco/scripted_bc.py`. `env.py` and `scripted.py` are copied
 unchanged from Izat's `experiments/mujoco_push_t/` at `{IZAT_COMMIT}` and checked by SHA-256.
 """)
-files = {"scripted_bc.py": (HERE / "mujoco_scripted" / "scripted_bc.py").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip() + "\n",
+files = {"scripted_bc.py": (HERE / "scripted_bc.py").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip() + "\n",
          "env.py": git_show("experiments/mujoco_push_t/env.py"),
          "scripted.py": git_show("experiments/mujoco_push_t/scripted.py")}
 for name, text in files.items():

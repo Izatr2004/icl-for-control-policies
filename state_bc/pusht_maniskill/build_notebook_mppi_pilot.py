@@ -1,11 +1,11 @@
-"""Build notebooks/Pilot_PushT_MPPI_Expert.ipynb: a Colab pilot of the sampling-based MPC (MPPI) Push-T expert.
+"""Build notebooks/pusht_maniskill/Pilot_PushT_MPPI_Expert.ipynb: a Colab pilot of the sampling-based MPC (MPPI) Push-T expert.
 
 Measures, on a Colab GPU, how fast the batched MPPI expert runs and how often it succeeds at several search budgets, then
 extrapolates the cost of generating BC demonstrations and renders videos. Rerun after changing
 scripted_pusher/mppi/mppi_gpu.py or the cells below:
-    python state_bc/build_notebook_mppi_pilot.py            # pilot 1 -> Pilot_PushT_MPPI_Expert.ipynb
-    python state_bc/build_notebook_mppi_pilot.py --pilot 2  # pilot 2 -> Pilot_PushT_MPPI_Expert_v2.ipynb
-    python state_bc/build_notebook_mppi_pilot.py --pilot 3  # pilot 3 -> Pilot_PushT_MPPI_Expert_v3.ipynb
+    python state_bc/pusht_maniskill/build_notebook_mppi_pilot.py            # pilot 1 -> Pilot_PushT_MPPI_Expert.ipynb
+    python state_bc/pusht_maniskill/build_notebook_mppi_pilot.py --pilot 2  # pilot 2 -> Pilot_PushT_MPPI_Expert_v2.ipynb
+    python state_bc/pusht_maniskill/build_notebook_mppi_pilot.py --pilot 3  # pilot 3 -> Pilot_PushT_MPPI_Expert_v3.ipynb
 """
 
 import argparse
@@ -19,11 +19,11 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
+REPO = HERE.parents[1]
 _ap = argparse.ArgumentParser()
 _ap.add_argument("--pilot", type=int, default=1, choices=[1, 2, 3])
 PILOT = _ap.parse_args().pilot
-OUT = REPO / "notebooks" / ("Pilot_PushT_MPPI_Expert.ipynb" if PILOT == 1 else f"Pilot_PushT_MPPI_Expert_v{PILOT}.ipynb")
+OUT = REPO / "notebooks" / "pusht_maniskill" / ("Pilot_PushT_MPPI_Expert.ipynb" if PILOT == 1 else f"Pilot_PushT_MPPI_Expert_v{PILOT}.ipynb")
 # Pilot 2 fixes, from pilot 1's near-miss analysis (median end 2.1 cm / 17 deg at 512 x 12): weigh rotation 3x more,
 # add a running pose cost, and a fine-alignment stage with slower, smaller pushes near the goal.
 FIX = {"rho": 0.18, "w_running": 0.5, "fine_radius": 0.04, "fine_scale": 0.3}
@@ -218,7 +218,7 @@ run([TRAIN_PY, "-c", "import torch, sapien, mani_skill, pytorch_kinematics; prin
 md(f"""
 ## 3. Write the modules
 
-`mppi_gpu.py` is this repo's `state_bc/scripted_pusher/mppi/mppi_gpu.py`. `pusht_vargoal.py` and its arm-pose library are
+`mppi_gpu.py` is this repo's `state_bc/pusht_maniskill/scripted_pusher/mppi/mppi_gpu.py`. `pusht_vargoal.py` and its arm-pose library are
 copied unchanged from Jimmy's branch at `{JIMMY_COMMIT[:7]}`, checked by SHA-256.
 """)
 cells.append(new_code_cell("%%writefile /content/pusht_state_bc/mppi_gpu.py\n" + MPPI.read_text(encoding="utf-8").rstrip() + "\n"))

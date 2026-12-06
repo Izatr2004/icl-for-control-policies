@@ -4,7 +4,7 @@ Behavioral cloning (BC) teachers for ManiSkill `PushT-v1` with full simulator st
 joint control (`pd_joint_delta_pos`). This file is the running log for this part of the project: every run,
 its results, what we concluded, and what we changed next. **Add to it; don't rewrite history.**
 
-Contents: [Role](#role-in-the-project) · [How to run](#how-to-run) · [Setup](#setup-shared-with-the-team) ·
+Contents: [Role](#role-in-the-project) · [Folder layout](#folder-layout-reorganized-2026-12-06) · [How to run](#how-to-run) · [Setup](#setup-shared-with-the-team) ·
 [Run 1](#run-1-bc-on-released-demos) · [Run 2](#run-2-more-expert-data--dagger) · [Next steps](#next-steps-proposed-not-started) ·
 [Run 3](#run-3-variable-goal-ppo-expert--distilled-bc) ·
 [Decisions](#decisions-log) · [Ideas and open questions](#ideas-and-open-questions) · [Changelog](#changelog)
@@ -25,32 +25,46 @@ must eventually produce several **competent and behaviorally different** BC teac
 for the transformer's context and queries. State-based BC and PPO teachers share one observation/action contract,
 so they can be mixed in one state-based learner.
 
+## Folder layout (reorganized 2026-12-06)
+
+One folder per task; inside each, code sits at the top and outputs are grouped by policy type under `results/`.
+Notebooks are in `../notebooks/<task>/`, each built by the `build_notebook_*.py` next to its code. Changelog entries
+before 2026-12-06 use the old flat paths (for example `state_bc/scripted_pusher/` is now
+`state_bc/pusht_maniskill/scripted_pusher/`). Drive paths are unchanged.
+
+| folder | task | contents |
+|---|---|---|
+| `pusht_maniskill/` | ManiSkill Push-T (`PushT-v1`, `PushT-VariableGoal-v1`, `PushTVarGoal-v1`) | state BC and PPO teachers (`pusht_state_bc.py`), ICL transformer (`pusht_icl.py`), `teachers/` (frozen weights), `scripted_pusher/` (scripted, planner and MPPI experts), `results/icl/`, offline tests, figure script |
+| `pusht_mujoco/` | Izat's MuJoCo Push-T | BC on the scripted demos (`scripted_bc.py`, `collect_noisy.py`), `results/bc/bc_run1..3` |
+| `ocbench_block/` | OCBench `block-lite-single-task1` with random goals | expert demos (`collect.py`, `ee_actions.py`), BC (`bc.py`), PPO (`ppo.py`), `results/bc/run1_joint..run4_reg` |
+| `report_draft/` | the write-up | LaTeX sources and figures |
+
 ## How to run
 
-- **Teacher weights:** [`teachers/`](teachers/README.md). The frozen v1 BC teacher is `teachers/bc_vargoal_run4.pt`; earlier teachers are kept
-  as records. Each file's source session, results and SHA-256 are in `teachers/README.md`.
-- **Transformer (v1):** [`notebooks/Train_PushT_ICL_Transformer.ipynb`](../notebooks/Train_PushT_ICL_Transformer.ipynb), built by
-  `build_notebook_icl.py`; code in `pusht_icl.py`; tests `python -m unittest state_bc/test_icl_offline.py` (needs `transformers`).
+- **Teacher weights:** [`pusht_maniskill/teachers/`](pusht_maniskill/teachers/README.md). The frozen v1 BC teacher is `pusht_maniskill/teachers/bc_vargoal_run4.pt`; earlier teachers are kept
+  as records. Each file's source session, results and SHA-256 are in `pusht_maniskill/teachers/README.md`.
+- **Transformer (v1):** [`notebooks/pusht_maniskill/Train_PushT_ICL_Transformer.ipynb`](../notebooks/pusht_maniskill/Train_PushT_ICL_Transformer.ipynb), built by
+  `pusht_maniskill/build_notebook_icl.py`; code in `pusht_maniskill/pusht_icl.py`; tests `python -m unittest state_bc/pusht_maniskill/test_icl_offline.py` (needs `transformers`).
 - **Report figures and tables (no GPU or simulator; needs only `numpy` and `matplotlib`):**
-  `python state_bc/make_figures.py` regenerates every v1 figure (PDF and PNG) plus `tables.md` and `tables.tex`.
-  - Inputs: the committed result files in [`results/transformer_v1_seed0/`](results/transformer_v1_seed0/), copied unchanged from the
+  `python state_bc/pusht_maniskill/make_figures.py` regenerates every v1 figure (PDF and PNG) plus `tables.md` and `tables.tex`.
+  - Inputs: the committed result files in [`pusht_maniskill/results/icl/transformer_v1_seed0/`](pusht_maniskill/results/icl/transformer_v1_seed0/), copied unchanged from the
     Colab run's Drive folder: `train_log.jsonl`, `notebook.log`, `action_error.json`, `closed_loop.json`, `config.json`, and the pilot's
     `pilot_closed_loop_val.json`.
-  - Output: `results/transformer_v1_seed0/figures/`.
-  - Tests: `python -m unittest state_bc/test_figures.py`.
+  - Output: `pusht_maniskill/results/icl/transformer_v1_seed0/figures/`.
+  - Tests: `python -m unittest state_bc/pusht_maniskill/test_figures.py`.
   - To reproduce the result files themselves, rerun the transformer notebook (data collection, training, final evaluation; about 4.5 h on an L4).
 - **Teacher notebook (run 4, BC from Jimmy's PPO in the shared `PushTVarGoal-v1`):**
-  [`notebooks/Train_PushT_VarGoal_BC_from_Jimmy.ipynb`](../notebooks/Train_PushT_VarGoal_BC_from_Jimmy.ipynb).
+  [`notebooks/pusht_maniskill/Train_PushT_VarGoal_BC_from_Jimmy.ipynb`](../notebooks/pusht_maniskill/Train_PushT_VarGoal_BC_from_Jimmy.ipynb).
   Upload to Colab, choose an L4 GPU, run top to bottom. Outputs go to `MyDrive/182_final_project/state_bc/<session>/`.
-- **Earlier notebooks (kept as run, not rebuilt):** run 1 [`Train_PushT_State_BC.ipynb`](../notebooks/Train_PushT_State_BC.ipynb),
-  run 2 [`Train_PushT_State_BC_DAgger.ipynb`](../notebooks/Train_PushT_State_BC_DAgger.ipynb) (both fixed-goal `PushT-v1`), and
-  runs 3/3b [`Train_PushT_VariableGoal_PPO_BC.ipynb`](../notebooks/Train_PushT_VariableGoal_PPO_BC.ipynb) (our own `PushT-VariableGoal-v1`).
-- **Code:** [`pusht_state_bc.py`](pusht_state_bc.py), with subcommands `ppo`, `audit`, `check-env`, `prepare`, `collect`, `train`, `eval`,
-  `eval-quadrants`; [`variable_goal_env.py`](variable_goal_env.py) defines our `PushT-VariableGoal-v1`. `--env-id PushTVarGoal-v1` uses
+- **Earlier notebooks (kept as run, not rebuilt):** run 1 [`Train_PushT_State_BC.ipynb`](../notebooks/pusht_maniskill/Train_PushT_State_BC.ipynb),
+  run 2 [`Train_PushT_State_BC_DAgger.ipynb`](../notebooks/pusht_maniskill/Train_PushT_State_BC_DAgger.ipynb) (both fixed-goal `PushT-v1`), and
+  runs 3/3b [`Train_PushT_VariableGoal_PPO_BC.ipynb`](../notebooks/pusht_maniskill/Train_PushT_VariableGoal_PPO_BC.ipynb) (our own `PushT-VariableGoal-v1`).
+- **Code:** [`pusht_state_bc.py`](pusht_maniskill/pusht_state_bc.py), with subcommands `ppo`, `audit`, `check-env`, `prepare`, `collect`, `train`, `eval`,
+  `eval-quadrants`; [`variable_goal_env.py`](pusht_maniskill/variable_goal_env.py) defines our `PushT-VariableGoal-v1`. `--env-id PushTVarGoal-v1` uses
   Jimmy's shared environment (`pusht_vargoal.py` must sit next to `pusht_state_bc.py`); `--env-id PushT-v1` the original.
-- **Notebook source:** notebooks embed the modules. Edit them or the builder, then run `python state_bc/build_notebook_run4.py`
+- **Notebook source:** notebooks embed the modules. Edit them or the builder, then run `python state_bc/pusht_maniskill/build_notebook_run4.py`
   (run 4; needs Jimmy's commit c87d8ae in the local clone, `git fetch` first). Never edit the notebook's module cells by hand.
-- **Offline tests** (no ManiSkill or GPU): `python -m unittest state_bc/test_offline.py -v`.
+- **Offline tests** (no ManiSkill or GPU): `python -m unittest state_bc/pusht_maniskill/test_offline.py -v`.
   Needs `torch`, `numpy`, `h5py`, `nbformat`.
 
 ## Setup shared with the team
@@ -445,7 +459,7 @@ so success is measured the same way. **It is not the same task as our `PushT-Var
   `goal_xy [N, 2]` and `goal_quadrant [N]`.
 
 ### Run 4 plan: BC distilled from Jimmy's PPO teacher (built 2026-11-23; ran the same day, results below)
-Notebook `notebooks/Train_PushT_VarGoal_BC_from_Jimmy.ipynb`, built by `state_bc/build_notebook_run4.py`, session label `run4_bc_from_jimmy`.
+Notebook `notebooks/pusht_maniskill/Train_PushT_VarGoal_BC_from_Jimmy.ipynb`, built by `state_bc/pusht_maniskill/build_notebook_run4.py`, session label `run4_bc_from_jimmy`.
 
 | Item | Run 4 |
 |---|---|
@@ -562,8 +576,8 @@ what it needs. No branch has transformer code yet.
    baseline from `CODEX_CONTEXT.md`: goal-conditioned BC trained on Q1–Q3 data only, given the goal estimated from a demo's final T pose.
 
 ### Transformer v1: built (2026-11-23, not yet run)
-Nathan trains it. Notebook [`notebooks/Train_PushT_ICL_Transformer.ipynb`](../notebooks/Train_PushT_ICL_Transformer.ipynb), built by
-`state_bc/build_notebook_icl.py`; code in [`pusht_icl.py`](pusht_icl.py), with subcommands `collect`, `train`, `offline` and `eval`.
+Nathan trains it. Notebook [`notebooks/pusht_maniskill/Train_PushT_ICL_Transformer.ipynb`](../notebooks/pusht_maniskill/Train_PushT_ICL_Transformer.ipynb), built by
+`state_bc/pusht_maniskill/build_notebook_icl.py`; code in [`pusht_icl.py`](pusht_icl.py), with subcommands `collect`, `train`, `offline` and `eval`.
 
 **What it is trained on:**
 - **Teachers:** the two frozen full-state teachers in `PushTVarGoal-v1`, Jimmy's PPO and the run 4 BC, read from the run 4 Drive folder. Half
@@ -1080,7 +1094,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
 - **2026-11-23:** Transformer v1 built: `pusht_icl.py` (`collect`, `train`, `offline`, `eval`), `build_notebook_icl.py`,
   `Train_PushT_ICL_Transformer.ipynb`, `test_icl_offline.py` (13 tests). `rollout` gained `reset_options` and per-episode success records.
   Offline tests: 41 in total.
-- **2026-11-23:** Teacher weights added to the repo under `state_bc/teachers/`, copied from Drive with a manifest (`teachers/README.md`):
+- **2026-11-23:** Teacher weights added to the repo under `state_bc/pusht_maniskill/teachers/`, copied from Drive with a manifest (`teachers/README.md`):
   - run 4 BC (the frozen v1 teacher)
   - run 2 fixed-goal BC
   - run 3b BC and PPO (our own environment, records only)
@@ -1247,7 +1261,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Realistic settings** (256–512 samples × 10–15 steps) need the GPU. On Colab, an estimated (not measured) 1–3 s per episode
     when several episodes run in one batch: about 1–3.5 h for 4,096 episodes. A Colab pilot is needed to measure speed and
     success before committing.
-- **2026-11-26: MPPI Colab pilot built** (`notebooks/Pilot_PushT_MPPI_Expert.ipynb`, from `build_notebook_mppi_pilot.py`).
+- **2026-11-26: MPPI Colab pilot built** (`notebooks/pusht_maniskill/Pilot_PushT_MPPI_Expert.ipynb`, from `build_notebook_mppi_pilot.py`).
   - **Batched GPU expert** (`scripted_pusher/mppi/mppi_gpu.py`): E episodes run in lockstep, each with N simulator copies.
     Every step it syncs the copies to the episode's real state, rolls out N tip-velocity plans for H steps with batched IK,
     MPPI-weights them, restores the copies and takes the real step. It records the 31-number state, the clean joint-delta
@@ -1274,7 +1288,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Reading:** not usable as is. Small budgets are too short-sighted. At 512 × 12 the failures are mostly near misses, and
     rotation is the main miss: the cost counted 1 rad as only 6 cm (`rho` 0.06), so 17° cost about the same as 1.8 cm.
   - **Cost:** 512 × 12 would take about 126 T4-hours for 16,384 episodes, before filtering for success.
-- **2026-11-27: MPPI pilot 2 built** (`notebooks/Pilot_PushT_MPPI_Expert_v2.ipynb`, from
+- **2026-11-27: MPPI pilot 2 built** (`notebooks/pusht_maniskill/Pilot_PushT_MPPI_Expert_v2.ipynb`, from
   `build_notebook_mppi_pilot.py --pilot 2`; the builder's default still builds pilot 1).
   - **Three changes to `mppi_gpu.py`.** Each is a new `MPPIConfig` field, and the defaults reproduce pilot 1 exactly:
     1. **`rho` 0.06 → 0.18 m/rad**, so rotation is weighted 3× more and 17° now costs about 5 cm.
@@ -1307,7 +1321,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     comparison becomes learned policy (PPO) vs planner (sampling-based MPC). Human teleoperation was judged not worth it:
     too costly, and humans would rarely reach the 3 mm / 3° bar in 5 s. It goes to future work.
 - **2026-11-27: MPPI demo generation built** (`scripted_pusher/mppi/generate_demos.py`,
-  `notebooks/Generate_PushT_MPPI_Demos.ipynb` from `build_notebook_mppi_demos.py`).
+  `notebooks/pusht_maniskill/Generate_PushT_MPPI_Demos.ipynb` from `build_notebook_mppi_demos.py`).
   - **Plan:** 4 shards × (1,024 training + 64 validation episodes) = 4,096 training and 256 validation episodes. One shard
     per teammate's Colab account; about 6–7 h per shard on a T4, from pilot 2's measured 21 s per episode.
   - **Same recipe as run 4:** training batches cycle action noise 0 / 0.1 / 0.2 / 0.3, executing the noisy action and labelling
@@ -1328,7 +1342,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - every notebook cell parses
   - **Not checked:** the GPU run itself, which uses the same expert code as pilot 2, and whether the shared Drive folder
     works across teammates' accounts.
-- **2026-11-28: MPPI pilot 3 built** (`notebooks/Pilot_PushT_MPPI_Expert_v3.ipynb`, from
+- **2026-11-28: MPPI pilot 3 built** (`notebooks/pusht_maniskill/Pilot_PushT_MPPI_Expert_v3.ipynb`, from
   `build_notebook_mppi_pilot.py --pilot 3`). Goal: raise strict success before generating demos, by attacking the remaining
   position miss (median 5 mm; success needs about 3 mm).
   - **New in `mppi_gpu.py`** (defaults off, so pilots 1–2 and the demo generator behave as before):
@@ -1528,13 +1542,13 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Next:** train the BC teacher on the successful episodes, about 11× Izat's 400-demo BC. Izat's `train.py bc`
     reads collect.py folders. Evaluate at 15 s per quadrant.
 - **2026-12-04: Built the BC notebook for the scripted MuJoCo data.**
-  - **Code:** `state_bc/mujoco_scripted/scripted_bc.py` with three subcommands:
+  - **Code:** `state_bc/pusht_mujoco/scripted_bc.py` with three subcommands:
     - `pack` merges collect.py folders into one file per split.
     - `train` uses the run 4 recipe: MLP 43 → 256 → 256 → 7, tanh, MSE, Adam 3e-4 cosine, batch 1,024, 200k
       iterations. It trains on successful episodes only.
     - `eval` runs Izat's `PushT` at 15 s per quadrant in parallel CPU workers, optionally with Izat's script as a
       reference on the same starts.
-  - **Notebook:** `notebooks/Train_PushT_MuJoCo_Scripted_BC.ipynb`, built by `state_bc/build_notebook_mujoco_bc.py`. It
+  - **Notebook:** `notebooks/pusht_mujoco/Train_PushT_MuJoCo_Scripted_BC.ipynb`, built by `state_bc/pusht_mujoco/build_notebook_mujoco_bc.py`. It
     embeds `scripted_bc.py` and Izat's `env.py` and `scripted.py` (from 10139d7, checked by SHA-256).
   - **Evaluation:** Izat's four-teacher test starts (seed base 1111000, 25 per quadrant). These are directly comparable
     to his BC (1/100) and PPO (0/100).
@@ -1738,7 +1752,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - **Conclusion:** this is non-parametric retrieval that stitches together pieces of the script's recorded
     trajectories, with hand-designed features and rules. It is not a learned policy in the sense of our ManiSkill
     neural BC teacher, and its demonstrations are close to re-sequenced script demonstrations.
-- **2026-12-05: MuJoCo scripted BC outputs added to the repo** under `state_bc/mujoco_scripted/results/bc_run{1,2,3}/`
+- **2026-12-05: MuJoCo scripted BC outputs added to the repo** under `state_bc/pusht_mujoco/results/bc_run{1,2,3}/`
   (5.7 MB), copied from Drive `mujoco_scripted_bc/runs/`. Each run folder has:
   - `summary.json`, with per-quadrant success for every checkpoint and for the script reference
   - `eval_script.json`
@@ -1905,8 +1919,8 @@ examples many w fit the data, and the best predictor averages over them. For pol
       - per-step `obs` (one extra row per episode), `act`, `block`, `eff` and `mistake`
       - per-episode `goal`, `goal_id`, `demo`, `seed`, `quadrant`, `success`, `success_step` and `speed`
       - `ep_start` / `ep_obs_start` / `ep_len` index arrays
-  - **PPO** (`state_bc/ocbench_block/ppo.py`, notebook `notebooks/Train_OCBench_Block_PPO.ipynb`, built by
-    `state_bc/build_notebook_ocbench_ppo.py`):
+  - **PPO** (`state_bc/ocbench_block/ppo.py`, notebook `notebooks/ocbench_block/Train_OCBench_Block_PPO.ipynb`, built by
+    `state_bc/ocbench_block/build_notebook_ocbench_ppo.py`):
     - Env: 1,024 MuJoCo Warp worlds on a Colab GPU, with per-world random goals and auto-reset.
     - Input: the 28-D observation + (goal − centre)·10 + (goal − cube)·10, 32-D in total.
     - Output: the same 7-D action as the demos.
@@ -2015,7 +2029,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - don't decay the learning rate to 0
 
 - **2026-12-06: BC run 1 on the OCBench block demos: 0/200 in the simulator; PPO pilot setup.**
-  - **BC** (`state_bc/ocbench_block/bc.py`; outputs in `state_bc/ocbench_block/results/bc_run1/`):
+  - **BC** (`state_bc/ocbench_block/bc.py`; outputs in `state_bc/ocbench_block/results/bc/run1_joint/`):
     - Data: 281,008 training steps from 4,000 demos. The 41,984 steps inside the expert's mistake segments were
       dropped. Validation: 28,277 steps.
     - Input: the same 32-D vector as PPO. Output: the 7 joint/gripper deltas. MSE loss, MLP 3×256 tanh, Adam 3e-4
@@ -2061,8 +2075,8 @@ examples many w fit the data, and the best predictor averages over them. For pol
       - `--lr-schedule const`
       - `--init-from` (start from a bc.py checkpoint), `--freeze-norm`, `--critic-warmup`
     - New defaults reproduce run 2. Smoke-tested on CPU Warp.
-  - **Pilot notebook** `notebooks/Pilot_OCBench_Block_PPO.ipynb` (built by
-    `state_bc/build_notebook_ocbench_ppo_pilot.py`):
+  - **Pilot notebook** `notebooks/ocbench_block/Pilot_OCBench_Block_PPO.ipynb` (built by
+    `state_bc/ocbench_block/build_notebook_ocbench_ppo_pilot.py`):
     - Runs each candidate for 20M steps (about 40 min on an L4) with a constant learning rate.
     - Plots each candidate against run 2's curve and prints a verdict. A candidate is worth a full run if it has at
       least 3× run 2's success (≥ 3%), or at least 2× its within-15 cm rate (≥ 27%) with a median final distance
@@ -2085,7 +2099,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
       episode in about 4,000 reaches 1.35, probably a different IK branch.
     - Driving the expert from its ee labels instead of its joint actions: 39/40, against 39/40 for the expert.
   - **BC** (`bc.py --action ee --data .../raw_ee`; otherwise as in run 1; outputs in
-    `state_bc/ocbench_block/results/bc_run2_ee/`):
+    `state_bc/ocbench_block/results/bc/run2_ee/`):
 
     | variant | val MSE | val R² (dx dy dz dyaw dgrip) | rollout success (200) | cube lifted |
     |---|---|---|---|---|
@@ -2120,7 +2134,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - The idea is to commit to a whole descend → close → lift sequence instead of re-deciding (and averaging) every
       step.
   - Setup: MLP 3×512 tanh, 50k iterations, otherwise as in run 2, on CPU (about 40 min). Same 200 evaluation
-    episodes. Outputs in `state_bc/ocbench_block/results/bc_run3_chunk/`.
+    episodes. Outputs in `state_bc/ocbench_block/results/bc/run3_chunk/`.
 
     | variant | val MSE (all chunk steps) | val R² of first action (dx dy dz dyaw dgrip) | success (200) | per quadrant Q1/Q2/Q3/Q4 | lifted | median final distance |
     |---|---|---|---|---|---|---|
@@ -2148,7 +2162,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     length or ACT-style temporal ensembling (predict every step, average overlapping chunks with weights
     exp(-m*i), oldest first). New training flags `--dropout` (after every hidden tanh) and `--weight-decay`
     (AdamW); the checkpoint stores dropout.
-  - **Sweep on the run-3 chunk-10 checkpoint** (200 episodes, seed 2026; `results/bc_run3_chunk/c10x5_sweep/`):
+  - **Sweep on the run-3 chunk-10 checkpoint** (200 episodes, seed 2026; `results/bc/run3_chunk/c10x5_sweep/`):
 
     | execution | success | lifted | median final |
     |---|---|---|---|
@@ -2164,7 +2178,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
 
     Re-planning more often hurts, and ensembling hurts too: averaging blurs the grasp timing. 5 and 7 are within
     noise (SE about 3.4 points at n=200).
-  - **Regularized retrains** (chunk 10, execute 5, gripper-space, 50k iterations; `results/bc_run4_reg/`):
+  - **Regularized retrains** (chunk 10, execute 5, gripper-space, 50k iterations; `results/bc/run4_reg/`):
 
     | variant | train / val MSE | success (exec 5) | per quadrant | lifted | median final | success (exec 7) |
     |---|---|---|---|---|---|---|
@@ -2180,7 +2194,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
     Best BC is now `bc_run4_reg/do1` at 67.5%, well above PPO run 2 (19%).
   - **Next options:** more demos, DART noise, dropout 0.05 / 0.15, chunk-BC as PPO init, and the transformer/ICL
     models on the same data with chunked gripper-space outputs.
-- **2026-12-06: PPO pilot 1 (20M steps each, constant LR, `notebooks/Pilot_OCBench_Block_PPO.ipynb`).**
+- **2026-12-06: PPO pilot 1 (20M steps each, constant LR, `notebooks/ocbench_block/Pilot_OCBench_Block_PPO.ipynb`).**
   - Eval at 20M (4,096 episodes), against run 2 at about 20M:
 
     | run | success | within 8 cm | within 15 cm | median final |
@@ -2194,7 +2208,7 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - The `train_success` field in the log spikes to about 40% on some updates. That is an artifact: most 16-step
     rollout windows only see the episodes that terminate early, which are the successes. Use the eval numbers.
   - **Next:** a full-length run with the `prec` settings (precision terms, constant LR) in the main notebook.
-- **2026-12-06: PPO run 3 set up (`notebooks/Train_OCBench_Block_PPO.ipynb`, `RUN_NAME = "ppo_run3"`).**
+- **2026-12-06: PPO run 3 set up (`notebooks/ocbench_block/Train_OCBench_Block_PPO.ipynb`, `RUN_NAME = "ppo_run3"`).**
   - All attempts use pilot 1's `prec` settings (`--w-prec 3 --w-reach-prec 1 --lr-schedule const`). The ladder:
     1. `a_prec`
     2. `b_prec_seed1` (new seed)
@@ -2202,3 +2216,14 @@ examples many w fit the data, and the best predictor averages over them. For pol
   - Same gate as before: below 2% at the first eval after 25M steps hands over to the next attempt. The pilot was
     at 3.8% by 20M.
   - 200M steps, about 6 h on an L4.
+- **2026-12-06: Branch reorganized into per-task folders** (see [Folder layout](#folder-layout-reorganized-2026-12-06)).
+  - `state_bc/` now holds `pusht_maniskill/`, `pusht_mujoco/`, `ocbench_block/` and `report_draft/`. Results are grouped
+    by policy type (`results/bc/`, `results/icl/`).
+  - Notebooks moved to `notebooks/<task>/`. The builders now write there and read code from their own folder.
+  - Notebooks that were rebuilt (path text only): OCBench PPO and pilot, MuJoCo BC, ICL transformer, MPPI demos,
+    and MPPI pilot v3. The notebooks kept as run (runs 1–4, MPPI pilots 1–2) were moved unchanged.
+  - Drive paths are unchanged, so resumes still find their runs.
+  - Checks:
+    - `test_figures` and `test_icl_offline` (13 tests) pass.
+    - The OCBench modules import and `bc.py eval` runs from the new folder.
+    - `test_offline` needs `h5py`, which this local environment does not have (the same before the move).

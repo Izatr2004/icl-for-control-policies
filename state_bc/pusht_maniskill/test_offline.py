@@ -1,6 +1,6 @@
 """Offline checks for pusht_state_bc.py (no ManiSkill or GPU needed).
 
-Run: python -m unittest state_bc/test_offline.py -v   (from the repo root)
+Run: python -m unittest state_bc/pusht_maniskill/test_offline.py -v   (from the repo root)
 """
 
 import json

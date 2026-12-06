@@ -1,10 +1,10 @@
-"""Build notebooks/Train_PushT_VarGoal_BC_from_Jimmy.ipynb (run 4) from the state_bc modules.
+"""Build notebooks/pusht_maniskill/Train_PushT_VarGoal_BC_from_Jimmy.ipynb (run 4) from the state_bc modules.
 
 Run 4 distills the full-state BC teacher from Jimmy's frozen goal-conditioned PPO teacher, in Jimmy's
 shared environment PushTVarGoal-v1. The repository is private, so Colab cannot clone it: Jimmy's files
 are read here with `git show <JIMMY_COMMIT>:<path>` and embedded in the notebook (code with %%writefile,
 binary files as base64 with a SHA-256 check). Rerun after changing pusht_state_bc.py or the cells below:
-    python state_bc/build_notebook_run4.py
+    python state_bc/pusht_maniskill/build_notebook_run4.py
 
 Run 3b's notebook (build_notebook.py) is kept as run and no longer rebuilt.
 """
@@ -19,8 +19,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-OUT = REPO / "notebooks" / "Train_PushT_VarGoal_BC_from_Jimmy.ipynb"
+REPO = HERE.parents[1]
+OUT = REPO / "notebooks" / "pusht_maniskill" / "Train_PushT_VarGoal_BC_from_Jimmy.ipynb"
 
 JIMMY_COMMIT = "c87d8ae3669c10894d765df2d0dd4b61c010e272"   # origin/jimmy-state-rl, frozen teacher
 JIMMY_CODE = ["state_rl/pusht_vargoal.py", "state_rl/pusht_state_ppo.py"]
@@ -205,7 +205,7 @@ md(f"""
 (Jimmy's preflight checks) are copied unchanged from Jimmy's branch at commit `{JIMMY_COMMIT[:7]}`. The arm-pose library and the frozen
 PPO teacher follow as base64; their SHA-256 must match the committed files.
 """)
-cells.append(new_code_cell("%%writefile /content/pusht_state_bc/pusht_state_bc.py\n"
+cells.append(new_code_cell("%%writefile /content/pusht_state_bc/pusht_maniskill/pusht_state_bc.py\n"
                            + (HERE / "pusht_state_bc.py").read_text(encoding="utf-8").rstrip() + "\n"))
 for path in JIMMY_CODE:
     text = git_show(path).decode("utf-8").replace("\r\n", "\n").rstrip()

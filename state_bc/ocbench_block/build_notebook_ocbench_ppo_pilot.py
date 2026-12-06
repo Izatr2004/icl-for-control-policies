@@ -1,9 +1,9 @@
-"""Build notebooks/Pilot_OCBench_Block_PPO.ipynb: short (20M-step) PPO pilots compared against run 2's curve,
+"""Build notebooks/ocbench_block/Pilot_OCBench_Block_PPO.ipynb: short (20M-step) PPO pilots compared against run 2's curve,
 so a configuration is only trained for 200M steps once it is clearly ahead early.
 
 Reuses the Drive/logging, install and ppo.py cells of the main notebook (built first by
 build_notebook_ocbench_ppo.py). Rerun after changing ppo.py or the cells below:
-    python state_bc/build_notebook_ocbench_ppo_pilot.py
+    python state_bc/ocbench_block/build_notebook_ocbench_ppo_pilot.py
 """
 
 import runpy
@@ -13,10 +13,10 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
+REPO = HERE.parents[1]
 runpy.run_path(str(HERE / "build_notebook_ocbench_ppo.py"), run_name="__main__")  # refresh main notebook + ppo.py
-main = nbformat.read(REPO / "notebooks" / "Train_OCBench_Block_PPO.ipynb", 4)
-OUT = REPO / "notebooks" / "Pilot_OCBench_Block_PPO.ipynb"
+main = nbformat.read(REPO / "notebooks" / "ocbench_block" / "Train_OCBench_Block_PPO.ipynb", 4)
+OUT = REPO / "notebooks" / "ocbench_block" / "Pilot_OCBench_Block_PPO.ipynb"
 OCBENCH_COMMIT = "ab6a2c2602b9ac2196e786aea7b7fab2fe779d98"
 
 

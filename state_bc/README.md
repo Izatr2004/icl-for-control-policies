@@ -2110,3 +2110,95 @@ examples many w fit the data, and the best predictor averages over them. For pol
       descend → close → lift sequence
     - add a state history
     - DART-style noisy data so BC learns recoveries
+
+- **2026-12-06: BC run 3: gripper-space action chunks. 34% success (best BC so far, above PPO run 2's 19%).**
+  - `bc.py --chunk K --execute E`:
+    - The MLP predicts the next K gripper-space commands at once.
+    - The loss is masked past the episode end and on mistake steps.
+    - In rollouts the first E commands run open-loop (each still converted by IK at its own step), then it predicts
+      again.
+    - The idea is to commit to a whole descend → close → lift sequence instead of re-deciding (and averaging) every
+      step.
+  - Setup: MLP 3×512 tanh, 50k iterations, otherwise as in run 2, on CPU (about 40 min). Same 200 evaluation
+    episodes. Outputs in `state_bc/ocbench_block/results/bc_run3_chunk/`.
+
+    | variant | val MSE (all chunk steps) | val R² of first action (dx dy dz dyaw dgrip) | success (200) | per quadrant Q1/Q2/Q3/Q4 | lifted | median final distance |
+    |---|---|---|---|---|---|---|
+    | chunk 10, execute 5 | 0.0083 | .88 .95 .94 .81 .97 | **68/200 (34.0%)** | 36 / 30 / 28 / 42% | 42.5% | 21.9 cm |
+    | chunk 20, execute 10 | 0.0145 | .83 .94 .93 .78 .97 | 45/200 (22.5%) | 24 / 26 / 22 / 18% | 30.0% | 26.5 cm |
+    | no chunks (run 2, ee mlp) | | | 7/200 (3.5%) | | 10.5% | 36.8 cm |
+    | PPO run 2 (CPU check) | | | 19% | | ~60% | ~15 cm |
+    | scripted expert | | | 190/200 (95%) | | | |
+
+  - **Reading:**
+    1. **Chunking was the missing piece.** It is a 10× gain over single-step gripper-space BC, which confirms that
+       the expert's hidden timing was the main obstacle once joint drift was removed.
+    2. **Long chunks hurt.** 20 / 10 is worse than 10 / 5: longer open-loop stretches react less to what actually
+       happens.
+    3. **Overfitting.** The 10 / 5 train loss (0.0035) is well below validation (0.0083), so more data or
+       regularization may help.
+  - **Next options** (not run):
+    - shorter execution (10 / 3, or 10 / 1 with ACT-style temporal ensembling)
+    - more demos
+    - DART noise
+    - add a short state history
+    - use chunk-BC as the starting policy for PPO (this needs chunk support in ppo.py)
+- **2026-12-06: BC run 3 tuning: execute/ensemble sweep, then regularization. Dropout 0.1 reaches 67.5%.**
+  - **Code:** `bc.py eval CKPT [--execute E] [--ensemble M]` re-evaluates a checkpoint with a different execute
+    length or ACT-style temporal ensembling (predict every step, average overlapping chunks with weights
+    exp(-m*i), oldest first). New training flags `--dropout` (after every hidden tanh) and `--weight-decay`
+    (AdamW); the checkpoint stores dropout.
+  - **Sweep on the run-3 chunk-10 checkpoint** (200 episodes, seed 2026; `results/bc_run3_chunk/c10x5_sweep/`):
+
+    | execution | success | lifted | median final |
+    |---|---|---|---|
+    | execute 1 | 7.0% | 10.5% | 36.2 cm |
+    | execute 2 | 14.0% | 22.5% | 29.5 cm |
+    | execute 3 | 23.5% | 33.5% | 23.3 cm |
+    | execute 5 (trained) | 34.0% | 42.5% | 21.9 cm |
+    | execute 7 | 38.0% | 43.5% | 19.9 cm |
+    | execute 10 | 25.0% | 31.0% | 29.2 cm |
+    | ensemble m=0.01 | 31.5% | 40.5% | 24.9 cm |
+    | ensemble m=0.1 | 24.5% | 33.5% | 26.2 cm |
+    | ensemble m=0.5 | 11.0% | 15.0% | 35.1 cm |
+
+    Re-planning more often hurts, and ensembling hurts too: averaging blurs the grasp timing. 5 and 7 are within
+    noise (SE about 3.4 points at n=200).
+  - **Regularized retrains** (chunk 10, execute 5, gripper-space, 50k iterations; `results/bc_run4_reg/`):
+
+    | variant | train / val MSE | success (exec 5) | per quadrant | lifted | median final | success (exec 7) |
+    |---|---|---|---|---|---|---|
+    | run 3 baseline | 0.0035 / 0.0083 | 34.0% | 36 / 30 / 28 / 42 | 42.5% | 21.9 cm | 38.0% |
+    | **dropout 0.1** (`do1`) | 0.0069 / 0.0068 | **67.5%** | 74 / 70 / 64 / 62 | 74.0% | **2.8 cm** | 63.5% |
+    | dropout 0.2 + wd 0.05 (`do2_wd`) | 0.0081 / 0.0072 | 42.5% | 44 / 48 / 32 / 46 | 50.5% | 19.5 cm | |
+    | 512×4, dropout 0.2 (`big_do2`) | 0.0058 / 0.0067 | 64.5% | 76 / 60 / 62 / 60 | 71.0% | 3.3 cm | 57.0% |
+    | scripted expert | | 95% | | | | |
+
+  - **Reading:** overfitting was the main remaining problem. Mild dropout closes the train/val gap and doubles
+    success; the median episode now ends inside the 4 cm success radius. Too much regularization (weight decay
+    0.05) underfits. A bigger network does not help. Execute 5 stays the best setting once the model is regularized.
+    Best BC is now `bc_run4_reg/do1` at 67.5%, well above PPO run 2 (19%).
+  - **Next options:** more demos, DART noise, dropout 0.05 / 0.15, chunk-BC as PPO init, and the transformer/ICL
+    models on the same data with chunked gripper-space outputs.
+- **2026-12-06: PPO pilot 1 (20M steps each, constant LR, `notebooks/Pilot_OCBench_Block_PPO.ipynb`).**
+  - Eval at 20M (4,096 episodes), against run 2 at about 20M:
+
+    | run | success | within 8 cm | within 15 cm | median final |
+    |---|---|---|---|---|
+    | run 2 (linear shaping) | ~0% | 0.8% | 13.3% | 33.1 cm |
+    | **`prec`** (`--w-prec 3 --w-reach-prec 1`) | **3.8%** | 7.1% | 20.2% | 28.6 cm |
+    | `prec_ent` (+ `--ent-coef 0.0005`) | 1.4% | 3.8% | 14.8% | 33.9 cm |
+
+  - `prec` passes the verdict rule (at least 3% and at least 3× run 2). It was still rising steeply at 20M (0.4%
+    at 10M, 1.7% at 15M, 3.8% at 20M). `prec_ent` fails: the entropy bonus slows learning.
+  - The `train_success` field in the log spikes to about 40% on some updates. That is an artifact: most 16-step
+    rollout windows only see the episodes that terminate early, which are the successes. Use the eval numbers.
+  - **Next:** a full-length run with the `prec` settings (precision terms, constant LR) in the main notebook.
+- **2026-12-06: PPO run 3 set up (`notebooks/Train_OCBench_Block_PPO.ipynb`, `RUN_NAME = "ppo_run3"`).**
+  - All attempts use pilot 1's `prec` settings (`--w-prec 3 --w-reach-prec 1 --lr-schedule const`). The ladder:
+    1. `a_prec`
+    2. `b_prec_seed1` (new seed)
+    3. `c_prec_big` (hidden 512, ungated)
+  - Same gate as before: below 2% at the first eval after 25M steps hands over to the next attempt. The pilot was
+    at 3.8% by 20M.
+  - 200M steps, about 6 h on an L4.

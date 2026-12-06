@@ -39,7 +39,10 @@ with learned std; observations normalized by running stats.
 truncations are bootstrapped.
 
 **PPO:** 1,024 MuJoCo Warp worlds on the GPU, 32-step rollouts (32k transitions per update), 5 epochs, 8 minibatches,
-lr 3e-4 with linear decay, γ 0.99, λ 0.95, clip 0.2.
+lr 3e-4 (linear decay by default; run 3 attempts pass `--lr-schedule const`), γ 0.99, λ 0.95, clip 0.2.
+
+**Run 3 reward:** pilot 1's `prec` settings add precision bonuses `--w-prec 3 --w-reach-prec 1` (exp(-d/scale) terms near
+the goal and the cube) to the linear shaping. Pilot result at 20M: 3.8% success vs about 0% for run 2.
 
 **Evaluation:** every `EVAL_EVERY` updates, the deterministic policy runs on 1,024 fixed starts and goals; success is
 reported overall and per quadrant.
@@ -59,14 +62,13 @@ Each attempt (config, `history.jsonl`, checkpoints, code) goes to
 """)
 
 code(f"""
-RUN_NAME = "ppo_run2"           # run1 (1024 worlds) crashed on a physics blow-up at 2M steps
+RUN_NAME = "ppo_run3"           # run2 (linear shaping, linear LR decay): 19% at 200M. run3 uses pilot1's `prec` settings
 # Tried in order; an attempt that fails the gate hands over to the next. The last attempt runs ungated.
+PREC = ["--w-prec", 3.0, "--w-reach-prec", 1.0, "--lr-schedule", "const"]  # pilot1 winner: 3.8% at 20M vs ~0% for run2
 ATTEMPTS = [
-    ("a_base", []),                                           # defaults: shaping weights reach 1 / goal 2, init std 0.61
-    ("b_calm_reach", ["--seed", 1, "--init-log-std", -1.0,    # smaller initial noise (std 0.37): fewer cubes knocked off
-                      "--w-reach", 3.0, "--ent-coef", 0.001]),  # stronger pull toward the cube
-    ("c_big_long", ["--seed", 2, "--init-log-std", -1.0, "--w-reach", 3.0,
-                    "--hidden", 512, "--num-steps", 32, "--gamma", 0.995]),  # bigger net, longer rollouts / horizon
+    ("a_prec", PREC),                                         # precision bonuses near cube and goal, constant LR
+    ("b_prec_seed1", PREC + ["--seed", 1]),                   # same settings, new seed (pilots were single-seed)
+    ("c_prec_big", PREC + ["--seed", 2, "--hidden", 512]),    # bigger net
 ]
 TOTAL_STEPS = 200_000_000     # environment steps (all worlds); resumable, so stopping early is fine
 NWORLD = 4096                 # run1 used 1024 (~4.3k steps/s on an L4); more worlds should use the GPU better

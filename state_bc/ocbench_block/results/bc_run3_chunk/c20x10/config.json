@@ -1,0 +1,19 @@
+{
+  "out": "results/bc_run3_chunk/c20x10",
+  "history": 0,
+  "action": "ee",
+  "data": "../../data/ocbench-block/raw_ee",
+  "keep_mistakes": false,
+  "chunk": 20,
+  "execute": 10,
+  "hidden": 512,
+  "layers": 3,
+  "iters": 50000,
+  "batch": 1024,
+  "lr": 0.0003,
+  "eval_episodes": 200,
+  "eval_seed": 2026,
+  "workers": 6,
+  "expert_reference": false,
+  "seed": 0
+}

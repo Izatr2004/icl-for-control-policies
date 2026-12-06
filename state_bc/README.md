@@ -2227,3 +2227,45 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - `test_figures` and `test_icl_offline` (13 tests) pass.
     - The OCBench modules import and `bc.py eval` runs from the new folder.
     - `test_offline` needs `h5py`, which this local environment does not have (the same before the move).
+- **2026-12-06: No released OCBench policies; BC scaled to the paper's recipe (run 5, Colab notebook).**
+  - **Search:** OCBench ([repo](https://github.com/seohongpark/ocbench), [HF datasets](https://huggingface.co/datasets/seohongpark/ocbench),
+    [paper](https://arxiv.org/abs/2610.07056)) releases datasets and training code only, no checkpoints. I found no
+    trained block policy elsewhere either.
+  - **Paper results for `block-lite-single-task1`** (summarized from the paper, not checked against the table text):
+    - task1 has a fixed target
+    - scripted expert 97% on 10K demos
+    - BC 93%, FBC 64%, FSQBC 96%
+  - **Paper BC command** (`impls/commands.sh`): resmlp 8 × 1024 with layer norm, lr 1e-4 constant, batch 1024,
+    `--action_chunk_length=3` (whole chunk executed open-loop), 2M steps, `--success_only=1`, L2 loss.
+  - **Gap to our best BC (67.5%):**
+
+    | | paper | our run 4 |
+    |---|---|---|
+    | network | 8 × 1024 resmlp | 3 × 256 |
+    | training | 2M steps | 50k steps |
+    | demos | 10K | 4K |
+    | targets | fixed | random |
+
+  - **Data:** collected 12K more random-goal demos with `collect.py --seed 1 --goals 3000 --demos 4 --shards 12`,
+    saved as `data/ocbench-block/raw_ee/train_s4..15.npz` (expert success 94.9–97.1% per shard). Together with
+    `train_s0..3` that is 16K episodes. After `--success-only`, mistake steps are dropped: 15,376 episodes and
+    1.07M training steps.
+  - **Code (`bc.py`):**
+    - `--arch resmlp`: OCBench-style residual MLP; blocks h += GELU(Linear(LayerNorm(h))) and a zero-initialized head
+    - `--success-only`
+    - `--lr-schedule const`
+    - `--device` (CUDA training; the simulator evaluation stays on CPU)
+    - `--save-every` with automatic resume from `last.pt` (optimizer state included; tested by killing and rerunning)
+    - `--eval-every`: periodic 200-episode simulator evaluation that keeps `best.pt`; at the end, `best.pt` is
+      re-evaluated on the final starts
+    - evaluation pools now use the `spawn` start method, so they are safe after CUDA initializes
+  - **Notebook:** `notebooks/ocbench_block/Train_OCBench_Block_BC.ipynb`, built by `build_notebook_ocbench_bc.py`.
+    - Downloads the 16 shards plus `val.npz` from the repo's Git LFS files and caches them on Drive.
+    - Trains three configs, each 1M steps (about 1 h on an L4; untimed):
+      - `a_paper_c3`: the paper recipe
+      - `b_paper_c10x5`: chunk 10, execute 5
+      - `c_paper_c3_do`: the paper recipe + dropout 0.1
+    - Evaluates `last.pt` and `best.pt` on 500 episodes.
+    - Output goes to `runs/bc_run5_scaled_<config>/`, resumable.
+  - **Local check:** a 40-step smoke run on the full 16K-episode data with the 8.46M-parameter network runs end to end
+    (training, periodic evaluation, `best.pt`, final evaluation).

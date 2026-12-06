@@ -18,6 +18,12 @@ joint-space errors don't accumulate. Needs data collected with the current colle
 mistake steps) and execute the first E open-loop before predicting again (ACT-style chunking), so the
 policy commits to a whole descend -> close -> lift sequence instead of deciding every step.
 
+--arch resmlp: the OCBench paper's BC network (impls/agents/bc.py): residual MLP with layer norm. Their
+block-lite-single-task1 BC uses 8 x 1024, lr 1e-4 (constant), batch 1024, chunk 3, 2M steps, successful
+episodes only; that recipe is `--arch resmlp --hidden 1024 --layers 8 --lr 1e-4 --lr-schedule const --chunk 3
+--execute 3 --success-only`. Long runs: --device cuda, --save-every / automatic resume from last.pt,
+--eval-every for periodic simulator evaluation (best.pt keeps the best success rate).
+
 Usage:
   python bc.py --out runs/bc_mlp --history 0
   python bc.py --out runs/bc_hist8 --history 8
@@ -26,7 +32,7 @@ Usage:
 import argparse
 import json
 import time
-from multiprocessing import Pool
+import multiprocessing as mp
 from pathlib import Path
 
 import numpy as np
@@ -45,15 +51,17 @@ def policy_input(ob, goal, block_xy, prev_actions):
     return np.r_[x, prev_actions.ravel()].astype(np.float32)
 
 
-def load(files, history, drop_mistakes, action='joint', chunk=1):
+def load(files, history, drop_mistakes, action='joint', chunk=1, success_only=False):
     xs, ys, ms = [], [], []
     n_ep = n_drop = 0
     for f in files:
         with np.load(f, allow_pickle=True) as z:  # npz decompresses on every access: read each array once
-            d = {k: z[k] for k in ('obs', 'act', 'block', 'mistake', 'goal', 'ep_len', 'ep_start', 'ep_obs_start')}
+            d = {k: z[k] for k in ('obs', 'act', 'block', 'mistake', 'goal', 'ep_len', 'ep_start', 'ep_obs_start', 'success')}
             if action == 'ee':
                 d['act'] = z['ee_act']
         for e in range(len(d['ep_len'])):
+            if success_only and not d['success'][e]:
+                continue
             L, s, so = int(d['ep_len'][e]), int(d['ep_start'][e]), int(d['ep_obs_start'][e])
             obs, act = d['obs'][so:so + L], d['act'][s:s + L]
             blk, mis, goal = d['block'][so:so + L, :2], d['mistake'][s:s + L], d['goal'][e]
@@ -92,7 +100,31 @@ class MLP(nn.Module):
         return self.actor(self.norm(x))
 
 
-def build(in_dim, history, hidden, layers, action='joint', chunk=1, dropout=0.0):
+class ResMLP(nn.Module):
+    """OCBench-style residual MLP: input projection, `layers` blocks h += GELU(Linear(LayerNorm(h))), LayerNorm, head."""
+
+    def __init__(self, in_dim, hidden, layers, out_dim, dropout=0.0):
+        super().__init__()
+        from ppo import RunningNorm
+        self.norm = RunningNorm(in_dim)
+        self.inp = nn.Linear(in_dim, hidden)
+        self.blocks = nn.ModuleList(nn.Sequential(nn.LayerNorm(hidden), nn.Linear(hidden, hidden), nn.GELU(),
+                                                  nn.Dropout(dropout)) for _ in range(layers))
+        self.out = nn.Sequential(nn.LayerNorm(hidden), nn.Linear(hidden, out_dim))
+        nn.init.zeros_(self.out[1].weight); nn.init.zeros_(self.out[1].bias)
+        self.actor = nn.ModuleList([self.inp, self.blocks, self.out])  # trainable part (norm is fitted, not trained)
+
+    def forward(self, x):
+        h = self.inp(self.norm(x))
+        for b in self.blocks:
+            h = h + b(h)
+        return self.out(h)
+
+
+def build(in_dim, history, hidden, layers, action='joint', chunk=1, dropout=0.0, arch='mlp'):
+    if arch == 'resmlp':
+        m = ResMLP(in_dim, hidden, layers, ACT_DIM[action] * chunk, dropout)
+        return m, m.forward
     if history == 0 and action == 'joint' and chunk == 1 and dropout == 0:
         agent = Agent(in_dim, 7, hidden, layers)
         return agent, (lambda x: agent.actor(agent.norm(x)))
@@ -112,7 +144,7 @@ def _init(ck_path, execute=None, ensemble=None):
     action = ck.get('action', 'joint')
     chunk = ck.get('chunk', 1)
     execute = execute or ck.get('execute', 1)
-    model, fwd = build(ck['in_dim'], ck['history'], ck['hidden'], ck['layers'], action, chunk, ck.get('dropout', 0.0))
+    model, fwd = build(ck['in_dim'], ck['history'], ck['hidden'], ck['layers'], action, chunk, ck.get('dropout', 0.0), ck.get('arch', 'mlp'))
     model.load_state_dict(ck['model']); model.eval()
     _W.update(env=gym.make(ENV_ID), fwd=fwd, history=ck['history'], action=action, chunk=chunk, execute=execute,
               ensemble=ensemble)
@@ -202,7 +234,7 @@ def summarize(rows):
 
 
 def evaluate(ck_path, episodes, seed, workers, execute=None, ensemble=None):
-    with Pool(workers, initializer=_init, initargs=(str(ck_path), execute, ensemble)) as pool:
+    with mp.get_context('spawn').Pool(workers, initializer=_init, initargs=(str(ck_path), execute, ensemble)) as pool:
         rows = pool.map(_rollout, [(i, seed) for i in range(episodes)])
     return summarize(rows), rows
 
@@ -240,6 +272,14 @@ def main():
     p.add_argument('--dropout', type=float, default=0.0)
     p.add_argument('--weight-decay', type=float, default=0.0, help='AdamW weight decay')
     p.add_argument('--execute', type=int, default=1, help='actions of each chunk executed before re-predicting')
+    p.add_argument('--arch', choices=('mlp', 'resmlp'), default='mlp')
+    p.add_argument('--success-only', action='store_true', help='train only on episodes the expert completed')
+    p.add_argument('--lr-schedule', choices=('cosine', 'const'), default='cosine')
+    p.add_argument('--device', default='auto', help="'auto' = cuda if available")
+    p.add_argument('--log-every', type=int, default=2500)
+    p.add_argument('--save-every', type=int, default=0, help='write last.pt (with optimizer state) every N iters; resumes from it')
+    p.add_argument('--eval-every', type=int, default=0, help='simulator evaluation every N iters (0 = only at the end)')
+    p.add_argument('--mid-eval-episodes', type=int, default=200)
     p.add_argument('--hidden', type=int, default=256)
     p.add_argument('--layers', type=int, default=3)
     p.add_argument('--iters', type=int, default=50_000)
@@ -255,56 +295,91 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'config.json').write_text(json.dumps(vars(a), indent=2))
     torch.manual_seed(a.seed); np.random.seed(a.seed)
+    dev = torch.device('cuda' if a.device == 'auto' and torch.cuda.is_available() else ('cpu' if a.device == 'auto' else a.device))
     t0 = time.time()
     data = Path(a.data)
     assert 1 <= a.execute <= a.chunk
-    X, Y, M, n_ep, n_drop = load(sorted(data.glob('train_s*.npz')), a.history, not a.keep_mistakes, a.action, a.chunk)
-    Xv, Yv, Mv, _, _ = load([data / 'val.npz'], a.history, not a.keep_mistakes, a.action, a.chunk)
+    X, Y, M, n_ep, n_drop = load(sorted(data.glob('train_s*.npz')), a.history, not a.keep_mistakes, a.action, a.chunk,
+                                 a.success_only)
+    Xv, Yv, Mv, _, _ = load([data / 'val.npz'], a.history, not a.keep_mistakes, a.action, a.chunk, a.success_only)
     D = ACT_DIM[a.action]
     print(f'train {len(X)} steps from {n_ep} episodes ({n_drop} mistake steps dropped); val {len(Xv)} steps; '
-          f'input {X.shape[1]}-D; {time.time() - t0:.0f}s', flush=True)
+          f'input {X.shape[1]}-D; device {dev}; {time.time() - t0:.0f}s', flush=True)
 
-    model, fwd = build(X.shape[1], a.history, a.hidden, a.layers, a.action, a.chunk, a.dropout)
+    model, fwd = build(X.shape[1], a.history, a.hidden, a.layers, a.action, a.chunk, a.dropout, a.arch)
     norm = model.norm
     norm.mean.copy_(torch.as_tensor(X.mean(0))); norm.var.copy_(torch.as_tensor(X.var(0))); norm.count.fill_(len(X))
+    model.to(dev)
     params = list(model.actor.parameters())
+    print(f'{sum(p.numel() for p in params) / 1e6:.2f}M parameters', flush=True)
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=a.weight_decay)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.iters)
-    Xt, Yt, Mt, Xvt, Yvt, Mvt = map(torch.as_tensor, (X, Y, M, Xv, Yv, Mv))
+    sched = (torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.iters) if a.lr_schedule == 'cosine'
+             else torch.optim.lr_scheduler.LambdaLR(opt, lambda _: 1.0))
+    Xt, Yt, Mt, Xvt, Yvt, Mvt = (torch.as_tensor(v).to(dev) for v in (X, Y, M, Xv, Yv, Mv))
+    meta = dict(in_dim=X.shape[1], history=a.history, hidden=a.hidden, layers=a.layers, env=ENV_ID, action=a.action,
+                chunk=a.chunk, execute=a.execute, dropout=a.dropout, arch=a.arch)
+
+    def checkpoint(path, it, extra=None):
+        sd = {k: v.detach().cpu() for k, v in model.state_dict().items()}
+        ck = dict(meta, model=sd, iter=it, **(extra or {}))
+        if a.history == 0 and a.action == 'joint' and a.chunk == 1 and a.dropout == 0 and a.arch == 'mlp':
+            ck.update(agent=sd, obs_dim=X.shape[1], act_dim=7)  # ppo.py-compatible (critic untrained)
+        tmp = Path(str(path) + '.tmp'); torch.save(ck, tmp); tmp.replace(path)
 
     def masked_mse(pred, y, m):  # mean over valid (step, dim) entries
         e = ((pred - y) ** 2).reshape(len(y), a.chunk, D).mean(-1)
         return (e * m).sum() / m.sum().clamp_min(1)
-    hist, best = [], (float('inf'), None)
-    for it in range(1, a.iters + 1):
-        i = torch.randint(0, len(Xt), (a.batch,))
+    hist, start, best_sr = [], 1, -1.0
+    if (out / 'last.pt').exists() and a.save_every:  # resume
+        ck = torch.load(out / 'last.pt', map_location=dev, weights_only=False)
+        if 'opt' in ck and ck['iter'] < a.iters:
+            model.load_state_dict(ck['model']); opt.load_state_dict(ck['opt']); sched.load_state_dict(ck['sched'])
+            start, best_sr = ck['iter'] + 1, ck.get('best_sr', -1.0)
+            if (out / 'history.json').exists():
+                hist = json.loads((out / 'history.json').read_text())
+            print(f'resumed from iter {ck["iter"]}', flush=True)
+    for it in range(start, a.iters + 1):
+        i = torch.randint(0, len(Xt), (a.batch,), device=dev)
         model.train()
         loss = masked_mse(fwd(Xt[i]), Yt[i], Mt[i])
-        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
-        if it % 2500 == 0 or it == a.iters:
+        opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+        if it % a.log_every == 0 or it == a.iters:
             model.eval()
             with torch.no_grad():
                 pv = torch.cat([fwd(Xvt[j:j + 65536]) for j in range(0, len(Xvt), 65536)])
                 vl = masked_mse(pv, Yvt, Mvt).item()
                 p0, y0 = pv[:, :D], Yvt[:, :D]  # R^2 of the first (immediately executed) action
-                per_dim = ((p0 - y0) ** 2).mean(0) / y0.var(0).clamp_min(1e-8)
+                per_dim = (((p0 - y0) ** 2).mean(0) / y0.var(0).clamp_min(1e-8)).cpu()
             row = dict(iter=it, train_mse=loss.item(), val_mse=vl, val_r2=(1 - per_dim).tolist(), sec=round(time.time() - t0))
+            if a.eval_every and it % a.eval_every == 0 and it < a.iters:
+                checkpoint(out / 'eval_tmp.pt', it)
+                res, _ = evaluate(out / 'eval_tmp.pt', a.mid_eval_episodes, a.eval_seed + 1, a.workers)
+                row['sim'] = res
+                if res['success'] > best_sr:
+                    best_sr = res['success']; (out / 'eval_tmp.pt').replace(out / 'best.pt')
             hist.append(row)
-            print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in row.items() if k != 'val_r2'}),
-                  '| val R2 per dim', np.round(1 - per_dim.numpy(), 3).tolist(), flush=True)
+            print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in row.items()
+                              if k not in ('val_r2', 'sim')}),
+                  '| val R2 per dim', np.round(1 - per_dim.numpy(), 3).tolist(),
+                  *(['| sim success', row['sim']['success'], 'median final cm', round(row['sim']['median_final_cm'], 1)]
+                    if 'sim' in row else []), flush=True)
+            (out / 'history.json').write_text(json.dumps(hist, indent=1))
+        if a.save_every and it % a.save_every == 0 and it < a.iters:
+            checkpoint(out / 'last.pt', it, dict(opt=opt.state_dict(), sched=sched.state_dict(), best_sr=best_sr))
     (out / 'history.json').write_text(json.dumps(hist, indent=1))
-    ck = dict(model=model.state_dict(), in_dim=X.shape[1], history=a.history, hidden=a.hidden, layers=a.layers, env=ENV_ID,
-              action=a.action, chunk=a.chunk, execute=a.execute, dropout=a.dropout)
     model.eval()
-    if a.history == 0 and a.action == 'joint' and a.chunk == 1 and a.dropout == 0:  # ppo.py-compatible (critic untrained)
-        ck.update(agent=model.state_dict(), obs_dim=X.shape[1], act_dim=7)
-    torch.save(ck, out / 'last.pt')
+    checkpoint(out / 'last.pt', a.iters)
 
     res, rows = evaluate(out / 'last.pt', a.eval_episodes, a.eval_seed, a.workers)
     result = dict(bc=res)
     print('BC rollout:', json.dumps(res), flush=True)
+    if (out / 'best.pt').exists():  # best checkpoint by periodic simulator eval, re-evaluated on the final starts
+        rb, _ = evaluate(out / 'best.pt', a.eval_episodes, a.eval_seed, a.workers)
+        rb['iter'] = int(torch.load(out / 'best.pt', map_location='cpu', weights_only=False)['iter'])
+        result['bc_best'] = rb
+        print('BC rollout (best.pt):', json.dumps(rb), flush=True)
     if a.expert_reference:
-        with Pool(a.workers, initializer=_expert_init) as pool:
+        with mp.get_context('spawn').Pool(a.workers, initializer=_expert_init) as pool:
             ex = summarize(pool.map(_expert_rollout, [(i, a.eval_seed) for i in range(a.eval_episodes)]))
         result['expert'] = ex
         print('expert on same starts:', json.dumps(ex), flush=True)

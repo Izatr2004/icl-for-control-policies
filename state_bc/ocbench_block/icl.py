@@ -10,7 +10,11 @@ starts). Train: train_s*.npz (16K episodes, 4,000 goals). Validation: valfresh_s
 val.npz duplicates training episodes). Test: test_s*.npz (seed 3, 200 goals), used only for the final evaluation.
 
 Prompt: [s_1, a_1, ..., s_N, a_N, s_q] -> the next `chunk` actions from s_q. Each support demo contributes P
-(state, action) pairs at evenly spaced steps from its first to its last step, so N = k * P. Support demos are
+(state, action) pairs at evenly spaced steps from its first state to its final state (after the last action, cube
+at the goal; its action token is zero), so N = k * P. Auxiliary goal head (training signal only, never an input):
+predicts the goal from the query token for k >= 1 (weight --goal-aux); validation reports the goal error in cm.
+Both follow Izat's MuJoCo Push-T ICL work (izat/mujoco-push-t, experiments/mujoco_push_t/direct15), whose student
+estimates the goal from the demos' end states. Support demos are
 successful episodes of the query's goal; the query state comes from a different successful episode of that goal.
 Loss: MSE on the chunk, masked past the episode end and on the expert's deliberate-mistake steps.
 
@@ -52,7 +56,7 @@ def quadrant(xy):
 class Demos:
     """Episodes grouped by goal, padded to T_MAX steps.
 
-    obs [G, E, T, 28] (state before each action), act [G, E, T, 5] (normalized gripper-space command),
+    obs [G, E, T+1, 28] (state before each action, then the final state), act [G, E, T+1, 5] (zero after the end) (normalized gripper-space command),
     valid [G, E, T] (step exists and is not inside a deliberate mistake), length [G, E], ok [G, E] (successful),
     goal [G, 2], quad [G].
     """
@@ -72,17 +76,17 @@ class Demos:
             for e in range(len(d['ep_len'])):
                 L, s, so = int(d['ep_len'][e]), int(d['ep_start'][e]), int(d['ep_obs_start'][e])
                 groups.setdefault((seed, int(d['goal_id'][e])), []).append(dict(
-                    obs=d['obs'][so:so + L], act=d['ee_act'][s:s + L], mistake=d['mistake'][s:s + L], L=L,
+                    obs=d['obs'][so:so + L + 1], act=d['ee_act'][s:s + L], mistake=d['mistake'][s:s + L], L=L,
                     ok=bool(d['success'][e]), goal=d['goal'][e]))
         keys = sorted(groups)
         G, E = len(keys), max(len(v) for v in groups.values())
-        obs = np.zeros((G, E, T_MAX, D_S), np.float32); act = np.zeros((G, E, T_MAX, D_A), np.float32)
-        valid = np.zeros((G, E, T_MAX), bool); length = np.ones((G, E), np.int64); ok = np.zeros((G, E), bool)
+        obs = np.zeros((G, E, T_MAX + 1, D_S), np.float32); act = np.zeros((G, E, T_MAX + 1, D_A), np.float32)
+        valid = np.zeros((G, E, T_MAX + 1), bool); length = np.ones((G, E), np.int64); ok = np.zeros((G, E), bool)
         goal = np.zeros((G, 2), np.float32)
         for g, key in enumerate(keys):
             for e, ep in enumerate(groups[key]):
                 L = ep['L']
-                obs[g, e, :L], act[g, e, :L] = ep['obs'], ep['act']
+                obs[g, e, :L + 1], act[g, e, :L] = ep['obs'], ep['act']
                 valid[g, e, :L] = ~ep['mistake']; length[g, e] = L; ok[g, e] = ep['ok']
             goal[g] = groups[key][0]['goal']
         quad = np.array([quadrant(x) for x in goal])
@@ -97,9 +101,9 @@ class Demos:
         return x.mean(0), x.std(0).clamp_min(1e-3)
 
     def support_steps(self, length, P):
-        """[..., P] evenly spaced step indices from 0 to length-1 (first and last step always included)."""
+        """[..., P] evenly spaced step indices from 0 to length (first state and final state always included)."""
         frac = torch.linspace(0, 1, P, device=length.device)
-        return ((length[..., None] - 1).float() * frac).round().long()
+        return (length[..., None].float() * frac).round().long()
 
     def support(self, gi, episodes, P):
         """States/actions of episodes [B, k] of goals gi [B], P points each -> [B, k*P, d]."""
@@ -140,7 +144,7 @@ class Demos:
         query = self.obs[gi, qe, t]
         sg, so = (gw, order_w) if wrong_goal else (gi, order)
         s, a = self.support(sg, so[:, :k], P)
-        return s, a, query, labels, mask
+        return s, a, query, labels, mask, (self.goal[gi] - torch.as_tensor(CENTER, dtype=torch.float32, device=dev)) * 10
 
 
 # ----------------------------------------------------------------------------- model
@@ -160,6 +164,7 @@ class ICLTransformer(nn.Module):
         self.state_encoder = nn.Linear(D_S, n_embd)
         self.action_encoder = nn.Linear(D_A, n_embd)
         self.head = nn.Linear(n_embd, chunk * D_A)
+        self.goal_head = nn.Linear(n_embd, 2)  # auxiliary: (goal - centre) * 10, training signal only
         self.register_buffer('state_mean', torch.as_tensor(state_mean, dtype=torch.float32))
         self.register_buffer('state_scale', torch.as_tensor(state_scale, dtype=torch.float32))
 
@@ -170,12 +175,13 @@ class ICLTransformer(nn.Module):
         B, N = support_s.shape[:2]
         return torch.stack([self._s(support_s), self.action_encoder(support_a)], 2).reshape(B, 2 * N, self.hparams['n_embd'])
 
-    def forward(self, support_s, support_a, query_s):
-        """support [B, N, d] (N may be 0), query_s [B, 28] -> [B, chunk * 5]."""
+    def forward(self, support_s, support_a, query_s, with_goal=False):
+        """support [B, N, d] (N may be 0), query_s [B, 28] -> [B, chunk * 5] (and the goal estimate [B, 2])."""
         x = torch.cat([self._prompt(support_s, support_a), self._s(query_s)[:, None]], 1)
         if x.shape[1] > self.hparams['n_positions']:
             raise ValueError(f'prompt of {x.shape[1]} tokens exceeds n_positions')
-        return self.head(self.backbone(inputs_embeds=x).last_hidden_state[:, -1])
+        h = self.backbone(inputs_embeds=x).last_hidden_state[:, -1]
+        return (self.head(h), self.goal_head(h)) if with_goal else self.head(h)
 
     @torch.no_grad()
     def prefix(self, support_s, support_a):
@@ -231,13 +237,15 @@ def offline_eval(model, demos, ks, P, chunk, batches=4, batch=512, seed=0):
         row = {}
         for cond in (('none',) if k == 0 else ('correct', 'wrong')):
             g = torch.Generator(device=dev).manual_seed(seed + 1000 * k)
-            tot = 0.0
+            tot = gerr = 0.0
             for _ in range(batches):
-                s, a, q, y, m = demos.sample(batch, k, P, chunk, g, wrong_goal=cond == 'wrong')
+                s, a, q, y, m, gt = demos.sample(batch, k, P, chunk, g, wrong_goal=cond == 'wrong')
                 with torch.autocast('cuda', dtype=torch.bfloat16, enabled=dev.type == 'cuda'):
-                    pred = model(s, a, q)
+                    pred, gp = model(s, a, q, with_goal=True)
                 tot += masked_mse(pred, y, m).item()
+                gerr += ((gp.float() - gt).norm(dim=-1) * 10).median().item()  # cm (targets are scaled by 10/m)
             row[cond] = tot / batches
+            row[cond + '_goal_cm'] = gerr / batches
         out[str(k)] = row
     model.train()
     return out
@@ -280,10 +288,12 @@ def train(a):
         for grp in opt.param_groups:
             grp['lr'] = lr_at(it)
         k = ks[it % len(ks)]
-        s, ac, q, y, m = tr.sample(a.batch, k, a.points, a.chunk, gen)
+        s, ac, q, y, m, gt = tr.sample(a.batch, k, a.points, a.chunk, gen)
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=dev.type == 'cuda'):
-            pred = model(s, ac, q)
+            pred, gp = model(s, ac, q, with_goal=True)
         loss = masked_mse(pred, y, m)
+        if k > 0 and a.goal_aux > 0:
+            loss = loss + a.goal_aux * ((gp.float() - gt) ** 2).mean()
         opt.zero_grad(set_to_none=True); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -449,6 +459,7 @@ def main():
     t.add_argument('--n-head', type=int, default=8)
     t.add_argument('--n-positions', type=int, default=512)
     t.add_argument('--dropout', type=float, default=0.0)
+    t.add_argument('--goal-aux', type=float, default=0.1, help='weight of the auxiliary goal-prediction loss (k >= 1)')
     t.add_argument('--iters', type=int, default=200_000)
     t.add_argument('--batch', type=int, default=256)
     t.add_argument('--lr', type=float, default=3e-4)

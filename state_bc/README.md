@@ -2344,3 +2344,23 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - wrong-goal batches share queries and labels with correct-goal batches
     - a 300-step CPU training run with checkpoints and resume works
     - a 20-episode closed-loop run covers every condition (untrained transformer 0%, run-4 BC 2/4, expert 4/4)
+- **2026-12-06: ICL transformer: two changes adopted from Izat's MuJoCo Push-T ICL work** (`izat/mujoco-push-t`,
+  `experiments/mujoco_push_t/direct15/`, results in `results/mujoco-pusht/direct15/README.md`).
+  - **His result:** a goal-hidden student trained on script demos finished 5/24 with two correct demos, against
+    21/24 for the script itself given the true goal. Both wrong-goal and empty prompts finished 0/24.
+  - **His design:** a demonstration encoder that estimates the goal from each demo's end state and pools the
+    estimates by learned confidence. Short state history at the query, 6-step chunks with 3 executed.
+  - **Adopted here:**
+    1. Each support demo now ends at its final state, after the last action, with the cube at the goal.
+       That action token is zero.
+    2. An auxiliary goal head on the query token predicts (goal − centre) × 10, with weight `--goal-aux 0.1`,
+       for k ≥ 1. It is a training signal only and never an input. Validation reports its median error in cm per
+       k, for correct vs wrong demos.
+  - **Smoke check** (2-layer, 64-wide model, 600 CPU steps): goal error at k = 3 was 2.5 cm from correct demos,
+    35 cm from wrong-goal demos and 25 cm with no demos. So the demos carry the goal and the model starts reading
+    it almost at once.
+  - **Not adopted yet:**
+    - query-state history
+    - multimodal chunk heads
+
+    Revisit them if closed-loop success lags the goal estimate.

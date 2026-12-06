@@ -41,8 +41,11 @@ visible in where the cube ends up in the demos.
 - test: 800 episodes, 200 new goals (`test_s0..7`, seed 3), used only for the final closed-loop evaluation
 
 **Model** (`state_bc/ocbench_block/icl.py`): GPT-2 backbone, one token per state and per action. Each support demo
-contributes 16 evenly spaced (state, action) pairs. The head predicts the next 3 gripper-space actions (the chunk
-setting that worked for BC). Loss: MSE, masked on the expert's deliberate-mistake steps.
+contributes 16 evenly spaced (state, action) pairs, always including its final state (cube at the goal). The head
+predicts the next 3 gripper-space actions (the chunk setting that worked for BC). Loss: MSE, masked on the expert's
+deliberate-mistake steps, plus a small auxiliary loss for a goal-estimate head (training signal only, never an
+input), which also reports how well the goal is inferred from the demos, in cm. Both ideas follow Izat's MuJoCo
+Push-T ICL work.
 
 **Evaluation** (CPU MuJoCo, same starts for every condition; 200 test goals × `STARTS` new starts):
 - transformer with k = 0–4 correct-goal demos (k = 0 is the "no information" floor)
@@ -117,8 +120,9 @@ for name in ("icl.py", "bc.py", "ppo.py", "ee_actions.py"):
 md("""
 ## 5. Train
 
-One JSON line every `LOG_EVERY` steps: training MSE and validation MSE per k. If the transformer uses the demos,
-`correct` drops below `wrong` as k grows, and both k ≥ 1 values drop below k = 0.
+One JSON line every `LOG_EVERY` steps: training loss, and per k the validation action MSE and the goal-estimate error
+(`*_goal_cm`, median) for correct-goal vs wrong-goal demos. If the transformer uses the demos, `correct_goal_cm`
+falls to a few cm while `wrong_goal_cm` stays large, and the k ≥ 1 action MSE falls below k = 0.
 """)
 code("""
 RUN = RUNS / RUN_NAME
@@ -151,6 +155,8 @@ ax[1].plot([int(k) for k in ks], [last[k].get("correct", last[k].get("none")) fo
 ax[1].plot([int(k) for k in ks if k != "0"], [last[k]["wrong"] for k in ks if k != "0"], "s--", label="wrong goal")
 ax[1].set_xlabel("support demos k"); ax[1].set_ylabel("val chunk MSE (last)"); ax[1].legend(); ax[1].grid(alpha=.3)
 plt.tight_layout(); plt.savefig(RUN / "training_curves.png", dpi=120); plt.show()
+print("goal estimate error (median cm) at the last check:",
+      {k: {c: round(v, 1) for c, v in last[k].items() if c.endswith("goal_cm")} for k in ks})
 """)
 
 md("""

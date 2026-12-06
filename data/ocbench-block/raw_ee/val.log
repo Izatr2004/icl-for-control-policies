@@ -1,0 +1,3 @@
+shard 0: 50/100 goals, success 0.965, 207s
+shard 0: 100/100 goals, success 0.970, 314s
+saved data/ocbench-block/raw_ee/val.npz: 400 episodes, 31503 steps, success 0.970

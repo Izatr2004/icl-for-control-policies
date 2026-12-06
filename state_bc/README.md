@@ -1978,3 +1978,135 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - Evaluation every 50 updates.
     - On a crash, each attempt resumes from `last.pt` up to 3 times.
     - Attempt c now uses 32-step rollouts.
+
+- **2026-12-05/06: PPO run 2 results (`ppo_run2_a_base`, L4, 4,096 worlds, 200M steps).**
+  - **Run:**
+    - Finished all 200M steps in 345 min of training, including one Colab disconnect and a resume from `last.pt`.
+    - About 10.3k steps/s per update, about 7.9k on average including evaluations.
+    - Passed the 25M gate at 2.5% (just over 2%), so attempts b and c never ran.
+    - Blow-up guard: 96–512 worlds reset in the first 7M steps, then almost none. No NaN crash.
+  - **Deterministic eval** (GPU, 1,024 fixed starts and goals):
+
+    | steps | 26M | 50M | 75M | 100M | 125M | 150M | 175M | 200M |
+    |---|---|---|---|---|---|---|---|---|
+    | success | 2.5% | 7.0% | 8.7% | 11.3% | 14.2% | 15.7% | 17.7% | **19.2%** |
+
+    - Final per quadrant: Q1 32.1%, Q2 17.1%, Q3 15.9%, Q4 13.4%.
+    - Mean episode length 160 of 200 steps.
+    - Still slowly improving at the end. The learning rate decays linearly to 0, so the flattening is partly the
+      schedule.
+    - Policy std fell from 0.61 to 0.096.
+  - **`train_success` is not a policy success rate.** It is about 36% over the last 30 updates. It counts episodes
+    that *ended* in each 16-step window, and successes end early while failures run the full 200 steps, so
+    successes are over-represented.
+  - **CPU check** of `last.pt` on the CPU env (`block-cpu-lite-single-task1-v0`): 200 episodes per mode, random
+    goals balanced over quadrants, seeds 7–8.
+    - Deterministic: **39/200 (19.5%)**. Stochastic: **38/200 (19.0%)**. This matches the GPU eval, so the policy
+      transfers to the CPU env the demos were collected on, and the noise doesn't help.
+    - **What it does:** it moves the cube toward the goal in about 88% of episodes. The median distance falls from
+      about 40 cm to about 15 cm. It lifts the cube in about 60% of episodes, and in about 40% it only pushes.
+      Success is similar either way.
+    - **Failure mode:** precision. It gets the cube close but rarely within the 4 cm success radius. The shaping
+      reward (linear in distance) gives almost no extra signal for the last few centimetres.
+  - **Comparison:** the scripted expert scores 96–97% on the same task. PPO at 19% is a weak teacher.
+  - **Possible improvements** (not run):
+    - add a sharp near-goal reward, e.g. `exp(-d / 3 cm)`, or a bonus for being within 8 cm
+    - initialise PPO from BC trained on the scripted demos, then fine-tune
+    - don't decay the learning rate to 0
+
+- **2026-12-06: BC run 1 on the OCBench block demos: 0/200 in the simulator; PPO pilot setup.**
+  - **BC** (`state_bc/ocbench_block/bc.py`; outputs in `state_bc/ocbench_block/results/bc_run1/`):
+    - Data: 281,008 training steps from 4,000 demos. The 41,984 steps inside the expert's mistake segments were
+      dropped. Validation: 28,277 steps.
+    - Input: the same 32-D vector as PPO. Output: the 7 joint/gripper deltas. MSE loss, MLP 3×256 tanh, Adam 3e-4
+      with cosine decay, batch 1,024, 50k iterations, on the laptop CPU (about 27 min).
+    - Variants: `mlp` (Markov, same shape as the PPO actor) and `hist8` (also sees the previous 8 actions).
+    - Evaluation: 200 random-goal episodes, balanced over quadrants, seed 2026, CPU env.
+
+    | variant | val MSE | val R² (joints 1–6, gripper) | rollout success | cube lifted |
+    |---|---|---|---|---|
+    | mlp | 0.00121 | .97 .95 .94 .94 .60 .85 / .98 | **0/200** | 4.0% |
+    | hist8 | 0.00041 | .98 .98 .97 .96 .47 .98 / .99 | **0/200** | 1.5% |
+    | scripted expert, same starts | | | **190/200 (95%)** | |
+
+  - **Where it fails** (12 episodes per variant):
+    - BC heads for the cube but stops short. The closest the gripper gets is a median **5.9 cm** (mlp) or
+      **8.4 cm** (hist8) from the cube, against 0.4 cm for the expert.
+    - It never closes the gripper within 3 cm of the cube. It goes down to table height beside the cube and misses
+      the grasp.
+    - **Reading:**
+      - Per-step actions are accurate (R² about 0.95), but they are joint-angle deltas. Small errors in six joints
+        add up to centimetres of gripper error, and grasping needs about 1 cm.
+      - The expert avoids this because it plans in gripper space and solves IK every step against the arm's
+        current pose, so it corrects drift.
+      - The same precision problem limits PPO (run 2 got the cube to about 15 cm but rarely inside 4 cm).
+      - The action history makes the per-step fit better but the rollouts worse.
+  - **Calibrating early PPO signals** (CPU re-evaluation of run 2 checkpoints, 120 episodes each, seed 11):
+
+    | steps | success | within 8 cm | within 15 cm | median final distance | closer than start | lifted |
+    |---|---|---|---|---|---|---|
+    | 9.8M | 0.8% | 0.8% | 10.8% | 39.4 cm | 45% | 9% |
+    | 19.7M | 0.0% | 0.8% | 13.3% | 33.1 cm | 63% | 23% |
+    | 26.2M | 3.3% | 5.0% | 20.0% | 25.7 cm | 69% | 25% |
+    | 49.2M | 5.8% | 11.7% | 31.7% | 22.3 cm | 69% | 44% |
+    | 98.3M | 10.8% | 18.3% | 38.3% | 19.7 cm | 78% | 51% |
+    | 200.0M | 15.8% | 21.7% | 49.2% | 15.1 cm | 84% | 61% |
+
+    Within-15 cm and the median distance move well before success, so they are usable early signals.
+  - **PPO changes:**
+    - `ppo.py` evaluations now report `within_8cm`, `within_15cm` and `median_final_cm`.
+    - New flags:
+      - `--w-prec` / `--w-reach-prec`: a sharp exp(−d / 3 cm) term in the shaping potential for the cube-to-goal
+        and gripper-to-cube distances
+      - `--lr-schedule const`
+      - `--init-from` (start from a bc.py checkpoint), `--freeze-norm`, `--critic-warmup`
+    - New defaults reproduce run 2. Smoke-tested on CPU Warp.
+  - **Pilot notebook** `notebooks/Pilot_OCBench_Block_PPO.ipynb` (built by
+    `state_bc/build_notebook_ocbench_ppo_pilot.py`):
+    - Runs each candidate for 20M steps (about 40 min on an L4) with a constant learning rate.
+    - Plots each candidate against run 2's curve and prints a verdict. A candidate is worth a full run if it has at
+      least 3× run 2's success (≥ 3%), or at least 2× its within-15 cm rate (≥ 27%) with a median final distance
+      ≤ 25 cm.
+    - Candidates: `prec` and `prec_ent`. `bc_prec` is disabled because BC scores 0%.
+
+- **2026-12-06: BC run 2: gripper-space ("end-effector") actions. 3.5% and 2%, against 0% for joint-space BC.**
+  - **Why:**
+    - The expert plans gripper poses and turns them into joint actions every step with
+      `env.joint_position_action` (IK from the current joints), so its gripper position never drifts.
+    - Joint-space BC (run 1) stopped 6–8 cm from the cube.
+  - **Data:**
+    - `collect.py` now also records the expert's gripper-space command each step, `ee_act`:
+      [dx, dy, dz, dyaw, dgripper] / the env's ee delta limits (0.25 m, 0.25 m, 0.25 m, 1.5 rad, 0.6).
+    - It is captured by wrapping `joint_position_action` (`state_bc/ocbench_block/ee_actions.py`).
+    - `ee_actions.ee_to_joint` converts it back with the same IK call.
+    - Re-collected into `data/ocbench-block/raw_ee/` with the same seeds. Episodes, joint actions and successes are
+      identical to `raw/`.
+    - Converting the labels back reproduces the expert's joint action with median error 0 and max under 0.1. One
+      episode in about 4,000 reaches 1.35, probably a different IK branch.
+    - Driving the expert from its ee labels instead of its joint actions: 39/40, against 39/40 for the expert.
+  - **BC** (`bc.py --action ee --data .../raw_ee`; otherwise as in run 1; outputs in
+    `state_bc/ocbench_block/results/bc_run2_ee/`):
+
+    | variant | val MSE | val R² (dx dy dz dyaw dgrip) | rollout success (200) | cube lifted |
+    |---|---|---|---|---|
+    | ee mlp | 0.00193 | .93 .98 .96 .85 .98 | **7/200 (3.5%)** | 10.5% |
+    | ee hist8 | 0.00061 | .98 .99 .99 .98 .99 | **4/200 (2.0%)** | 9.0% |
+    | joint mlp (run 1) | | | 0/200 | 4.0% |
+    | expert, same starts | | | 190/200 | |
+
+  - **Where it fails now** (12 traced episodes, ee mlp):
+    - **Reaching now works.** The gripper gets to within 1–4 cm of the cube, at cube height, in most episodes.
+    - **The grasp sequence falls apart.** The gripper opens and closes at the wrong moments, sometimes closing in
+      mid-air. It drifts off and comes back, or ends up holding the cube for 100+ steps without lifting it
+      (episode 10).
+    - **Reading:** the remaining problem is the expert's hidden timing.
+      - Its keyframe plan (random approach height, an optional pause, timed gripper close and lift) decides when to
+        descend, close and lift. The current state doesn't show where in the plan it is.
+      - In states that look the same, the expert sometimes waits and sometimes moves, so an MSE policy averages
+        the two and stalls or dithers. This is the same non-Markov problem as Push-T.
+      - The action history doesn't fix it.
+  - **Next options** (not run):
+    - action chunks in gripper space (predict the next ~10 commands, execute ~5), so the policy commits to a
+      descend → close → lift sequence
+    - add a state history
+    - DART-style noisy data so BC learns recoveries

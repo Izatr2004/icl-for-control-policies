@@ -39,12 +39,14 @@ def quadrant(xy):
 class GoalBlockEnv:
     """Batched block env with random per-world goals, step limit and auto-reset."""
 
-    def __init__(self, nworld, seed, success_bonus=10.0, shaping=10.0, w_reach=1.0, w_goal=2.0):
+    def __init__(self, nworld, seed, success_bonus=10.0, shaping=10.0, w_reach=1.0, w_goal=2.0,
+                 w_prec=0.0, prec_scale=0.03, w_reach_prec=0.0, reach_prec_scale=0.03):
         self.env = ocbench.make(ENV_ID, nworld=nworld)
         self.n = nworld
         self.rng = np.random.default_rng(seed)
         self.success_bonus, self.shaping = success_bonus, shaping
         self.w_reach, self.w_goal = w_reach, w_goal
+        self.w_prec, self.prec_scale, self.w_reach_prec, self.reach_prec_scale = w_prec, prec_scale, w_reach_prec, reach_prec_scale
         self.goal = np.zeros((nworld, 2))
         self.t = np.zeros(nworld, int)
         self._mid = None
@@ -81,7 +83,12 @@ class GoalBlockEnv:
     def _phi(self, info):
         b = info['privileged/block_0_pos']
         tip = info['proprio/effector_pos']
-        return -(self.w_reach * np.linalg.norm(tip - b, axis=1) + self.w_goal * np.linalg.norm(b[:, :2] - self.goal, axis=1))
+        d_reach = np.linalg.norm(tip - b, axis=1)
+        d_goal = np.linalg.norm(b[:, :2] - self.goal, axis=1)
+        phi = -(self.w_reach * d_reach + self.w_goal * d_goal)
+        # sharp terms: almost flat far away, steep in the last few cm (the linear terms give the same reward per cm everywhere)
+        phi = phi + self.w_prec * np.exp(-d_goal / self.prec_scale) + self.w_reach_prec * np.exp(-d_reach / self.reach_prec_scale)
+        return phi
 
     def reset(self, seeds=None, goals=None):
         seeds = self.rng.integers(0, 2**31, self.n) if seeds is None else seeds
@@ -182,25 +189,28 @@ class Agent(nn.Module):
 def evaluate(env, agent, device, seed, episodes_per_world=1):
     """Deterministic policy on fixed seeds/goals; returns overall and per-quadrant success."""
     rng = np.random.default_rng(seed)
-    succ, quads, lens = [], [], []
+    succ, quads, lens, dists = [], [], [], []
     for _ in range(episodes_per_world):
         seeds = rng.integers(0, 2**31, env.n)
         env.rng = np.random.default_rng(rng.integers(2**31))
         obs, _ = env.reset(seeds=seeds)
         q = quadrant(env.goal)
-        done = np.zeros(env.n, bool); ok = np.zeros(env.n, bool); ln = np.full(env.n, T_MAX)
+        done = np.zeros(env.n, bool); ok = np.zeros(env.n, bool); ln = np.full(env.n, T_MAX); dist = np.full(env.n, np.nan)
         for t in range(T_MAX):
             a = agent.act(torch.as_tensor(obs, device=device), deterministic=True).cpu().numpy()
-            obs, _, term, trunc, _, ep = env.step(a)
+            obs, _, term, trunc, final_obs, ep = env.step(a)
             new = ep['done'] & ~done
             ok |= new & ep['success']
+            dist[new] = np.linalg.norm(final_obs[new, 30:32], axis=1) / 10  # (goal - cube) * 10 at episode end
             ln[new] = t + 1
             done |= ep['done']
             if done.all():
                 break
-        succ.append(ok); quads.append(q); lens.append(ln)
-    succ, quads, lens = map(np.concatenate, (succ, quads, lens))
+        succ.append(ok); quads.append(q); lens.append(ln); dists.append(dist)
+    succ, quads, lens, dists = map(np.concatenate, (succ, quads, lens, dists))
     return dict(success=float(succ.mean()), mean_len=float(lens.mean()), n=int(len(succ)),
+                within_8cm=float(np.mean(dists <= 0.08)), within_15cm=float(np.mean(dists <= 0.15)),
+                median_final_cm=float(np.nanmedian(dists) * 100),
                 per_quadrant={int(k): float(succ[quads == k].mean()) for k in range(1, 5)})
 
 
@@ -234,20 +244,37 @@ def main():
     p.add_argument('--gate-steps', type=int, default=25_000_000,
                    help='at the first evaluation at or past this many steps, stop if eval success < --gate-success (0 = off)')
     p.add_argument('--gate-success', type=float, default=0.02)
+    p.add_argument('--w-prec', type=float, default=0.0, help='potential weight on exp(-|cube - goal| / prec-scale)')
+    p.add_argument('--prec-scale', type=float, default=0.03)
+    p.add_argument('--w-reach-prec', type=float, default=0.0, help='potential weight on exp(-|gripper - cube| / reach-prec-scale)')
+    p.add_argument('--reach-prec-scale', type=float, default=0.03)
+    p.add_argument('--lr-schedule', choices=('linear', 'const'), default='linear')
+    p.add_argument('--init-from', default=None, help='bc.py checkpoint (--history 0): start the actor and normalizer from BC')
+    p.add_argument('--freeze-norm', action='store_true', help='keep the observation normalizer fixed (use with --init-from)')
+    p.add_argument('--critic-warmup', type=int, default=0, help='updates that train only the critic (use with --init-from)')
     a = p.parse_args()
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'config.json').write_text(json.dumps(vars(a), indent=2))
     torch.manual_seed(a.seed)
     dev = torch.device(a.device)
-    env = GoalBlockEnv(a.nworld, a.seed, a.success_bonus, a.shaping, a.w_reach, a.w_goal)
+    env = GoalBlockEnv(a.nworld, a.seed, a.success_bonus, a.shaping, a.w_reach, a.w_goal,
+                       a.w_prec, a.prec_scale, a.w_reach_prec, a.reach_prec_scale)
     obs, _ = env.reset()
     obs_dim, act_dim = obs.shape[1], 7
     agent = Agent(obs_dim, act_dim, a.hidden, a.layers, a.init_log_std).to(dev)
     opt = torch.optim.Adam(agent.parameters(), lr=a.lr, eps=1e-5)
     start_update = 0
+    if a.init_from and not a.resume:
+        bc = torch.load(a.init_from, map_location=dev, weights_only=False)['agent']
+        own = agent.state_dict()
+        keep = {k: v for k, v in bc.items() if (k.startswith('actor.') or k.startswith('norm.')) and k in own and own[k].shape == v.shape}
+        if not any(k.startswith('actor.') for k in keep):
+            raise ValueError('BC checkpoint does not match this actor (use bc.py --history 0 with the same --hidden/--layers)')
+        agent.load_state_dict(keep, strict=False)
+        print(f'initialized {len(keep)} actor/normalizer tensors from {a.init_from}', flush=True)
     if a.resume:
-        ck = torch.load(a.resume, map_location=dev)
+        ck = torch.load(a.resume, map_location=dev, weights_only=False)
         agent.load_state_dict(ck['agent']); opt.load_state_dict(ck['opt']); start_update = ck['update']
 
     N, T = a.nworld, a.num_steps
@@ -267,10 +294,11 @@ def main():
     for upd in range(start_update, updates):
         t_upd = time.time()
         frac = 1.0 - upd / updates
-        opt.param_groups[0]['lr'] = a.lr * frac
+        opt.param_groups[0]['lr'] = a.lr * (frac if a.lr_schedule == 'linear' else 1.0)
         for t in range(T):
             with torch.no_grad():
-                agent.norm.update(o)
+                if not a.freeze_norm:
+                    agent.norm.update(o)
                 d = agent.dist(o)
                 act = d.sample()
                 buf_lp[t] = d.log_prob(act).sum(-1)
@@ -312,7 +340,8 @@ def main():
                 v_clip = bv[i] + (v - bv[i]).clamp(-a.clip, a.clip)
                 vl = 0.5 * torch.max((v - bret[i]) ** 2, (v_clip - bret[i]) ** 2).mean()
                 ent = d.entropy().sum(-1).mean()
-                loss = pg + a.vf_coef * vl - a.ent_coef * ent
+                warm = upd < a.critic_warmup  # critic-only updates first, so a BC-initialized actor isn't pushed by a random critic
+                loss = (0.0 if warm else pg - a.ent_coef * ent) + a.vf_coef * vl
                 if not torch.isfinite(loss):
                     skipped += 1
                     continue

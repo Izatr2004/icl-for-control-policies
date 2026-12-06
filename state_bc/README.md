@@ -2303,3 +2303,44 @@ examples many w fit the data, and the best predictor averages over them. For pol
     - It would break both the BC vs PPO comparison and the independence of the ICL policy population.
     - If PPO needs help, the fair lever is giving it the same gripper-space action space (OCBench's IK, no demos).
     - BC-initialized PPO may only appear as a separately labeled "demos + RL" result.
+- **2026-12-06: Data issue: `val.npz` duplicates training episodes.**
+  - The 12K demos collected for BC run 5 used `--seed 1`, the seed `val.npz` was collected with. `collect.py` draws
+    goal lists and episode seeds from `--seed`, so all 400 `val.npz` episodes are also in `train_s4..15`.
+  - **Effect:** BC run 5's validation MSE curves are not a held-out measure.
+  - **Not affected:**
+    - Every BC success rate: simulator rollouts use fresh starts and goals (seed 2026 for the final evaluation,
+      2027 for the periodic checks).
+    - Runs 1–4: these trained only on `train_s0..3`, seed 0.
+  - **Fix:** a fresh validation set `valfresh_s0..3` (seed 2, 100 goals, 400 episodes) and a test set `test_s0..7`
+    (seed 3, 200 goals, 800 episodes). Zero episode overlap among train, valfresh and test, checked by episode seed.
+    Expert success was 97–100% on valfresh and 93–97% on test. Seeds 0–3 are now used; new collections should
+    start at seed 4.
+- **2026-12-06: ICL transformer for the random-goal block task (`ocbench_block/icl.py`,
+  `notebooks/ocbench_block/Train_OCBench_Block_ICL.ipynb`).**
+  - **Question:** can a transformer infer a hidden goal from k scripted demos and then do the task from a new start?
+    It sees only the 28-D OCBench observation. I checked that this contains no goal: two resets with the same seed
+    and different goals give identical observations.
+  - **Prompt:** `[s_1, a_1, ..., s_N, a_N, s_q] -> next 3 gripper-space actions`.
+    - Each support demo contributes 16 evenly spaced (state, action) pairs from its first to its last step, so
+      N = 16k; at k = 3 the prompt is 97 tokens.
+    - Support and query come from different successful demos of the same goal.
+    - The loss is masked on the expert's deliberate-mistake steps.
+  - **Training:** k cycles through 0–3. The model is a GPT-2 backbone, 8 layers × 256 (about 6.4M parameters):
+    batch 512, lr 3e-4 with warmup and cosine decay, 250k steps on an L4, resumable. Validation MSE is reported per
+    k for correct-goal and wrong-goal support on identical queries. `best.pt` is the checkpoint with the lowest k = 3
+    correct-goal validation MSE.
+  - **Closed-loop test:** CPU MuJoCo on 200 test goals × 2 new starts, with the same starts for every condition:
+    - transformer with k = 0–4 correct-goal demos (k = 0 is the floor)
+    - transformer with k = 1–4 wrong-goal demos, success measured against the true goal
+    - goal-conditioned BC run 5 (sees the goal, so it is the ceiling)
+    - the scripted expert
+
+    The support is encoded once per episode with a KV cache; I checked that this matches a full forward pass to
+    within 3e-7.
+  - **Note:** test goals are new draws, but 4,000 training goals cover the table densely; the median distance to the
+    nearest training goal is 0.5 cm. So this tests inferring the goal from demos, not reaching unseen regions.
+  - **Local checks:**
+    - prompt shapes are correct
+    - wrong-goal batches share queries and labels with correct-goal batches
+    - a 300-step CPU training run with checkpoints and resume works
+    - a 20-episode closed-loop run covers every condition (untrained transformer 0%, run-4 BC 2/4, expert 4/4)

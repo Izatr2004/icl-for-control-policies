@@ -2392,9 +2392,12 @@ examples many w fit the data, and the best predictor averages over them. For pol
       failed demo can then be in the support (27% of k = 8 prompts).
     - 246 MB in 28 files, tracked with Git LFS (`.gitattributes`).
   - **Choices the spec leaves open** (recorded in `config.json`): one snippet = one whole demo at 16 evenly spaced
-    anchors (k = 8 → 257 tokens); batch 256; 100k steps per config; `best.pt` = lowest validation MSE at k = 8 with
+    anchors (k = 8 → 257 tokens); batch 64 and 100k steps per config (as v1); `best.pt` = lowest validation MSE at k = 8 with
     correct demos; query anchors skip the expert's deliberate-mistake segments; the query is a successful demo and the
     remaining successful demos fill the support first.
   - **Checks:** 9,750,277 parameters at H = 1; cached prefix vs full forward pass agree to 5e-7 (H = 1 and 8);
     wrong-goal batches share queries and labels with correct-goal ones; k = 0 gives an empty prefix; a CPU smoke run
     of train (with resume checkpoints), `offline` and `eval` (expert 2/2) completes.
+- **2026-12-06: ICL batch size back to 64, as in our Push-T v1** (was 256, my choice, not from a pilot).
+  `icl.py --batch` default and the notebook's `COMMON` are now 64; with 100k steps this matches v1's samples seen.
+  Nothing had been trained with 256.

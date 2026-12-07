@@ -66,7 +66,7 @@ CONFIGS = [  # trained and evaluated in order
     ("h1", ["--horizon", 1]),   # spec primary
     ("h8", ["--horizon", 8]),   # spec chunking experiment (executes 1 action, then replans)
 ]
-COMMON = ["--ks", 0, 1, 2, 4, 8, "--points", 16, "--batch", 256, "--lr", 1e-4, "--weight-decay", 0.0,
+COMMON = ["--ks", 0, 1, 2, 4, 8, "--points", 16, "--batch", 64, "--lr", 1e-4, "--weight-decay", 0.0,
           "--warmup", 1000, "--lr-min-frac", 0.1]
 ITERS = 100_000          # gradient steps per config (our choice; the spec leaves it to a pilot)
 LOG_EVERY = 2_500        # validation MSE per k (correct vs wrong goal); best.pt = lowest k=8 correct-goal MSE

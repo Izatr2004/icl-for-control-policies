@@ -521,7 +521,7 @@ def main():
     t.add_argument('--final-state', action='store_true', help='DEPARTURE: end each snippet at its final state (zero action)')
     t.add_argument('--goal-aux', type=float, default=0.0, help='DEPARTURE: weight of an auxiliary goal-estimate head')
     t.add_argument('--iters', type=int, default=150_000)
-    t.add_argument('--batch', type=int, default=256)
+    t.add_argument('--batch', type=int, default=64)
     t.add_argument('--lr', type=float, default=1e-4)
     t.add_argument('--lr-min-frac', type=float, default=0.1)
     t.add_argument('--weight-decay', type=float, default=0.0)

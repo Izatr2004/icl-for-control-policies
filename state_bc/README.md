@@ -2401,3 +2401,70 @@ examples many w fit the data, and the best predictor averages over them. For pol
 - **2026-12-06: ICL batch size back to 64, as in our Push-T v1** (was 256, my choice, not from a pilot).
   `icl.py --batch` default and the notebook's `COMMON` are now 64; with 100k steps this matches v1's samples seen.
   Nothing had been trained with 256.
+- **2026-12-07: ICL spec run `icl_spec_h1` results** (Colab L4; Drive `runs/icl_spec_h1/`; session log
+  `logs/20261207T003047Z_icl_spec.log`).
+  - **Training:** 100k steps in 9,286 s (about 93 ms/step, 2.6 h; my estimate was 45–80 min). `best.pt` = step 92,500.
+    Validation MSE at k = 8: correct 0.00127 vs wrong-goal 0.00139. Correct and wrong were equal until about 30k
+    steps; the gap then grew to about 9%.
+  - **Offline test** (200 new goals, teacher-forced action MSE; correct vs wrong share queries, but each k uses its
+    own queries, so rows are not comparable with each other):
+
+    | k | 0 | 1 | 2 | 4 | 8 |
+    |---|---|---|---|---|---|
+    | correct | 0.00126 | 0.00135 | 0.00143 | 0.00147 | 0.00142 |
+    | wrong goal | | 0.00144 | 0.00153 | 0.00158 | 0.00152 |
+
+  - **Closed-loop test** (200 test goals × 2 new starts = 400 episodes per condition, executing 1 action per
+    prediction, 4,400 episodes in 29 min):
+
+    | condition | success | Q1 / Q2 / Q3 / Q4 | lifted | median final distance |
+    |---|---|---|---|---|
+    | k = 0 | 1.5% | 1 / 4 / 1 / 0% | 44.2% | 40.4 cm |
+    | k = 1 | 12.0% | 15 / 23 / 4 / 4% | 42.2% | 22.6 cm |
+    | k = 2 | 12.8% | 11 / 24 / 9 / 6% | 40.0% | 24.1 cm |
+    | k = 4 | 11.5% | 14 / 19 / 5 / 6% | 38.8% | 25.4 cm |
+    | k = 8 | 12.2% | 17 / 21 / 5 / 4% | 38.8% | 27.3 cm |
+    | k = 1 / 2 / 4 / 8, wrong-goal demos | 2.2 / 1.5 / 1.0 / 1.0% | | 40–43% | 39–40 cm |
+    | BC teacher (sees the goal, run 5) | 91.2% | 88 / 90 / 94 / 94% | 95.2% | 1.4 cm |
+    | scripted expert | 96.2% | 98 / 94 / 96 / 97% | 100% | 1.6 cm |
+
+  - **Reading:**
+    - **The context matters.** With correct demos it succeeds about 12% of the time and ends a median ~24 cm from
+      the goal, against 1–2% and ~40 cm with no demos or wrong-goal demos (48 vs 6 successes out of 400). So it
+      infers the goal from the demos and uses it.
+    - **No gain beyond one demo:** k = 1 to 8 are all 11.5–12.8%.
+    - **Main bottleneck is control, not goal inference.** It lifts the cube in only ~40% of episodes in every
+      condition, including k = 0, where the goal doesn't matter for grasping; BC lifts in 95%. This matches BC
+      without chunks (run 2: 3.5%), which also failed at the grasp sequence. Quadrants 3 and 4 are weaker.
+- **2026-12-07: ICL spec run `icl_spec_h8` results** (8-action chunks, executing 1 action then replanning; Drive
+  `runs/icl_spec_h8/`; same session log).
+  - **Training:** 100k steps in 9,258 s. `best.pt` = step 80,000. Validation chunk MSE at k = 8: correct 0.0041 vs
+    wrong-goal 0.0064 (about 57% higher), vs k = 0 at 0.0050. The wrong-goal gap was already 13% at 2.5k steps (h1:
+    none until 30k).
+  - **Offline test** (chunk MSE; same per-k query caveat as h1):
+
+    | k | 0 | 1 | 2 | 4 | 8 |
+    |---|---|---|---|---|---|
+    | correct | 0.00507 | 0.00453 | 0.00457 | 0.00454 | 0.00462 |
+    | wrong goal | | 0.00676 | 0.00684 | 0.00677 | 0.00697 |
+
+  - **Closed-loop test** (400 episodes per condition, 3,600 episodes in 27 min; BC and expert are in the h1 entry):
+
+    | condition | success | Q1 / Q2 / Q3 / Q4 | lifted | median final distance |
+    |---|---|---|---|---|
+    | k = 0 | 2.2% | 5 / 1 / 2 / 1% | 45.0% | 39.6 cm |
+    | k = 1 | 22.5% | 21 / 25 / 22 / 22% | 50.0% | 18.1 cm |
+    | k = 2 | 21.8% | 23 / 25 / 17 / 22% | 48.0% | 19.4 cm |
+    | k = 4 | 25.5% | 27 / 29 / 20 / 26% | 51.0% | 18.1 cm |
+    | k = 8 | 24.0% | 24 / 24 / 26 / 22% | 47.2% | 19.4 cm |
+    | k = 1 / 2 / 4 / 8, wrong-goal demos | 2.2 / 1.2 / 1.2 / 1.2% | | 46–50% | 38–41 cm |
+
+  - **Reading:**
+    - **Chunking roughly doubles ICL success** (h1 ~12% → h8 ~22–26%), while the no-demo and wrong-goal controls
+      stay at 1–2%. The correct-vs-control gap is now about 90 vs 5 successes out of 400.
+    - **The quadrant imbalance is gone:** h1 was weak in Q3/Q4 (4–9%); h8 is 17–29% in every quadrant.
+    - **Still flat in k:** k = 1 to 8 span 21.8–25.5% (±~4 points of noise at n = 400), so no clear gain from more
+      demos.
+    - **Grasping is still the bottleneck:** lifted only ~50% (BC 95%). Chunking helped grasping less than it did for
+      BC (run 2 → run 5), so most of the gain is in carrying to the goal once lifted (about half of lifted episodes
+      succeed, vs about 30% for h1).

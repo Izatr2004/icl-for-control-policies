@@ -29,3 +29,18 @@ Kaggle gotcha: its default Python 3.13 cannot build `labmaze` (an OCBench depend
 Python 3.11 venv (same as the 15 s scripted run) and installs torch 2.6.0 with CUDA 12.4 into it.
 
 Gripper convention: `proprio/gripper_opening` is 0 = open, 1 = closed.
+
+## Why this run exists and what the number means
+
+- Why: the block-lite OCBench task had scripted demos (95.8%) and a BC policy (93.8%), but PPO from scratch
+  topped out at 19.2% in joint space, which left the "simulator PPO vs OCBench" comparison without a working RL teacher.
+  Gripper-space (ee) actions remove the joint-precision problem Nathan identified.
+- What it shows: a Markov PPO teacher (action depends only on the current observation + goal) reaches 99.6% on
+  block-lite, verified independently (96/96 fresh seeds; zero/random controls 0%).
+- Why that matters for ICL: unlike the scripted controller, which keeps hidden plan state and cannot be copied by a
+  memoryless student (our scripted-data BC: 3.5% / 0%), a PPO teacher is a function of the observation, so a BC or ICL
+  student can in principle imitate it. It can therefore generate demos for the ICL transformer on block-lite.
+- What it does not show: anything about Push-T. Block-lite is a UR5e moving a cube to a goal; the Push-T teacher
+  (camera-obs PPO at 15 s, ~50-80%) is a separate problem. Also, the policy solves the task by fast pushing
+  (~16 steps), which OCBench counts as success.
+- Config A collapsed late (1.5% at 138M); if reused, take its best checkpoint, not last.pt. Config B's last.pt is fine.

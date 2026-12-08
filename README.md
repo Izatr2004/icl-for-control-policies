@@ -19,6 +19,12 @@ New training, demonstration collection, and closed-loop evaluation use a 15-seco
 
 ## Izat’s current experiments
 
+The ManiSkill Push-T transformer trained directly on 2,880 scripted demonstrations.
+With 20 correct demonstrations at test time, it finished 187/576 trials on new
+Q1–Q3 goals and 188/576 on held-out Q4 goals. The archive includes the results at
+0, 1, 5, 10 and 20 demonstrations, individual rollout records and frozen checkpoints.
+[ManiSkill ICL results and reproduction instructions](results/maniskill-context20/README.md)
+
 The direct-control MuJoCo Push-T study uses 150 XY/lift decisions in 15 seconds.
 Two independently trained transformers learned from the motion script and from a
 behavioral clone of that script. Each finished 8 of 48 fresh starts with two

@@ -1,0 +1,17 @@
+{
+  "start_cm": 18.355480194091797,
+  "finish_cm": 9.036359786987305,
+  "overlap": 0.5820202231407166,
+  "peak": 0.681582510471344,
+  "goal_error_cm": 0.27357062697410583,
+  "moved_cm": 21.088075637817383,
+  "demos": 16,
+  "condition": "correct",
+  "mode": "inverse@0.76",
+  "n": 72,
+  "finished": 26,
+  "reached": 34,
+  "reset_error": 1.3977289199829102e-05,
+  "step": 13000,
+  "stage": "expanded"
+}

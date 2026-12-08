@@ -1,0 +1,19 @@
+{
+  "start_cm": 18.13362693786621,
+  "finish_cm": 10.642369270324707,
+  "overlap": 0.5233460068702698,
+  "peak": 0.657758891582489,
+  "goal_error_cm": 0.27086615562438965,
+  "moved_cm": 23.345352172851562,
+  "demos": 5,
+  "condition": "correct",
+  "mode": "inverse",
+  "n": 192,
+  "finished": 53,
+  "reached": 75,
+  "reset_error": 6.51925802230835e-06,
+  "sha256": "6da329fc725af6d9b31fe1ae7666278f6d1a25380c3c4bd3847e19f2ae6d7fdc",
+  "split": "new-id",
+  "seed": 29,
+  "model": "previous"
+}

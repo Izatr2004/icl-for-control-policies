@@ -5,7 +5,7 @@ import numpy as np
 from ocbench.oracles.primitives.primitive import Primitive
 from scipy.spatial import cKDTree
 
-from env import SHAPE, TARGET_YAW, footprint
+from push_t_geometry import SHAPE, TARGET_YAW, footprint
 
 
 BOUNDARY = np.array([
@@ -137,6 +137,12 @@ def planar_model():
 
 
 class FeedbackPushT(Primitive):
+    # Body-frame contact controller settings. Distances are in metres per command.
+    push_fraction = .65
+    min_push_distance = .0025
+    max_push_distance = .041
+    motion_damping = 1.5
+
     def __init__(self, env, seed):
         super().__init__(env)
         rng = np.random.default_rng(seed)
@@ -220,7 +226,9 @@ class FeedbackPushT(Primitive):
         delta = xy - self.previous_push_pose[:2]
         turn = wrap(yaw - self.previous_push_pose[2])
         self.previous_push_pose = np.r_[xy, yaw]
-        target = point + direction * np.clip(.65 * length, .0025, .041 * self.speed_scale)
+        distance = np.clip(self.push_fraction * length, self.min_push_distance,
+                           self.max_push_distance * self.speed_scale)
+        target = point + direction * distance
         self.tracking_bias = np.clip(.90 * self.tracking_bias + .10 * (target - tip[:2]), -.008, .008)
         contact = self.contact
         progress = np.linalg.norm(self.shift[contact])
@@ -234,7 +242,7 @@ class FeedbackPushT(Primitive):
                 correction = (self.turn[contact] / progress - turn / along) * self.model.friction_radius**2 / response
                 self.side_bias = np.clip(.76 * self.side_bias + .24 * correction, -.014, .014)
             target += self.side_bias * tangent - 2 * (delta - along * push)
-        target += self.tracking_bias - 1.5 * (delta + turn * perpendicular(point - xy))
+        target += self.tracking_bias - self.motion_damping * (delta + turn * perpendicular(point - xy))
         return np.r_[target, self.height]
 
     def act(self, obs, info):

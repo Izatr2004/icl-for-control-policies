@@ -1,0 +1,54 @@
+{
+  "new-id": {
+    "previous": 121,
+    "retrained": 187,
+    "n": 576,
+    "wrong": 1,
+    "empty": 0,
+    "teacher": {
+      "finished": 181,
+      "starts": 192
+    },
+    "reached": 221,
+    "effect": {
+      "split": "new-id",
+      "demonstrations": 20,
+      "condition": "correct",
+      "control": "previous-same-context",
+      "gain_pp": 11.458333333333332,
+      "low_pp": 2.951388888888889,
+      "high_pp": 20.13888888888889,
+      "better": 140,
+      "worse": 74,
+      "distance_gain_cm": 3.667102336883545,
+      "distance_low_cm": -0.2274904243648052,
+      "distance_high_cm": 9.293852949142455
+    }
+  },
+  "new-q4": {
+    "previous": 109,
+    "retrained": 188,
+    "n": 576,
+    "wrong": 0,
+    "empty": 0,
+    "teacher": {
+      "finished": 171,
+      "starts": 192
+    },
+    "reached": 224,
+    "effect": {
+      "split": "new-q4",
+      "demonstrations": 20,
+      "condition": "correct",
+      "control": "previous-same-context",
+      "gain_pp": 13.715277777777779,
+      "low_pp": 5.034722222222222,
+      "high_pp": 21.70138888888889,
+      "better": 147,
+      "worse": 68,
+      "distance_gain_cm": 1.96579909324646,
+      "distance_low_cm": -3.9744597554206846,
+      "distance_high_cm": 7.588451135158532
+    }
+  }
+}

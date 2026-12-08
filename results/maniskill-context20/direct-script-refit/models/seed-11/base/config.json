@@ -1,0 +1,30 @@
+{
+  "seed": 11,
+  "stage": "base",
+  "initial_weights": "runs/maniskill-context20/direct-script-repair/chunk/seed-11/best.pt",
+  "validation_starts": 72,
+  "milestones": [
+    0,
+    1500,
+    4200
+  ],
+  "readouts": [
+    "inverse@0.46",
+    "inverse@0.76",
+    "direct@0.46",
+    "direct@0.76"
+  ],
+  "teacher_data": [
+    {
+      "active": 141335,
+      "push": 54160,
+      "fine": 46630,
+      "lifting": 26137,
+      "quiet": 264188,
+      "hard": 46790,
+      "negative": 141675,
+      "uniform": 432000
+    }
+  ],
+  "support_exclusion": "Query episode excluded from all its support banks"
+}

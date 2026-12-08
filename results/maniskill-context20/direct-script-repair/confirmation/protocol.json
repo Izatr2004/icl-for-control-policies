@@ -1,0 +1,287 @@
+{
+  "goals": [
+    {
+      "split": "fresh-id",
+      "index": 0,
+      "quadrant": 1,
+      "xy": [
+        -0.0973581896352262,
+        0.19652338822412396
+      ],
+      "seed": 37900000
+    },
+    {
+      "split": "fresh-id",
+      "index": 1,
+      "quadrant": 2,
+      "xy": [
+        -0.20171036050441254,
+        0.08988116951481681
+      ],
+      "seed": 37900100
+    },
+    {
+      "split": "fresh-id",
+      "index": 2,
+      "quadrant": 3,
+      "xy": [
+        -0.17681767514545416,
+        -0.1870464321550128
+      ],
+      "seed": 37900200
+    },
+    {
+      "split": "fresh-id",
+      "index": 3,
+      "quadrant": 1,
+      "xy": [
+        -0.10982805654782626,
+        0.11486183628822079
+      ],
+      "seed": 37900300
+    },
+    {
+      "split": "fresh-id",
+      "index": 4,
+      "quadrant": 2,
+      "xy": [
+        -0.1903025983908102,
+        0.06974130951942659
+      ],
+      "seed": 37900400
+    },
+    {
+      "split": "fresh-id",
+      "index": 5,
+      "quadrant": 3,
+      "xy": [
+        -0.18378261341430344,
+        -0.031696544483441835
+      ],
+      "seed": 37900500
+    },
+    {
+      "split": "fresh-id",
+      "index": 6,
+      "quadrant": 1,
+      "xy": [
+        -0.10187371752389536,
+        0.058210328473164916
+      ],
+      "seed": 37900600
+    },
+    {
+      "split": "fresh-id",
+      "index": 7,
+      "quadrant": 2,
+      "xy": [
+        -0.21556909555475476,
+        0.07390765760651148
+      ],
+      "seed": 37900700
+    },
+    {
+      "split": "fresh-id",
+      "index": 8,
+      "quadrant": 3,
+      "xy": [
+        -0.2272255170913766,
+        -0.1306319200317528
+      ],
+      "seed": 37900800
+    },
+    {
+      "split": "fresh-id",
+      "index": 9,
+      "quadrant": 1,
+      "xy": [
+        -0.0963850516336122,
+        0.13190956965255657
+      ],
+      "seed": 37900900
+    },
+    {
+      "split": "fresh-id",
+      "index": 10,
+      "quadrant": 2,
+      "xy": [
+        -0.20459678963961825,
+        0.17264218776770007
+      ],
+      "seed": 37901000
+    },
+    {
+      "split": "fresh-id",
+      "index": 11,
+      "quadrant": 3,
+      "xy": [
+        -0.24791434027708487,
+        -0.08823799828582694
+      ],
+      "seed": 37901100
+    },
+    {
+      "split": "fresh-q4",
+      "index": 0,
+      "quadrant": 4,
+      "xy": [
+        -0.11083813142391141,
+        -0.05758732083823563
+      ],
+      "seed": 38000000
+    },
+    {
+      "split": "fresh-q4",
+      "index": 1,
+      "quadrant": 4,
+      "xy": [
+        -0.06647326241011066,
+        -0.1217965571739124
+      ],
+      "seed": 38000100
+    },
+    {
+      "split": "fresh-q4",
+      "index": 2,
+      "quadrant": 4,
+      "xy": [
+        -0.10690041109694857,
+        -0.17304915124397294
+      ],
+      "seed": 38000200
+    },
+    {
+      "split": "fresh-q4",
+      "index": 3,
+      "quadrant": 4,
+      "xy": [
+        -0.057391027596722544,
+        -0.14070202428792394
+      ],
+      "seed": 38000300
+    },
+    {
+      "split": "fresh-q4",
+      "index": 4,
+      "quadrant": 4,
+      "xy": [
+        -0.06793062251039059,
+        -0.059868687475508046
+      ],
+      "seed": 38000400
+    },
+    {
+      "split": "fresh-q4",
+      "index": 5,
+      "quadrant": 4,
+      "xy": [
+        -0.06083260930182495,
+        -0.11940672511210226
+      ],
+      "seed": 38000500
+    },
+    {
+      "split": "fresh-q4",
+      "index": 6,
+      "quadrant": 4,
+      "xy": [
+        -0.08265246941827634,
+        -0.09733512192728742
+      ],
+      "seed": 38000600
+    },
+    {
+      "split": "fresh-q4",
+      "index": 7,
+      "quadrant": 4,
+      "xy": [
+        -0.10555163924735075,
+        -0.19972805419395243
+      ],
+      "seed": 38000700
+    },
+    {
+      "split": "fresh-q4",
+      "index": 8,
+      "quadrant": 4,
+      "xy": [
+        -0.06034578805447703,
+        -0.19141407014495332
+      ],
+      "seed": 38000800
+    },
+    {
+      "split": "fresh-q4",
+      "index": 9,
+      "quadrant": 4,
+      "xy": [
+        -0.05688855533035571,
+        -0.17964872373598784
+      ],
+      "seed": 38000900
+    },
+    {
+      "split": "fresh-q4",
+      "index": 10,
+      "quadrant": 4,
+      "xy": [
+        -0.09264703201885192,
+        -0.1997057210535447
+      ],
+      "seed": 38001000
+    },
+    {
+      "split": "fresh-q4",
+      "index": 11,
+      "quadrant": 4,
+      "xy": [
+        -0.12106924460910619,
+        -0.08802693818430518
+      ],
+      "seed": 38001100
+    }
+  ],
+  "support_slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "query_slots": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "horizon_steps": 300,
+  "support_source": "live GPU script, all attempts",
+  "conditions": [
+    "empty",
+    "1 correct",
+    "1 wrong",
+    "20 correct",
+    "20 wrong"
+  ],
+  "primary": "correct-minus-wrong 15-second finish rate at 20 demonstrations, paired by seed, target and start",
+  "selection": "Choose the repaired training backend with the greatest total validation finishes across all three independently selected seeds. Break ties by validation reaches and mean overlap. Use all three weights."
+}

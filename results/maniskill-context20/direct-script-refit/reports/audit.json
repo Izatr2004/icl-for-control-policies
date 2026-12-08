@@ -1,0 +1,13 @@
+{
+  "inferred_goal_max_difference_m": 0.0,
+  "paired_conditions": 108,
+  "heldout_targets": 48,
+  "physical_starts": 384,
+  "frozen_seeds": [
+    11,
+    29,
+    47
+  ],
+  "steps_per_rollout": 300,
+  "rollouts": 20736
+}

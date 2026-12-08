@@ -1,0 +1,135 @@
+{
+  "selected": "chunk",
+  "candidates": {
+    "chunk": [
+      {
+        "seed": 11,
+        "validation": {
+          "start_cm": 18.355480194091797,
+          "finish_cm": 15.865015983581543,
+          "overlap": 0.39269357919692993,
+          "peak": 0.6048821210861206,
+          "goal_error_cm": 0.2425515353679657,
+          "moved_cm": 24.74361801147461,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "inverse",
+          "n": 72,
+          "finished": 10,
+          "reached": 25,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 9000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/chunk/seed-11/best.pt",
+        "sha256": "5fac67c49d4c0b229a9c117c6aaf5db7637694e549200dc249f94cccf369883a"
+      },
+      {
+        "seed": 29,
+        "validation": {
+          "start_cm": 18.355480194091797,
+          "finish_cm": 9.757915496826172,
+          "overlap": 0.488299697637558,
+          "peak": 0.6302862167358398,
+          "goal_error_cm": 0.27358168363571167,
+          "moved_cm": 19.757488250732422,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "inverse",
+          "n": 72,
+          "finished": 21,
+          "reached": 30,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 9000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/chunk/seed-29/best.pt",
+        "sha256": "6da329fc725af6d9b31fe1ae7666278f6d1a25380c3c4bd3847e19f2ae6d7fdc"
+      },
+      {
+        "seed": 47,
+        "validation": {
+          "start_cm": 18.35547637939453,
+          "finish_cm": 12.551430702209473,
+          "overlap": 0.382794588804245,
+          "peak": 0.45739057660102844,
+          "goal_error_cm": 0.25075066089630127,
+          "moved_cm": 19.329303741455078,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "direct",
+          "n": 72,
+          "finished": 9,
+          "reached": 15,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 9000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/chunk/seed-47/best.pt",
+        "sha256": "8c9580e0792a2d1b2ca1e65806283c5e81ad22c119b927ac000d77485d59a1d1"
+      }
+    ],
+    "native": [
+      {
+        "seed": 11,
+        "validation": {
+          "start_cm": 18.355480194091797,
+          "finish_cm": 8.573655128479004,
+          "overlap": 0.5620707273483276,
+          "peak": 0.7193434238433838,
+          "goal_error_cm": 0.28286874294281006,
+          "moved_cm": 26.106672286987305,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "inverse",
+          "n": 72,
+          "finished": 15,
+          "reached": 26,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 9000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/native/seed-11/best.pt",
+        "sha256": "631942d4c0e0654b5697fff0305e8f972178b38291b0be9cd3eca100b30993de"
+      },
+      {
+        "seed": 29,
+        "validation": {
+          "start_cm": 18.355480194091797,
+          "finish_cm": 13.125572204589844,
+          "overlap": 0.3755723536014557,
+          "peak": 0.5602357387542725,
+          "goal_error_cm": 0.2784622013568878,
+          "moved_cm": 22.673215866088867,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "inverse",
+          "n": 72,
+          "finished": 12,
+          "reached": 15,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 5000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/native/seed-29/best.pt",
+        "sha256": "475a27eec352baadf832f906b6493a653386d8651ab351aeebc06350ea0e4d18"
+      },
+      {
+        "seed": 47,
+        "validation": {
+          "start_cm": 18.355480194091797,
+          "finish_cm": 10.613643646240234,
+          "overlap": 0.40402355790138245,
+          "peak": 0.5696128010749817,
+          "goal_error_cm": 0.3133068084716797,
+          "moved_cm": 20.254791259765625,
+          "demos": 16,
+          "condition": "correct",
+          "mode": "inverse",
+          "n": 72,
+          "finished": 13,
+          "reached": 25,
+          "reset_error": 1.1369585990905762e-05,
+          "step": 9000
+        },
+        "weights": "runs/maniskill-context20/direct-script-repair/native/seed-47/best.pt",
+        "sha256": "b2104059e0e1bd90a4556f65fd51ea55ab7032a64f255c6570218a8020c1c25c"
+      }
+    ]
+  }
+}

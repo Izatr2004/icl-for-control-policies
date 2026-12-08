@@ -6,6 +6,7 @@ from pusht_vargoal import EPISODE_STEPS, PushTVarGoalEnv
 ENV_ID = "PushTVarGoal15s-v1"
 STEPS = EPISODE_STEPS
 BRANCH_ENV_ID = "PushTVarGoalBranch5s-v1"
+NEIL_15S_ENV_ID = "PushTVarGoalNeil15s-v1"
 
 
 @register_env(BRANCH_ENV_ID, max_episode_steps=100)
@@ -17,6 +18,11 @@ class PushTBranchGoal(PushTVarGoalEnv):
         if self.obs_mode == "rgb":
             extra["goal_pos"] = self.goal_tee.pose.p
         return extra
+
+
+@register_env(NEIL_15S_ENV_ID, max_episode_steps=STEPS)
+class PushTNeil15s(PushTBranchGoal):
+    """Neil's goal-visible 128px camera and randomized starts, with a 15-second deadline."""
 
 
 @register_env(ENV_ID, max_episode_steps=STEPS)

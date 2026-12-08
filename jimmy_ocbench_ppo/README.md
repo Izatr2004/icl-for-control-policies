@@ -21,8 +21,8 @@ actions as the fair lever for PPO.
   (Nathan's default std 0.61 would be ~15 cm of random motion per step in gripper space.)
 
 Kaggle: `jimmygliu/train-ocbench-block-ppo-ee`. Results (Kaggle T4x2, ~10.5 h, ~135M steps each, from scratch, no BC):
-- ee_b_std037 (seed 1, init log-std -1.0): 99.6% success, within 8 cm 99.9%, median final dist 0.1 cm at 132.7M; best eval 100% @ 54M.
-- ee_a_std022 (seed 0, init log-std -1.5): reached ~98-99% by 5-6M steps, best 100% @ 31M, but collapsed late: 1.5% success at 137.6M (median 34 cm). Use its best checkpoint, not last.
+- ee_b_std037 (seed 1, init log-std -1.0): 99.6% success, within 8 cm 99.9%, median final dist 0.1 cm at 132.7M; best eval 100% @ 31M. Independently re-verified: last.pt on 96 fresh-seed episodes in the real OCBench env = 96/96 success, mean 16 steps, median final error 0.19 cm; zero/random-action controls = 0%.
+- ee_a_std022 (seed 0, init log-std -1.5): reached ~98-99% by 5-6M steps, best 100% @ 54M, but collapsed late: 1.5% success at 137.6M (median 34 cm). Use its best checkpoint, not last.
 Compare joint-space PPO best 19.2%.
 
 Kaggle gotcha: its default Python 3.13 cannot build `labmaze` (an OCBench dependency), so the notebook creates a

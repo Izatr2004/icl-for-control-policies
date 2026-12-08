@@ -112,19 +112,34 @@ success-once 75–91%. Selected `final_ckpt.pt` (91% worst, 93% mean). Test: see
 Note: some earlier checkpoints reached the goal and then pushed the T off it again (e.g. `ckpt_411`: Q3 85% once, 25% at
 end); the selected one mostly holds the goal.
 
-## 15 s runs (2026-12-07, in progress)
+## 15 s runs (2026-12-08, done)
 
 `PushTVarGoal15s-v1` is `PushTVarGoal-v1` with 300-step episodes (15 s at 20 Hz). Two Kaggle runs, same recipe as Run 3
-(512 envs, 300-step rollouts, 8 epochs, 32 minibatches, gamma 0.99, seed 1, 100M steps), evaluating the last 25 checkpoints:
+(512 envs, 300-step rollouts, 8 epochs, 32 minibatches, gamma 0.99, seed 1, 100M steps, ~3.7 h each on a T4), evaluating the
+last 25 checkpoints (421-651 plus final), 100 episodes per quadrant per seed:
 
 | Notebook | Kaggle | Difference |
 |---|---|---|
 | `notebooks/Train_PushT_State_PPO_VarGoal15s_A_const.ipynb` | `train-pusht-state-ppo-15s-const` | lr 3e-4 constant (unchanged recipe) |
 | `notebooks/Train_PushT_State_PPO_VarGoal15s_B_anneal.ipynb` | `train-pusht-state-ppo-15s-anneal` | `--anneal_lr` (lr decays to 0) |
 
-Why B: constant-lr PPO has collapsed late before (camera PPO: 72% -> 4% near 49M steps; OCBench ee config A: ~99% -> 1.5%).
-Context: the frozen 5 s teacher already reaches 93 / 87 when run for 300 steps (state_icl/RESULTS.md), so these runs only test
-whether a teacher trained at 15 s does better. Results: TBD.
+Test seed 5001 (used once), success-once / success-at-end (at step 300):
+
+| Run | Selected ckpt | Q1 | Q2 | Q3 | Q4 | Freeze bar (80% once, every quadrant) |
+|---|---|---|---|---|---|---|
+| A const lr | ckpt_651 | 99 / 82 | 100 / 79 | 100 / 23 | 100 / 48 | PASS |
+| B anneal lr | ckpt_631 | 100 / 69 | 100 / 71 | 96 / 67 | 99 / 80 | PASS |
+
+What this says:
+- Both pass the bar and both beat the 5 s teacher run for 300 steps (93 / 87, state_icl/RESULTS.md) on success-once.
+- Reaching the goal is solved in every quadrant (96-100%). The difference is staying there. Constant lr reaches the goal and then
+  drifts off it: Q3 ends on the goal only 23% of the time, Q4 48%. Annealed lr holds 67-80% in every quadrant.
+- Neither run collapsed late. Constant-lr training stayed at 97-100% success-once from ~49M to 100M steps, so the camera-PPO
+  collapse (72% -> 4% near 49M) did not recur here. It looks specific to the camera policy, not to 15 s episodes.
+- The freeze bar is success-once, which is saturated (nearly every checkpoint is 94-100% worst-quadrant), so validation picked
+  between near-ties. Success-at-end for A swings 7-88% in Q3 across its last 25 checkpoints, so A's pick is partly luck.
+- Recommendation: if a 15 s teacher is wanted, use B (annealed lr). Its demos end on the goal. Do not use A for demos without
+  filtering to episodes that finish at the goal. Weights are not committed yet (`teacher.pt` is in each Kaggle output zip).
 
 ## Decisions log
 

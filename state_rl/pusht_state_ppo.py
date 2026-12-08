@@ -16,6 +16,7 @@ Evaluation seeds: episodes for quadrant q use seed (base_seed + 1000 * q).
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,7 +27,8 @@ from torch import nn
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pusht_vargoal as pv  # noqa: E402  (registers PushTVarGoal-v1)
 
-ENV_ID = "PushTVarGoal-v1"
+ENV_ID = os.environ.get("PUSHT_ENV_ID", "PushTVarGoal-v1")  # "PushTVarGoal15s-v1" = 300-step (15 s) episodes
+EP_STEPS = 300 if "15s" in ENV_ID else 100
 CONTROL_MODE = "pd_joint_delta_pos"
 OBS_FIELDS = [("agent/qpos", 7), ("agent/qvel", 7), ("extra/tcp_pose", 7),
               ("extra/goal_pos", 3), ("extra/obj_pose", 7)]  # same order as state_bc
@@ -88,8 +90,9 @@ def rollout(env, actor, seed, max_steps=100):
             "mean_steps_to_first_success": steps.mean().item() if len(steps) else None}
 
 
-def eval_per_quadrant(env, actor, base_seed, quadrants=(1, 2, 3, 4), max_steps=100):
+def eval_per_quadrant(env, actor, base_seed, quadrants=(1, 2, 3, 4), max_steps=None):
     u = env.unwrapped
+    max_steps = max_steps or EP_STEPS
     out = {}
     for q in quadrants:
         u.goal_quadrants = (q,)
@@ -173,7 +176,7 @@ def preflight(num_envs=8, sim_backend="physx_cuda", out=None):
     parts = [raw["qpos"], raw["qvel"], extra["tcp_pose"], extra["goal_pos"], extra["obj_pose"]]
     checks["obs_layout"] = bool(torch.allclose(torch.cat(parts, -1).float(), obs.float(), atol=1e-5))
     checks["dims"] = tuple(obs.shape[1:]) == (31,) and tuple(u.single_action_space.shape) == (7,)
-    checks["max_episode_steps_100"] = gym_utils.find_max_episode_steps_value(env) == 100
+    checks["max_episode_steps"] = gym_utils.find_max_episode_steps_value(env) == EP_STEPS
 
     # 2. every env scores success against its own goal
     goals = u.goal_tee.pose.p[:, :2].clone()
@@ -209,7 +212,7 @@ def preflight(num_envs=8, sim_backend="physx_cuda", out=None):
 
     contract = {
         "env_id": ENV_ID, "base_env": "PushT-v1", "obs_mode": "state", "control_mode": CONTROL_MODE,
-        "state_dim": 31, "action_dim": 7, "max_episode_steps": 100,
+        "state_dim": 31, "action_dim": 7, "max_episode_steps": EP_STEPS,
         "control_freq": u.control_freq, "sim_freq": u.sim_freq, "sim_backend": sim_backend,
         "state_fields": [{"name": n, "start": s, "stop": s + k}
                          for (n, k), s in zip(OBS_FIELDS, np.cumsum([0] + [k for _, k in OBS_FIELDS[:-1]]).tolist())],

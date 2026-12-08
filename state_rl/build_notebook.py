@@ -16,6 +16,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--steps", type=int, default=25_000_000, help="PPO total_timesteps")
 ap.add_argument("--label", default="vargoal_pilot", help="run label (output folder suffix)")
 ap.add_argument("--name", default="Train_PushT_State_PPO_VarGoal", help="notebook file name, no extension")
+ap.add_argument("--env-id", default="PushTVarGoal-v1", help="PushTVarGoal-v1 (5 s) or PushTVarGoal15s-v1 (15 s)")
+ap.add_argument("--ep-steps", type=int, default=100, help="control steps per episode of that env (20 Hz)")
+ap.add_argument("--num-envs", type=int, default=1024)
 CLI = ap.parse_args()
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +29,9 @@ LIB_B64 = base64.b64encode(LIB.read_bytes()).decode()
 LIB_SHA = hashlib.sha256(LIB.read_bytes()).hexdigest()
 
 cells = []
-SUBS = {"__MSTEPS__": str(CLI.steps // 1_000_000), "__STEPS__": f"{CLI.steps:_}", "__LABEL__": CLI.label}
+SUBS = {"__MSTEPS__": str(CLI.steps // 1_000_000), "__STEPS__": f"{CLI.steps:_}", "__LABEL__": CLI.label,
+        "__ENVID__": CLI.env_id, "__EPSTEPS__": str(CLI.ep_steps), "__NUMENVS__": str(CLI.num_envs),
+        "__EPSEC__": f"{CLI.ep_steps / 20:g}"}
 
 
 def fill(text):
@@ -47,10 +52,10 @@ Nathan's goal-conditioned BC teacher is distilled from this one. See `state_rl/R
 
 | Setting | Value |
 |---|---|
-| Environment | `PushTVarGoal-v1` = ManiSkill `PushT-v1` with per-episode goals (`state_rl/pusht_vargoal.py`) |
+| Environment | `__ENVID__` = ManiSkill `PushT-v1` with per-episode goals (`state_rl/pusht_vargoal.py`) |
 | Observation / controller | `obs_mode="state"` (31 numbers, same layout as state_bc), `pd_joint_delta_pos` (7 numbers) |
-| Episode | 100 steps at 20 Hz (unchanged) |
-| Training | ManiSkill's **unchanged** `ppo.py` with its PushT state recipe: 1024 envs, 100-step rollouts, 8 epochs, 32 minibatches, gamma 0.99 |
+| Episode | __EPSTEPS__ steps at 20 Hz (__EPSEC__ s) |
+| Training | ManiSkill's **unchanged** `ppo.py` with its PushT state recipe: __NUMENVS__ envs, __EPSTEPS__-step rollouts, 8 epochs, 32 minibatches, gamma 0.99 |
 | Budget | **__MSTEPS__M steps** (pilot was 25M: test 56–64% per quadrant, still rising) |
 | Evaluation | deterministic mean action clipped to [-1, 1]; 100 episodes per quadrant; validation seed 1001, test seed 5001 (once) |
 | Freeze bar | success-once ≥ 80% in **every** quadrant on test seeds |
@@ -73,16 +78,17 @@ MS_ROOT = Path("/tmp/ManiSkill")          # outside /kaggle/working so it is not
 WORK_ROOT = Path("/tmp/pusht_state_ppo")
 WORK_ROOT.mkdir(parents=True, exist_ok=True)
 RUN_LABEL = "__LABEL__"
+os.environ["PUSHT_ENV_ID"] = "__ENVID__"   # read by pusht_state_ppo.py (eval tool)
 
 # PPO (ManiSkill's PushT state recipe; only the env id, eval settings and budget differ)
 SEED = 1
 TOTAL_TIMESTEPS = __STEPS__
-NUM_ENVS = 1024
-NUM_STEPS = 100
+NUM_ENVS = __NUMENVS__
+NUM_STEPS = __EPSTEPS__
 UPDATE_EPOCHS = 8
 NUM_MINIBATCHES = 32
 GAMMA = 0.99
-EVAL_FREQ = 10            # iterations between eval + checkpoint (1 iteration = 102,400 steps)
+EVAL_FREQ = 10            # iterations between eval + checkpoint (1 iteration = NUM_ENVS x NUM_STEPS steps)
 NUM_EVAL_ENVS = 64
 RESUME_FROM = None        # path to a ppo.py checkpoint to continue from (weights only; fresh optimizer)
 
@@ -205,15 +211,15 @@ Writes `observation_contract.json`. Stop if anything fails.
 code("""
 run([TRAIN_PY, TOOL, "preflight", "--out", OUTPUT_ROOT, "--num-envs", 16])
 contract = json.loads((OUTPUT_ROOT / "observation_contract.json").read_text())
-assert all(contract["preflight"].values()) and contract["max_episode_steps"] == 100
+assert all(contract["preflight"].values()) and contract["max_episode_steps"] == __EPSTEPS__
 """)
 
 md("## 4. Smoke test: tiny PPO run + evaluation\n\nA few iterations to check the full pipeline before the long run.")
 code("""
 SMOKE = WORK_ROOT / "smoke"
 SMOKE.mkdir(exist_ok=True)
-run([TRAIN_PY, RUN_PPO, PPO_PY, "--env_id=PushTVarGoal-v1", "--seed=0", "--num_envs=64", "--num-steps=100",
-     "--total_timesteps=12800", "--num_eval_envs=8", "--num_eval_steps=100", "--eval_freq=1",
+run([TRAIN_PY, RUN_PPO, PPO_PY, "--env_id=__ENVID__", "--seed=0", "--num_envs=64", "--num-steps=__EPSTEPS__",
+     "--total_timesteps=12800", "--num_eval_envs=8", "--num_eval_steps=__EPSTEPS__", "--eval_freq=1",
      "--no-capture-video", "--exp-name=smoke"], cwd=SMOKE)
 assert list((SMOKE / "runs/smoke").glob("*.pt")), "smoke run saved no checkpoint"
 run([TRAIN_PY, TOOL, "eval", "--run-dir", SMOKE / "runs/smoke", "--last", 1, "--episodes", 8, "--out", SMOKE / "eval"])
@@ -227,10 +233,10 @@ Checkpoints and TensorBoard logs go to `runs/<run name>/` in the output folder.
 """)
 code("""
 RUN_NAME = f"vargoal_state_seed{SEED}_{TOTAL_TIMESTEPS // 1_000_000}M"
-args = [TRAIN_PY, RUN_PPO, PPO_PY, "--env_id=PushTVarGoal-v1", f"--seed={SEED}",
+args = [TRAIN_PY, RUN_PPO, PPO_PY, "--env_id=__ENVID__", f"--seed={SEED}",
         f"--num_envs={NUM_ENVS}", f"--num-steps={NUM_STEPS}", f"--update_epochs={UPDATE_EPOCHS}",
         f"--num_minibatches={NUM_MINIBATCHES}", f"--gamma={GAMMA}", f"--total_timesteps={TOTAL_TIMESTEPS}",
-        f"--num_eval_envs={NUM_EVAL_ENVS}", "--num_eval_steps=100", f"--eval_freq={EVAL_FREQ}",
+        f"--num_eval_envs={NUM_EVAL_ENVS}", "--num_eval_steps=__EPSTEPS__", f"--eval_freq={EVAL_FREQ}",
         "--no-capture-video", f"--exp-name={RUN_NAME}"]
 if RESUME_FROM:
     args.append(f"--checkpoint={RESUME_FROM}")

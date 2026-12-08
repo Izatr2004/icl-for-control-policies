@@ -163,3 +163,8 @@ class PushTVarGoalEnv(PushTEnv):
             qpos = self.tip_qpos_lib[idx[torch.arange(b), pick]]
             qpos = qpos + torch.randn_like(qpos) * self.robot_init_qpos_noise
             self.agent.reset(qpos)
+
+
+@register_env("PushTVarGoal15s-v1", max_episode_steps=300)
+class PushTVarGoal15sEnv(PushTVarGoalEnv):
+    """Identical to PushTVarGoal-v1 except the episode is 300 control steps (15 s at 20 Hz) instead of 100 (5 s)."""

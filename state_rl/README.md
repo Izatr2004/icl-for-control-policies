@@ -112,6 +112,20 @@ success-once 75–91%. Selected `final_ckpt.pt` (91% worst, 93% mean). Test: see
 Note: some earlier checkpoints reached the goal and then pushed the T off it again (e.g. `ckpt_411`: Q3 85% once, 25% at
 end); the selected one mostly holds the goal.
 
+## 15 s runs (2026-12-07, in progress)
+
+`PushTVarGoal15s-v1` is `PushTVarGoal-v1` with 300-step episodes (15 s at 20 Hz). Two Kaggle runs, same recipe as Run 3
+(512 envs, 300-step rollouts, 8 epochs, 32 minibatches, gamma 0.99, seed 1, 100M steps), evaluating the last 25 checkpoints:
+
+| Notebook | Kaggle | Difference |
+|---|---|---|
+| `notebooks/Train_PushT_State_PPO_VarGoal15s_A_const.ipynb` | `train-pusht-state-ppo-15s-const` | lr 3e-4 constant (unchanged recipe) |
+| `notebooks/Train_PushT_State_PPO_VarGoal15s_B_anneal.ipynb` | `train-pusht-state-ppo-15s-anneal` | `--anneal_lr` (lr decays to 0) |
+
+Why B: constant-lr PPO has collapsed late before (camera PPO: 72% -> 4% near 49M steps; OCBench ee config A: ~99% -> 1.5%).
+Context: the frozen 5 s teacher already reaches 93 / 87 when run for 300 steps (state_icl/RESULTS.md), so these runs only test
+whether a teacher trained at 15 s does better. Results: TBD.
+
 ## Decisions log
 
 | Date | Decision | Reason |

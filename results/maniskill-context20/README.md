@@ -2,6 +2,34 @@
 
 This archive includes Clifford students trained on the OCBench-style script and on Jimmy’s numerical PPO. The PPO report also links to Jimmy’s original Kaggle study. [Direct scripted demonstrations](#direct-scripted-demonstrations) · [Jimmy PPO demonstrations](reports/jimmy/README.md)
 
+## Matched evaluation
+
+Both students received 0, 1, 2, 4 or 8 demonstrations from their own teacher on the same 48 held-out goals and 384 physical query starts. The archive contains 20,736 matched rollouts and 10,368 additional rollouts from repeating the Jimmy student on its original test goals. The protocol records the six frozen checkpoint hashes, the goal locations and the ordering of the demonstrations. [Results](matched-context-0-8/reports/results.md) · [Detailed CSV](matched-context-0-8/reports/by-demo-count.csv) · [Context curve](matched-context-0-8/reports/context-curve.png) · [Protocol](matched-context-0-8/protocol.json) · [Rollout files](matched-context-0-8/rollouts)
+
+From a fresh checkout with the project’s ManiSkill environment installed, run this common setup in Bash at the repository root.
+
+```bash
+archive=results/maniskill-context20
+run=runs/maniskill-context20
+sweep=matched-context-0-8
+teacher=maniskill-branch-ppo/jimmy-reference
+worker=experiments/maniskill_15s/context_curve/worker.sh
+mkdir -p "$run/$sweep" "runs/$teacher"
+cp -a "$archive"/{data,direct-script-refit,evaluation,models,reports} "$run/"
+cp -a "$archive/$sweep"/{protocol.json,jimmy-demonstrations} "$run/$sweep/"
+cp "results/$teacher/reference.pt" "runs/$teacher/"
+bash "$worker" matched_context register
+```
+
+To rebuild the report on CPU, copy the saved rollout records and run the report generator.
+
+```bash
+cp -a "$archive/$sweep/rollouts" "$run/$sweep/"
+bash "$worker" matched_context_report
+```
+
+To repeat the simulation, use the common setup in a fresh checkout and run `bash "$worker" matched_context schedule`. The scheduler uses the archived teacher demonstrations, runs the frozen students on available GPUs and writes the new report under `runs/maniskill-context20/matched-context-0-8/reports/`.
+
 ## Direct scripted demonstrations
 
 The numerical student learns directly from the OCBench-style script’s observations and Panda joint commands. At test time it infers a hidden target from the demonstrations. Each rollout lasts 300 steps at 20 Hz. Success requires at least 90% overlap between the T and its target on the final step.

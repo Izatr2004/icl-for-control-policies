@@ -19,6 +19,10 @@ New training, demonstration collection, and closed-loop evaluation use a 15-seco
 
 ## Izat’s current experiments
 
+The matched ManiSkill evaluation compares the Jimmy PPO–trained ICL student and the
+direct-script ICL student on identical starts at 0, 1, 2, 4 and 8 demonstrations.
+[Matched success rates](results/maniskill-context20/matched-context-0-8/reports/results.md) · [Scores and distance by demonstration count](results/maniskill-context20/matched-context-0-8/reports/by-demo-count.csv)
+
 The ManiSkill Push-T transformer trained directly on 2,880 scripted demonstrations.
 With 20 correct demonstrations at test time, it finished 187/576 trials on new
 Q1–Q3 goals and 188/576 on held-out Q4 goals. The archive includes the results at

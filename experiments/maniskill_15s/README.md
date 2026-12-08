@@ -60,3 +60,7 @@ prioritizes overall finish rate. Held-out testing uses 100 fresh starts per
 quadrant and records both reach and finish at steps 100 and 300 of each
 trajectory. The 15-second score therefore measures how well a branch-trained
 teacher keeps working beyond its training horizon.
+
+## Matched ICL evaluation at 0, 1, 2, 4 and 8 demonstrations
+
+The frozen Jimmy PPO–trained and direct-script ICL students share 48 held-out goals and 384 physical query starts. Their teachers generate demonstrations from identical support starts. Each positive context size has correct-goal and same-quadrant wrong-goal trials. A separate repeat evaluates Jimmy’s student on its original 24 goals. All trials use the native overlap criterion at the 15-second deadline. [Results](../../results/maniskill-context20/matched-context-0-8/reports/results.md) · [Reproduction instructions](../../results/maniskill-context20/README.md#matched-evaluation)

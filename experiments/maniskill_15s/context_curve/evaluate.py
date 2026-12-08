@@ -29,6 +29,39 @@ def trial_file(src,seed,split,k,cond):
 
 
 @torch.inference_mode()
+def rollout_student(model, env, states, actions, rows, xy, offline_q, offline_a, camera=False):
+    obs, error = restore(env, rows, xy, camera)
+    state = numerical(env.unwrapped) if camera else obs
+    start = (state[:, 24:26] - state[:, 21:23]).norm(dim=-1)
+    reached = torch.zeros(len(xy), dtype=torch.bool, device=state.device)
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        cache = model.encoded_context(states, actions) if camera else model.context(states, actions)
+        predictions = torch.stack([model.online(cache, q) for q in offline_q.unbind(1)], 1)
+        action_mse = (predictions - offline_a).square().mean((1, 2))
+        for _ in range(STEPS):
+            with torch.autocast("cuda", enabled=False):
+                if camera:
+                    state = numerical(env.unwrapped)
+                    query = Bank.features(state[:, :21], hidden_frame(env))
+                else:
+                    query = hidden(obs)
+            command = model.online(cache, query)
+            # PhysX and the native overlap calculation use FP32.
+            with torch.autocast("cuda", enabled=False):
+                obs, _, _, truncated, info = env.step(command)
+            reached |= info["success"]
+    final = numerical(env.unwrapped)
+    finish = (final[:, 24:26] - final[:, 21:23]).norm(dim=-1)
+    overlap = env.unwrapped.pseudo_render_intersection()
+    assert truncated.all() and torch.equal(overlap >= env.unwrapped.intersection_thresh, info["success"])
+    return dict(start_m=start.cpu().numpy(), finish_m=finish.cpu().numpy(),
+                reached=reached.cpu().numpy(), finished=info["success"].cpu().numpy(),
+                overlap=overlap.cpu().numpy(), action_mse=action_mse.cpu().numpy(),
+                reset_max_abs_error=error, final_xy=final[:, 24:26].cpu().numpy(),
+                simulator_precision="native-fp32")
+
+
+@torch.inference_mode()
 def evaluate(src,seed,part,parts):
     model=load_student(src,seed)
     n=12*QUERY_STARTS
@@ -92,40 +125,11 @@ def evaluate(src,seed,part,parts):
                 select=(torch.as_tensor(support_g[:,None],device="cuda"),torch.as_tensor(order[:,:k],device="cuda"))
                 s=context_states[select].flatten(1,2)
                 a=bank.demo_actions[select].flatten(1,2)
-                obs,error=restore(env,rows,xy,cam)
-                state=numerical(env.unwrapped) if cam else obs
-                d_start=(state[:,24:26]-state[:,21:23]).norm(dim=-1)
-                ever=torch.zeros(n,dtype=torch.bool,device="cuda")
-                with torch.autocast("cuda",dtype=torch.bfloat16):
-                    cache=model.encoded_context(s,a) if cam else model.context(s,a)
-                    pred=torch.stack([model.online(cache,x) for x in offline_q.unbind(1)],1)
-                    action_mse=(pred-offline_a).square().mean((1,2))
-                    for t in range(STEPS):
-                        with torch.autocast("cuda",enabled=False):
-                            if cam:
-                                state=numerical(env.unwrapped)
-                                q=Bank.features(state[:,:21],hidden_frame(env))
-                            else:
-                                q=hidden(obs)
-                        command=model.online(cache,q)
-                        # The robot and overlap calculation use native FP32.
-                        # Keep only the frozen transformer under BF16 autocast.
-                        with torch.autocast("cuda",enabled=False):
-                            obs,_,_,truncated,info=env.step(command)
-                        ever|=info["success"]
-                assert truncated.all()
-                final=numerical(env.unwrapped)
-                d_end=(final[:,24:26]-final[:,21:23]).norm(dim=-1)
-                overlap=env.unwrapped.pseudo_render_intersection()
-                assert torch.equal(overlap>=env.unwrapped.intersection_thresh,info["success"])
+                detail=rollout_student(model,env,s,a,rows,xy,offline_q,offline_a,cam)
                 path=trial_file(src,seed,split,k,cond)
                 write_npz(path,goal_index=gids,goal_xy=xy,query_seed=seeds,support_goal_index=support_g,
-                    support_episode_order=order[:,:k],start_m=d_start.cpu().numpy(),finish_m=d_end.cpu().numpy(),
-                    reached=ever.cpu().numpy(),finished=info["success"].cpu().numpy(),overlap=overlap.cpu().numpy(),
-                    action_mse=action_mse.cpu().numpy(),
-                    reset_max_abs_error=error,final_xy=final[:,24:26].cpu().numpy(),
-                    simulator_precision="native-fp32")
-                num_finished=int(info["success"].sum())
+                    support_episode_order=order[:,:k],**detail)
+                num_finished=int(detail["finished"].sum())
                 if endpoint_required(k,cond):
                     ends=np.stack(endpoints)[support_g[:,None],order[:,:k]]
                     goal=torch.from_numpy(np.median(ends,axis=1)).cuda()

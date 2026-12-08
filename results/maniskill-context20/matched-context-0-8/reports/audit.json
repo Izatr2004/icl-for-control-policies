@@ -1,0 +1,9 @@
+{
+  "physical_starts_in_matched_comparison": 384,
+  "matched_rollouts": 20736,
+  "jimmy_original_rollouts": 10368,
+  "total_rollouts": 31104,
+  "steps_per_rollout": 300,
+  "maximum_teacher_start_error": 1.1555850505828857e-05,
+  "conditions_per_seed_and_region": 9
+}

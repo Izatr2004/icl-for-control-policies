@@ -173,6 +173,29 @@ def actor(source, env):
 
 
 @torch.inference_mode()
+def record_policy(env, policy, rows, xy, camera=False):
+    obs, error = restore(env, rows, xy, camera)
+    if hasattr(policy, "reset"):
+        policy.reset()
+    transitions, frames = [], []
+    for _ in range(STEPS):
+        state = numerical(env.unwrapped) if camera else obs
+        if camera:
+            frames.append(hidden_frame(env))
+        action = policy(obs).clamp(-1, 1)
+        obs, _, _, truncated, info = env.step(action)
+        overlap = env.unwrapped.pseudo_render_intersection()
+        transitions.append((state.clone(), action, overlap))
+    assert truncated.all() and torch.equal(overlap >= env.unwrapped.intersection_thresh, info["success"])
+    arrays = {key: torch.stack([row[i] for row in transitions], 1).cpu().numpy()
+              for i, key in enumerate(("obs", "action", "overlap"))}
+    arrays["final_obs"] = numerical(env.unwrapped).cpu().numpy()
+    if camera:
+        arrays["rgb"] = torch.stack(frames, 1).cpu().numpy()
+    return arrays, error
+
+
+@torch.inference_mode()
 def policy_bank(source, shard, shards):
     # Many distinct targets share a single GPU simulation step.
     num_groups = 3 if source == "neil" else 8
@@ -195,26 +218,7 @@ def policy_bank(source, shard, shards):
                 rowlist=[read_rows(g,padded) for g in slots]
                 rows={k:np.concatenate([r[k] for r in rowlist]) for k in rowlist[0]}
                 xy=np.repeat([g.xy for g in slots],EPISODES,axis=0)
-                obs, error = restore(env,rows,xy,cam)
-                if hasattr(policy, "reset"):
-                    policy.reset()
-                buf = []
-                frames = []
-                for t in range(STEPS):
-                    state = numerical(env.unwrapped) if cam else obs
-                    if cam:
-                        frames.append(hidden_frame(env))
-                    a = policy(obs).clamp(-1,1)
-                    obs, _, _, truncated, info = env.step(a)
-                    overlap = env.unwrapped.pseudo_render_intersection()
-                    buf.append((state.clone(),a,overlap))
-                assert truncated.all() and torch.equal(overlap >= env.unwrapped.intersection_thresh, info["success"])
-                final = numerical(env.unwrapped)
-                cols = {k: torch.stack([r[i] for r in buf],1).cpu().numpy()
-                        for i,k in enumerate(("obs","action","overlap"))}
-                cols["final_obs"]=final.cpu().numpy()
-                if cam:
-                    cols["rgb"] = torch.stack(frames,1).cpu().numpy()
+                cols, error = record_policy(env, policy, rows, xy, cam)
                 for j,g in enumerate(gs):
                     sl=slice(j*EPISODES,j*EPISODES+len(ids))
                     parts[j].append(dict(seed=g.seed+ids,**{k:v[sl] for k,v in cols.items()}))

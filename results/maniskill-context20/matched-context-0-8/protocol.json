@@ -1,0 +1,842 @@
+{
+  "context_counts": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "conditions": [
+    [
+      0,
+      "none"
+    ],
+    [
+      1,
+      "correct"
+    ],
+    [
+      1,
+      "wrong"
+    ],
+    [
+      2,
+      "correct"
+    ],
+    [
+      2,
+      "wrong"
+    ],
+    [
+      4,
+      "correct"
+    ],
+    [
+      4,
+      "wrong"
+    ],
+    [
+      8,
+      "correct"
+    ],
+    [
+      8,
+      "wrong"
+    ]
+  ],
+  "training_seeds": [
+    11,
+    29,
+    47
+  ],
+  "steps": 300,
+  "hz": 20,
+  "weights": {
+    "script": {
+      "11": {
+        "path": "runs/maniskill-context20/direct-script-refit/models/seed-11/expanded/best.pt",
+        "sha256": "7c096bf76717b4cc9450d23cc88c72ca0a8dc0783e94f3fbc29225b56a95569e",
+        "mode": "inverse@0.76"
+      },
+      "29": {
+        "path": "runs/maniskill-context20/direct-script-refit/models/seed-29/expanded/best.pt",
+        "sha256": "793df008860cf9d58735616406cd78991e55634b2f332e2dfbec6c413416a5cb",
+        "mode": "inverse@0.76"
+      },
+      "47": {
+        "path": "runs/maniskill-context20/direct-script-refit/models/seed-47/expanded/best.pt",
+        "sha256": "bb3e2616077c1e2b98c02bc6b14ad21d700f4cf0b789162b50e3575c6753cfb2",
+        "mode": "inverse@0.46"
+      }
+    },
+    "jimmy": {
+      "11": {
+        "path": "runs/maniskill-context20/models/jimmy/seed-11/best.pt",
+        "sha256": "bef9a229f4d156f8ae0b48dc6558ab82cbf3246acc73816f9a8155a5e0e5bcb1"
+      },
+      "29": {
+        "path": "runs/maniskill-context20/models/jimmy/seed-29/best.pt",
+        "sha256": "d849f3dcad3a2c10461445660be24944f4909a3766748d3023b68067c3e52ecd"
+      },
+      "47": {
+        "path": "runs/maniskill-context20/models/jimmy/seed-47/best.pt",
+        "sha256": "e6d6ee68c7684cb930ca6b38de8500d541acd0b14886f434f149c420924953c6"
+      }
+    }
+  },
+  "jimmy_teacher_sha256": "430807142173472f7721a2c11768bb793b00e92c7178abb1d6ae811265ffe917",
+  "cohorts": {
+    "matched": {
+      "id": {
+        "goals": [
+          {
+            "split": "new-id",
+            "index": 0,
+            "quadrant": 1,
+            "xy": [
+              -0.12047376881338775,
+              0.1158474267725042
+            ],
+            "seed": 52300000
+          },
+          {
+            "split": "new-id",
+            "index": 1,
+            "quadrant": 2,
+            "xy": [
+              -0.22410194159447022,
+              0.04293125689495838
+            ],
+            "seed": 52300100
+          },
+          {
+            "split": "new-id",
+            "index": 2,
+            "quadrant": 3,
+            "xy": [
+              -0.19251974284667997,
+              -0.16607876722940393
+            ],
+            "seed": 52300200
+          },
+          {
+            "split": "new-id",
+            "index": 3,
+            "quadrant": 1,
+            "xy": [
+              -0.06273980171823543,
+              0.12647812619288595
+            ],
+            "seed": 52300300
+          },
+          {
+            "split": "new-id",
+            "index": 4,
+            "quadrant": 2,
+            "xy": [
+              -0.2555826216859848,
+              0.15369451017462715
+            ],
+            "seed": 52300400
+          },
+          {
+            "split": "new-id",
+            "index": 5,
+            "quadrant": 3,
+            "xy": [
+              -0.18491382043724286,
+              -0.09221783665896618
+            ],
+            "seed": 52300500
+          },
+          {
+            "split": "new-id",
+            "index": 6,
+            "quadrant": 1,
+            "xy": [
+              -0.12210216861333932,
+              0.15030316358845686
+            ],
+            "seed": 52300600
+          },
+          {
+            "split": "new-id",
+            "index": 7,
+            "quadrant": 2,
+            "xy": [
+              -0.23721800110838884,
+              0.12652124919537122
+            ],
+            "seed": 52300700
+          },
+          {
+            "split": "new-id",
+            "index": 8,
+            "quadrant": 3,
+            "xy": [
+              -0.23855156978017367,
+              -0.17039534157706554
+            ],
+            "seed": 52300800
+          },
+          {
+            "split": "new-id",
+            "index": 9,
+            "quadrant": 1,
+            "xy": [
+              -0.1271732537451638,
+              0.1696845243477413
+            ],
+            "seed": 52300900
+          },
+          {
+            "split": "new-id",
+            "index": 10,
+            "quadrant": 2,
+            "xy": [
+              -0.18894212519535664,
+              0.11656430774041615
+            ],
+            "seed": 52301000
+          },
+          {
+            "split": "new-id",
+            "index": 11,
+            "quadrant": 3,
+            "xy": [
+              -0.24273322223395807,
+              -0.09597325310268437
+            ],
+            "seed": 52301100
+          },
+          {
+            "split": "new-id",
+            "index": 12,
+            "quadrant": 1,
+            "xy": [
+              -0.06846444394252736,
+              0.1327367696764329
+            ],
+            "seed": 52301200
+          },
+          {
+            "split": "new-id",
+            "index": 13,
+            "quadrant": 2,
+            "xy": [
+              -0.23063545346270642,
+              0.06170584611751167
+            ],
+            "seed": 52301300
+          },
+          {
+            "split": "new-id",
+            "index": 14,
+            "quadrant": 3,
+            "xy": [
+              -0.25471546570636144,
+              -0.046524360619151287
+            ],
+            "seed": 52301400
+          },
+          {
+            "split": "new-id",
+            "index": 15,
+            "quadrant": 1,
+            "xy": [
+              -0.06260151587650424,
+              0.034997437102256265
+            ],
+            "seed": 52301500
+          },
+          {
+            "split": "new-id",
+            "index": 16,
+            "quadrant": 2,
+            "xy": [
+              -0.2184309325653047,
+              0.03274372999615908
+            ],
+            "seed": 52301600
+          },
+          {
+            "split": "new-id",
+            "index": 17,
+            "quadrant": 3,
+            "xy": [
+              -0.18345538153922716,
+              -0.07752050734509902
+            ],
+            "seed": 52301700
+          },
+          {
+            "split": "new-id",
+            "index": 18,
+            "quadrant": 1,
+            "xy": [
+              -0.08697066040263837,
+              0.06090097759128789
+            ],
+            "seed": 52301800
+          },
+          {
+            "split": "new-id",
+            "index": 19,
+            "quadrant": 2,
+            "xy": [
+              -0.2121311549977884,
+              0.07203268468034957
+            ],
+            "seed": 52301900
+          },
+          {
+            "split": "new-id",
+            "index": 20,
+            "quadrant": 3,
+            "xy": [
+              -0.25175960840619205,
+              -0.07951071886884445
+            ],
+            "seed": 52302000
+          },
+          {
+            "split": "new-id",
+            "index": 21,
+            "quadrant": 1,
+            "xy": [
+              -0.1021424403604113,
+              0.09584288059126009
+            ],
+            "seed": 52302100
+          },
+          {
+            "split": "new-id",
+            "index": 22,
+            "quadrant": 2,
+            "xy": [
+              -0.2058305925930372,
+              0.065496331693288
+            ],
+            "seed": 52302200
+          },
+          {
+            "split": "new-id",
+            "index": 23,
+            "quadrant": 3,
+            "xy": [
+              -0.2462206203939224,
+              -0.035167998889777945
+            ],
+            "seed": 52302300
+          }
+        ],
+        "support_slots": 20,
+        "query_starts_per_goal": 8
+      },
+      "q4": {
+        "goals": [
+          {
+            "split": "new-q4",
+            "index": 0,
+            "quadrant": 4,
+            "xy": [
+              -0.06984261842626517,
+              -0.09525969587049342
+            ],
+            "seed": 52500000
+          },
+          {
+            "split": "new-q4",
+            "index": 1,
+            "quadrant": 4,
+            "xy": [
+              -0.1193917386341161,
+              -0.19599672135763632
+            ],
+            "seed": 52500100
+          },
+          {
+            "split": "new-q4",
+            "index": 2,
+            "quadrant": 4,
+            "xy": [
+              -0.11676465869977841,
+              -0.16664389047553355
+            ],
+            "seed": 52500200
+          },
+          {
+            "split": "new-q4",
+            "index": 3,
+            "quadrant": 4,
+            "xy": [
+              -0.08174317779595726,
+              -0.1021282445728381
+            ],
+            "seed": 52500300
+          },
+          {
+            "split": "new-q4",
+            "index": 4,
+            "quadrant": 4,
+            "xy": [
+              -0.1309131821425383,
+              -0.1901977447817996
+            ],
+            "seed": 52500400
+          },
+          {
+            "split": "new-q4",
+            "index": 5,
+            "quadrant": 4,
+            "xy": [
+              -0.12450468311991071,
+              -0.09395857163410894
+            ],
+            "seed": 52500500
+          },
+          {
+            "split": "new-q4",
+            "index": 6,
+            "quadrant": 4,
+            "xy": [
+              -0.07290174646249306,
+              -0.07052530765642287
+            ],
+            "seed": 52500600
+          },
+          {
+            "split": "new-q4",
+            "index": 7,
+            "quadrant": 4,
+            "xy": [
+              -0.0754432842940713,
+              -0.08883249915732842
+            ],
+            "seed": 52500700
+          },
+          {
+            "split": "new-q4",
+            "index": 8,
+            "quadrant": 4,
+            "xy": [
+              -0.09142542369357687,
+              -0.0658304362855606
+            ],
+            "seed": 52500800
+          },
+          {
+            "split": "new-q4",
+            "index": 9,
+            "quadrant": 4,
+            "xy": [
+              -0.09308319790720897,
+              -0.18929537740640465
+            ],
+            "seed": 52500900
+          },
+          {
+            "split": "new-q4",
+            "index": 10,
+            "quadrant": 4,
+            "xy": [
+              -0.06293285047696436,
+              -0.031841804132133285
+            ],
+            "seed": 52501000
+          },
+          {
+            "split": "new-q4",
+            "index": 11,
+            "quadrant": 4,
+            "xy": [
+              -0.06433909451665638,
+              -0.15142141743231086
+            ],
+            "seed": 52501100
+          },
+          {
+            "split": "new-q4",
+            "index": 12,
+            "quadrant": 4,
+            "xy": [
+              -0.08870949656722775,
+              -0.11006372454593218
+            ],
+            "seed": 52501200
+          },
+          {
+            "split": "new-q4",
+            "index": 13,
+            "quadrant": 4,
+            "xy": [
+              -0.08615921402494078,
+              -0.08957458791703304
+            ],
+            "seed": 52501300
+          },
+          {
+            "split": "new-q4",
+            "index": 14,
+            "quadrant": 4,
+            "xy": [
+              -0.09541872651269068,
+              -0.09940182243834911
+            ],
+            "seed": 52501400
+          },
+          {
+            "split": "new-q4",
+            "index": 15,
+            "quadrant": 4,
+            "xy": [
+              -0.05669806496043163,
+              -0.15998010372329471
+            ],
+            "seed": 52501500
+          },
+          {
+            "split": "new-q4",
+            "index": 16,
+            "quadrant": 4,
+            "xy": [
+              -0.13249258068034425,
+              -0.0406110603133845
+            ],
+            "seed": 52501600
+          },
+          {
+            "split": "new-q4",
+            "index": 17,
+            "quadrant": 4,
+            "xy": [
+              -0.0630672497899532,
+              -0.09064766568134655
+            ],
+            "seed": 52501700
+          },
+          {
+            "split": "new-q4",
+            "index": 18,
+            "quadrant": 4,
+            "xy": [
+              -0.09006668885698321,
+              -0.048538750415592066
+            ],
+            "seed": 52501800
+          },
+          {
+            "split": "new-q4",
+            "index": 19,
+            "quadrant": 4,
+            "xy": [
+              -0.1256854672259927,
+              -0.07747399310194272
+            ],
+            "seed": 52501900
+          },
+          {
+            "split": "new-q4",
+            "index": 20,
+            "quadrant": 4,
+            "xy": [
+              -0.09926828301999298,
+              -0.1269742202066925
+            ],
+            "seed": 52502000
+          },
+          {
+            "split": "new-q4",
+            "index": 21,
+            "quadrant": 4,
+            "xy": [
+              -0.10396122693940674,
+              -0.05254569176771105
+            ],
+            "seed": 52502100
+          },
+          {
+            "split": "new-q4",
+            "index": 22,
+            "quadrant": 4,
+            "xy": [
+              -0.09819893127507921,
+              -0.17255286197577116
+            ],
+            "seed": 52502200
+          },
+          {
+            "split": "new-q4",
+            "index": 23,
+            "quadrant": 4,
+            "xy": [
+              -0.06687198580093841,
+              -0.10892089708275002
+            ],
+            "seed": 52502300
+          }
+        ],
+        "support_slots": 20,
+        "query_starts_per_goal": 8
+      }
+    },
+    "jimmy-original": {
+      "id": {
+        "goals": [
+          {
+            "split": "id",
+            "index": 0,
+            "quadrant": 1,
+            "xy": [
+              -0.06870649114105194,
+              0.17261254534890988
+            ],
+            "seed": 28200000
+          },
+          {
+            "split": "id",
+            "index": 1,
+            "quadrant": 2,
+            "xy": [
+              -0.25234929379319376,
+              0.13985805875901441
+            ],
+            "seed": 28200100
+          },
+          {
+            "split": "id",
+            "index": 2,
+            "quadrant": 3,
+            "xy": [
+              -0.24631508391691914,
+              -0.048437563502031315
+            ],
+            "seed": 28200200
+          },
+          {
+            "split": "id",
+            "index": 3,
+            "quadrant": 1,
+            "xy": [
+              -0.12579257646923153,
+              0.15982361505634282
+            ],
+            "seed": 28200300
+          },
+          {
+            "split": "id",
+            "index": 4,
+            "quadrant": 2,
+            "xy": [
+              -0.19744561262756166,
+              0.09204771385156682
+            ],
+            "seed": 28200400
+          },
+          {
+            "split": "id",
+            "index": 5,
+            "quadrant": 3,
+            "xy": [
+              -0.2516642401072648,
+              -0.1537640490940957
+            ],
+            "seed": 28200500
+          },
+          {
+            "split": "id",
+            "index": 6,
+            "quadrant": 1,
+            "xy": [
+              -0.08346395322177756,
+              0.17302912106868973
+            ],
+            "seed": 28200600
+          },
+          {
+            "split": "id",
+            "index": 7,
+            "quadrant": 2,
+            "xy": [
+              -0.2370625083387396,
+              0.03293230457598535
+            ],
+            "seed": 28200700
+          },
+          {
+            "split": "id",
+            "index": 8,
+            "quadrant": 3,
+            "xy": [
+              -0.2531479839446547,
+              -0.06959969488630846
+            ],
+            "seed": 28200800
+          },
+          {
+            "split": "id",
+            "index": 9,
+            "quadrant": 1,
+            "xy": [
+              -0.13570741930543526,
+              0.08042464380980005
+            ],
+            "seed": 28200900
+          },
+          {
+            "split": "id",
+            "index": 10,
+            "quadrant": 2,
+            "xy": [
+              -0.23538559654470825,
+              0.10127989271551567
+            ],
+            "seed": 28201000
+          },
+          {
+            "split": "id",
+            "index": 11,
+            "quadrant": 3,
+            "xy": [
+              -0.18428858364785794,
+              -0.13591054753713647
+            ],
+            "seed": 28201100
+          }
+        ],
+        "support_slots": 24,
+        "query_starts_per_goal": 16
+      },
+      "q4": {
+        "goals": [
+          {
+            "split": "q4",
+            "index": 0,
+            "quadrant": 4,
+            "xy": [
+              -0.09968417049275013,
+              -0.12164557187498175
+            ],
+            "seed": 28300000
+          },
+          {
+            "split": "q4",
+            "index": 1,
+            "quadrant": 4,
+            "xy": [
+              -0.09195449806918825,
+              -0.04959756452218976
+            ],
+            "seed": 28300100
+          },
+          {
+            "split": "q4",
+            "index": 2,
+            "quadrant": 4,
+            "xy": [
+              -0.10843972692593964,
+              -0.03877014241225131
+            ],
+            "seed": 28300200
+          },
+          {
+            "split": "q4",
+            "index": 3,
+            "quadrant": 4,
+            "xy": [
+              -0.07899977212223853,
+              -0.11767372857105154
+            ],
+            "seed": 28300300
+          },
+          {
+            "split": "q4",
+            "index": 4,
+            "quadrant": 4,
+            "xy": [
+              -0.08648950216763196,
+              -0.1278705525161008
+            ],
+            "seed": 28300400
+          },
+          {
+            "split": "q4",
+            "index": 5,
+            "quadrant": 4,
+            "xy": [
+              -0.09229681682122415,
+              -0.04253858969893684
+            ],
+            "seed": 28300500
+          },
+          {
+            "split": "q4",
+            "index": 6,
+            "quadrant": 4,
+            "xy": [
+              -0.06238406460024433,
+              -0.05002987349303636
+            ],
+            "seed": 28300600
+          },
+          {
+            "split": "q4",
+            "index": 7,
+            "quadrant": 4,
+            "xy": [
+              -0.07893131145794226,
+              -0.04667371416586551
+            ],
+            "seed": 28300700
+          },
+          {
+            "split": "q4",
+            "index": 8,
+            "quadrant": 4,
+            "xy": [
+              -0.13530093316254505,
+              -0.10685631633880203
+            ],
+            "seed": 28300800
+          },
+          {
+            "split": "q4",
+            "index": 9,
+            "quadrant": 4,
+            "xy": [
+              -0.09019741463495902,
+              -0.17259444271394042
+            ],
+            "seed": 28300900
+          },
+          {
+            "split": "q4",
+            "index": 10,
+            "quadrant": 4,
+            "xy": [
+              -0.13079538554685707,
+              -0.10167049346740159
+            ],
+            "seed": 28301000
+          },
+          {
+            "split": "q4",
+            "index": 11,
+            "quadrant": 4,
+            "xy": [
+              -0.1287785226776153,
+              -0.1594851273211072
+            ],
+            "seed": 28301100
+          }
+        ],
+        "support_slots": 24,
+        "query_starts_per_goal": 16
+      }
+    }
+  },
+  "primary": "Compare the two frozen students on the direct-script refit's 48 held-out goals. Each gets its own teacher's demos from the same physical support starts.",
+  "replication": "Repeat the Jimmy student on its originally published 24 held-out goals.",
+  "success": "Native T overlap >= 0.90 at the end of 300 control steps.",
+  "prompt_order": "For each query seed, use a nested prefix of the permutation seeded by query_seed + 405380. Wrong-goal prompts use another goal in the same quadrant."
+}

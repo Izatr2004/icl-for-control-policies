@@ -20,6 +20,12 @@ actions as the fair lever for PPO.
   - `ee_b_std037`: initial action std 0.37 (`--init-log-std -1.0`)
   (Nathan's default std 0.61 would be ~15 cm of random motion per step in gripper space.)
 
-Kaggle: `jimmygliu/train-ocbench-block-ppo-ee`. Results: TBD.
+Kaggle: `jimmygliu/train-ocbench-block-ppo-ee`. Results (Kaggle T4x2, ~10.5 h, ~135M steps each, from scratch, no BC):
+- ee_b_std037 (seed 1, init log-std -1.0): 99.6% success, within 8 cm 99.9%, median final dist 0.1 cm at 132.7M; best eval 100% @ 54M.
+- ee_a_std022 (seed 0, init log-std -1.5): reached ~98-99% by 5-6M steps, best 100% @ 31M, but collapsed late: 1.5% success at 137.6M (median 34 cm). Use its best checkpoint, not last.
+Compare joint-space PPO best 19.2%.
+
+Kaggle gotcha: its default Python 3.13 cannot build `labmaze` (an OCBench dependency), so the notebook creates a
+Python 3.11 venv (same as the 15 s scripted run) and installs torch 2.6.0 with CUDA 12.4 into it.
 
 Gripper convention: `proprio/gripper_opening` is 0 = open, 1 = closed.

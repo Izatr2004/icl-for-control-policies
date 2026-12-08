@@ -1,0 +1,24 @@
+[
+  {
+    "split": "id",
+    "source": "jimmy",
+    "starts": 192,
+    "reached": 0.953125,
+    "finished": 0.921875,
+    "mean_overlap": 0.9532765746116638,
+    "start_cm": 17.722875812885444,
+    "finish_cm": 0.6085113596227747,
+    "median_finish_cm": 0.6014383494189782
+  },
+  {
+    "split": "q4",
+    "source": "jimmy",
+    "starts": 192,
+    "reached": 0.9427083333333334,
+    "finished": 0.9270833333333334,
+    "mean_overlap": 0.914147675037384,
+    "start_cm": 17.77015096576884,
+    "finish_cm": 1.0993671248684187,
+    "median_finish_cm": 0.829367834333377
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "selected_by": "Lowest mean action MSE on separate Q1\u2013Q3 validation goals",
+  "students": {
+    "11": {
+      "file": "results/maniskill-context20/models/jimmy/seed-11/best.pt",
+      "sha256": "bef9a229f4d156f8ae0b48dc6558ab82cbf3246acc73816f9a8155a5e0e5bcb1",
+      "step": 24000,
+      "validation_mse": 0.0019117934862151742
+    },
+    "29": {
+      "file": "results/maniskill-context20/models/jimmy/seed-29/best.pt",
+      "sha256": "d849f3dcad3a2c10461445660be24944f4909a3766748d3023b68067c3e52ecd",
+      "step": 24000,
+      "validation_mse": 0.0019756462424993515
+    },
+    "47": {
+      "file": "results/maniskill-context20/models/jimmy/seed-47/best.pt",
+      "sha256": "e6d6ee68c7684cb930ca6b38de8500d541acd0b14886f434f149c420924953c6",
+      "step": 24000,
+      "validation_mse": 0.0019431430846452713
+    }
+  },
+  "teacher": {
+    "file": "results/maniskill-branch-ppo/jimmy-reference/reference.pt",
+    "sha256": "430807142173472f7721a2c11768bb793b00e92c7178abb1d6ae811265ffe917"
+  },
+  "endpoint_bc": {
+    "file": "results/maniskill-context20/models/jimmy/endpoint_bc.pt",
+    "sha256": "d76a2f6503107e632f40fb6ab65856f44ee6dc1c545be657a26db43300792ef3"
+  }
+}

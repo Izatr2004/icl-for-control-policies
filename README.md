@@ -25,6 +25,11 @@ Q1–Q3 goals and 188/576 on held-out Q4 goals. The archive includes the results
 0, 1, 5, 10 and 20 demonstrations, individual rollout records and frozen checkpoints.
 [ManiSkill ICL results and reproduction instructions](results/maniskill-context20/README.md)
 
+The Clifford ICL students trained on Jimmy’s numerical PPO demonstrations finished
+455/576 trials on new Q1–Q3 goals and 79/576 on held-out Q4 with 20 correct
+demonstrations. The evaluation covers every demonstration count from 0 through 20.
+[Jimmy PPO ICL results, checkpoints and original study](results/maniskill-context20/reports/jimmy/README.md)
+
 The direct-control MuJoCo Push-T study uses 150 XY/lift decisions in 15 seconds.
 Two independently trained transformers learned from the motion script and from a
 behavioral clone of that script. Each finished 8 of 48 fresh starts with two

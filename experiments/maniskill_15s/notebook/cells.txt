@@ -1,0 +1,125 @@
+#MD
+# Push-T · 15-second state PPO and in-context control
+
+**Colab** — Choose **Runtime → Change runtime type → GPU**, then **Runtime → Run all**. Allow Google Drive access when prompted to save progress. Select an A100 or L4 if available to match the earlier students’ BF16 precision.
+
+**Kaggle** — Enable a GPU and Internet, then select **Run All**. On a dual-GPU instance the two devices train different student seeds after the teacher finishes. Save the output before the session ends. Keep the notebook private.
+
+**Full study** exports the selected teacher first, then the first student’s graphs, the three-seed comparison and the continuous demonstration analysis. **First seed** stops after the first student’s graphs. **Teacher only** is useful when another machine will train the students. No Clifford connection is required.
+%%
+#@title 1 · Choose the workload
+MODE = "Full study" #@param ["Full study", "First seed", "Teacher only"]
+SAVE_TO_DRIVE = True #@param {type:"boolean"}
+ORIGINAL_RUN_B = "" #@param {type:"string"}
+RUN_NAME = "pusht-run-b-v1" #@param {type:"string"}
+USE_SECOND_GPU = True #@param {type:"boolean"}
+%%
+#MD
+Leave **ORIGINAL_RUN_B** blank to check Jimmy’s branch at launch and reproduce the 15-second Run B recipe if the weights are unavailable. If you receive his original weights, enter the runtime path to his teacher.pt, ckpt_631.pt or Run B ZIP. Supply only files you trust from that run. The report distinguishes reproduced and original weights.
+
+For Colab recovery, keep **RUN_NAME** and the same precision and run all cells again. The notebook restores saved training checkpoints, including optimizer state where available. Simulated episodes reset on a teacher restart. For Kaggle, attach your previous output and point **KAGGLE_RESUME** to the folder containing runs/. Choose a fresh run name to start over.
+%%
+#@title 2 · Connect storage and find the hosted GPU
+import os, re, shutil, sys, subprocess
+from pathlib import Path
+KAGGLE_RESUME = "" #@param {type:"string"}
+assert re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,48}", RUN_NAME)
+assert MODE in ("Full study", "First seed", "Teacher only")
+COLAB = "google.colab" in sys.modules or bool(os.environ.get("COLAB_RELEASE_TAG"))
+KAGGLE = Path("/kaggle/working").is_dir()
+if not shutil.which("nvidia-smi"):
+    raise RuntimeError("Choose a hosted GPU runtime, then run all cells again.")
+raw = subprocess.check_output(["nvidia-smi", "--query-gpu=index,name", "--format=csv,noheader"], text=True)
+devices = [line.split(",")[0].strip() for line in raw.splitlines() if line.strip()]
+assert devices, "No GPU assigned"
+slots = devices[:2 if KAGGLE and USE_SECOND_GPU else 1]
+print(raw, "Using GPU slots", slots)
+base = Path("/kaggle/working") if KAGGLE else Path("/content") if COLAB else Path.cwd()
+project = base / RUN_NAME
+project.mkdir(exist_ok=True)
+cache = Path("/tmp/icl-15s-ms3") if KAGGLE else base / ".icl-15s-ms3"
+backup = None
+if COLAB and SAVE_TO_DRIVE:
+    from google.colab import drive
+    drive.mount("/content/drive")
+    backup = Path("/content/drive/MyDrive/ICL PushT") / RUN_NAME
+if KAGGLE and KAGGLE_RESUME:
+    old = Path(KAGGLE_RESUME)
+    assert old.is_dir() and (old/"runs").is_dir(), "Point to the previous run folder containing runs/"
+    for f in (old/"runs").rglob("*"):
+        if f.is_file() and f.suffix in {".pt",".optim",".json",".jsonl",".npz",".csv"}:
+            dest = project/f.relative_to(old)
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, dest)
+print("Output folder", backup or project/"exports")
+%%
+#@title 3 · Unpack the pinned experiment and paired starts
+import base64, hashlib, io, lzma, tarfile
+payload = base64.b64decode("""
+EMBEDDED_PAYLOAD
+""")
+assert hashlib.sha256(payload).hexdigest() == "CHECKSUM"
+with tarfile.open(fileobj=io.BytesIO(lzma.decompress(payload)), mode="r:") as archive:
+    for item in archive:
+        path = (project/item.name).resolve()
+        assert item.isfile() and project.resolve() in path.parents
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(archive.extractfile(item).read())
+print("Verified and extracted FILE_COUNT files")
+del payload
+%%
+#MD
+The notebook installs the pinned ManiSkill baseline in a separate Python 3.11 environment. Setup needs Internet. The teacher uses FP32. The students use BF16 on supported GPUs and FP32 on older GPUs such as the T4. Each result ZIP records the GPU and precision in runtime.json. The archived camera and script students used BF16.
+%%
+#@title 4 · Install the runtime and check the GPU
+import importlib.util
+spec = importlib.util.spec_from_file_location("push_t_hosted", project/"lib/hosted.py")
+hosted = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hosted)
+python = hosted.install(project, cache)
+experiment = hosted.Experiment(project, python, backup, slots)
+experiment.runtime()
+%%
+#MD
+## Select and export the 15-second teacher
+The state PPO teacher sees the goal. Run B uses 512 environments, 300 steps per rollout, 8 update epochs and 32 minibatches. Selection ranks the last 25 candidate checkpoints by the worst validation reach rate, then mean reach and checkpoint iteration. Held-out tests use separate starts. The first ZIP contains the chosen weights and provenance.
+%%
+#@title 5 · Run the 15-second teacher
+teacher_zip = experiment.teacher(ORIGINAL_RUN_B)
+print("Teacher saved", teacher_zip)
+%%
+#MD
+## Compare the three demonstration sources
+The goal is hidden from the ICL student. Its training budget covers 60 training targets, 1,440 query episodes, 2,400 one-second demonstration clips and 24,000 updates per seed. The comparison uses the original paired starts and archived camera PPO and script measurements. Each target has 20 test starts. The graphs cover zero through 20 far-to-near clips. Reach measures success at least once. Finish measures success on the last step. The evaluation also records distance and tests wrong-goal demonstrations at counts 1, 10 and 20.
+%%
+#@title 6 · Collect state training data and evaluate the selected teacher
+if MODE != "Teacher only":
+    experiment.collect()
+%%
+#@title 7 · Train the state students and draw the comparison graphs
+from IPython.display import display, Image
+if MODE != "Teacher only":
+    experiment.students(first_only=MODE=="First seed")
+    figures = experiment.folder()/("first-seed" if MODE=="First seed" else "report")
+    for name in ("success.png", "distance.png"):
+        display(Image(filename=str(figures/name), width=1100))
+%%
+#MD
+## Reveal one continuous demonstration in 20 parts
+The follow-up tests the same state students. Each increment reveals another 5% of a successful teacher approach through first alignment. At 20 the student sees the full approach. Endpoint controls help distinguish the value of seeing the final position from seeing the motion. This supplementary analysis covers the state arm only.
+%%
+#@title 8 · Evaluate the continuous approach and endpoint controls
+if MODE == "Full study":
+    experiment.continuous()
+    display(Image(filename=str(experiment.folder()/"continuous/01_matched_prefix.png"), width=1100))
+%%
+#@title 9 · Locate the results
+experiment.checkpoint()
+print("Local runtime folder", experiment.out)
+for f in sorted(experiment.out.glob("*.zip")):
+    print(f.name, round(f.stat().st_size/2**20, 2), "MiB")
+if backup:
+    print("Drive backup", backup)
+else:
+    print("Save the ZIPs from the runtime Files or Output panel before ending the session.")

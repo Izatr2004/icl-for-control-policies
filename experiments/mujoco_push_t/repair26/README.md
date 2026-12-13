@@ -30,21 +30,9 @@ instant with at least 90% overlap. A finish counts overlap at the deadline.
 
 The state and camera teachers both finished 30 starts. State alone finished
 six and camera alone finished two. Three of the eight camera misses ended
-between 89.75% and 89.96% overlap. The camera teacher uses its own trained
-weights and an image-corrected physics model at inference. In a separate
-state audit, the learned selector chose the planner's top-ranked face in 123
-of 136 decisions. For the direct-action PPO-versus-BC comparison, match the
-action interface and observation processing for both learners.
-[40-start comparison](../../../results/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired.json) ·
-[100-start state comparison](../../../results/mujoco-pusht/shared-xy-15s/repair26/state-metric/paired.json) ·
-[Planner agreement](../../../results/mujoco-pusht/shared-xy-15s/repair26/state-metric/cost-rank-agreement.json).
-
-The branch stores published checkpoints and evaluation records under
-`results/`. Training writes to `runs/`. Paths beginning with `runs/` inside
-the JSON records identify the original files. Published copies have the same
-suffix under `results/`. The additional observer refinement under
-`camera-observer-ppo/` completed 32 training episodes and was awaiting
-validation at publication. The camera score above belongs to `camera-final/`.
+between 89.75% and 89.96% overlap. See
+`runs/mujoco-pusht/shared-xy-15s/repair26/camera-final/paired.json`
+for seed-matched counts and paths to the per-episode records.
 
 ## Train or replay the state teacher
 
@@ -71,12 +59,12 @@ For a deterministic rollout with the selected eight-feature state teacher from t
 
 ```python
 import torch
-from pathlib import Path
+from benchmark import OUT
 from control import SharedXY
 from strokes import Selector, StrokeActor
 
 selector = Selector(use_metric=True)
-checkpoint = Path("results/mujoco-pusht/shared-xy-15s/repair26/state-metric/selected.pt")
+checkpoint = OUT / "repair26/state-metric/selected.pt"
 selector.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
 selector.eval()
 
@@ -179,7 +167,7 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LP_NUM_THREADS
 py=.local/mujoco-oc/venv/bin/python
 export MUJOCO_EGL_DEVICE_ID=$("$py" experiments/mujoco_push_t/paired15/egl_device.py software)
 nice -n 15 "$py" experiments/mujoco_push_t/repair26/camera_eval.py \
-  --deployment results/mujoco-pusht/shared-xy-15s/repair26/camera-final \
+  --deployment runs/mujoco-pusht/shared-xy-15s/repair26/camera-final \
   --output /tmp/my-rollout.json --base 270000000 --per-quadrant 1
 ```
 

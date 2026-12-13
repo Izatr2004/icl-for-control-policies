@@ -82,25 +82,32 @@ def checkpoints(directory, updates):
     return found
 
 
-def train(mode, stage):
-    updates, lr, partial = STAGES[mode][stage]
-    directory = ROOT / mode / f"stage-{stage}"
+def train(mode, stage, *, stages=None, root=ROOT, env_id=BRANCH_ENV_ID, eval_steps=100,
+          seed=None, eval_frequency=None):
+    stages = STAGES[mode] if stages is None else stages
+    updates, lr, partial = stages[stage]
+    directory = root / mode / f"stage-{stage}"
     saved = checkpoints(directory, updates)
     done = max(saved, default=0)
     if done == updates:
         return
     resume = saved.get(done)
     if resume is None and stage:
-        previous = ROOT / mode / f"stage-{stage - 1}"
-        resume = checkpoints(previous, STAGES[mode][stage - 1][0])[STAGES[mode][stage - 1][0]]
+        previous = root / mode / f"stage-{stage - 1}"
+        previous_updates = stages[stage - 1][0]
+        resume = checkpoints(previous, previous_updates)[previous_updates]
     attempt = directory / f"from-{done:04d}-try-{len(list(directory.glob('from-*-try-*'))):03d}"
     attempt.mkdir(parents=True, exist_ok=False)
     script = BASELINE / ("ppo.py" if mode == "state" else "ppo_rgb.py")
-    args = ["--env-id", BRANCH_ENV_ID, "--exp-name", str(attempt.relative_to("runs")),
-            "--seed", str(1 if mode == "state" else 2), "--num-envs", "1024", "--num-steps", "100",
+    if seed is None:
+        seed = 1 if mode == "state" else 2
+    if eval_frequency is None:
+        eval_frequency = 10 if mode == "state" else 5
+    args = ["--env-id", env_id, "--exp-name", str(attempt.relative_to("runs")),
+            "--seed", str(seed), "--num-envs", "1024", "--num-steps", "100",
             "--num-minibatches", "32", "--update-epochs", "8", "--gamma", "0.99",
             "--total-timesteps", str((updates - done) * BATCH), "--num-eval-envs", "64",
-            "--num-eval-steps", "100", "--eval-freq", "10" if mode == "state" else "5",
+            "--num-eval-steps", str(eval_steps), "--eval-freq", str(eval_frequency),
             "--control-mode", "pd_joint_delta_pos", "--learning-rate", str(lr), "--no-capture-video",
             "--partial-reset" if partial else "--no-partial-reset"]
     if resume:

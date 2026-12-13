@@ -219,6 +219,87 @@ The paired physical trajectories matched exactly.
 
 For current scores only, run `python3 experiments/mujoco_push_t/direct15/status.py --ppo`.
 
+The sim-state precision experiments both start from the 3,638,400-decision
+native PPO checkpoint. `bash experiments/mujoco_push_t/direct15/run_motor_ppo.sh state precision`
+trains small placement corrections with mixed training starts. The `state rotation`
+variant freezes that parent actor and trains a local motor correction using
+the measured positions of three T landmarks and their target positions.
+During turn practice, its reward allows the center to move up to 6 cm while
+the T rotates. Each variant trains exclusively on its own new PPO rollouts.
+The status table reports additional training decisions for these variants.
+All reported full-task evaluations use the original random starts, motor
+limits and 90% final overlap at 15 seconds. The `lessons-*.json` reports are
+separate diagnostics on small pose corrections.
+
+`state rotation-restarts <rotation-checkpoint>` continues a scored rotation
+checkpoint with its optimizer. During practice it can reset MuJoCo to an
+unsolved state that this PPO visited shortly before a placement or a small
+angular error. The reset buffer stores simulator states. PPO collects fresh
+actions and rewards after each restart. The final training phase uses the
+original random starts, and the evaluation checkpoints contain only the
+learner and its optimizer. Per-batch logs count restored starts separately.
+
+At 96,000 additional decisions this continuation finished 3/12 standard
+development starts. Its 144,000-decision rotation parent finished 1/12.
+On 48 fresh original starts paired across the same checkpoints, both
+finished 2/48. The candidate reached 90% overlap in 4/48 and the parent
+in 3/48. Registration and individual episodes are under
+`state-rotation-restarts/diagnostics/native-replication-candidate-96000/` in
+the PPO run directory. These 48 seeds are separate from the 40 qualification seeds.
+
+The `state achieved-motion <checkpoint>` continuation uses a catalog from
+64 original training-only rollouts of that PPO. The catalog contains the
+T's observed translation, change in orientation, and initial pusher pose.
+Each practice reset pairs one such movement with a newly sampled native
+goal and places a stationary T at the corresponding starting pose. PPO
+chooses every subsequent action. Training gradually randomizes the arm and
+returns to entirely native resets. Once all starts are native, PPO can update
+the entire motor policy at a learning rate of 0.00005. To build and check the catalog, run
+`achieved_motion_starts.py <checkpoint>` with the same Python environment
+and module paths as the state launcher.
+
+The motion curriculum finished 3/12 development starts after 48,000
+additional decisions. Its parent finished the same three. The final 96,000
+decisions used 640 entirely original training episodes. At 384,000 decisions
+the final checkpoint finished 0/12 on development. On the 48 original
+comparison starts fixed before the final evaluation, it contacted the T in
+44/48, reached 90% overlap in 3/48 and finished 2/48. Its parent contacted
+37/48, reached 4/48 and finished 2/48. The two policies finished different
+episodes. Mean final overlap was 35.9% and 38.6%, respectively. The final
+checkpoint also corrected zero of eight small turns. The 40 qualification
+starts remain unused for these runs. Per-episode scores and checkpoint hashes
+are in `state-achieved-motion/diagnostics/native-replication-candidate-384000/`.
+
+`revisit_native_ppo.py` tests whether PPO can master one original reset
+where its own stochastic policy has already finished twice and its
+deterministic policy fails. It screens disjoint training seeds and records
+the first eligible one. Each 150-decision episode starts from that same
+native state. PPO receives a scalar reward of 10 for a finish at the
+deadline and zero otherwise. The `--learn-lift` variant updates two
+coefficients on the learned probability of raising the pusher and keeps
+the two conditional XY distributions fixed. Both variants start from the
+same PPO and use the same episode and optimizer budgets.
+
+`--nearby-transfer` selects the 16 most similar native resets out of 512
+new starts in the same quadrant, using only their initial geometry.
+`--native-transfer` scores each stopping checkpoint on the same 48
+four-quadrant comparison starts as its parent. Both use deterministic
+actions. `--action-sampling` isolates the effect of sampling the lift or
+the XY command on the single training start. The per-seed scores are under
+`state-native-revisit/`.
+
+The selected Q3 training start had a 13.6 cm center error and a 66.8°
+yaw error. The parent kept the pusher raised for all 150 deterministic
+decisions and finished 4/32 stochastic trials. After 96,000 decisions of
+all-weight PPO on this start, sampling finished 10/32 matched trials.
+The deterministic policy still kept the pusher raised. It finished 1/16
+nearby starts, 1/12 standard development starts and 2/48 standard comparison
+starts. The lift-only PPO finished 4/32 stochastic trials on the training
+start, 0/16 nearby, 0/12 on development and 3/48 on the same comparison
+starts. All three comparison finishes were in Q4. It retained one of its
+parent's two finishes. Both fixed-start experiments kept the original 40
+qualification seeds unused.
+
 From the ICL checkout, run `python3 experiments/mujoco_push_t/direct15/status.py`
 for completed, seed-checked scores and training progress. Output files are
 under `runs/mujoco-pusht/direct15/`, including the per-seed

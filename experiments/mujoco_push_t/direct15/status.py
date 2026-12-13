@@ -53,10 +53,19 @@ def current_ppo():
     for mode in ("state","camera"):
         curriculum=ROOT/"ppo-repair"/f"{mode}-curriculum"
         folder=curriculum if (curriculum/"progress.json").is_file() else ROOT/"ppo-repair"/f"{mode}-contact"
-        if not (folder/"progress.json").exists():
+        precision = next((ROOT/'ppo-repair'/name for name in ('state-achieved-motion', 'state-rotation-restarts', 'state-rotation', 'state-precision')
+                          if mode == 'state' and (ROOT/'ppo-repair'/name/'protocol.json').is_file()), None)
+        if precision is not None:
+            folder = precision
+            steps = max((int(p.stem) for p in (folder/'updates').glob('*.json')), default=0)
+            progress = dict(steps=steps, phase='training')
+            parent_steps = read(folder/'protocol.json')['parent_training_decisions']
+            lessons.append(f"{folder.name} shows additional decisions from the {parent_steps:,}-decision state PPO.")
+        elif (folder/"progress.json").exists():
+            progress=read(folder/"progress.json")
+        else:
             print(f"| {mode} | 0 | — | pending | — | — | — | — | — | pending |")
             continue
-        progress=read(folder/"progress.json")
         if folder==curriculum:
             level=progress["level"]
             plan=read(folder/"protocol.json")
@@ -87,9 +96,19 @@ def current_ppo():
             print(f"| {mode} | {progress['steps']:,} | {inflight} | pending | — | — | — | — | — | {test} |")
             continue
         latest=read(max(complete,key=lambda p:int(p.stem.split("-")[1])))
+        if precision is not None:
+            best=max((read(p) for p in complete), key=lambda x:(x['finished'], x['reached'], x['mean_final']))
+            lessons.append(f"Best completed native check in {folder.name} finished {best['finished']}/12 at {best['steps']:,} additional decisions.")
         print(f"| {mode} | {progress['steps']:,} | {inflight} | {latest['steps']:,} | {latest['contact']}/12 | "
               f"{latest['reached']}/12 | {latest['finished']}/12 | {latest['mean_peak']:.1%} | "
               f"{latest['mean_final']:.1%} | {test} |")
+    repair = ROOT/'ppo-repair'
+    for name in ('state-rotation-restarts', 'state-achieved-motion', 'state-native-revisit', 'state-native-revisit/lift-ppo'):
+        for path in sorted((repair/name/'diagnostics').glob('native-replication-candidate-*/candidate/replication.json')):
+            score = cohort(path, 1_389_000_000, 12)
+            if score is not None:
+                report = read(path)
+                lessons.append(f"{name} at {report['steps']:,} additional decisions finished {score[0]}/48 on the paired original starts.")
     if lessons:
         print("\n"+"\n".join(lessons))
 
@@ -104,6 +123,12 @@ def main():
             current = read(folder/"progress.json")
             describe(f"ppo-{mode} (bounded XY and binary lift)", folder, folder.glob("development-*.json"),
                      f"{current['steps']:,} decisions, {current['phase']}", "qualification.json")
+    for name in ('state-precision', 'state-rotation', 'state-rotation-restarts', 'state-achieved-motion'):
+        folder = ROOT/'ppo-repair'/name
+        if (folder/'protocol.json').is_file():
+            steps = max((int(p.stem) for p in (folder/'updates').glob('*.json')), default=0)
+            describe(f'ppo-{name}', folder, folder.glob('development-*.json'),
+                     f'{steps:,} additional decisions', 'qualification.json')
     for state in sorted(ARMS.glob("ppo-state*")):
         name = state.name
         if not state.is_dir():

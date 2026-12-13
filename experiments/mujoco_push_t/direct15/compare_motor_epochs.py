@@ -28,8 +28,9 @@ def check_frozen_likelihood(model, rollout):
                 num_rows_including_goal_oversamples=len(delta))
 
 
-def score(model, level, seed_group):
-    env = make_env("state", False, reset_task=MotorStarts("state", level, False, fast_ticks=True))
+def score(model, level, seed_group, *, task=None):
+    from direct_task import placement_errors
+    env = make_env("state", False, reset_task=task if task is not None else MotorStarts("state", level, False, fast_ticks=True))
     rows = []
     try:
         for i in range(8):
@@ -37,6 +38,7 @@ def score(model, level, seed_group):
             seed = 1_351_000_000 + seed_group*1_000_000 + level*100_000 + q*10_000 + i//4
             env.unwrapped.quadrants = (q,)
             obs, _ = env.reset(seed=seed)
+            initial = placement_errors(env.unwrapped) if task is not None else None
             contacted = reached = False
             for tick in range(150):
                 action, _ = model.predict(obs, deterministic=True)
@@ -46,16 +48,127 @@ def score(model, level, seed_group):
                 reached |= info['peak'] >= .9
             rows.append(dict(seed=seed, contact=bool(contacted), reached=bool(reached),
                              finished=bool(info['success']), overlap=float(info['overlap'])))
+            if initial is not None:
+                final = placement_errors(env.unwrapped)
+                rows[-1].update(initial_deg=np.rad2deg(initial[1]), final_deg=np.rad2deg(final[1]),
+                                yaw_gain_deg=np.rad2deg(initial[1]-final[1]), final_cm=100*final[0])
     finally:
         env.close()
     return dict(rows=rows, finished=sum(r['finished'] for r in rows), reached=sum(r['reached'] for r in rows),
                 contact=sum(r['contact'] for r in rows), mean_final=float(np.mean([r['overlap'] for r in rows])))
 
 
+def compare_rotation(checkpoint):
+    from precision_starts import PrecisionStarts, RotationReward
+    from train_precision_ppo import ROTATION_SCHEDULE, Stats, cpu_slot
+    dest = checkpoint.parent/'diagnostics'/f'paired-epochs-{checkpoint.stem}.json'
+    report = dict(checkpoint=checkpoint.name, sha256=sha(checkpoint), replicates=[], complete=False,
+                  reset='same two independent training-only rollouts for both epoch counts',
+                  evaluation='eight native and eight turn probes per replicate, disjoint from the standard scorecards')
+    for rep in range(2):
+        with cpu_slot():
+            tasks = [PrecisionStarts(ROTATION_SCHEDULE[0][1], small_corrections=True, rotation_practice=True) for _ in range(4)]
+            env = DummyVecEnv([lambda t=t: RotationReward(make_env('state', False, reset_task=t, critic_clock=True), t) for t in tasks])
+            try:
+                base = PPO.load(checkpoint, env=env, device='cpu')
+                base.set_random_seed(1_348_200_000 + rep)
+                stats = Stats()
+                _, cb = base._setup_learn(2400, callback=stats, reset_num_timesteps=False)
+                if not base.collect_rollouts(env, cb, base.rollout_buffer, base.n_steps):
+                    raise ValueError('Interrupted paired rollout')
+                if sum(v['episodes'] for v in stats.by_lesson.values()) != 16:
+                    raise ValueError('Expected a complete 2,400-decision rollout')
+            finally:
+                env.close()
+            pair = dict(initial_likelihood=check_frozen_likelihood(base, base.rollout_buffer))
+            for epochs in (4, 12):
+                clone = PPO.load(checkpoint, device='cpu')
+                clone.set_logger(configure(format_strings=[]))
+                clone.rollout_buffer = deepcopy(base.rollout_buffer)
+                clone.n_epochs = epochs
+                torch.manual_seed(1_348_300_000 + rep)
+                np.random.seed(1_348_300_000 + rep)
+                adam = clone.policy.optimizer.state[clone.policy.mlp_extractor.pose_actor[-1].weight]
+                before = int(adam['step'])
+                clone.train()
+                row = dict(minibatches=int(adam['step'])-before,
+                           approx_kl=float(clone.logger.name_to_value['train/approx_kl']),
+                           clip_fraction=float(clone.logger.name_to_value['train/clip_fraction']))
+                row['native'] = score(clone, NATIVE, 14+rep)
+                row['turn'] = score(clone, NATIVE, 16+rep, task=PrecisionStarts([0, 0, 0, 1, 0]))
+                pair[str(epochs)] = row
+                print(rep, epochs, row['minibatches'], row['approx_kl'], row['native']['finished'], row['turn']['finished'], flush=True)
+            report['replicates'].append(pair)
+            report['complete'] = len(report['replicates']) == 2
+            write(dest, report)
+
+
+def compare_noise(checkpoint):
+    from direct_task import placement_errors
+    from precision_starts import PrecisionStarts
+    from train_precision_ppo import cpu_slot
+    results = {}
+    for rho in (0., .85):
+        rows = []
+        with cpu_slot():
+            model = PPO.load(checkpoint, device='cpu')
+            env = make_env('state', False, reset_task=PrecisionStarts([0, 0, 0, 1, 0]), critic_clock=True)
+            try:
+                for i in range(24):
+                    q = 1+i%4
+                    seed = 1_347_000_000+q*100+i//4
+                    rng = np.random.default_rng(seed)
+                    shared = rng.normal(size=2)
+                    env.unwrapped.quadrants = (q,)
+                    obs, _ = env.reset(seed=seed)
+                    _, initial = placement_errors(env.unwrapped)
+                    minimum = initial
+                    peak = env.unwrapped.overlap
+                    contacts = 0
+                    for tick in range(150):
+                        shared = rho*shared + np.sqrt(1-rho**2)*rng.normal(size=2)
+                        independent = rng.normal(size=2)
+                        with torch.no_grad():
+                            state = model.policy.obs_to_tensor(obs)[0]
+                            choices = model.policy.get_distribution(state)
+                            up = rng.random() < choices.lift.probs.item()
+                            xy = (choices.raised_xy if up else choices.xy).distribution
+                            # Independent innovation keeps a nonsingular conditional PPO density.
+                            noise = .90*shared + np.sqrt(1-.90**2)*independent
+                            action = np.r_[np.tanh(xy.mean[0].numpy()+xy.stddev[0].numpy()*noise), 1. if up else -1.]
+                        obs, _, term, trunc, info = env.step(action.astype(np.float32))
+                        if (term or trunc) != (tick == 149):
+                            raise ValueError('Unexpected exploration probe horizon')
+                        distance, angle = placement_errors(env.unwrapped)
+                        minimum = min(minimum, angle)
+                        peak = max(peak, info['peak'])
+                        contacts += int(info['contact'])
+                    rows.append(dict(seed=seed, contact_ticks=contacts, best_yaw_gain_deg=np.rad2deg(initial-minimum),
+                                     final_gain_deg=np.rad2deg(initial-angle), final_center_cm=100*distance,
+                                     peak=peak, final=info['overlap'], finished=bool(info['success'])))
+            finally:
+                env.close()
+        results[str(rho)] = rows
+        print(rho, sum(r['best_yaw_gain_deg'] >= 8. for r in rows), sum(r['finished'] for r in rows), flush=True)
+    write(checkpoint.parent/'diagnostics'/f'paired-noise-{checkpoint.stem}.json',
+          dict(checkpoint_sha256=sha(checkpoint), shared_fraction_of_sd=.90, rows_by_correlation=results))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
-    learning_rate = parser.parse_args().learning_rate
+    parser.add_argument('--rotation', type=Path)
+    parser.add_argument('--noise', type=Path)
+    args = parser.parse_args()
+    if args.noise:
+        torch.set_num_threads(1)
+        compare_noise(args.noise)
+        return
+    if args.rotation:
+        torch.set_num_threads(1)
+        compare_rotation(args.rotation)
+        return
+    learning_rate = args.learning_rate
     if not np.isfinite(learning_rate) or learning_rate <= 0:
         parser.error("The learning rate must be positive and finite")
     torch.set_num_threads(1)

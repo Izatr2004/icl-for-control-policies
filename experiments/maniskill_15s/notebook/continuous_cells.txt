@@ -1,0 +1,129 @@
+#MD
+# Push-T · Continuous demonstration evaluation
+**Camera PPO and direct script students** · 3 seeds · 24 goals · 20 independent starts per goal · 15 seconds per attempt
+
+Choose **Runtime → Change runtime type → A100 GPU** and save. Select **Runtime → Run all** and approve the Drive connection using the account that owns this notebook. Keep the eight ZIP files beside the notebook in the original Drive folder.
+
+This evaluates frozen ICL students. At each of the 20 steps, the student sees another 5% of one recorded approach to first alignment. Both students start from the same physical queries and their demos share support starts. The two plots show growing prompts and prompts resampled to 12 observation/action pairs. Zero is the no-demo baseline.
+
+The first cell verifies that Colab assigned an A100. The evaluation uses BF16 and reuses 154 completed conditions from Clifford. Progress is saved after each condition. To resume, run all cells again on an A100.
+%%
+#@title 1 · Verify the A100 and connect private Drive
+import os, re, sys, subprocess, tempfile, json, time, shutil, hashlib, zipfile, io, importlib.util
+from pathlib import Path
+from google.colab import drive
+
+def require_a100(name, capability):
+    if not re.search(r"\bA100\b", name.upper()) or capability < 8:
+        raise RuntimeError(f"Colab assigned {name}. Select A100 GPU under Runtime → Change runtime type, then run all cells again.")
+
+if not shutil.which("nvidia-smi"):
+    raise RuntimeError("Select A100 GPU under Runtime → Change runtime type, then run all cells again.")
+gpu_check = "import torch,json; print(json.dumps([torch.cuda.get_device_name(0),torch.cuda.get_device_capability(0)[0]]))"
+gpu, major = json.loads(subprocess.check_output([sys.executable,"-c",gpu_check],text=True).splitlines()[-1])
+require_a100(gpu, major)
+precision = "BF16"
+print(gpu, precision, flush=True)
+drive.mount("/content/drive")
+folder = Path("/content/drive/MyDrive/INPUT_FOLDER")
+assert folder.is_dir(), "Use the account that owns this notebook. Check the folder name in My Drive."
+backup = folder / ("Results-" + precision)
+backup.mkdir(exist_ok=True)
+project = Path(tempfile.mkdtemp(prefix="pusht-test-", dir="/content"))
+(backup/"session.json").write_text(json.dumps(dict(gpu=gpu,precision=precision,connected_at=time.time())))
+print("Results will be saved to",backup)
+%%
+#@title 2 · Verify the checkpoints and restore the paired evaluation
+checksums = ZIP_HASHES
+for name, sha in checksums.items():
+    archive = folder/name
+    if not archive.is_file():
+        raise FileNotFoundError(f"Missing {name}. Check that the eight ZIP files are in {folder}.")
+    payload = archive.read_bytes()
+    if hashlib.sha256(payload).hexdigest()!=sha:
+        raise ValueError(f"The checksum for {name} does not match. Verify the file and rerun.")
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        for item in z.infolist():
+            dest = (project/item.filename).resolve()
+            if project.resolve() not in dest.parents or item.is_dir():
+                raise RuntimeError("Invalid archive path")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(item) as src, dest.open("wb") as dst:
+                shutil.copyfileobj(src,dst)
+    print("Verified",name,flush=True)
+    del payload
+%%
+#@title 3 · Set up the pinned ManiSkill and transformer environment
+spec=importlib.util.spec_from_file_location("hosted",project/"lib/hosted.py")
+hosted=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hosted)
+cache=Path("/content/.icl-15s-ms3")
+python=hosted.install(project, cache)
+# Some A100 runtimes lack the Vulkan layer manifest supplied by ManiSkill.
+layer=Path("/etc/vulkan/implicit_layer.d/nvidia_layers.json")
+if not layer.exists() and not Path("/usr/share/vulkan/implicit_layer.d/nvidia_layers.json").exists():
+    hosted.copy_atomic(cache/"ManiSkill/docker/nvidia_layers.json",layer)
+env=os.environ.copy()
+env.update(PYTHONPATH=str(project/"lib"),CUDA_VISIBLE_DEVICES="0",PYTHONUNBUFFERED="1",
+           OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1",
+           MS_SKIP_ASSET_DOWNLOAD_PROMPT="1",HF_HUB_OFFLINE="1",TOKENIZERS_PARALLELISM="false",MPLBACKEND="Agg")
+probe = """
+import torch, json, importlib.metadata as m
+from collect import sim_env, hidden_frame
+from mani_skill.utils import gym_utils
+gpu=torch.cuda.get_device_name(0)
+precision="BF16" if torch.cuda.get_device_capability()[0]>=8 else "FP32"
+env=sim_env(2,"neil")
+try:
+    obs,_=env.reset(seed=17)
+    image=hidden_frame(env)
+    assert image.shape==(2,12288) and image.is_cuda and image.float().std()>1
+    assert env.unwrapped.control_freq==20 and gym_utils.find_max_episode_steps_value(env)==300
+finally:
+    env.close()
+print(json.dumps(dict(gpu=gpu,precision=precision,packages={p:m.version(p) for p in
+      ("torch","numpy","mani_skill","sapien","transformers","gymnasium")})))
+"""
+test=subprocess.run([python,"-c",probe],cwd=project,env=env,text=True,capture_output=True)
+if test.returncode:
+    print(test.stdout[-1200:],test.stderr[-3000:])
+    (backup/"camera-probe.log").write_text(test.stdout[-1200:]+test.stderr[-3000:])
+    raise RuntimeError("The A100 camera check failed. See camera-probe.log in the results folder for details.")
+runtime=json.loads(test.stdout.splitlines()[-1])
+require_a100(runtime["gpu"], major)
+assert runtime["precision"]==precision
+runtime["input_checksums"]=checksums
+hosted.atomic_json(project/"runtime.json",runtime)
+print("Camera, GPU and 15-second environment verified",runtime["gpu"],runtime["precision"])
+%%
+#MD
+## Run the remaining closed-loop evaluations
+Keep this session connected. The notebook saves the first paired comparison as seed-11-comparison.pdf, then saves final-comparison.pdf and final-camera-script.zip in the results folder. The ZIP includes trial outputs, paired differences, confidence intervals and device information. If interrupted, restart from the first cell. The input files are left unchanged.
+%%
+#@title 4 · Run the two students and save the first-seed and final reports
+import signal
+cmd=[str(python),"-u","lib/continuous_run.py",str(backup),precision]
+log=project/"execution.log"
+with log.open("w") as stream:
+    proc=subprocess.Popen(cmd,cwd=project,env=env,text=True,stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT,start_new_session=True,bufsize=1)
+    try:
+        for line in proc.stdout:
+            stream.write(line)
+            stream.flush()
+            print(line.rstrip(),flush=True)
+        proc.wait()
+    finally:
+        if proc.poll() is None:
+            os.killpg(proc.pid,signal.SIGTERM)
+            proc.wait(timeout=30)
+        hosted.copy_atomic(log,backup/"execution.log")
+if proc.returncode:
+    raise RuntimeError(f"Partial results are saved. See {backup/'execution.log'} for the error and run all cells again to resume.")
+print("Complete",backup/"final-camera-script.zip")
+%%
+#@title 5 · Show success and distance for all twenty parts
+from IPython.display import display, Image
+for figure in ("01_matched_prefix.png","02_matched_fixed.png"):
+    display(Image(filename=str(project/"reports"/"final"/figure), width=1100))
+print("Final report",backup/"final-comparison.pdf")

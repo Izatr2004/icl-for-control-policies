@@ -1,23 +1,25 @@
-# icl for control policies
+# In-context control policies for Push-T
 
-This project studies whether a frozen transformer can infer a held-out
-control policy from a few demonstrations.
+## Current experiment · December 13, 2026 UTC
 
-The initial experiment uses ManiSkill `PushT-v1` with the Panda arm and stick
-end effector. Start with numerical state observations and a single controller
-mode shared across teachers. Validate a released PPO expert and its
-demonstrations before building teacher-level splits and testing whether
-correct context improves prediction and rollout performance compared with
-empty and wrong-teacher context. Follow with RGB and robot proprioception.
+How much of a demonstration does a frozen policy need to move a T to an unseen goal? We compare **three separately trained transformers** on ManiSkill with the same per-source data budget, training schedule, held-out targets and query starts. Each learns from one source. The sources are Jimmy’s numerical PPO, the local single-camera PPO and a synthetic OC-Bench-style script.
 
-The saved course proposal still describes Gym-PushT.
+**[Start here for the cluster handoff, experiment protocol and restart instructions](snapshots/pusht-20261213/README.md)** · [Weights and experiment data](https://github.com/Izatr2004/icl-for-control-policies/releases/tag/izat-pusht-20261213) · [Implementation](experiments/maniskill_15s/context_curve)
 
-See [CODEX_CONTEXT.md](CODEX_CONTEXT.md) for the research handoff and a
-starter prompt for new Codex sessions.
+| Experiment | What changes as context grows | Saved at the snapshot |
+|---|---|---|
+| [Standardized comparison](results/maniskill-fair-curve20/report/README.md) | 0 through 20 separate one-second nudges from progressively closer waypoints | All 9 students trained. All 432 result files complete. [Figures](results/maniskill-fair-curve20/report/maniskill_icl_figures.pdf) · [All scores](results/maniskill-fair-curve20/report/student_metrics.csv) |
+| [Continuous demonstration](results/maniskill-continuous-approach/README.md) | 0 through 20 twentieths of **one** approach to first alignment | **Interim.** 254/900 matched files plus 305/366 for the earlier full-demo student. [Interim figures](results/maniskill-continuous-approach/interim/interim_continuous_demo.pdf) · [Common matched points](results/maniskill-continuous-approach/interim/matched_preview.csv) |
 
-New training, demonstration collection, and closed-loop evaluation use a 15-second episode deadline. ManiSkill runs at 20 Hz (300 steps); the native MuJoCo task runs at 50 Hz (750 steps). Results from the original five-second runs are historical.
+The standardized state student reduced mean final center distance on new Q1–Q3 goals from 14.5 to 6.2 cm with 20 nudges. Only 0.6% of those trials finished aligned. Distance and native 90% overlap measure different outcomes. The continuous experiment tests whether seeing a later pose of a single successful approach explains the large one-demo effect in the earlier study. Its matched results are incomplete.
 
-## Izat’s current experiments
+All student rollouts last 15 seconds. The matched state teacher is Jimmy’s **earlier five-second PPO**. His later 15-second Run B is a separate pending experiment. Keep historical full-episode results, matched nudges and continuous prefixes separate when making comparisons.
+
+[Research context for Codex](CODEX_CONTEXT.md) · [ManiSkill experiment history](experiments/maniskill_15s/README.md) · [Evaluation walkthrough video](results/maniskill-fair-curve20/maniskill-demo-eval-walkthrough.mp4)
+
+## Earlier studies
+
+
 
 The matched ManiSkill evaluation compares the Jimmy PPO–trained ICL student and the
 direct-script ICL student on identical starts at 0, 1, 2, 4 and 8 demonstrations.

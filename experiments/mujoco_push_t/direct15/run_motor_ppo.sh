@@ -5,6 +5,21 @@ src=experiments/mujoco_push_t
 mode=${1:?choose state or camera}
 [[ "$mode" == state || "$mode" == camera ]] || exit 2
 variant=${2:-world}
+if [[ "$mode" == state && ( "$variant" == precision || "$variant" == rotation || "$variant" == rotation-restarts || "$variant" == achieved-motion ) ]]; then
+    out="runs/mujoco-pusht/direct15/ppo-repair/state-$variant"
+    mkdir -p "$out" runs/mujoco-pusht/direct15/direct-teachers-v2
+    export PYTHONPATH="$src:$src/shared_xy:$src/direct15"
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+    export CUDA_VISIBLE_DEVICES='' MUJOCO_GL=glfw PYTHONUNBUFFERED=1
+    options=()
+    if [[ "$variant" == rotation ]]; then options+=(--rotation); fi
+    if [[ "$variant" == rotation-restarts ]]; then options+=(--restarts-from "${3:?supply the evaluated rotation checkpoint}"); fi
+    if [[ "$variant" == achieved-motion ]]; then
+        options+=(--motion-from "${3:?supply the PPO checkpoint that produced the motion catalog}")
+        if [[ "${4:-}" == after-current ]]; then options+=(--skip-if-parent-qualified); fi
+    fi
+    exec nice -n 19 .local/mujoco-oc/venv/bin/python -u "$src/direct15/train_precision_ppo.py" "${options[@]}" >>"$out/train.log" 2>&1
+fi
 [[ "$variant" == world || "$variant" == relative || "$variant" == contact || "$variant" == curriculum ]] || exit 2
 suffix=""
 options=()

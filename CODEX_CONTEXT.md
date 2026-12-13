@@ -1,5 +1,7 @@
 # Push-T goal inference with in-context learning
 
+**Current handoff (December 13, 2026 UTC)** — Start with the [standardized transformers and continuous-demo snapshot](snapshots/pusht-20261213/README.md). Preserve the frozen checkpoints, the selected support trajectories and the paired resets. Resume only missing conditions. The earlier results and proposal below use different demonstration protocols.
+
 > Read `CODEX_CONTEXT.md` and inspect the repository and Git status before making changes. Follow the variable-goal experiment below. Use the transformer spec for the compatible backbone and tokenization details. Follow my current request for the scope of this session.
 
 ## Research question

@@ -192,10 +192,17 @@ def run_folder(modality, relative, contact=False):
     return ROOT/(f"{modality}-relative" if relative else modality)
 
 
-def evaluate(path, modality, model, checkpoint, stage, allowance, *, lesson=None, manage_selection=True):
+def evaluate(path, modality, model, checkpoint, stage, allowance, *, lesson=None, manage_selection=True, replication=None):
     is_test = stage=="qualification"
     base, per_q = (TEST_BASE,10) if is_test else (DEV_BASE,3)
     dest = path/("qualification.json" if is_test else f"development-{model.num_timesteps}.json")
+    if stage == 'replication' or replication is not None:
+        if stage != 'replication' or replication is None or manage_selection or lesson is not None:
+            raise ValueError('A replication needs its own cohort and cannot select a checkpoint')
+        base, per_q = replication
+        if per_q < 1 or base in (DEV_BASE, TEST_BASE):
+            raise ValueError('Invalid independent replication cohort')
+        dest = path/'replication.json'
     reset_task = None
     if lesson is not None:
         if stage != "lesson":

@@ -13,7 +13,8 @@ from task import ENV_ID, STEPS
 
 
 @torch.inference_mode()
-def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, score_steps=None):
+def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, score_steps=None, camera_factory=None,
+             record_trials=False):
     score_steps = score_steps or (horizon,)
     env = gym.make(env_id, obs_mode="state" if mode == "state" else "rgb", num_envs=count,
                    max_episode_steps=horizon, sim_backend="physx_cuda", control_mode="pd_joint_delta_pos")
@@ -23,7 +24,7 @@ def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, sco
             from ppo_rgb import Agent
             env = FlattenRGBDObservationWrapper(env, rgb=True, depth=False, state=True)
             sample, _ = env.reset(seed=base_seed)
-            agent = Agent(env, sample).to(env.unwrapped.device).eval()
+            agent = (camera_factory or Agent)(env, sample).to(env.unwrapped.device).eval()
         results = []
         for path in paths:
             if mode == "state":
@@ -32,11 +33,13 @@ def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, sco
                 agent.load_state_dict(torch.load(path, map_location=env.unwrapped.device, weights_only=True))
                 policy = agent.get_action
             quadrants = []
+            trials = []
             for q in range(1, 5):
                 env.unwrapped.goal_quadrants = (q,)
                 obs, _ = env.reset(seed=base_seed + 1000 * q)
                 reached = torch.zeros(count, dtype=torch.bool, device=env.unwrapped.device)
                 row = {"quadrant": q, "episodes": count}
+                flags = {"quadrant": q, "reset_seed": base_seed + 1000 * q}
                 for step in range(1, horizon + 1):
                     action = policy(obs) if mode == "state" else policy(obs, deterministic=True)
                     obs, _, _, truncated, info = env.step(action.clamp(-1, 1))
@@ -44,12 +47,20 @@ def evaluate(mode, paths, count, base_seed, *, env_id=ENV_ID, horizon=STEPS, sco
                     if step in score_steps:
                         row[f"reached_{step // 20}s"] = int(reached.sum().item())
                         row[f"finished_{step // 20}s"] = int(info["success"].sum().item())
+                        if record_trials:
+                            flags[f"reached_{step // 20}s"] = reached.cpu().tolist()
+                            flags[f"finished_{step // 20}s"] = info["success"].cpu().tolist()
                     if step < horizon and truncated.any():
                         raise RuntimeError(f"Episode timed out early at step {step}")
                 assert truncated.all()
                 quadrants.append(row)
+                if record_trials:
+                    trials.append(flags)
             overall = {k: sum(row[k] for row in quadrants) for k in quadrants[0] if k != "quadrant"}
-            results.append(dict(checkpoint=str(path), overall=overall, quadrants=quadrants))
+            result = dict(checkpoint=str(path), overall=overall, quadrants=quadrants)
+            if record_trials:
+                result["trials_by_quadrant"] = trials
+            results.append(result)
             print(path, overall, flush=True)
         return results
     finally:

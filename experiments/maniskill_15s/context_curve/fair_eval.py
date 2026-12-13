@@ -49,9 +49,15 @@ def evaluate(source,seed,shard,shards):
         metadata.update(model_sha256=hashlib.sha256((directory(source,seed)/"final.pt").read_bytes()).hexdigest(),
                         inference_gpu=torch.cuda.get_device_name(0),
                         inference_precision="BF16" if torch.cuda.get_device_capability(0)[0]>=8 else "FP32")
+    evaluate_model(source, seed, shard, shards, model, metadata, trial, conditions())
+
+
+@torch.inference_mode()
+def evaluate_model(source, seed, shard, shards, model, metadata, output, tasks_to_run):
+    """Run the same frozen policy with an explicit destination and set of doses."""
     camera=source=="camera"
-    full=[(split,cond,k) for cond,k in conditions() for split in ("id","q4")]
-    pending=[task for j,task in enumerate(full) if j%shards==shard and not trial(source,seed,*task).exists()]
+    full=[(split,cond,k) for cond,k in tasks_to_run for split in ("id","q4")]
+    pending=[task for j,task in enumerate(full) if j%shards==shard and not output(source,seed,*task).exists()]
     if not pending:
         return
     env=sim_env(12*N_QUERY,"neil" if camera else "jimmy")
@@ -95,7 +101,7 @@ def evaluate(source,seed,shard,shards):
                 finish=(state[:,24:26]-state[:,21:23]).norm(dim=-1)
                 overlap=env.unwrapped.pseudo_render_intersection()
                 assert truncated.all() and torch.equal(overlap>=env.unwrapped.intersection_thresh,info["success"])
-                write_npz(trial(source,seed,split,cond,k),goal_index=groups_idx,goal_xy=xy,query_seed=seeds,
+                write_npz(output(source,seed,split,cond,k),goal_index=groups_idx,goal_xy=xy,query_seed=seeds,
                           support_goal_index=goal_ids[groups_idx],support_waypoints=np.arange(k),
                           query_state_sha256=shared_sha,reset_max_error=err,start_m=start.cpu().numpy(),
                           finish_m=finish.cpu().numpy(),reached=seen.cpu().numpy(),

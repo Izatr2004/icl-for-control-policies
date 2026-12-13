@@ -143,21 +143,22 @@ def query_policy(model, caches, initial):
 
 
 @torch.inference_mode()
-def evaluate(source, seed, split):
+def evaluate(source, seed, split, *, inputs=None, output=None, include_clock=False):
     historical = source == "historical"
     camera = source == "camera"
-    inputs = historical_data(seed, split) if historical else standard_data(source, seed, split)
+    if inputs is None:
+        inputs = historical_data(seed, split) if historical else standard_data(source, seed, split)
     model, model_hash, demo, indices, rows, xy, gids, query_seeds = inputs
     n = len(xy)
     assert np.allclose(demo["obs"][indices, 0, 21:23], xy, atol=2e-5)
     assert not np.intersect1d(demo["seed"], query_seeds).size
-    specs, hit, valid = prompts(demo["overlap"], historical)
+    specs, hit, valid = prompts(demo["overlap"], historical or include_clock)
     # Preserve the previous shared resets. New-teacher misses have no
     # first-hit prefix and are flagged for exclusion in that comparison.
     assert historical or source in STATE_15S or valid.all()
     state_hash = fingerprint(rows)
     batch = 3 if camera else 6
-    path = lambda key: trial(source, seed, split, key)
+    path = output or (lambda key: trial(source, seed, split, key))
     # Keep the full and 20/20 replays in different batches, with their own restores.
     names = list(specs)
     batches = [names[i:i+batch] for i in range(0, len(names), batch)]

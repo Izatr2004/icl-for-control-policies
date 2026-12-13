@@ -3,7 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 here=snapshots/pusht-20261213
-requirements="$PWD/$here/requirements-cu124.txt"
+case "${PUSHT_CUDA:-cu124}" in
+  cu124) wheel=cu124; torch=2.6.0; requirements="$PWD/$here/requirements-cu124.txt" ;;
+  cu128) wheel=cu128; torch=2.7.0; requirements="$PWD/experiments/maniskill_15s/standardized/requirements-cu128.txt" ;;
+  *) echo "Expected cu124 or cu128" >&2; exit 2 ;;
+esac
 export UV_CONCURRENT_BUILDS=1 UV_CONCURRENT_INSTALLS=2 UV_CONCURRENT_DOWNLOADS=3
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 uv_bin="${ICL_UV:-uv}"
@@ -23,7 +27,7 @@ fi
 "$uv_bin" venv --allow-existing --python 3.11 .venv
 # Only torch comes from the PyTorch index. The second command resolves all
 # dependencies, including NVIDIA wheels, against the recorded environment.
-"$uv_bin" pip install --python .venv/bin/python --no-deps --index-url https://download.pytorch.org/whl/cu124 torch==2.6.0+cu124
+"$uv_bin" pip install --python .venv/bin/python --no-deps --index-url "https://download.pytorch.org/whl/$wheel" "torch==$torch+$wheel"
 "$uv_bin" pip install --python .venv/bin/python -r "$requirements" -e "$src"
 "$uv_bin" pip check --python .venv/bin/python
 .venv/bin/python - <<'PY'

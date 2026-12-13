@@ -3,5 +3,8 @@
 __pycache__/
 runs/
 data/
-teacher_15s_B_anneal_ckpt631.pt
-ckpt_631.pt
+.venv-analysis/
+.venv5090/
+*.pt
+*.pth
+*.ckpt

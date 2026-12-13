@@ -1,4 +1,6 @@
-# One 15-second demonstration for standardized Push-T students
+# Run B reference · Students trained on one-second nudges
+
+For the primary study with full-episode training, see [standardized results](../standardized/README.md). This reference covers all nine nudge-trained students.
 
 [Primary figure](full_episode.pdf) · [All figures](push_t_continuous_and_nudges.pdf) · [Endpoint tables](SUMMARY.md) · [All measurements](metrics.csv) · [Gains over zero](gains_vs_zero.csv)
 

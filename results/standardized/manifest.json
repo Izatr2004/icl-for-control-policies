@@ -1,0 +1,13 @@
+{
+  "stage": "interim",
+  "queries_per_target": 20,
+  "sha256": "21381d2268086f5a64e9b0caa9cb9e4ae8ed4deca4f8566278f4298917d1315e",
+  "model_sha256": {
+    "jimmy-15s-b/11": "93566d0c5379e55e8a8e00a2e1159ef96bb7f96bbb7a70e618772b261021ff22",
+    "jimmy-15s-b/29": "af71285e37528cdd7748b2aca93aedf5f5ba8169e8d9380d38d4dbd7d152af31",
+    "jimmy-15s-b/47": "ce08f25b37f1b16ef39dbab79aed0555be720fb77be5285f9700f0f82d1b2ba7",
+    "camera/11": "377c411aae9e0466bdd068bea4c43ba9f7bf352d0afe5e2c9451e20f0e704e2f",
+    "script/11": "b0c2906435a8d94bfd653c84ce2a7e6d58249827fc85ee744360cd1ed11071b7"
+  },
+  "rows": 7800
+}

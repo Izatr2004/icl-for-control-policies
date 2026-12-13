@@ -158,12 +158,12 @@ def expand(cache, ids):
 
 
 @torch.inference_mode()
-def parity(split):
+def parity(split, *, sources=SOURCES, seeds=SEEDS, loader=load_model, dest=ROOT):
     """Use real restored query states, with the camera marker hidden, in FP32."""
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    if split == SPLITS[0] and not (ROOT/"runtime.json").exists():
-        write_json(ROOT/"runtime.json", dict(gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__)))
+    if split == SPLITS[0] and not (dest/"runtime.json").exists():
+        write_json(dest/"runtime.json", dict(gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__)))
     rows, query = design(split)
     env = ae.sim_env(240, "neil")
     try:
@@ -175,13 +175,13 @@ def parity(split):
         env.close()
     gids = torch.as_tensor(query["goal_index"], device="cuda")
     checks = []
-    for src in SOURCES:
+    for src in sources:
         camera = src == "camera"
         demo = matched_demos(src, split)
         specs, hit, valid = prompts(demo)
         q = pixel_query if camera else hidden(state)
-        for seed in SEEDS:
-            model = load_model(src, seed).requires_grad_(False)
+        for seed in seeds:
+            model = loader(src, seed).requires_grad_(False)
             for scheme, keys in (("clock", (*NEW,"original")),
                                  ("prefix", [f"prefix-{k:02d}" for k in range(1,21)]),
                                  ("fixed", [f"fixed-{k:02d}" for k in range(1,21)])):
@@ -210,7 +210,7 @@ def parity(split):
                                        queries=len(q), reset_error=err,
                                        max_abs_error=float((streamed-full).abs().max())))
             print("FP32 parity", split, src, seed, max(c["max_abs_error"] for c in checks[-52:]))
-    ar.csv_file(ROOT/f"parity-{split}.csv", checks)
+    ar.csv_file(dest/f"parity-{split}.csv", checks)
 
 
 def batches(split, camera):

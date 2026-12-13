@@ -1,21 +1,21 @@
 # Shared weights (Jimmy, 2026-12-12)
 
 The trained weights from the state-based ICL work and the OCBench PPO run are in one Google Drive folder,
-**`icl_weights_share`** (about 156 MB). Drive link: _TBD, paste it here once the folder is shared._
+**`icl_weights_share`** (about 156 MB). Per-file Drive links are in the table below.
 They are not in git (the transformers are 39 MB each). The Drive folder has its own `README.txt` with the same notes.
-SHA-256 prefixes let you check a download.
+SHA-256 prefixes let you check a download. The links were matched to files by Drive's alphabetical order and not yet checked against the names, so confirm the file name and checksum after downloading. The two `eval_demos` files are named `test_in_ppo.npz` and `test_q4_ppo.npz` in Drive.
 
-| File | Size | SHA-256 (first 16) |
-|---|---|---|
-| `icl_transformer_seed0_best.pt` | 39.1 MB | `611b2307e1cb6c60` |
-| `icl_transformer_seed1_best.pt` | 39.1 MB | `72e43e45cd4f889b` |
-| `icl_transformer_seed2_best.pt` | 39.1 MB | `bff75317dc41ea8e` |
-| `teacher_5s_ppo_vargoal_seed1_50M.pt` | 1.1 MB | `430807142173472f` |
-| `teacher_15s_B_anneal_ckpt631.pt` | 1.1 MB | `3738a56bf659fd79` |
-| `teacher_15s_A_const_ckpt651.pt` | 1.1 MB | `ee2fd68a5d378fd9` |
-| `ocbench_ee_ppo_last.zip` | 3.4 MB | `492bfd3f153d45e9` |
-| `eval_demos/test_in_ppo.npz` | 19.5 MB | `31869c060ac85995` |
-| `eval_demos/test_q4_ppo.npz` | 19.5 MB | `44ddf1bc926a9160` |
+| File | Size | SHA-256 (first 16) | Link |
+|---|---|---|---|
+| `icl_transformer_seed0_best.pt` | 39.1 MB | `611b2307e1cb6c60` | [Drive](https://drive.google.com/file/d/1-XJC4Smrvr6qjNXiInlM1Drto4tIO3dK/view?usp=sharing) |
+| `icl_transformer_seed1_best.pt` | 39.1 MB | `72e43e45cd4f889b` | [Drive](https://drive.google.com/file/d/1DlHfKQOtWMJwSl69P0KhHbdS300kWkKh/view?usp=sharing) |
+| `icl_transformer_seed2_best.pt` | 39.1 MB | `bff75317dc41ea8e` | [Drive](https://drive.google.com/file/d/1F8CT1f7kHB7PnRneU6aS4E1SGVmBVJTO/view?usp=sharing) |
+| `teacher_5s_ppo_vargoal_seed1_50M.pt` | 1.1 MB | `430807142173472f` | [Drive](https://drive.google.com/file/d/1kFR_FdXayIzgZLFKNeOY-KlQt1Z_g_OU/view?usp=sharing) |
+| `teacher_15s_B_anneal_ckpt631.pt` | 1.1 MB | `3738a56bf659fd79` | [Drive](https://drive.google.com/file/d/1PMlVp664TXNVCM9XQ9A0FUKB5Zw-fzMC/view?usp=sharing) |
+| `teacher_15s_A_const_ckpt651.pt` | 1.1 MB | `ee2fd68a5d378fd9` | [Drive](https://drive.google.com/file/d/1O72C6kIQ8OM0tcxnxjMJgyRG4rBoaGDO/view?usp=sharing) |
+| `ocbench_ee_ppo_last.zip` | 3.4 MB | `492bfd3f153d45e9` | [Drive](https://drive.google.com/file/d/1Mc9M2A5StWBnFZQwC9FYi8dBpKRdQ6lO/view?usp=sharing) |
+| `eval_demos/test_in_ppo.npz` | 19.5 MB | `31869c060ac85995` | [Drive](https://drive.google.com/file/d/1se138DrhnoGt-3dLT5aJEWjIux7Sp_zF/view?usp=sharing) |
+| `eval_demos/test_q4_ppo.npz` | 19.5 MB | `44ddf1bc926a9160` | [Drive](https://drive.google.com/file/d/1wSAunoKYULFOe_SPpwan9qKWgsMO3Ocm/view?usp=sharing) |
 
 ## What each is
 

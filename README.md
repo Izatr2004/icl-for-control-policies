@@ -1,22 +1,35 @@
 # In-context control policies for Push-T
 
-## Current experiment · December 13, 2026 UTC
+## Standardized ManiSkill Push-T results · Run B
 
-How much of a demonstration does a frozen policy need to move a T to an unseen goal? We compare **three separately trained transformers** on ManiSkill with the same per-source data budget, training schedule, held-out targets and query starts. Each learns from one source. The sources are Jimmy’s numerical PPO, the local single-camera PPO and a synthetic OC-Bench-style script.
+**How much does one complete demonstration help a frozen student?** Our primary evaluation reveals a single 15-second teacher trajectory in 20 time increments. At 20/20, the student receives the original 12 observation–action pairs, including any holding behavior after alignment. All nine transformers trained on independent one-second nudges.
 
-### Run Jimmy’s 15-second PPO follow-up
+[**Results and protocol**](results/maniskill-run-b/README.md) · [Full-episode figure (PDF)](results/maniskill-run-b/full_episode.pdf) · [All figures (PDF)](results/maniskill-run-b/push_t_continuous_and_nudges.pdf) · [All 21 points (CSV)](results/maniskill-run-b/metrics.csv)
 
-**[New cluster instructions](snapshots/pusht-20261213/RUN_B.md)** · [Launcher](run_jimmy.sh) · [Experiment code](experiments/maniskill_15s/context_curve)
+![Full 15-second demonstration sweep showing reach, finish and final XY distance for all three students in Q1–Q3 and held-out Q4](results/maniskill-run-b/full_episode.png)
 
-Jimmy shared the original annealed Run B checkpoint 631 privately. Use the private handoff bundle or put `teacher_15s_B_anneal_ckpt631.pt` in `~/Downloads/` on this branch. Inside a Linux NVIDIA GPU allocation, run
+At 20/20, the students reached 90% overlap at least once in **24 of 4,320 attempts**. None finished at 90% overlap at the 15-second deadline. The Run B state student reduced its mean final XY distance relative to zero context by **4.67 cm on Q1–Q3** and **7.35 cm on Q4**. Center distance alone does not measure orientation or successful alignment.
+
+| Student at 20/20 | Q1–Q3 reach | Q1–Q3 final gap | Q4 reach | Q4 final gap |
+|---|---:|---:|---:|---:|
+| State PPO · Run B 631 | 13/720 | 10.75 cm | 4/720 | 12.02 cm |
+| Single-camera PPO | 5/720 | 15.39 cm | 1/720 | 20.89 cm |
+| Direct script | 1/720 | 19.64 cm | 0/720 | 20.49 cm |
+
+[Paired comparisons](results/maniskill-run-b/SUMMARY.md) cover the full episode, two first-alignment prompts and separate one-second nudges. The primary sweep includes all 24 targets. Direct comparisons use the same 23 eligible targets across students. The earlier full-demonstration-trained model used a different training protocol and test set.
+
+### Reproduce Run B
+
+Follow the [Run B instructions](snapshots/pusht-20261213/RUN_B.md) with the private 15-second checkpoint 631. The first command prepares the standardized students and the original controls. The second evaluates the full-episode sweep with those frozen checkpoints.
 
 ```bash
 bash run_jimmy.sh
+bash run_clock.sh run
 ```
 
-This collects new state PPO examples, trains the three standardized ICL seeds and finishes both comparisons with the frozen camera PPO and direct-script students. The final file is `runs/maniskill-fair-curve20/jimmy-15s-b/standardized_and_continuous.zip`. No scores from the new teacher are included in the tables below.
+[Evaluation code](experiments/maniskill_15s/context_curve/clock_eval.py) · [Gains over zero context](results/maniskill-run-b/gains_vs_zero.csv) · [Paired differences](results/maniskill-run-b/clock_vs_approach.csv)
 
-### Original five-second state teacher
+## Archived comparison · Original five-second state teacher
 
 [Original snapshot and restart instructions](snapshots/pusht-20261213/README.md) · [Archived weights and experiment data](https://github.com/Izatr2004/icl-for-control-policies/releases/tag/izat-pusht-20261213)
 

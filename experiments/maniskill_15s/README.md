@@ -1,6 +1,6 @@
 # ManiSkill 15-second Push-T teachers
 
-**Current ICL snapshot** · The [cluster handoff](../../snapshots/pusht-20261213/README.md) identifies the exact teachers, frozen students, matched budgets and two demonstration protocols used in the latest results. The training history below covers multiple earlier teacher variants.
+**[Primary standardized results](../../results/maniskill-run-b/README.md)** cover one 15-second demonstration revealed in 5% increments. The students trained on one-second nudges. See [Run B instructions](../../snapshots/pusht-20261213/RUN_B.md) for reproduction and the [archived comparison](../../snapshots/pusht-20261213/README.md) for the original five-second teacher.
 
 Two PPO teachers train from scratch on the Panda variable-goal task. Both see
 the goal, use the same seven joint-delta actions and dense reward, and sample

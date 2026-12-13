@@ -1,0 +1,86 @@
+{
+  "source_commit": "b038e304585e580142ed9b9e3bab781f6808fed9",
+  "sources": [
+    "jimmy-15s-b",
+    "camera",
+    "script"
+  ],
+  "training_seeds": [
+    11,
+    29,
+    47
+  ],
+  "teacher_checkpoint": 631,
+  "steps": 300,
+  "hz": 20,
+  "threshold": 0.9,
+  "regions": [
+    "id",
+    "q4"
+  ],
+  "targets_per_region": 12,
+  "starts_per_target": 20,
+  "clock_ticks": [
+    0,
+    27,
+    54,
+    82,
+    109,
+    136,
+    163,
+    190,
+    217,
+    245,
+    272,
+    299
+  ],
+  "clock_cutoff": "tick < 15*k",
+  "clock_keys": [
+    "zero",
+    "clock-01",
+    "clock-02",
+    "clock-02",
+    "clock-03",
+    "clock-03",
+    "clock-04",
+    "clock-04",
+    "clock-05",
+    "clock-05",
+    "clock-06",
+    "clock-07",
+    "clock-07",
+    "clock-08",
+    "clock-08",
+    "clock-09",
+    "clock-09",
+    "clock-10",
+    "clock-10",
+    "clock-11",
+    "original"
+  ],
+  "empty_at_zero": true,
+  "approach_eligible": "0<hit<300 in every source",
+  "prefix": "floor(j * hit / 20), j=0..k for k>0",
+  "fixed": "round(linspace(0, floor(k * hit / 20), 12)) for k>0",
+  "nudges": "first k independent clips in far-to-near order",
+  "new_conditions": 198,
+  "bootstrap": {
+    "draws": 3000,
+    "seeds": [
+      312550,
+      312551
+    ],
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "clusters": [
+      "model seed",
+      "target within quadrant"
+    ]
+  },
+  "max_abs_error": 1.0728836059570312e-06,
+  "precision": "BF16 online, FP32 parity",
+  "gpu": "RTX 5090",
+  "torch": "2.7.0+cu128"
+}

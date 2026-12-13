@@ -1,6 +1,8 @@
 # Push-T experiment handoff · December 13, 2026 UTC
 
-**Resume the continuous evaluation first.** The three matched students have finished training at all three seeds. All 432 files from the standardized nudge experiment are complete. The continuous experiment has **559 of 1,266 files**. The next cluster can run just the 707 missing conditions using the frozen models and the recorded physical starts.
+**For the new 15-second state PPO comparison, use [Run B instructions](RUN_B.md) and the current branch.** This page documents the original release with Jimmy’s five-second teacher. It remains reproducible separately.
+
+The three archived matched students have finished training at all three seeds. All 432 files from the standardized nudge experiment are complete. The continuous experiment has **559 of 1,266 files**. A cluster can run just the 707 missing conditions using the frozen models and the recorded physical starts.
 
 [Standardized figures](../../results/maniskill-fair-curve20/report/maniskill_icl_figures.pdf) · [All nudge counts](../../results/maniskill-fair-curve20/report/student_metrics.csv) · [Continuous figures, interim](../../results/maniskill-continuous-approach/interim/interim_continuous_demo.pdf) · [Continuous progress](../../results/maniskill-continuous-approach/README.md) · [GitHub Release](https://github.com/Izatr2004/icl-for-control-policies/releases/tag/izat-pusht-20261213)
 
@@ -126,7 +128,7 @@ The [archive index](assets.json) gives sizes and SHA-256 for each part. [SHA256S
 | `optimizer` | Nine completed 24,000-update AdamW states and generator states. Leave these out of fresh training. |
 | `historical` | Earlier whole-demonstration, direct script, BC and diagnostic work under `runs/maniskill-context20`. Combine with `evaluation training` for the full earlier study. |
 | `notebooks` | Prepared Colab notebooks and their input ZIPs. The [three-source notebook](notebooks/PushT_Jimmy_Camera_Script.ipynb) expects its files together in the named My Drive folder. Keep its separate T4 FP32 series isolated from BF16 results. |
-| `run-b-recipe` | Pinned training source and protocol for a future 15-second reproduction. See the [Run B notebook](notebooks/PushT_RunB_15s.ipynb). The selected original `ckpt_631.pt` is unavailable. |
+| `run-b-recipe` | Historical 15-second reproduction recipe and [notebook](notebooks/PushT_RunB_15s.ipynb). Jimmy shared the original checkpoint privately after this release. Use [the new launcher](RUN_B.md) for it. |
 | `legacy` and `pilot-data` | Earlier local state PPO, BC, ICL pilots, simulated data, metrics and videos |
 | `mujoco` | Independent MuJoCo experiments. Use the [MuJoCo setup](../../experiments/mujoco_push_t/README.md) for their dependencies. |
 

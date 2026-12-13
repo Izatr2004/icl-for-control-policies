@@ -1,5 +1,6 @@
 """Paired 15-second closed-loop tests for all twenty nested support prefixes."""
 import argparse
+import hashlib
 import time
 
 import numpy as np
@@ -9,7 +10,7 @@ from collect import hidden_frame, numerical, restore, sim_env
 from evaluate import wrong_goals
 from fair_design import (STATE_15S, N_QUERY, OUT, WAYPOINTS, all_groups, data_file,
                          fingerprint, read_design)
-from fair_train import features, load_model, student_state
+from fair_train import directory, features, load_model, provenance, student_state
 from protocol import STEPS, hidden, write_npz
 
 
@@ -43,6 +44,11 @@ def encode(model, source, groups):
 @torch.inference_mode()
 def evaluate(source,seed,shard,shards):
     model=load_model(source,seed)
+    metadata=provenance(source, seed)
+    if metadata:
+        metadata.update(model_sha256=hashlib.sha256((directory(source,seed)/"final.pt").read_bytes()).hexdigest(),
+                        inference_gpu=torch.cuda.get_device_name(0),
+                        inference_precision="BF16" if torch.cuda.get_device_capability(0)[0]>=8 else "FP32")
     camera=source=="camera"
     full=[(split,cond,k) for cond,k in conditions() for split in ("id","q4")]
     pending=[task for j,task in enumerate(full) if j%shards==shard and not trial(source,seed,*task).exists()]
@@ -94,7 +100,7 @@ def evaluate(source,seed,shard,shards):
                           query_state_sha256=shared_sha,reset_max_error=err,start_m=start.cpu().numpy(),
                           finish_m=finish.cpu().numpy(),reached=seen.cpu().numpy(),
                           finished=info["success"].cpu().numpy(),final_overlap=overlap.cpu().numpy(),
-                          final_xy=state[:,24:26].cpu().numpy())
+                          final_xy=state[:,24:26].cpu().numpy(), **metadata)
                 print(split,cond,k,int(seen.sum()),int(info["success"].sum()),round(time.monotonic()-then,1),"s",flush=True)
     finally:
         env.close()

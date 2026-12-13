@@ -1,6 +1,6 @@
 # Push-T goal inference with in-context learning
 
-**Current handoff (December 13, 2026 UTC)** — Start with the [standardized transformers and continuous-demo snapshot](snapshots/pusht-20261213/README.md). Preserve the frozen checkpoints, the selected support trajectories and the paired resets. Resume only missing conditions. The earlier results and proposal below use different demonstration protocols.
+**Current handoff (December 13, 2026 UTC)** — [Jimmy’s 15-second Run B follow-up](snapshots/pusht-20261213/RUN_B.md) uses his privately shared checkpoint 631. Launch `bash run_jimmy.sh` in the dedicated checkout on the new cluster. Generate fresh state labels there. Keep the same training budget, seeds and starts, the frozen camera and script students and both evaluation protocols. The [original snapshot](snapshots/pusht-20261213/README.md) used Jimmy’s five-second PPO. The earlier results and proposal below use different demonstration protocols.
 
 > Read `CODEX_CONTEXT.md` and inspect the repository and Git status before making changes. Follow the variable-goal experiment below. Use the transformer spec for the compatible backbone and tokenization details. Follow my current request for the scope of this session.
 

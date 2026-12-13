@@ -13,6 +13,8 @@ from protocol import JIMMY, write_json
 
 COMMIT = "161d2955ab8a7434942a91355829a723d265429f"
 KAGGLE_RUN = "train-pusht-state-ppo-15s-anneal"
+SHARED_NAME = "teacher_15s_B_anneal_ckpt631.pt"
+SHARED_SHA256 = "3738a56bf659fd79883ce624bf9933e8e6911e569123f19a2a9df949fb9870bb"
 INPUT = RUN_B / "input"
 REQUEST = RUN_B / "request.json"
 PIN = RUN_B / "teacher.json"
@@ -49,6 +51,9 @@ def pinned(source=JIMMY_15S):
     record = json.loads((OUT / source / "teacher.json").read_text())
     if record["source"] != source or record["teacher_episode_seconds"] != 15:
         raise ValueError("Mismatched 15-second teacher")
+    if source == JIMMY_15S and (record["sha256"] != SHARED_SHA256 or
+                              record["selected_checkpoint"] != "ckpt_631.pt"):
+        raise ValueError("This run is pinned to a different teacher. Use a fresh directory for Run B.")
     return record
 
 
@@ -97,12 +102,16 @@ def state_actor(payload, device):
     return actor.to(device).eval()
 
 
-def freeze():
+def freeze(input_path=None):
     import torch
     if PIN.is_file():
         load_frozen("cpu")
         return
-    candidate = incoming()
+    if input_path is None:
+        candidate = incoming()
+    else:
+        info = input_path.stat()
+        candidate = (input_path, [input_path.name, info.st_size, info.st_mtime_ns])
     if candidate is None:
         raise SystemExit(75)
     path, key = candidate
@@ -112,6 +121,8 @@ def freeze():
         previous = state_actor(JIMMY.read_bytes(), "cpu")
         if all(torch.equal(a, b) for a, b in zip(actor.parameters(), previous.parameters())):
             raise ValueError("These are the earlier five-second PPO parameters")
+        if hashlib.sha256(payload).hexdigest() != SHARED_SHA256:
+            raise ValueError("Checkpoint does not match Jimmy's selected Run B ckpt_631.pt")
         selection = INPUT / "eval" / "selection.json"
         if selection.is_file() and Path(json.loads(selection.read_text())["selected"]).name != "ckpt_631.pt":
             raise ValueError("The Kaggle selection record selects a different checkpoint")
@@ -132,7 +143,8 @@ def freeze():
     temp.replace(dest)
     write_json(PIN, dict(source=JIMMY_15S, github_commit=COMMIT, kaggle_run=KAGGLE_RUN,
                selected_checkpoint="ckpt_631.pt", received_as=path.name, member=member, sha256=digest,
-               origin="Jimmy’s branch" if github else "Provided Run B weights", github_artifact=github,
+               origin="Jimmy’s branch" if github else "Jimmy’s shared 15-second Run B checkpoint", github_artifact=github,
+               shared_checkpoint_verified=True,
                selection_checked=path.suffix == ".zip" or selection.is_file(),
                file=str(relpath), teacher_episode_seconds=15))
     print("Pinned run B", digest, flush=True)

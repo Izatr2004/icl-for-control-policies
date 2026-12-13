@@ -4,7 +4,21 @@
 
 How much of a demonstration does a frozen policy need to move a T to an unseen goal? We compare **three separately trained transformers** on ManiSkill with the same per-source data budget, training schedule, held-out targets and query starts. Each learns from one source. The sources are Jimmy’s numerical PPO, the local single-camera PPO and a synthetic OC-Bench-style script.
 
-**[Start here for the cluster handoff, experiment protocol and restart instructions](snapshots/pusht-20261213/README.md)** · [Weights and experiment data](https://github.com/Izatr2004/icl-for-control-policies/releases/tag/izat-pusht-20261213) · [Implementation](experiments/maniskill_15s/context_curve)
+### Run Jimmy’s 15-second PPO follow-up
+
+**[New cluster instructions](snapshots/pusht-20261213/RUN_B.md)** · [Launcher](run_jimmy.sh) · [Experiment code](experiments/maniskill_15s/context_curve)
+
+Jimmy shared the original annealed Run B checkpoint 631 privately. Use the private handoff bundle or put `teacher_15s_B_anneal_ckpt631.pt` in `~/Downloads/` on this branch. Inside a Linux NVIDIA GPU allocation, run
+
+```bash
+bash run_jimmy.sh
+```
+
+This collects new state PPO examples, trains the three standardized ICL seeds and finishes both comparisons with the frozen camera PPO and direct-script students. The final file is `runs/maniskill-fair-curve20/jimmy-15s-b/standardized_and_continuous.zip`. No scores from the new teacher are included in the tables below.
+
+### Original five-second state teacher
+
+[Original snapshot and restart instructions](snapshots/pusht-20261213/README.md) · [Archived weights and experiment data](https://github.com/Izatr2004/icl-for-control-policies/releases/tag/izat-pusht-20261213)
 
 | Experiment | What changes as context grows | Saved at the snapshot |
 |---|---|---|
@@ -13,7 +27,7 @@ How much of a demonstration does a frozen policy need to move a T to an unseen g
 
 The standardized state student reduced mean final center distance on new Q1–Q3 goals from 14.5 to 6.2 cm with 20 nudges. Only 0.6% of those trials finished aligned. Distance and native 90% overlap measure different outcomes. The continuous experiment tests whether seeing a later pose of a single successful approach explains the large one-demo effect in the earlier study. Its matched results are incomplete.
 
-All student rollouts last 15 seconds. The matched state teacher is Jimmy’s **earlier five-second PPO**. His later 15-second Run B is a separate pending experiment. Keep historical full-episode results, matched nudges and continuous prefixes separate when making comparisons.
+All student rollouts last 15 seconds. The archived state teacher is Jimmy’s **earlier five-second PPO**. Keep historical full-episode results, matched nudges and continuous prefixes separate when making comparisons.
 
 [Research context for Codex](CODEX_CONTEXT.md) · [ManiSkill experiment history](experiments/maniskill_15s/README.md) · [Evaluation walkthrough video](results/maniskill-fair-curve20/maniskill-demo-eval-walkthrough.mp4)
 

@@ -50,9 +50,25 @@ def obtain(part, cache, offline):
 
 
 def selected(name, mode):
-    """Two optional ablations for fresh checkouts. Never mix old outcomes with retrained models."""
+    """Select original inputs for the requested comparison or independent rerun."""
     if mode == "resume":
         return True
+    if mode == "run-b":
+        # Restore just the fixed comparison inputs. Exclude regenerated reports,
+        # worker flags, previous Jimmy students and their query labels.
+        if name.startswith("runs/maniskill-fair-curve20/"):
+            parts = name.split("/")
+            return (parts[2] in ("design", "design.json", "camera_goal_mask_audit.json")
+                    or (parts[2] in ("clips", "query", "models", "evaluation")
+                        and parts[3] in ("camera", "script")))
+        if name.startswith("runs/maniskill-continuous-approach/"):
+            parts = name.split("/")
+            return (parts[2] in ("selected.json", "support_counts.json", "all_support_counts.json")
+                    or (parts[2] in ("demos", "evaluation") and parts[3] in ("starts", "camera", "script")))
+        return name.startswith(("runs/maniskill-context20/data/starts/train/",
+                                "runs/maniskill-context20/data/starts/val/",
+                                "runs/maniskill-branch-ppo/jimmy-reference/",
+                                "runs/maniskill-neil-camera-repair/action-diagnostic/"))
     if name.startswith("runs/maniskill-continuous-approach/"):
         return name.split("/")[2] in ("demos", "all_support_counts.json", "support_counts.json",
                                      "selected.json", "first_action_parity.csv")
@@ -134,8 +150,8 @@ def main():
     ap.add_argument("--verify", action="store_true", help="Check restored files without writing or downloading")
     ap.add_argument("--offline", action="store_true", help="Read only the local archive cache")
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--mode", choices=("resume", "rerun", "retrain"), default="resume",
-                    help="For fresh clones only. rerun omits previous scores. retrain also omits matched weights.")
+    ap.add_argument("--mode", choices=("resume", "rerun", "retrain", "run-b"), default="resume",
+                    help="run-b restores paired inputs and comparison arms. rerun and retrain need fresh clones.")
     args = ap.parse_args()
     if args.list:
         for name, g in CATALOG.items():
@@ -147,7 +163,9 @@ def main():
         groups = ["evaluation"] + [g for g in CATALOG if g != "evaluation"]
     if set(groups) - CATALOG.keys():
         ap.error("Unknown group. Use --list.")
-    if args.mode != "resume":
+    if args.mode == "run-b" and groups != ["evaluation"]:
+        ap.error("Run B uses the evaluation archive only.")
+    if args.mode in ("rerun", "retrain"):
         if set(groups) - {"evaluation", "training"}:
             ap.error("Fresh experiments accept evaluation and training only.")
         if not args.verify and any((ROOT / "runs" / d).exists() for d in

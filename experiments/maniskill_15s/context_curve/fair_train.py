@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from fair_design import (CLIP_TIMES, STATE_15S, OUT, TICKS, WAYPOINTS, all_groups, curves, data_file,
+from fair_design import (CLIP_TIMES, STATE_15S, JIMMY_15S, OUT, TICKS, WAYPOINTS, all_groups, curves, data_file,
                          designs, queries)
 from model_training import BATCH, QUERIES, UPDATES, CameraEncoder, IndependentQueries, save_weights
 from protocol import EPISODES, IMAGE_SIZE, STEPS, group_file, hidden, write_json
@@ -16,6 +16,18 @@ from protocol import EPISODES, IMAGE_SIZE, STEPS, group_file, hidden, write_json
 
 def directory(source, seed):
     return OUT/"models"/source/f"seed-{seed}"
+
+
+def provenance(source, seed):
+    if source != JIMMY_15S:
+        return {}
+    from jimmy_15s_teacher import pinned
+    return dict(teacher_sha256=pinned()["sha256"], source=source, seed=seed)
+
+
+def check_provenance(ck, source, seed):
+    if any(ck.get(key) != value for key, value in provenance(source, seed).items()):
+        raise ValueError(f"Wrong teacher or training seed for {source} seed {seed}")
 
 
 def student_state(obs, camera):
@@ -133,6 +145,7 @@ def validate(model, data):
 
 def train(source,seed):
     out=directory(source,seed)
+    origin=provenance(source, seed)
     out.mkdir(parents=True,exist_ok=True)
     training,val=PairedBank(source,"train"),PairedBank(source,"val")
     torch.manual_seed(seed)
@@ -146,7 +159,8 @@ def train(source,seed):
     doses=np.concatenate([rng.permutation(21) for _ in range((UPDATES+20)//21)])[:UPDATES]
     start=0
     if (out/"resume.pt").is_file():
-        ck=torch.load(out/"resume.pt",weights_only=False,map_location="cuda")
+        ck=torch.load(out/"resume.pt",weights_only=True,map_location="cuda")
+        check_provenance(ck, source, seed)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["optimizer"])
         gen.set_state(ck["generator"].cpu())
@@ -184,14 +198,15 @@ def train(source,seed):
             print(step,score,flush=True)
         if step%250==0:
             save_weights(out/"resume.pt",dict(step=step,model=model.state_dict(),optimizer=opt.state_dict(),
-                                               generator=gen.get_state()))
+                                               generator=gen.get_state(),**origin))
     if score is None:
         score=validate(model,val)
-    save_weights(out/"final.pt",dict(step=UPDATES,model=model.state_dict(),validation_mse=score))
+    save_weights(out/"final.pt",dict(step=UPDATES,model=model.state_dict(),validation_mse=score,**origin))
 
 
 def load_model(source,seed):
     ck=torch.load(directory(source,seed)/"final.pt",map_location="cpu",weights_only=True)
+    check_provenance(ck, source, seed)
     if ck["step"]!=UPDATES:
         raise ValueError("Unmatched training budget")
     state=ck["model"]

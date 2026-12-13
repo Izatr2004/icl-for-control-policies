@@ -27,8 +27,6 @@ def code(name):
     if name in ("fair_train","fair_eval","approach_eval"):
         for old in ('torch.autocast("cuda",dtype=torch.bfloat16)', 'torch.autocast("cuda", dtype=torch.bfloat16)'):
             text=text.replace(old,'torch.autocast("cuda", dtype=torch.bfloat16, enabled=torch.cuda.get_device_capability()[0] >= 8)')
-    if name=="fair_train":
-        replace('weights_only=False','weights_only=True')
     if name=="jimmy_15s_teacher":
         replace('previous = state_actor(JIMMY.read_bytes(), "cpu")',
                 'state = actor.state_dict()\n        digest_actor = hashlib.sha256(b"".join(state[k].contiguous().numpy().tobytes() for k in sorted(state))).hexdigest()')

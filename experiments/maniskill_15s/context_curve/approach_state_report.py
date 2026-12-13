@@ -1,7 +1,6 @@
 """Supplement the standardized nudge report with single-trajectory controls."""
 import argparse
 import zipfile
-from pathlib import Path
 
 import numpy as np
 import approach_report as report
@@ -9,14 +8,45 @@ from fair_design import OUT, REPLICA, SEEDS, STATE_15S
 from jimmy_15s_teacher import pinned
 
 
-def produce(source):
+def complete(sources):
+    return all((report.ROOT / "evaluation" / s / f"seed-{seed}" / split / (name + ".npz")).is_file()
+               for s in sources for seed in SEEDS for split in report.SPLITS
+               for name in report.conditions(False))
+
+
+def gains(paired, sources):
+    """Contrast each prefix with its own zero-context rollout on identical starts."""
+    rows = []
+    for source in sources:
+        for split in report.SPLITS:
+            p = f"{source}_{split}_"
+            keys, values = paired[p+"keys"], paired[p+"outcomes"]
+            keep, seeds = paired[p+"aligned"], paired[p+"seeds"]
+            w = report.bootstrap_weights(split, paired[p+"goal_index"], keep, seeds)
+            for scheme in ("prefix", "fixed"):
+                for k in range(report.PARTS + 1):
+                    key = f"{scheme}-{k:02d}" if k else "zero"
+                    delta = values[keys.index(key)] - values[keys.index("zero")]
+                    delta[:, 2] *= -1  # A smaller gap is an improvement.
+                    stats = report.summary(delta, keep, w)
+                    row = dict(student=source, region=split, scheme=scheme, fraction=k,
+                               trials=int(keep.sum()) * len(seeds))
+                    for metric, column in zip(report.MEASURES, ("finish_gain_pp", "reach_gain_pp", "distance_gain_cm")):
+                        for suffix in ("", "_lo", "_hi"):
+                            row[column+suffix] = stats[metric+suffix]
+                    rows.append(row)
+    return rows
+
+
+def produce(source, require_matched=False):
     record = pinned(source)
     folder = OUT / source
     dest = folder / "continuous"
     dest.mkdir(parents=True, exist_ok=True)
     previous = ("camera", "script")
-    ready = all((report.ROOT / "done" / f"eval-{s}-{seed}-{split}").exists()
-                for s in previous for seed in SEEDS for split in report.SPLITS)
+    ready = complete(previous)
+    if require_matched and (not ready or not complete((source,))):
+        raise RuntimeError("All three students need complete continuous trials for every seed and split.")
     sources = (source, *previous) if ready else (source,)
     rows, effects, checks, seeds, paired = report.aggregate(sources, pair_to_first=True)
     report.REPORT = dest
@@ -26,7 +56,8 @@ def produce(source):
     with report.PdfPages(dest / "continuous.pdf") as pdf:
         for scheme in ("prefix", "fixed"):
             report.curves_page(rows, pdf, scheme, sources=sources)
-    tables = {"metrics": rows, "paired_effects": effects, "replay_checks": checks, "per_seed": seeds}
+    tables = {"metrics": rows, "paired_effects": effects, "replay_checks": checks, "per_seed": seeds,
+              "gains_vs_zero": gains(paired, sources)}
     if ready:
         tables["paired_sources"] = report.source_pairs(paired, sources=sources)
     for name, table in tables.items():
@@ -62,6 +93,9 @@ for the curves and cross-source contrasts. The all subset includes misses in
 the control conditions. Each goal uses 20 independent starts and three seeds.
 Intervals use paired resampling of goals and seeds. Repeated observation controls
 zero out actions. Original denotes 12 pairs across the full 15-second support.
+gains_vs_zero.csv compares each point with zero context on the same eligible
+starts. Positive gains mean more successes in percentage points or a smaller
+final gap in centimeters. The lower and upper bounds are pointwise 95% intervals.
 """)
     primary = folder / "report" / "maniskill_icl_results.zip"
     result = folder / "standardized_and_continuous.zip"
@@ -81,4 +115,6 @@ zero out actions. Original denotes 12 pairs across the full 15-second support.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("source", choices=STATE_15S)
-    produce(parser.parse_args().source)
+    parser.add_argument("--require-matched", action="store_true")
+    args = parser.parse_args()
+    produce(args.source, args.require_matched)

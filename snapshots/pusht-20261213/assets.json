@@ -1,0 +1,186 @@
+{
+  "evaluation": {
+    "files": 2016,
+    "bytes": 2014044994,
+    "parts": [
+      {
+        "name": "evaluation.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "f92624de5403b987466e6334c70b28637386a29cf498b0e70c3612f5e1f62462"
+      },
+      {
+        "name": "evaluation.tar.zst.001",
+        "bytes": 105931789,
+        "sha256": "7042ee4744987f9c177a8c796ea919d22dab16c84409b381b68db0637a52056c"
+      }
+    ]
+  },
+  "historical": {
+    "files": 5631,
+    "bytes": 1992198784,
+    "parts": [
+      {
+        "name": "historical.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "066139e572630b664034e49443d622abf2b38234182174ba43be0a7c945e70f3"
+      },
+      {
+        "name": "historical.tar.zst.001",
+        "bytes": 492830720,
+        "sha256": "0d80e98dd84cb542c4e53ee63470622af6750552b850a69e2be5df22f7d682cf"
+      },
+      {
+        "name": "historical.tar.zst.002",
+        "bytes": 492830720,
+        "sha256": "f479f195d9504940880381892c95af11aa9c8900b23fc74a83dacaebac05c5f3"
+      },
+      {
+        "name": "historical.tar.zst.003",
+        "bytes": 128447794,
+        "sha256": "80d72631e04f5dc63048999266f23e1a06239ddcdc1435affffe761f025dd27c"
+      }
+    ]
+  },
+  "legacy": {
+    "files": 2324,
+    "bytes": 1992426223,
+    "parts": [
+      {
+        "name": "legacy.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "6a8d9a01f9907848482488e100a26634f91687a849a0d235cc0a7851ccc20f3e"
+      },
+      {
+        "name": "legacy.tar.zst.001",
+        "bytes": 492830720,
+        "sha256": "d94671e7028f3325f1b166b61276ca052d5fd1701e94beb398dae56e5d1211b7"
+      },
+      {
+        "name": "legacy.tar.zst.002",
+        "bytes": 492830720,
+        "sha256": "3f72d8c47928fc780a8e5caf3ff2af81db58c90084b6b0010d038624978649b2"
+      },
+      {
+        "name": "legacy.tar.zst.003",
+        "bytes": 222549053,
+        "sha256": "0afcb534f50fb4326b870d4dda39a6313e87889345e0ff9afe7d1f9558aca550"
+      }
+    ]
+  },
+  "mujoco": {
+    "files": 23814,
+    "bytes": 4235466422,
+    "parts": [
+      {
+        "name": "mujoco.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "851424658d6d6731fcd88c9b5066281b99988e4023d40efd3a8b0564fa5fcb55"
+      },
+      {
+        "name": "mujoco.tar.zst.001",
+        "bytes": 492830720,
+        "sha256": "f2797866a1e13568b2cd43e524086d9cbe95b1ac00caaee5697c55de5eb5ed2e"
+      },
+      {
+        "name": "mujoco.tar.zst.002",
+        "bytes": 492830720,
+        "sha256": "6ea98e259e97c3a8ba434bb932ce23c8a81eb7752eefdcb9b02323025397c999"
+      },
+      {
+        "name": "mujoco.tar.zst.003",
+        "bytes": 492830720,
+        "sha256": "bf10572efed0b77dfc0db8f2c563f5d2175bb35b6006d8f91f0693bc7706810d"
+      },
+      {
+        "name": "mujoco.tar.zst.004",
+        "bytes": 492830720,
+        "sha256": "283f2448fa6ce356aaa18e0bf9fa1b7802f4894691da0349d389ce94d2173380"
+      },
+      {
+        "name": "mujoco.tar.zst.005",
+        "bytes": 492830720,
+        "sha256": "cadaa1ce75b34e2b89f676c56f2d134c06b2c546e7739d20d7c3767b0b889ad4"
+      },
+      {
+        "name": "mujoco.tar.zst.006",
+        "bytes": 492830720,
+        "sha256": "2eec3ad1a243b03c6db208df429ff9ccfe251721828fdd36acb2e66a0faabff8"
+      },
+      {
+        "name": "mujoco.tar.zst.007",
+        "bytes": 340545765,
+        "sha256": "71754163c11c10d91100c619a1169fa8f304c215428879fb0eb054e29fedb11c"
+      }
+    ]
+  },
+  "notebooks": {
+    "files": 21,
+    "bytes": 478536247,
+    "parts": [
+      {
+        "name": "notebooks.tar.zst.000",
+        "bytes": 477082435,
+        "sha256": "04673af4aab9a4d969f1f83622b39cf88acf3b648d7ef9fc6dd9b8e8c887c956"
+      }
+    ]
+  },
+  "optimizer": {
+    "files": 9,
+    "bytes": 1067197638,
+    "parts": [
+      {
+        "name": "optimizer.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "8b263dd07e90ca537bc5deb140ef30dc4f9b0c94aeaa4d2d6ba5f4664133d3c2"
+      },
+      {
+        "name": "optimizer.tar.zst.001",
+        "bytes": 483800062,
+        "sha256": "af01aaf5cbf37ab87d6b459e1ff8cfab9e2c00a4fae2747efc03a2e2c75e9b19"
+      }
+    ]
+  },
+  "pilot-data": {
+    "files": 441,
+    "bytes": 12422296053,
+    "parts": [
+      {
+        "name": "pilot-data.tar.zst.000",
+        "bytes": 492830720,
+        "sha256": "cd55315a1c96c984864676c2ea56116c3527fe1dad7bc96d1a52bde0146e1d2d"
+      },
+      {
+        "name": "pilot-data.tar.zst.001",
+        "bytes": 492830720,
+        "sha256": "dc0f53547578df17c64ed74d14064e9f1786d66e42ada2b743bdd90ec62d2ceb"
+      },
+      {
+        "name": "pilot-data.tar.zst.002",
+        "bytes": 54589436,
+        "sha256": "129ab48e7211785f1c9d6100bd5b224b4b04068b355aef08c8bc306fdbb8c3de"
+      }
+    ]
+  },
+  "run-b-recipe": {
+    "files": 6,
+    "bytes": 70380,
+    "parts": [
+      {
+        "name": "run-b-recipe.tar.zst.000",
+        "bytes": 38316,
+        "sha256": "883004678d8db937320998098c48254bc84e07ebdab96c93de8bf9a16a8904f4"
+      }
+    ]
+  },
+  "training": {
+    "files": 440,
+    "bytes": 6780016035,
+    "parts": [
+      {
+        "name": "training.tar.zst.000",
+        "bytes": 397495431,
+        "sha256": "9287149d1d7294859260c94ae80959a114875fc8c95cd879363cb934cd42e686"
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from protocol import Group, groups, group_file, write_json, write_npz
+from protocol import Group, feedback_file, groups, group_file, write_json, write_npz
 
 
 OUT = Path("runs/maniskill-fair-curve20")
@@ -50,8 +50,7 @@ def queries(source, g):
         if source == "jimmy":
             return group_file("jimmy", g)
         if source == "script" and g.split == "train":
-            from repair_feedback import bank_path
-            return bank_path(g)
+            return feedback_file(g)
     return data_file("query", source, g)
 
 

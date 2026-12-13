@@ -9,7 +9,7 @@ How much of a demonstration does a frozen policy need to move a T to an unseen g
 | Experiment | What changes as context grows | Saved at the snapshot |
 |---|---|---|
 | [Standardized comparison](results/maniskill-fair-curve20/report/README.md) | 0 through 20 separate one-second nudges from progressively closer waypoints | All 9 students trained. All 432 result files complete. [Figures](results/maniskill-fair-curve20/report/maniskill_icl_figures.pdf) · [All scores](results/maniskill-fair-curve20/report/student_metrics.csv) |
-| [Continuous demonstration](results/maniskill-continuous-approach/README.md) | 0 through 20 twentieths of **one** approach to first alignment | **Interim.** 254/900 matched files plus 305/366 for the earlier full-demo student. [Interim figures](results/maniskill-continuous-approach/interim/interim_continuous_demo.pdf) · [Common matched points](results/maniskill-continuous-approach/interim/matched_preview.csv) |
+| [Continuous demonstration](results/maniskill-continuous-approach/README.md) | 0% through 100% of **one** approach to first alignment, in 5% steps | **Interim.** 254/900 matched files plus 305/366 for the earlier full-demo student. [Interim figures](results/maniskill-continuous-approach/interim/interim_continuous_demo.pdf) · [Common matched points](results/maniskill-continuous-approach/interim/matched_preview.csv) |
 
 The standardized state student reduced mean final center distance on new Q1–Q3 goals from 14.5 to 6.2 cm with 20 nudges. Only 0.6% of those trials finished aligned. Distance and native 90% overlap measure different outcomes. The continuous experiment tests whether seeing a later pose of a single successful approach explains the large one-demo effect in the earlier study. Its matched results are incomplete.
 
@@ -18,8 +18,6 @@ All student rollouts last 15 seconds. The matched state teacher is Jimmy’s **e
 [Research context for Codex](CODEX_CONTEXT.md) · [ManiSkill experiment history](experiments/maniskill_15s/README.md) · [Evaluation walkthrough video](results/maniskill-fair-curve20/maniskill-demo-eval-walkthrough.mp4)
 
 ## Earlier studies
-
-
 
 The matched ManiSkill evaluation compares the Jimmy PPO–trained ICL student and the
 direct-script ICL student on identical starts at 0, 1, 2, 4 and 8 demonstrations.

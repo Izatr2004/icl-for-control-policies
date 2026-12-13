@@ -5,7 +5,7 @@ from scipy.spatial.transform import Rotation
 import torch
 from collect import headless_env, read_rows, restore, sim_env
 from ocbench_script import ORIGIN_SHIFT, FiveSecondFeedbackPushT, FiveSecondPandaStick, PlannerView
-from protocol import EPISODES, STEPS, groups, write_json, write_npz
+from protocol import EPISODES, STEPS, feedback_file, groups, write_json, write_npz
 from repair_eval import Cohort
 from repair_schedule import REPAIR
 
@@ -84,7 +84,7 @@ def check():
 
 
 def bank_path(group):
-    return REPAIR/"gpu-feedback"/"data"/(group.key+".npz")
+    return feedback_file(group)
 
 
 @torch.inference_mode()

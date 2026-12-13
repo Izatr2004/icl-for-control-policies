@@ -52,6 +52,11 @@ def group_file(source, g):
     return ROOT / "data" / source / (g.key + ".npz")
 
 
+def feedback_file(group):
+    """Read archived script queries without importing the optional OC-Bench simulator."""
+    return ROOT / "direct-script-repair" / "gpu-feedback" / "data" / (group.key + ".npz")
+
+
 def episode_file(g, i):
     return ROOT / "script_episodes" / g.key / f"e{i:02d}.npz"
 

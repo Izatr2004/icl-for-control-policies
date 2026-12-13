@@ -71,8 +71,6 @@ def historical_data(seed,split):
         replace('from model_training import load_student','import os\nimport shutil')
         replace('choices=("historical", *SOURCES, *STATE_15S)','choices=("jimmy","camera","script","historical")')
         replace('with torch.autocast("cuda", dtype=torch.bfloat16):','with torch.autocast("cuda", dtype=torch.bfloat16, enabled=os.environ["ICL_PRECISION"]=="BF16"):')
-        replace('            for i, name in enumerate(keys):\n                sl = slice(i*n, (i+1)*n)',
-                '            for i, name in enumerate(keys):\n                if path(name).exists():\n                    continue\n                sl = slice(i*n, (i+1)*n)')
         replace('zero_action_placeholder=masked_actions(name))','''zero_action_placeholder=masked_actions(name),
                           inference_gpu=torch.cuda.get_device_name(0), inference_precision=os.environ["ICL_PRECISION"])
                 snapshot = Path(os.environ["ICL_TRIAL_DIR"]) / path(name).relative_to(ROOT/"evaluation")

@@ -195,6 +195,9 @@ def evaluate(source, seed, split):
                            final_xy=final[:, 24:26], first_action=first_action)
             results = {k: v.cpu().numpy() for k, v in results.items()}
             for i, name in enumerate(keys):
+                # Partial GPU batches can survive preemption. Keep the original trials.
+                if path(name).exists():
+                    continue
                 sl = slice(i*n, (i+1)*n)
                 tick = specs[name]
                 last = tick[:, -1] if tick.shape[1] else np.zeros(len(hit), dtype=int)

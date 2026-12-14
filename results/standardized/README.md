@@ -2,6 +2,8 @@
 
 [Figures (PDF)](standardized.pdf) · [Measurements](metrics.csv) · [Full episode minus approach](full_minus_approach.csv) · [Target totals](targets.csv.gz) · [Model hashes](manifest.json)
 
+[Trial records, per-seed scores, training histories and supplemental controls](supplement/README.md)
+
 ## What is included
 
 All 15 pages of the report use the same nine checkpoints. The `three_seeds` panel combines seeds 11, 29 and 47 for each source. Each student sees 20 query starts per target. The primary full-episode evaluation and independent nudges cover 12 targets per region, giving 720 trials per source in each region. The paired analysis retains the 12 Q1–Q3 and 11 Q4 targets where every teacher reached a visible alignment.

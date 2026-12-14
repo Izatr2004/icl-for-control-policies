@@ -14,6 +14,7 @@ python3.11 -m venv .venv-analysis
 source .venv-analysis/bin/activate
 python -m pip install -r experiments/maniskill_15s/standardized/requirements-analysis.txt
 python -m unittest discover -s tests -v
+python experiments/maniskill_15s/standardized/audit_trials.py
 python experiments/maniskill_15s/standardized/analysis.py --plots
 ```
 

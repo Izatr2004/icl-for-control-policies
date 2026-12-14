@@ -22,6 +22,8 @@ On the same Q1–Q3 trials, the state PPO students finished successfully 328 tim
 
 [All curves (PDF)](results/standardized/standardized.pdf) · [All 21 points and gains (CSV)](results/standardized/metrics.csv) · [Paired contrasts (CSV)](results/standardized/full_minus_approach.csv)
 
+[Trial-level results, validation curves and per-seed scores](results/standardized/supplement/README.md)
+
 ## Rebuild the results on CPU
 
 From the repository root with Python 3.11, the following commands reproduce the estimates, confidence intervals and plots from the included target totals. No GPU, simulator or private checkpoint is needed for this analysis.

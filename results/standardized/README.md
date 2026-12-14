@@ -4,27 +4,26 @@
 
 ## What is included
 
-The primary comparison holds the training seed fixed across the three sources. The separate state-only analysis averages seeds 11, 29 and 47. These panels share the same state seed 11 observations. Do not pool them.
-
-| Panel in the CSV | Training seeds | All targets per region | Aligned Q1–Q3 / Q4 | PDF pages |
-|---|---|---:|---:|---:|
-| `matched_11` | 11 for each source | 240 trials | 240 / 220 | 1–15 |
-| `state_three_seeds` | 11, 29, 47 for state PPO | 720 trials | 720 / 660 | 16–27 |
-
-The current release is interim. Camera and script seeds 29 and 47 are excluded. The three-seed state panel covers continuous demonstrations. The matched seed 11 panel also covers the independent nudge sweep.
+All 15 pages of the report use the same nine checkpoints. The `three_seeds` panel combines seeds 11, 29 and 47 for each source. Each student sees 20 query starts per target. The primary full-episode evaluation and independent nudges cover 12 targets per region, giving 720 trials per source in each region. The paired analysis retains the 12 Q1–Q3 and 11 Q4 targets where every teacher reached a visible alignment.
 
 ## How much of a demonstration is useful?
 
-The state PPO student trained on full episodes retained substantially more final success with the full 15-second prompt than with either prompt ending at first alignment. The table uses the **same eligible targets across every column**. Entries give successes at the deadline across the three state seeds.
+The table gives successes at the 15-second deadline with 20/20 of each prompt. All columns use the **same eligible targets, starts and checkpoints** within each row.
 
-| Region | Full episode | Growing prefix | Fixed 12 pairs |
-|---|---:|---:|---:|
-| Q1–Q3 | 328/720 (45.56%) | 2/720 (0.28%) | 14/720 (1.94%) |
-| Q4 | 250/660 (37.88%) | 0/660 | 0/660 |
+| Source | Region | Full episode | Growing prefix | Fixed 12 pairs |
+|---|---|---:|---:|---:|
+| State PPO | Q1–Q3 | 328/720 (45.56%) | 2/720 (0.28%) | 14/720 (1.94%) |
+| State PPO | Q4 | 250/660 (37.88%) | 0/660 | 0/660 |
+| Single-camera PPO | Q1–Q3 | 18/720 (2.50%) | 0/720 | 2/720 (0.28%) |
+| Single-camera PPO | Q4 | 0/660 | 0/660 | 0/660 |
+| Direct script | Q1–Q3 | 0/720 | 0/720 | 0/720 |
+| Direct script | Q4 | 0/660 | 1/660 (0.15%) | 0/660 |
 
-![Three-seed final success curves for the state PPO student on all assignments](state_three_seeds.png)
+![Three-seed final success curves for all three sources on all assignments](three_seeds.png)
 
-This figure includes **all** assignments. One Q4 target lacked an observable first alignment, so the matched table omits that target and the figure retains it. The two clocks also differ in sample placement and sometimes prompt length. These observations do not isolate holding behavior as the cause.
+This figure includes **all** assignments. For example, state PPO finished successfully on 277/720 Q4 trials overall and 250/660 on the matched subset. The two clocks also differ in sample placement and sometimes prompt length. These observations do not isolate holding behavior as the cause.
+
+Earlier views of these same runs include [seed 11 across sources](matched_11.png) and [state PPO across seeds](state_three_seeds.png). They overlap the complete study and should not be counted as additional trials.
 
 ## Reading the files
 

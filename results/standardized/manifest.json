@@ -1,13 +1,17 @@
 {
-  "stage": "interim",
+  "stage": "complete",
   "queries_per_target": 20,
-  "sha256": "21381d2268086f5a64e9b0caa9cb9e4ae8ed4deca4f8566278f4298917d1315e",
+  "sha256": "caad384c10069eec68fcd11ae8bd1f2d78bb710efed572d0368935a56e700565",
   "model_sha256": {
     "jimmy-15s-b/11": "93566d0c5379e55e8a8e00a2e1159ef96bb7f96bbb7a70e618772b261021ff22",
     "jimmy-15s-b/29": "af71285e37528cdd7748b2aca93aedf5f5ba8169e8d9380d38d4dbd7d152af31",
     "jimmy-15s-b/47": "ce08f25b37f1b16ef39dbab79aed0555be720fb77be5285f9700f0f82d1b2ba7",
     "camera/11": "377c411aae9e0466bdd068bea4c43ba9f7bf352d0afe5e2c9451e20f0e704e2f",
-    "script/11": "b0c2906435a8d94bfd653c84ce2a7e6d58249827fc85ee744360cd1ed11071b7"
+    "camera/29": "99eec070cdda860828569bbd419ffa2d6ce0d85bea63a6958c0ebb7667a7f081",
+    "camera/47": "86d380dd103a3bc6b7e6f3ac2c9c43b76c502384155baa694bc1d75138aacc82",
+    "script/11": "b0c2906435a8d94bfd653c84ce2a7e6d58249827fc85ee744360cd1ed11071b7",
+    "script/29": "ce47ab622b7bba1599d41591affc969b49c52571359876026507d2b6c1981afd",
+    "script/47": "1c7ebd3a0a29b7ac1993e181b2a4ad35a07eeaf5215e41a0879e0e1c3376dc3e"
   },
-  "rows": 7800
+  "rows": 15768
 }

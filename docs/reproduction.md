@@ -19,7 +19,7 @@ python experiments/maniskill_15s/standardized/analysis.py --plots
 
 The tests verify the compressed input checksum, model coverage, prompt mapping, repeated conditions, target eligibility, denominators, bootstrap estimates and paired gains against the versioned CSVs. The report writes `metrics.csv`, `full_minus_approach.csv`, PNGs and `standardized.pdf` to `runs/standardized/analysis/`. PDF metadata, fonts and numerical roundoff can vary across platforms. The tables are the numerical reference.
 
-The [manifest](../results/standardized/manifest.json) records the exact release scope. The interim report pairs seed 11 across all three students and separately summarizes the state-only continuous curves across three seeds. The complete analysis accepts only a balanced set of nine checkpoints and both test regions. The [data dictionary](../results/standardized/README.md) describes the masks and units.
+The [manifest](../results/standardized/manifest.json) records the exact release scope. The published report uses seeds 11, 29 and 47 for every source. The complete analysis accepts only a balanced set of nine checkpoints and both test regions. The [data dictionary](../results/standardized/README.md) describes the masks and units.
 
 ## 2. Retrain and simulate
 
@@ -48,6 +48,6 @@ Training writes optimizer state every 250 updates and selects a checkpoint by va
 
 - `runs/standardized/<student>/seed-<seed>/model/` contains private training artifacts and inference checks. Sibling `id/` and `q4/` directories hold per-condition rollouts.
 - `bash run_standardized.sh report` rebuilds the aggregate data and plots after all runs complete. It writes to `runs/standardized/release/` and `runs/standardized/report/`. Missing models, changed hashes, unpaired queries and incomplete conditions fail validation.
-- [Export code](../experiments/maniskill_15s/standardized/export.py) can also ingest the original split run directories through `--archived-runs`. Its default is a complete release. Explicit `--stage interim` reproduces the smaller published input set.
+- [Export code](../experiments/maniskill_15s/standardized/export.py) can also ingest the original split run directories through `--archived-runs`. Its default is a complete release. Explicit `--stage interim` reproduces the earlier five-model input set.
 
 The GPU launcher covers the standardized cohort. For the separate nudge-trained models, follow [Run B](../snapshots/pusht-20261213/RUN_B.md) and the [clock instructions](../results/maniskill-run-b/README.md). See the [archive index](../results/README.md) for other cohorts.
